@@ -1,5 +1,5 @@
 // Чиста логіка синхронізації, без Firebase, щоб її можна було перевірити тестами.
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const r2 = x => Math.round(x * 100) / 100;
 const byKey = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1));
 
@@ -36,7 +36,7 @@ export function readHome(d, { ing = null, groups = null } = {}) {
     if (typeof v.n != "number") stock[k] = {};
     else if (r2(v.n) > 0 && UNIT.has(v.u)) stock[k] = { n: r2(v.n), u: v.u };
   }
-  return { stock: byKey(stock), shop: byKey(shop), dl: byKey(dl), custom: byKey(custom), left: d.left ? norm(d.left) : null };
+  return { stock: byKey(stock), shop: byKey(shop), dl: byKey(dl), custom: byKey(custom), left: d.left ? norm(d.left) : null, name: typeof d.name == "string" && d.name.trim() ? d.name.slice(0, 30) : null, ic: typeof d.ic == "string" && d.ic ? d.ic.slice(0, 12) : null };
 }
 // Список змін: [шлях, значення]; undefined = видалити, {inc} = додати до числа.
 export function diffHome(a, b) {
@@ -54,6 +54,7 @@ export function diffHome(a, b) {
     for (const k in a[m]) if (!(k in b[m])) out.push([[m, k], undefined]);
   }
   if (!same(a.left, b.left)) out.push([["left"], b.left]);
+  for (const f of ["name", "ic"]) if (b[f] && a[f] !== b[f]) out.push([[f], b[f]]);
   return out;
 }
 export function mergeMissing(remote, local) {

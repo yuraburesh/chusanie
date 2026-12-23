@@ -29,13 +29,17 @@ service cloud.firestore {
       function old() { return resource.data; }
       function neu() { return request.resource.data; }
       function shape() {
-        return neu().keys().hasOnly(['owner', 'members', 'stock', 'shop', 'dl', 'custom', 'left', 'inv'])
+        return neu().keys().hasOnly(['owner', 'members', 'stock', 'shop', 'dl', 'custom', 'left', 'inv', 'name', 'ic'])
+          && (!('name' in neu()) || neu().name == null || str(neu().name, 30))
+          && (!('ic' in neu()) || neu().ic == null || str(neu().ic, 12))
           && neu().members is map && neu().members.size() <= 12
           && neu().stock is map && neu().stock.size() <= 800
           && neu().shop is map && neu().shop.size() <= 500
           && neu().dl is map && neu().dl.size() <= 200
           && neu().custom is map && neu().custom.size() <= 300;
       }
+      // Перший холодильник має ідентифікатор власника, наступні ще й суфікс.
+      function mineId() { return hid == me() || hid.matches(me() + '_[a-z0-9]{6}'); }
       function mem() { return neu().members.diff(old().members); }
       function ownerRemoves() {
         return me() == old().owner && mem().affectedKeys() == mem().removedKeys();
@@ -49,8 +53,8 @@ service cloud.firestore {
           && neu().members[me()].c == old().inv.c
           && old().inv.exp > request.time;
       }
-      allow get: if signed() && (resource == null ? me() == hid : me() in resource.data.members);
-      allow create: if signed() && me() == hid && shape()
+      allow get: if signed() && (resource == null ? mineId() : me() in resource.data.members);
+      allow create: if signed() && mineId() && shape()
         && neu().owner == me() && neu().members.keys().hasOnly([me()]) && me() in neu().members;
       allow update: if signed() && shape() && neu().owner == old().owner && (
         (me() in old().members && (mem().affectedKeys().hasOnly([me()]) || ownerRemoves())
