@@ -2139,5 +2139,35 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/d/x-spritz.webp"
+},
+"x-cuba": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-cuba.webp"
+},
+"x-mule": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-mule.webp"
+},
+"x-negroni": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-negroni.webp"
+},
+"x-oldfashioned": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-oldfashioned.webp"
+},
+"x-pina": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-pina.webp"
+},
+"x-whiskysour": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-whiskysour.webp"
 }
 }
