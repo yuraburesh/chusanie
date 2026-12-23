@@ -5,5 +5,5 @@ export default {
   authDomain: "chushanie.firebaseapp.com",
   projectId: "chushanie",
   appId: "1:486384226646:web:0c50d31997dc8da99906f7",
-  google: false, // true, коли вхід через Google увімкнено в консолі Firebase
+  google: true, // кнопка «Продовжити з Google»; спосіб увімкнено в консолі Firebase
 };
