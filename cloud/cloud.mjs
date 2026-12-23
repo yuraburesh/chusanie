@@ -7,11 +7,11 @@ import {
 } from "firebase/auth";
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager, connectFirestoreEmulator, waitForPendingWrites,
-  doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, orderBy, limit,
+  doc, getDoc, getDocFromServer, runTransaction, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, orderBy, limit,
   increment, deleteField, serverTimestamp, FieldPath, Timestamp, writeBatch,
 } from "firebase/firestore";
 import fileConfig from "./firebase-config.js";
-import { homeOf, diffHome, readHome, mergeMissing, mergeNotes, feedItems, cleanCode, cleanFeed, migrate, own } from "./sync.mjs";
+import { homeOf, diffHome, readHome, mergeMissing, mergeNotes, feedItems, cleanCode, cleanFeed, migrate, own, same } from "./sync.mjs";
 
 const CH = self.CH;
 const test = location.hostname == "localhost" && self.CHUSH_TEST;
@@ -37,8 +37,9 @@ function init() {
   const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
 
   // ── стан
-  let user = null, authKnown = false, prof = null, priv = null, home = null, hid = null;
-  let base = null, applying = false, merge = null, unsubs = [], unHome = null, unFriends = null;
+  let user = null, authKnown = false, prof = null, priv = null, sync = null;
+  const homes = new Map(), codes = new Set();
+  let applying = false, unsubs = [], unFriends = null;
   let friends = [], friendsAt = 0, sent = { notes: {}, log: "", feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
   const revs = new Map();
@@ -56,8 +57,8 @@ function init() {
     paint();
   });
   function stopAll() {
-    unsubs.forEach(f => f()); unsubs = []; unHome?.(); unHome = null; unFriends?.(); unFriends = null; clearTimeout(privT);
-    prof = priv = home = hid = base = null; friends = []; friendsAt = 0; sent = { notes: {}, log: "", feed: null };
+    unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
+    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, log: "", feed: null };
   }
   function wipeLocal() {
     applying = true;
@@ -67,12 +68,14 @@ function init() {
 
   async function bootstrap(u) {
     const name = (pendingName || u.displayName || (u.email || "").split("@")[0] || "Кухар").slice(0, 30);
-    const b = writeBatch(db);
     const p = { name, emo: "🧑‍🍳" };
-    b.set(ref("profiles", u.uid), p);
-    b.set(ref("private", u.uid), { hid: u.uid, notes: {}, log: [], share: 0, rev: {} });
-    b.set(ref("homes", u.uid), { owner: u.uid, members: { [u.uid]: { n: p.name, e: p.emo } }, stock: {}, shop: {}, dl: {}, custom: {}, left: null, inv: null });
-    await b.commit();
+    // Транзакція, бо слухач може запізно повідомити, що акаунта ще немає, і повторне створення стерло б продукти.
+    await runTransaction(db, async b => {
+      if ((await b.get(ref("private", u.uid))).exists()) return;
+      b.set(ref("profiles", u.uid), p);
+      b.set(ref("private", u.uid), { hid: u.uid, homes: { [u.uid]: 1 }, notes: {}, log: [], share: 0, rev: {} });
+      b.set(ref("homes", u.uid), { owner: u.uid, members: { [u.uid]: { n: p.name, e: p.emo } }, stock: {}, shop: {}, dl: {}, custom: {}, left: null, inv: null });
+    });
   }
   let pendingName = "", booting = false;
 
@@ -88,10 +91,10 @@ function init() {
       }
       priv = s.data();
       applyPrivate();
-      if (priv.hid != hid) watchHome(priv.hid);
+      reconcile();
       paint();
     }, fail));
-    unsubs.push(onSnapshot(ref("profiles", u.uid), s => { if (user == u && s.exists()) { prof = s.data(); paint() } }, fail));
+    unsubs.push(onSnapshot(ref("profiles", u.uid), s => { if (user == u && s.exists()) { prof = s.data(); reconcile(); paint() } }, fail));
     unFriends = onSnapshot(query(collection(db, "friends"), where("u", "array-contains", u.uid)), s => {
       if (user != u) return;
       const ids = s.docs.map(d => d.data().u.find(x => x != u.uid));
@@ -135,64 +138,214 @@ function init() {
     setDoc(ref("feed", user.uid), { items }).catch(fail);
   }
 
-  // ── спільний холодильник
-  const saveBase = () => store(SK, { uid: user.uid, hid, base });
+  // ── холодильники: кожен має свій документ homes/{hid}, свій доступ і свою базу для порівняння
+  // sync.wait і sync.fresh = зміни й нові холодильники, про які ще невідомо, чи встигли вони зберегтися в черзі Firestore.
+  // Якщо застосунок закрили саме в цю мить, після запуску їх буде надіслано знову.
+  // sync = {uid, bases: {hid: останній стан, відомий серверу}, merge: {hid: 1}}; merge = додати місцеві продукти до спільних.
+  const saveSync = () => store(SK, sync);
+  const entry = id => CH.frs.find(x => x.id == id);
+  const viewOf = x => ({ ...homeOf(...CH.frData(x.id)), name: x.name, ic: x.ic });
+  const curHome = () => homes.get(CH.frCur);
+  const quiet = f => { applying = true; try { return f() } finally { applying = false } };
+  const meMember = c => ({ n: prof.name, e: prof.emo, ...(c ? { c } : {}) });
+  let linking = false, again = false;
+  // Прочитати документ просто із сервера. getDocFromServer тут не підходить: він бере стан уже відкритого слухача.
+  async function fresh(r) {
+    let d;
+    await runTransaction(db, async t => { d = await t.get(r); throw fresh }).catch(e => { if (e != fresh) throw e });
+    return d.data();
+  }
+
+  // Звести список на цьому пристрої зі списком в акаунті.
+  async function reconcile() {
+    if (!user || !priv || !prof || deleting) return;
+    if (linking) { again = true; return }
+    if (!priv.homes) {
+      updateDoc(ref("private", user.uid), { homes: { [priv.hid]: 1, [user.uid]: 1 } }).catch(fail);
+      return;
+    }
+    const u = user;
+    linking = true;
+    try {
+      const mine = Object.keys(priv.homes);
+      mine.forEach(h => created.delete(h));
+      sync = load(SK, null);
+      const before = !sync;
+      if (before) sync = { uid: u.uid, bases: {}, merge: {} };
+      // Формат до появи кількох холодильників: один hid і один base.
+      if (sync.hid) {
+        const x = entry("main");
+        if (x) quiet(() => CH.frRename("main", sync.hid));
+        sync = { uid: u.uid, bases: sync.base ? { [sync.hid]: { ...sync.base, custom: sync.base.custom || {}, name: x?.name || "Дім", ic: x?.ic || "🏠" } } : {}, merge: {} };
+      }
+      sync.wait ||= {}; sync.fresh ||= {};
+      const names = {};
+      if (before) await Promise.all(mine.map(async h => { try { names[h] = (await getDoc(ref("homes", h))).data()?.name?.toLowerCase() } catch (e) {} }));
+      if (user != u) return;
+      for (const x of [...CH.frs]) {
+        if (mine.includes(x.id)) { delete sync.fresh[x.id]; continue }
+        if (created.has(x.id) || (sync.bases[x.id] && !sync.fresh[x.id])) continue;
+        // Відмічене до входу додається до холодильника з такою самою назвою, а перший холодильник до основного.
+        const free = h => mine.includes(h) && !entry(h);
+        const to = before && (mine.find(h => free(h) && names[h] == x.name.toLowerCase()) || (x.id == "main" && (free(priv.hid) ? priv.hid : mine.find(free))));
+        if (to) { quiet(() => CH.frRename(x.id, to)); sync.merge[to] = 1 }
+        else createHome(x);
+      }
+      for (const h of mine) if (!entry(h)) quiet(() => CH.frPut({ id: h, name: h == u.uid ? (CH.frs.some(x => x.name == "Дім") ? "Мій" : "Дім") : "Спільний", ic: "🏠" }));
+      const keep = new Set([...mine, ...created]);
+      const gone = CH.frs.filter(x => !keep.has(x.id)).map(x => x.id);
+      if (gone.length) {
+        // Те саме для списку в акаунті: видаляємо лише після відповіді сервера.
+        let now = null;
+        try { now = (await fresh(ref("private", u.uid)))?.homes } catch (e) {}
+        if (user != u) return;
+        for (const id of gone) if (now && !now[id]) forget(id); else keep.add(id);
+      }
+      saveSync();
+      for (const x of CH.frs) if (!homes.has(x.id)) watchHome(x.id);
+      for (const h of [...homes.keys()]) if (!keep.has(h)) unwatch(h);
+      if (want && entry(want)) { const w = want; want = ""; quiet(() => CH.frSwitch(w)) }
+    } finally { linking = false }
+    paint();
+    if (again) { again = false; reconcile() }
+  }
+  const created = new Set();
+  let want = "";
+  function createHome(x) {
+    const id = sync.fresh[x.id] ? x.id : user.uid + "_" + (/^f_[a-z0-9]{6}$/.test(x.id) ? x.id.slice(2) : Math.random().toString(36).slice(2, 8).padEnd(6, "0"));
+    const h = viewOf(x), b = writeBatch(db);
+    b.set(ref("homes", id), { owner: user.uid, members: { [user.uid]: meMember() }, ...h, inv: null });
+    b.update(ref("private", user.uid), new FieldPath("homes", id), 1);
+    quiet(() => CH.frRename(x.id, id));
+    created.add(id); sync.bases[id] = h; sync.fresh[id] = 1; delete sync.wait[id];
+    b.commit().catch(fail);
+  }
+  function unwatch(id) { homes.get(id)?.un?.(); homes.delete(id) }
+  function forget(id) {
+    unwatch(id); created.delete(id);
+    if (sync) { for (const k of ["bases", "merge", "wait", "fresh"]) delete sync[k]?.[id]; saveSync() }
+    quiet(() => CH.frDrop(id));
+  }
   function watchHome(id) {
-    unHome?.(); hid = id; home = null;
-    const s = load(SK, null);
-    base = s && s.uid == user.uid && s.hid == id ? s.base : null;
-    // Перший вхід на телефоні: продукти, відмічені до входу, додаються до спільних.
-    const add = merge ?? !s;
-    merge = null;
-    let first = !base;
-    if (base) flush();
-    unHome = onSnapshot(ref("homes", id), snap => {
-      if (!user || hid != id) return;
-      if (!snap.exists()) { if (!snap.metadata.fromCache && !booting) lostHome(); return }
-      home = snap.data();
-      if (!home.members[user.uid]) return lostHome();
-      paint();
-      // Поки відкрите вікно з кількістю чи залишками, не підміняємо під ним дані.
-      if (!CH.$("leftDlg").open) take();
-    }, e => { if (e.code == "permission-denied") lostHome(); else fail(e) });
-    take = () => {
-      if (!home || hid != id) return;
-      const old = migrate(home, CH.alias);
-      if (old.length) { write(old); return }
-      const remote = readHome(home, { ing: CH.ING, groups: CH.groups });
-      if (first) {
-        first = false;
-        const local = homeOf(CH.S, CH.P);
-        base = remote;
-        applyHome(add ? mergeMissing(remote, local) : remote);
-        flush();
-      } else { base = remote; applyHome(remote) }
-      saveBase(); paint();
-    };
+    const H = { id, doc: null, un: null, at: 0, tm: 0, lost: sync.wait[id] };
+    homes.set(id, H);
+    if (!H.lost) flush(id);
+    H.un = onSnapshot(ref("homes", id), snap => {
+      if (!user || homes.get(id) != H) return;
+      if (!snap.exists()) { if (!snap.metadata.fromCache) checkLost(id); return }
+      H.doc = snap.data();
+      if (!H.doc.members[user.uid]) return checkLost(id);
+      paint(); settle(H);
+    }, e => { if (e.code == "permission-denied") { H.dead = true; checkLost(id) } else fail(e) });
   }
-  let take = () => {};
-  CH.$("leftDlg").addEventListener("close", () => setTimeout(() => take(), 0));
-  function applyHome(h) {
-    if (JSON.stringify(homeOf(CH.S, CH.P)) == JSON.stringify(h)) return;
-    applying = true; CH.setHome(h); CH.local(); applying = false; CH.soft();
+  // Одразу після власної зміни може прийти знімок, у якому її ще немає. Чекаємо мить і беремо найсвіжіший.
+  const SETTLE = 300;
+  function settle(H) {
+    if (!H.doc || homes.get(H.id) != H) return;
+    clearTimeout(H.tm);
+    const left = H.at + SETTLE - Date.now();
+    if (left > 0) { H.tm = setTimeout(settle, left, H); return }
+    // Поки відкрите вікно з кількістю чи залишками, не підміняємо під ним дані.
+    if (CH.$("leftDlg").open) return;
+    if (H.lost) {
+      if (missing(H, H.doc).length) { recover(H); return }
+      H.lost = null;
+    }
+    delete sync.wait[H.id];
+    take(H);
   }
-  function flush() {
-    if (!user || !base) return;
-    const now = homeOf(CH.S, CH.P);
-    const up = diffHome(base, now);
+  // Застосунок закрили одразу після зміни. Чого з неї справді немає в документі?
+  function missing(H, d) {
+    const x = entry(H.id), key = p => JSON.stringify(p[0]);
+    if (!x) return [];
+    const seen = new Set(diffHome(H.lost, { ...H.lost, ...readHome(d, { ing: CH.ING, groups: CH.groups }) }).map(key));
+    return diffHome(H.lost, viewOf(x)).filter(p => !seen.has(key(p)));
+  }
+  // Запис попередньої сторінки може ще бути в дорозі, а повторне віднімання спише продукт двічі.
+  // Тому чекаємо, поки черга спорожніє, і звіряємось із сервером. Без інтернету лишаємо на екрані те, що відмітила людина.
+  async function recover(H) {
+    if (H.busy) return;
+    H.busy = true;
+    let d = null;
+    try {
+      await waitForPendingWrites(db);
+      await new Promise(ok => setTimeout(ok, 800));
+      d = await fresh(ref("homes", H.id));
+    } catch (e) {}
+    H.busy = false;
+    if (homes.get(H.id) != H || !H.lost) return;
+    if (!d) { setTimeout(settle, 5000, H); return }
+    const up = missing(H, d), x = entry(H.id);
+    H.lost = null;
+    if (x && up.length) { sync.bases[H.id] = viewOf(x); saveSync(); write(H.id, up) }
+    H.at = Date.now();
+    settle(H);
+  }
+  function take(H) {
+    const { id, doc: d } = H, x = entry(id);
+    if (!d || !x || homes.get(id) != H) return;
+    const old = migrate(d, CH.alias);
+    if (old.length) { write(id, old); return }
+    const own = d.owner == user.uid;
+    const remote = readHome(d, { ing: CH.ING, groups: CH.groups });
+    // Документи, створені до появи назв: назву дає власник.
+    const shown = { ...remote, name: remote.name || (x.name == "Спільний" && !own ? "Спільний · " + (d.members[d.owner]?.n || "") : x.name).slice(0, 30), ic: remote.ic || x.ic };
+    const base = own ? remote : shown;
+    const local = viewOf(x), add = sync.merge[id];
+    sync.bases[id] = base;
+    applyHome(x, add ? { ...mergeMissing(shown, local), name: shown.name, ic: shown.ic } : shown, Object.keys(d.members).length - 1, own);
+    delete sync.merge[id];
+    flush(id);
+    saveSync(); paint();
+  }
+  CH.$("leftDlg").addEventListener("close", () => setTimeout(() => homes.forEach(settle), 0));
+  function applyHome(x, h, sh, own) {
+    const now = viewOf(x);
+    if (same(now, h) && x.sh == sh && x.own == own) return;
+    quiet(() => { CH.setHome(x.id, h, { name: h.name, ic: h.ic, sh, own }); CH.local() });
+    CH.soft();
+  }
+  function flush(id) {
+    const x = entry(id), base = sync?.bases[id];
+    if (!user || !x || !base) return;
+    const now = viewOf(x), up = diffHome(base, now);
     if (!up.length) return;
-    base = now; saveBase();
-    write(up);
+    sync.wait[id] ||= base; sync.bases[id] = now; saveSync();
+    write(id, up);
   }
-  function write(up) {
+  const flushAll = () => CH.frs.forEach(x => homes.has(x.id) && flush(x.id));
+  function write(id, up) {
+    const H = homes.get(id);
+    if (H) H.at = Date.now();
     const args = [];
     for (const [path, v] of up) args.push(new FieldPath(...path), v === undefined ? deleteField() : v && v.inc !== undefined ? increment(v.inc) : v);
-    updateDoc(ref("homes", hid), ...args).catch(fail);
+    updateDoc(ref("homes", id), ...args).catch(fail);
   }
-  function lostHome() {
-    if (!user || deleting || hid == user.uid) return;
-    toast("Тебе більше немає в цій сімʼї. Повертаю твій холодильник");
-    merge = false; updateDoc(ref("private", user.uid), { hid: user.uid }).catch(fail);
+  // Поля в private, коли холодильник зникає зі списку.
+  const without = id => [new FieldPath("homes", id), deleteField(), ...(priv.hid == id ? ["hid", Object.keys(priv.homes).find(h => h != id) || user.uid] : [])];
+  // Слухач, увімкнений за мить до створення документа, може повідомити, що його немає.
+  // Тому перед тим, як прибрати продукти з телефона, перепитуємо сервер.
+  const goneHome = async id => {
+    try { return !(await fresh(ref("homes", id)))?.members[user?.uid] }
+    catch (e) { return e.code == "permission-denied" }
+  };
+  async function checkLost(id) {
+    const H = homes.get(id), u = user;
+    if (!H || H.check) return;
+    H.check = true;
+    await new Promise(ok => setTimeout(ok, 700));
+    const gone = user == u && await goneHome(id);
+    if (user != u || homes.get(id) != H) return;
+    H.check = false;
+    if (gone) lostHome(id);
+    else if (H.dead || !H.doc) { unwatch(id); watchHome(id) }
+  }
+  function lostHome(id) {
+    if (!user || deleting || !homes.has(id)) return;
+    const n = entry(id)?.name;
+    updateDoc(ref("private", user.uid), ...without(id)).catch(fail);
+    forget(id);
+    toast(n ? `Холодильник «${n}» тобі більше недоступний` : "Холодильник більше недоступний");
   }
 
   // ── запрошення
@@ -201,7 +354,8 @@ function init() {
   const show = c => c.slice(0, 5) + "-" + c.slice(5);
   const link = (k, c) => location.origin + location.pathname + "?" + k + "=" + c;
   const inDays = d => Timestamp.fromMillis(Date.now() + d * 864e5);
-  async function homeCode() {
+  async function homeCode(hid) {
+    const home = homes.get(hid).doc;
     if (home.inv && home.inv.exp.toMillis() > Date.now() + 36e5) return home.inv.c;
     const c = newCode(), exp = inDays(7);
     await setDoc(ref("invites", c), { k: "h", by: user.uid, hid, exp });
@@ -222,19 +376,14 @@ function init() {
     if (!s.exists() || s.data().exp.toMillis() < Date.now()) throw { say: "Цей код уже не діє. Попроси новий" };
     return { c, ...s.data() };
   }
-  async function joinHome(inv, add) {
-    if (inv.hid == hid) throw { say: "Ти вже в цій сімʼї" };
-    await updateDoc(ref("homes", inv.hid), new FieldPath("members", user.uid), { n: prof.name, e: prof.emo, c: inv.c });
-    const old = hid;
-    merge = add;
-    await updateDoc(ref("private", user.uid), { hid: inv.hid });
-    if (old != user.uid) updateDoc(ref("homes", old), new FieldPath("members", user.uid), deleteField()).catch(() => {});
-  }
-  async function leaveHome() {
-    const old = hid;
-    merge = false;
-    await updateDoc(ref("private", user.uid), { hid: user.uid });
-    await updateDoc(ref("homes", old), new FieldPath("members", user.uid), deleteField());
+  async function joinHome(inv, copy) {
+    if (homes.has(inv.hid)) throw { say: "Цей холодильник у тебе вже є" };
+    await updateDoc(ref("homes", inv.hid), new FieldPath("members", user.uid), meMember(inv.c));
+    const [S, P] = CH.frData(CH.frCur);
+    quiet(() => CH.frPut({ id: inv.hid, name: "Спільний", ic: "🏠" }, copy ? { pantry: [...P], qty: S.qty, custom: S.custom } : null));
+    if (copy) sync.merge[inv.hid] = 1;
+    created.add(inv.hid); saveSync(); want = inv.hid;
+    await updateDoc(ref("private", user.uid), new FieldPath("homes", inv.hid), 1);
   }
   async function addFriend(inv) {
     if (inv.by == user.uid) throw { say: "Це твій власний код" };
@@ -267,7 +416,7 @@ function init() {
   }
 
   // ── вставки в сторінки книги
-  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML };
+  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML };
   const seen = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && loadRev(x.target.dataset.id)));
   let painting = 0;
   function paint(only) {
@@ -281,7 +430,27 @@ function init() {
     if (!only && !CH.$("fSheet").hidden && sheet && !CH.$("fBody").contains(document.activeElement)) openSheet(sheet.k, sheet.a, true);
   }
   self.CHC = {
-    changed() { if (!applying && user) { flush(); if (priv) queuePrivate() } },
+    changed() {
+      if (applying || !user) return;
+      flushAll();
+      if (priv) queuePrivate();
+      if (sync && CH.frs.some(x => !homes.has(x.id))) reconcile();
+    },
+    // Відкрито вікно самої книги, а не наше.
+    leave() { sheet = null },
+    // true, якщо видаленням або виходом займається хмара.
+    drop(id) {
+      const H = homes.get(id), x = entry(id);
+      if (!user || !H) return false;
+      if (!H.doc) { toast("Холодильник ще завантажується. Спробуй за мить"); return true }
+      const own = H.doc.owner == user.uid, b = writeBatch(db);
+      if (own) b.delete(ref("homes", id)); else b.update(ref("homes", id), new FieldPath("members", user.uid), deleteField());
+      b.update(ref("private", user.uid), ...without(id));
+      b.commit().catch(fail);
+      const n = x.name;
+      forget(id); toast(own ? `«${n}» видалено` : `Ти більше не бачиш «${n}»`);
+      return true;
+    },
     paint() { if (!painting) { painting = 1; queueMicrotask(() => { painting = 0; paint() }) } },
   };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFriends() });
@@ -289,7 +458,7 @@ function init() {
   const ago = ts => { const d = Math.floor((Date.now() - ts) / 864e5); return d < 1 ? "сьогодні" : d == 1 ? "вчора" : new Date(ts).toLocaleDateString("uk-UA", { day: "numeric", month: "short" }) };
   const stars = r => r ? `<span class="cl-st" aria-label="${r} з 5">${"★".repeat(r)}<i>${"★".repeat(5 - r)}</i></span>` : "";
   const ava = (e, s = "") => `<span class="cl-av e ${s}">${esc(e || "🙂")}</span>`;
-  const others = () => home ? Object.entries(home.members).filter(([id]) => id != user.uid) : [];
+  const others = home => home ? Object.entries(home.members).filter(([id]) => id != user.uid) : [];
   const ico = (c, e) => `<span class="ico ${c} e">${e}</span>`;
 
   function revHTML(rid) {
@@ -304,18 +473,30 @@ function init() {
   function accHTML() {
     if (!authKnown) return "";
     if (!user) return `<button class="summary" data-c="login"><span class="e">👨‍👩‍👧</span><span><b>Увійти</b><small>Спільний холодильник, друзі й копія даних</small></span><span class="go">›</span></button>`;
-    if (!prof || !home) return `<div class="card"><p class="sub">Завантажую твій акаунт…</p></div>`;
-    const o = others().length;
+    if (!prof || !priv || !curHome()?.doc) return `<div class="card"><p class="sub">Завантажую твій акаунт…</p></div>`;
+    const n = CH.frs.length, o = CH.frs.filter(x => x.sh).length;
     return `<div class="card cl-me"><button data-c="account">${ava(prof.emo, "b")}<span><b>${esc(prof.name)}</b><small>Дані збережено в акаунті</small></span><span class="go">›</span></button>
-    <div class="cl-two"><button data-c="family">${ico("c-te", "🧊")}<span><b>Сімʼя</b><small>${o ? `разом із вами ${o + 1}` : "запросити рідних"}</small></span></button><button data-c="friends">${ico("c-pk", "🫶")}<span><b>Друзі</b><small>${friends.length ? `${friends.length} · ` : ""}${priv?.share ? "ділишся стравами" : "що вони готують"}</small></span></button></div></div>`;
+    <div class="cl-two"><button data-c="fridges">${ico("c-te", "🧊")}<span><b>Холодильник${n > 1 ? "и" : ""}</b><small>${o ? n > 1 ? `спільних: ${o} із ${n}` : "спільний" : "запросити рідних"}</small></span></button><button data-c="friends">${ico("c-pk", "🫶")}<span><b>Друзі</b><small>${friends.length ? `${friends.length} · ` : ""}${priv?.share ? "ділишся стравами" : "що вони готують"}</small></span></button></div></div>`;
   }
   function famHTML() {
     if (!authKnown) return "";
-    if (!user) return `<button class="cl-fam" data-c="login">${ico("c-te", "👨‍👩‍👧")}<span><b>Спільний холодильник для сімʼї</b><small>Увійди, щоб вести його разом</small></span><span class="go">›</span></button>`;
+    if (!user) return `<button class="cl-fam" data-c="login">${ico("c-te", "👨‍👩‍👧")}<span><b>Спільний холодильник</b><small>Увійди, щоб вести його з рідними</small></span><span class="go">›</span></button>`;
+    const home = curHome()?.doc;
     if (!home) return "";
-    const o = others();
-    return `<button class="cl-fam" data-c="family">${o.length ? `<span class="cl-avs">${Object.values(home.members).slice(0, 4).map(m => ava(m.e)).join("")}</span><span><b>Спільний холодильник</b><small>${o.map(([, m]) => esc(m.n)).join(", ")} і ти</small></span>` : `${ico("c-te", "👨‍👩‍👧")}<span><b>Вести холодильник разом</b><small>Запроси сімʼю посиланням</small></span>`}<span class="go">›</span></button>`;
+    const o = others(home);
+    return `<button class="cl-fam" data-c="family">${o.length ? `<span class="cl-avs">${Object.values(home.members).slice(0, 4).map(m => ava(m.e)).join("")}</span><span><b>Спільний холодильник</b><small>${o.map(([, m]) => esc(m.n)).join(", ")} і ти</small></span>` : `${ico("c-te", "👨‍👩‍👧")}<span><b>Вести разом</b><small>Запроси рідних у цей холодильник</small></span>`}<span class="go">›</span></button>`;
   }
+  // Доступ до одного холодильника, всередині його вікна.
+  function shareHTML(id) {
+    if (!user) return `<h3>Спільний доступ</h3><p class="sub">Увійди, щоб вести цей холодильник разом із рідними.</p><button class="btn p w" data-c="login">Увійти</button>`;
+    const home = homes.get(id)?.doc;
+    if (!home) return `<p class="sub cl-e">Доступ можна буде налаштувати, коли холодильник збережеться в акаунті.</p>`;
+    const own = home.owner == user.uid, o = others(home), inv = home.inv;
+    return `<h3>Хто користується</h3><p class="sub">${o.length ? "Продукти, залишки й покупки спільні для всіх у списку." : "Поки що лише ти. Запроси когось, і холодильник стане спільним."}</p>
+      <ul class="cl-l">${Object.entries(home.members).map(([u, m]) => `<li>${ava(m.e)}<b>${esc(m.n)}${u == user.uid ? " (ти)" : ""}</b>${own && u != user.uid ? `<button class="link" data-c="kick" data-id="${esc(id)}" data-u="${esc(u)}" data-sure="Точно?">Прибрати</button>` : ""}</li>`).join("")}</ul>
+      <p class="sub cl-e">Запрошення відкриває лише цей холодильник і діє 7 днів.</p>${codes.has(id) && inv ? codeBox(inv.c, "join") : `<button class="btn p w" data-c="mkhome" data-id="${esc(id)}"><span class="e">✉️</span>Запросити</button><p class="cl-err" role="alert" hidden></p>`}`;
+  }
+  function codeHTML() { return user ? `<h3>Або відкрий спільний</h3><p class="sub">Встав код, який тобі надіслали.</p>${codeForm("Відкрити")}` : "" }
   function feedHTML() {
     if (!user) return "";
     const it = friends.flatMap(f => (f.items || []).map(x => ({ ...x, f }))).sort((a, b) => b.ts - a.ts).slice(0, 14);
@@ -342,14 +523,6 @@ function init() {
       <form data-cf="prof" class="cl-f"><input name="name" value="${esc(prof.name)}" maxlength="30" aria-label="Імʼя" required><div class="cl-emo">${EMO.map(e => `<label><input type="radio" name="emo" value="${e}"${e == prof.emo ? " checked" : ""}><span class="e">${e}</span></label>`).join("")}</div>
       <p class="sub">Імʼя і значок бачать друзі, сімʼя та всі, хто читає твої відгуки.</p><button class="btn p w">Зберегти</button></form>
       <div class="acts"><button class="btn w" data-c="logout">Вийти</button><button class="btn w cl-del" data-c="delacc" data-sure="Точно видалити все?">Видалити акаунт</button></div>${done}`,
-    family: () => {
-      const own = home.owner == user.uid, o = others();
-      return `${top("c-te", "🧊", "Сімʼя", "Продукти, покупки й залишки спільні для всіх у списку. Нотатки в кожного свої.")}
-      <ul class="cl-l">${Object.entries(home.members).map(([id, m]) => `<li>${ava(m.e)}<b>${esc(m.n)}${id == user.uid ? " (ти)" : ""}</b>${own && id != user.uid ? `<button class="link" data-c="kick" data-u="${esc(id)}" data-sure="Точно?">Прибрати</button>` : ""}</li>`).join("")}</ul>
-      <h3>Запросити</h3><p class="sub">Надішли посилання або код. Він діє 7 днів.</p><div id="clCode"><button class="btn p w" data-c="mkhome"><span class="e">✉️</span>Створити запрошення</button></div>
-      <h3>Маєш код від рідних?</h3>${codeForm("Приєднатися")}
-      ${own ? "" : `<div class="acts"><button class="btn w cl-del" data-c="leave" data-sure="Точно вийти?">Вийти із сімʼї</button></div>`}${done}`;
-    },
     friends: () => `${top("c-pk", "🫶", "Друзі", "")}
       <label class="cl-sw"><span><b>Показувати друзям мої страви</b><small>Що ти готуєш і як оцінюєш, починаючи з моменту ввімкнення. Нотаток і продуктів не видно.</small></span><input type="checkbox" data-cshare${priv.share ? " checked" : ""}></label>
       ${friends.length ? `<ul class="cl-l">${friends.map(f => `<li><button data-c="friend" data-u="${esc(f.uid)}">${ava(f.emo)}<span><b>${esc(f.name)}</b><small>${f.items ? f.items.length ? `остання страва: ${esc(CH.BY[f.items[0].id].n)}` : "ще немає страв" : "не ділиться стравами"}</small></span><span class="go">›</span></button></li>`).join("")}</ul>` : `<p class="sub cl-e">Тут поки нікого. Надішли другу запрошення.</p>`}
@@ -372,14 +545,14 @@ function init() {
     rmenu: a => `${top("c-vi", "💬", "Відгук", "Приховані відгуки цієї людини ти більше не бачитимеш.")}<div class="acts"><button class="btn w" data-c="hide" data-u="${esc(a.u)}">Приховати людину</button><button class="btn w cl-del" data-c="report" data-id="${esc(a.id)}" data-u="${esc(a.u)}">Поскаржитись</button></div>${done}`,
     invite: a => user
       ? a.inv.k == "h"
-        ? `${top("c-te", "🧊", "Запрошення в сімʼю", "Холодильник і список покупок стануть спільними. Твій власний холодильник збережеться окремо.")}
-          <label class="cl-sw"><span><b>Додати туди мої продукти</b><small>Лише ті, яких там ще немає</small></span><input type="checkbox" id="clAdd" checked></label><p class="cl-err" role="alert" hidden></p><div class="foot"><button class="btn" data-c="noinv">Ні, дякую</button><button class="btn p w" data-c="yesinv">Приєднатися</button></div>`
+        ? `${top("c-te", "🧊", "Запрошення в холодильник", "Він зʼявиться поруч із твоїми холодильниками. Продукти, залишки й покупки в ньому спільні.")}
+          <label class="cl-sw"><span><b>Скопіювати туди продукти з «${esc(entry(CH.frCur)?.name || "")}»</b><small>Лише ті, яких там ще немає</small></span><input type="checkbox" id="clAdd"></label><p class="cl-err" role="alert" hidden></p><div class="foot"><button class="btn" data-c="noinv">Ні, дякую</button><button class="btn p w" data-c="yesinv">Приєднатися</button></div>`
         : `${top("c-pk", "🫶", "Запрошення дружити", "Ви бачитимете страви одне одного, якщо хтось із вас це ввімкне.")}<p class="cl-err" role="alert" hidden></p><div class="foot"><button class="btn" data-c="noinv">Ні, дякую</button><button class="btn p w" data-c="yesinv">Додати друга</button></div>`
       : `${top("c-te", "✉️", "Тебе запросили", `Увійди, щоб прийняти запрошення. Якщо книга вже є на екрані «Додому», відкрий її там і введи код:`)}<div class="cl-code"><b>${show(a.code)}</b><button class="btn" data-c="copycode" data-code="${a.code}">Скопіювати</button></div><div class="foot"><button class="btn" data-c="noinv">Не зараз</button><button class="btn p w" data-c="login">Увійти тут</button></div>`,
   };
   const codeForm = l => `<form data-cf="code" class="addf"><input name="code" placeholder="Код запрошення" aria-label="Код запрошення" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="btn">${l}</button></form><p class="cl-err" role="alert" hidden></p>`;
   function openSheet(k, a, keep) {
-    if (["account", "family", "friends", "friend"].includes(k) && (!user || !home || !prof || !priv)) { if (keep) closeSheet(); return }
+    if (["account", "friends", "friend"].includes(k) && (!user || !prof || !priv)) { if (keep) closeSheet(); return }
     const b = CH.$("fBody"), y = b.scrollTop;
     const code = keep && b.querySelector("#clCode .cl-code") ? b.querySelector("#clCode").innerHTML : "";
     sheet = { k, a }; b.innerHTML = F[k](a); CH.$("fSheet").hidden = false;
@@ -413,7 +586,7 @@ function init() {
   }
   let asked = "";
   async function askInvite() {
-    if (!pend || !authKnown || (user && (!home || !prof || !priv))) return;
+    if (!pend || !authKnown || (user && (!curHome()?.doc || !prof || !priv))) return;
     const st = (user?.uid || "-") + pend;
     if (asked == st) return;
     asked = st;
@@ -427,7 +600,7 @@ function init() {
   let deleting = false;
   const A = {
     login: () => openSheet("login"), regform: () => openSheet("login", { reg: 1 }), account: () => openSheet("account"),
-    family: () => openSheet("family"), friends: () => { loadFriends(); openSheet("friends") }, friend: d => openSheet("friend", { u: d.u }),
+    family: () => CH.frEdit(CH.frCur), fridges: () => CH.goFridge(), friends: () => { loadFriends(); openSheet("friends") }, friend: d => openSheet("friend", { u: d.u }),
     rmenu: d => openSheet("rmenu", { id: d.id, u: d.u }),
     async google() { await signInWithPopup(auth, new GoogleAuthProvider()); closeSheet(); toast("Вітаю!") },
     async forgot() {
@@ -436,26 +609,29 @@ function init() {
       await sendPasswordResetEmail(auth, m); toast("Лист для зміни пароля надіслано");
     },
     async logout() {
-      flush(); pushPrivate();
+      flushAll(); pushPrivate();
       const ok = await Promise.race([waitForPendingWrites(db).then(() => 1), new Promise(r => setTimeout(r, 6000))]);
       if (!ok) throw { say: "Ще не все збережено. Увімкни інтернет і спробуй знову" };
       await signOut(auth); wipeLocal(); closeSheet(); toast("Вихід виконано. Дані збережено в акаунті");
     },
     async delacc() {
-      const u = user, id = hid;
+      const u = user;
       if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 24e4) throw { say: "Щоб видалити акаунт, вийди, увійди знову й повтори" };
       deleting = true;
       try {
         for (const r of Object.keys(priv.rev || {})) await deleteDoc(ref("dishes", r, "reviews", u.uid));
         for (const f of friends) await deleteDoc(ref("friends", [f.uid, u.uid].sort().join("_")));
         if (priv.fc) await deleteDoc(ref("invites", priv.fc.c));
-        if (id != u.uid) await updateDoc(ref("homes", id), new FieldPath("members", u.uid), deleteField());
-        await deleteDoc(ref("feed", u.uid)); await deleteDoc(ref("homes", u.uid)); await deleteDoc(ref("profiles", u.uid)); await deleteDoc(ref("private", u.uid));
+        for (const H of [...homes.values()]) {
+          H.un?.();
+          if (H.doc?.owner == u.uid) await deleteDoc(ref("homes", H.id)); else await updateDoc(ref("homes", H.id), new FieldPath("members", u.uid), deleteField());
+        }
+        await deleteDoc(ref("feed", u.uid)); await deleteDoc(ref("profiles", u.uid)); await deleteDoc(ref("private", u.uid));
         await deleteUser(u);
       } finally { deleting = false }
       store(SK, null); closeSheet(); toast("Акаунт видалено. Продукти лишились на цьому телефоні");
     },
-    async mkhome() { const h = codeBox(await homeCode(), "join"); CH.$("clCode").innerHTML = h },
+    async mkhome(d) { await homeCode(d.id); codes.add(d.id); paint() },
     async mkfriend() { const h = codeBox(await friendCode(), "friend"); CH.$("clCode").innerHTML = h },
     async share(d) {
       const url = link(d.k, d.code), text = d.k == "join" ? `Ведімо холодильник разом у «Чушаньє». Код: ${show(d.code)}` : `Додай мене в «Чушаньє». Код: ${show(d.code)}`;
@@ -463,8 +639,7 @@ function init() {
       await CH.copy(text + "\n" + url);
     },
     copycode: d => CH.copy(show(d.code)),
-    async kick(d) { await updateDoc(ref("homes", hid), new FieldPath("members", d.u), deleteField(), "inv", null); toast("Прибрано із сімʼї") },
-    async leave() { await leaveHome(); closeSheet(); toast("Тепер у тебе знову власний холодильник") },
+    async kick(d) { await updateDoc(ref("homes", d.id), new FieldPath("members", d.u), deleteField(), "inv", null); toast("Доступ закрито") },
     async unfriend(d) { await deleteDoc(ref("friends", [d.u, user.uid].sort().join("_"))); openSheet("friends") },
     open(d) { closeSheet(); CH.open([d.id], d.id) },
     review(d) {
@@ -482,7 +657,7 @@ function init() {
     noinv() { dropInvite(); closeSheet() },
     async yesinv() {
       const inv = sheet.a.inv;
-      if (inv.k == "h") { await joinHome(inv, CH.$("clAdd").checked); toast("Холодильник тепер спільний") } else { await addFriend(inv); toast("Додано в друзі") }
+      if (inv.k == "h") { await joinHome(inv, CH.$("clAdd").checked); toast("Холодильник додано") } else { await addFriend(inv); toast("Додано в друзі") }
       dropInvite(); closeSheet();
     },
   };
@@ -502,7 +677,7 @@ function init() {
       const p = { name: f.name.value.trim(), emo: f.emo.value || prof.emo };
       if (!p.name) throw { say: "Напиши імʼя" };
       await setDoc(ref("profiles", user.uid), p);
-      await updateDoc(ref("homes", hid), new FieldPath("members", user.uid, "n"), p.name, new FieldPath("members", user.uid, "e"), p.emo);
+      for (const id of homes.keys()) updateDoc(ref("homes", id), new FieldPath("members", user.uid, "n"), p.name, new FieldPath("members", user.uid, "e"), p.emo).catch(fail);
       closeSheet(); toast("Збережено");
     },
     async code(f) { const inv = await readInvite(f.code.value); document.activeElement?.blur(); openSheet("invite", { inv }) },
@@ -564,6 +739,6 @@ function init() {
 .cl-sw{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:var(--r3);background:var(--card);box-shadow:var(--sh)}.cl-sw span{flex:1}.cl-sw b{font-size:15px}.cl-sw input{flex:none;appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#d9cbbf;position:relative;transition:background .2s}.cl-sw input:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.cl-sw input:checked{background:var(--ok)}.cl-sw input:checked:after{transform:translateX(20px)}
 .cl-rate{justify-content:center;gap:6px}.cl-rate button{width:46px;height:46px;font-size:36px;line-height:46px}`;
   document.head.appendChild(css);
-  if (test) self.CHT = { get home() { return home }, get hid() { return hid }, get friends() { return friends }, reload: () => { friendsAt = 0; return loadFriends() } };
+  if (test) self.CHT = { get home() { return curHome()?.doc }, homes, get friends() { return friends }, reload: () => { friendsAt = 0; return loadFriends() } };
   paint();
 }

@@ -2316,7 +2316,7 @@ async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.de
 const local=()=>{try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
 // Місце на сторінці, яке заповнює cloud.js (вхід, друзі, відгуки)
 const slot=(k,id="")=>{queueMicrotask(()=>self.CHC?.paint());return `<div data-cs="${k}"${id?` data-id="${id}"`:""}></div>`};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[]});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],fr:S.fr||null});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -2333,7 +2333,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
+ if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -3013,15 +3013,84 @@ function openCustom(name){let g="b";
 
 // клавіатура на iPhone: вікно лишається над нею
 if(window.visualViewport){const vv=visualViewport;const fit=()=>{document.documentElement.style.setProperty("--vvh",vv.height+"px");const kb=vv.height<innerHeight*.8;document.querySelectorAll("dialog[open]").forEach(d=>d.classList.toggle("kbo",kb))};vv.addEventListener("resize",fit);fit()}
+// ── кілька холодильників (дім, дача…)
+// Вибраний холодильник живе у звичайних P, S.qty, S.shop, S.dl, S.left, S.custom, тож решта коду про інші не знає.
+// Інші лежать у S.fr.list[i].d і підміняють ці поля під час перемикання.
+// Останній смайлик із рядка або "" (літери й цифри не підходять)
+const frEmo=t=>{const g=typeof Intl!="undefined"&&Intl.Segmenter?[...new Intl.Segmenter().segment(String(t))].map(x=>x.segment):[String(t).trim()];
+ return g.filter(x=>x.length<=20&&/\p{Extended_Pictographic}|\p{Regional_Indicator}{2}|\u20e3/u.test(x)).pop()||""};
+const frEmpty=()=>({pantry:[],qty:{},shop:[],dl:[],left:null,custom:[]});
+const frId=()=>"f_"+Math.random().toString(36).slice(2,8).padEnd(6,"0");
+function FR(){const f=S.fr;
+ if(!f||!Array.isArray(f.list)||!f.list.length)return S.fr={cur:"main",list:[{id:"main",name:"Дім",ic:"🏠"}]};
+ if(!f.list.some(x=>x.id==f.cur))frLoad(f.list[0]);
+ return f}
+const frCur=()=>{const f=FR();return f.list.find(x=>x.id==f.cur)};
+const frMany=()=>FR().list.length>1;
+function frStash(){return{pantry:[...P],qty:S.qty,shop:S.shop,dl:S.dl,left:S.left,custom:S.custom}}
+function frLoad(x){const d={...frEmpty(),...(x.d||{})};delete x.d;
+ for(const c of S.custom||[])delete ING[c.k];
+ Object.assign(S,{qty:d.qty,shop:d.shop,dl:d.dl,left:d.left,custom:d.custom});loadCustom();P=new Set(fixKeys(d.pantry));normStock();S.fr.cur=x.id}
+function frSwitch(id){const f=FR();const x=f.list.find(y=>y.id==id);if(!x||id==f.cur)return;frCur().d=frStash();frLoad(x);U.left=false;dirty=true;saveState();refresh()}
+function frAdd(name,ic){const f=FR();const x={id:frId(),name,ic,d:frEmpty()};f.list.push(x);frSwitch(x.id);return x}
+// Прибрати з цього пристрою. Останній холодильник замінює новий порожній.
+function frDrop(id){const f=FR();if(!f.list.some(x=>x.id==id))return;
+ if(f.list.length<2)f.list.push({id:frId(),name:"Дім",ic:"🏠",d:frEmpty()});
+ const cur=f.cur==id;f.list=f.list.filter(x=>x.id!=id);if(cur)frLoad(f.list[0]);
+ dirty=true;saveState();refresh()}
+function frImport(o){if(!o||!Array.isArray(o.list))return;for(const x of o.list){if(!x||!x.d||x.id==o.cur||typeof x.name!="string")continue;
+  const has=FR().list.find(y=>y.name.toLowerCase()==x.name.toLowerCase());if(!has)S.fr.list.push({id:frId(),name:x.name.slice(0,30),ic:frEmo(x.ic||"")||"🏠",d:{...frEmpty(),...x.d}})}}
+
+// рядок-перемикач
+function frBar(){const f=FR();return `<div class="frb" role="group" aria-label="Холодильники">${f.list.map(x=>`<button class="frc${x.id==f.cur?" on":""}" data-fr="${esc(x.id)}" aria-pressed="${x.id==f.cur}"><span class="e">${esc(x.ic||"🏠")}</span>${esc(x.name)}${x.sh?`<small>👥 ${x.sh+1}</small>`:""}${x.id==f.cur?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>':""}</button>`).join("")}<button class="frc add" data-fradd aria-label="Додати холодильник">＋${frMany()?"":" Ще холодильник"}</button></div>`}
+const frForm=(id,nm,ic,btn)=>`<form class="frf" data-frf="${esc(id)}"><div><input name="ic" class="e" value="${esc(ic)}" data-was="${esc(ic)}" aria-label="Смайлик холодильника" autocomplete="off" autocorrect="off"><input name="nm" value="${esc(nm)}" placeholder="Назва, наприклад «Дача»" maxlength="30" aria-label="Назва холодильника" autocomplete="off" required></div><p class="sub">Торкнися смайлика, щоб поставити свій із клавіатури.</p><button class="btn p w">${btn}</button></form>`;
+function frSheet(html){self.CHC?.leave();$("fBody").innerHTML=html;$("fSheet").hidden=false;$("fBody").scrollTop=0;self.CHC?.paint()}
+function frEdit(id){const x=FR().list.find(y=>y.id==id);if(!x)return;
+ frSheet(`<div class="grab"></div><h2 class="t2 frh">${esc(x.name)}</h2>
+ ${frForm(id,x.name,x.ic||"🏠","Зберегти")}
+ ${slot("share",id)}
+ ${frMany()?`<div class="acts"><button class="btn w frd" data-frdel="${esc(id)}">${x.sh&&!x.own?"Вийти з холодильника":"Видалити холодильник"}</button></div>`:""}
+ <div class="foot"><button class="btn w" data-tclose>Готово</button></div>`)}
+function frNew(){frSheet(`<div class="grab"></div><h2 class="t2 frh">Ще один холодильник</h2><p class="sub">Наприклад, на дачі. У нього будуть свої продукти, залишки й покупки.</p>
+ ${frForm("","","🧊","Додати")}
+ ${slot("code")}<div class="foot"><button class="btn w" data-tclose>Скасувати</button></div>`)}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ const c=t.closest("[data-fr]");if(c){const id=c.dataset.fr;return id==FR().cur?frEdit(id):(frSwitch(id),toast("Відкрито «"+frCur().name+"»"))}
+ if(t.closest("[data-fradd]"))return frNew();
+ const d=t.closest("[data-frdel]");if(d){const id=d.dataset.frdel,x=FR().list.find(y=>y.id==id);if(!x)return;
+  if(!d._s){d._s=1;const w=d.textContent;d.textContent=x.sh&&x.own?"Точно? Зникне в усіх":x.sh?"Точно вийти?":"Точно? Продукти зникнуть";setTimeout(()=>{d._s=0;d.textContent=w},4000);return}
+  $("fSheet").hidden=true;if(self.CHC?.drop(id))return;frDrop(id);toast("«"+x.name+"» видалено")}});
+// Новий смайлик замінює попередній, усе інше ігнорується.
+document.addEventListener("focusin",e=>{if(e.target.matches?.(".frf [name=ic]"))e.target.value=""});
+document.addEventListener("input",e=>{const t=e.target;if(e.isComposing||!t.matches?.(".frf [name=ic]"))return;const v=frEmo(t.value);if(v)t.dataset.was=v;if(t.value!=v)t.value=v});
+document.addEventListener("focusout",e=>{const t=e.target;if(t.matches?.(".frf [name=ic]"))t.value=frEmo(t.value)||t.dataset.was});
+document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset||f.dataset.frf===undefined)return;e.preventDefault();
+ const nm=f.elements.nm.value.trim().slice(0,30),ic=frEmo(f.elements.ic.value)||f.elements.ic.dataset.was;if(!nm)return;
+ if(FR().list.some(x=>x.id!=f.dataset.frf&&x.name.toLowerCase()==nm.toLowerCase()))return toast("Така назва вже є");
+ document.activeElement?.blur();$("fSheet").hidden=true;
+ if(!f.dataset.frf){frAdd(nm,ic);go("pantry");return toast("«"+nm+"» додано")}
+ const x=FR().list.find(y=>y.id==f.dataset.frf);if(!x)return;x.name=nm;x.ic=ic;dirty=true;saveState();refresh();toast("Збережено")});
+{const s=document.createElement("style");s.textContent=`.frb{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 6px;scrollbar-width:none}.frb::-webkit-scrollbar{display:none}
+.frc{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px 0 11px;border-radius:21px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800;font-size:15px;color:var(--ink2);white-space:nowrap}.frc .e{font-size:19px}.frc small{font-size:12px;font-weight:700;opacity:.85}
+.frc.on{background:var(--ink);color:#fff;box-shadow:none}.frc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.75}.frc.add{padding:0 14px;color:var(--acc-d)}
+.frh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.frf{display:flex;flex-direction:column;gap:12px;margin-top:12px}.frf>div{display:flex;gap:8px}.frf input{height:48px;min-width:0;border:0;border-radius:var(--r1);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);padding:0 14px;font-size:16px;color:var(--ink);flex:1}.frf [name=ic]{flex:none;width:56px;padding:0;text-align:center;font-size:26px}.frf .sub{margin:-4px 0 0}.frf .btn{flex:none}
+[data-cs=share] .btn.w{width:100%;margin-top:10px}.frd{color:#c2201a}`;document.head.appendChild(s)}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
  // Замінити холодильник, покупки й залишки даними сімʼї. Наявні обʼєкти зберігаються, бо на них можуть посилатися відкриті вікна.
- setHome(h){const reuse=(old,key,map)=>Object.entries(map).map(([k,v])=>{const o=old.find(x=>key(x)==k);if(o){for(const f in o)if(!(f in v))delete o[f];return Object.assign(o,v)}return{...v}});
+ setHome(id,h,meta){const x=FR().list.find(y=>y.id==id);if(!x)return;Object.assign(x,meta);
+  if(id!=S.fr.cur){const by=(a,b)=>(a.o||0)-(b.o||0);x.d={pantry:Object.keys(h.stock),qty:Object.fromEntries(Object.entries(h.stock).filter(([,v])=>v.n)),shop:Object.values(h.shop).sort(by),dl:Object.values(h.dl).sort((a,b)=>b.ts-a.ts),left:h.left,custom:Object.values(h.custom)};return}
+  const reuse=(old,key,map)=>Object.entries(map).map(([k,v])=>{const o=old.find(x=>key(x)==k);if(o){for(const f in o)if(!(f in v))delete o[f];return Object.assign(o,v)}return{...v}});
   for(const c of S.custom||[])if(!h.custom[c.k])delete ING[c.k];S.custom=Object.values(h.custom).map(c=>({...c}));for(const c of S.custom)if(ING[c.k])ING[c.k]=[c.n,c.g];loadCustom();
   P=new Set(Object.keys(h.stock).filter(k=>ING[k]));S.qty={};for(const k of P)if(h.stock[k].n)S.qty[k]={...h.stock[k]};
   S.shop=reuse(S.shop,x=>x.id,h.shop).sort((a,b)=>(a.o||0)-(b.o||0));S.dl=reuse(S.dl,x=>x.id+"_"+x.ts,h.dl).sort((a,b)=>b.ts-a.ts);S.left=h.left?{...h.left}:null},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[]});local()},
+ get frs(){return FR().list},get frCur(){return FR().cur},frSwitch,frDrop,frEdit,goFridge(){PT="have";go("pantry")},
+ // Дані холодильника у вигляді [S, P], однаковому для відкритого й для решти.
+ frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
+ frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
+ frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
@@ -3054,7 +3123,7 @@ function renderHome(){
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
  <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
  <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>🌍 ${esc(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
- ${P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`}
+ ${P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`}
  <div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-ye e">📖</span>Розділи</h2><button class="link" data-all>Усі страви</button></div>
  <div class="cats">${BLOCKS.map(b=>{const c=blockCover(b);const n=R.filter(r=>r.b==b).length;return `<button class="cat" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>
  ${slot("feed")}
@@ -3244,7 +3313,7 @@ let PT="have",PQ="";const POPEN=new Set(["m"]);
 function renderPantry(){
  const nCan=P.size?R.filter(r=>!miss(r).length).length:0;
  const head=`<div class="wrap"><h1 class="t1"><span class="e">🧊</span> Холодильник</h1><p class="sub" style="margin-top:4px">Познач, що є вдома, і побачиш, що з цього приготувати.</p>
- ${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>`;
+ ${frBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>`;
  if(PT=="have"){
   const q=PQ.trim(),pf=q?prodFind(q):null;
   const items=Object.keys(GROUPS).map(g=>[g,Object.entries(ING).filter(([k,v])=>v[1]==g&&(!q||norm(v[0]).includes(norm(q))||pf.has(k))).sort((a,b)=>a[1][0].localeCompare(b[1][0],"uk"))]).filter(x=>x[1].length);
@@ -3290,7 +3359,7 @@ function renderShop(){
  const open=S.shop.filter(s=>!s.done).length;$("shopN").hidden=!open;$("shopN").textContent=open;
  if(U.v!="shop")return;
  const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length).slice(0,10):[];
- $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Куплене саме потрапляє в холодильник.</p>
+ $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Куплене саме потрапляє в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}.</p>${frBar()}
  <form class="addf" id="addForm"><input id="addIn" placeholder="Додати продукт…" aria-label="Новий продукт" autocomplete="off"><button class="btn p"><span class="e">➕</span>Додати</button></form>
  <div class="card" style="margin-top:4px">${S.shop.length?`<ul class="shopl">${S.shop.map(s=>`<li class="${s.done?"done":""}"><label><input type="checkbox" data-sid="${esc(s.id)}" ${s.done?"checked":""}><span class="e">${s.k?ie(s.k):"🛒"}</span>${esc(s.name)}</label><button class="x" data-del="${esc(s.id)}" aria-label="Видалити">×</button></li>`).join("")}</ul>`:'<p class="sub" style="text-align:center;padding:10px 0">Список порожній. Додай продукти з рецепта кнопкою «Додати в покупки» або вручну.</p>'}
  ${S.shop.length?`<div class="acts"><button class="btn w" data-copyshop><span class="e">📋</span>Скопіювати</button>${S.shop.some(s=>s.done)?'<button class="btn w" data-cleardone><span class="e">🧹</span>Прибрати</button>':""}</div>`:""}</div>
@@ -3321,11 +3390,11 @@ function renderMine(){
  if(DL)$("dl").onclick=saveBook;
 }
 $("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom})))))}
+ if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,fr:S.fr})))))}
  if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
  });
 function importData(v){if(!v)return;try{if(!v.startsWith("CHUSH1:"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
-  if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
+  if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}frImport(d.fr);const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
   if(d.notes)for(const[id,n]of Object.entries(d.notes))if(BY[id]&&(!S.notes[id]||(n.ts||0)>(S.notes[id].ts||0))){S.notes[id]=n;saveNote(id)}
   if(Array.isArray(d.log))S.log=[...d.log,...S.log].filter((x,i,a)=>a.findIndex(y=>y.id==x.id&&y.ts==x.ts)==i).sort((a,b)=>b.ts-a.ts).slice(0,30);
   saveState();dirty=true;renderMine();renderShop();toast("Дані перенесено")}catch(er){toast("Код не підходить")}}
