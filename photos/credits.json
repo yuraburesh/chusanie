@@ -279,18 +279,14 @@
 "edited": true
 },
 "teriyaki-sauce": {
-"file": "File:Chicken teriyaki.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Chicken_teriyaki.jpg",
-"author": "Flickr.com user \"Blue Lotus\"",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/teriyaki-sauce.webp"
 },
 "pizza-sauce": {
-"file": "File:Pizza de Cancha (Argentine style) with tomato sauce, green and black olives with garlic and no cheese.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Pizza_de_Cancha_(Argentine_style)_with_tomato_sauce,_green_and_black_olives_with_garlic_and_no_cheese.jpg",
-"author": "Roblespepe",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/pizza-sauce.webp"
 },
 "pierogi-ruskie": {
 "file": "File:Polish pierogi in a dish.jpg",
@@ -854,19 +850,14 @@
 "edited": true
 },
 "b-bbq-sauce": {
-"file": "sweet baby ray's bbq sauce",
-"page": "https://www.flickr.com/photos/7927684@N03/4463976732",
-"author": "jeffreyw",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/b-bbq-sauce.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-bbq-sauce.webp"
 },
 "b-bechamel": {
-"file": "File:2021 Sos beszamelowy.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:2021_Sos_beszamelowy.jpg",
-"author": "Jacek Halicki",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-bechamel.webp"
 },
 "b-broccoli-cream": {
 "file": "Broccoli Cheddar Soup",
@@ -898,11 +889,9 @@
 "edited": true
 },
 "b-goma": {
-"file": "File:Noodles with sesame sauce before stirring (20220726112356).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Noodles_with_sesame_sauce_before_stirring_(20220726112356).jpg",
-"author": "N509FZ",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-goma.webp"
 },
 "b-jarzynowa": {
 "file": "File:2023 Sałatka jarzynowa (1).jpg",
@@ -1008,12 +997,9 @@
 "edited": true
 },
 "b-unagi": {
-"file": "Unagi nigiri sushi - Sushiko",
-"page": "https://www.flickr.com/photos/10559879@N00/2648979137",
-"author": "avlxyz",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/b-unagi.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-unagi.webp"
 },
 "b-zapiekanka-salami": {
 "file": "File:Zapiekanka z bliska 20150412 141532.jpg",
@@ -1193,11 +1179,9 @@
 "src": "photos/f/steak-mash.webp"
 },
 "sushi-mayo": {
-"file": "File:DZ3 1215 Fresh sushi rolls topped with tobiko and a drizzle of creamy sauce served at a local spot in Sattahip Chon Buri Thailand.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:DZ3_1215_Fresh_sushi_rolls_topped_with_tobiko_and_a_drizzle_of_creamy_sauce_served_at_a_local_spot_in_Sattahip_Chon_Buri_Thailand.jpg",
-"author": "PattayaPatrol",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/sushi-mayo.webp"
 },
 "udon-beef": {
 "file": "Szechuan Beef Udon Noodle Soup",
@@ -1256,12 +1240,9 @@
 "src": "photos/f/b-salmon-sandwich.webp"
 },
 "b-yogurt-tartar": {
-"file": "File:Tzatziki meze or appetizer, also used as a sauce.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Tzatziki_meze_or_appetizer,_also_used_as_a_sauce.jpg",
-"author": "Nikodem Nijaki",
-"license": "CC BY-SA 3.0",
-"edited": true,
-"src": "photos/n/b-yogurt-tartar.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-yogurt-tartar.webp"
 },
 "batat-chicken": {
 "file": "Roasted sweet potatoes & carrot with Rosemary",
@@ -1440,20 +1421,14 @@
 "src": "photos/f/sprats-toasts.webp"
 },
 "burger-sauce": {
-"file": "Umami Burger AUD22 - NSHRY",
-"page": "https://www.flickr.com/photos/10559879@N00/7627911790",
-"author": "avlxyz",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/burger-sauce.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/burger-sauce.webp"
 },
 "tartar": {
-"file": "Divinely-inspired tartar sauce at Big O's, Bossier City",
-"page": "https://www.flickr.com/photos/57902140@N08/5755954932",
-"author": "Shreveport-Bossier: Louisiana's Other Side",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/tartar.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/tartar.webp"
 },
 "beef-pita": {
 "file": "Gyro Pitas",
@@ -1560,20 +1535,14 @@
 "src": "photos/f/b-mug-cake.webp"
 },
 "b-honey-mustard": {
-"file": "Chicken tenders w/ honey-mustard sauce",
-"page": "https://www.flickr.com/photos/23881102@N08/2671169677",
-"author": "bigweasel",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/b-honey-mustard.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-honey-mustard.webp"
 },
 "b-sweet-sour": {
-"file": "Aunt Lay Leong's Chicken Meatballs with Sweet and Sour Sauce",
-"page": "https://www.flickr.com/photos/10559879@N00/2083739586",
-"author": "avlxyz",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/b-sweet-sour.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-sweet-sour.webp"
 },
 "c-souffle-pancakes": {
 "file": "Fluffy Japanese Pancake - Shibuya",
@@ -2294,5 +2263,10 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/d/d-shirley.webp"
+},
+"cheese-sauce": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/cheese-sauce.webp"
 }
 }
