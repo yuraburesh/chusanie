@@ -323,6 +323,69 @@ dialog::backdrop{background:rgba(30,15,5,.45)}
 @media (min-width:760px){.hero{aspect-ratio:auto;height:340px}.cc{width:190px}.cc .im{width:190px;height:136px}.ph{aspect-ratio:16/9}.moods{grid-auto-columns:110px}.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .pnav .ar{display:none!important}
+
+/* ── намальовані іконки */
+svg.pic{width:1.35em;height:1.35em;vertical-align:-.32em;flex:none}
+.e svg.pic{width:100%;height:100%;max-width:30px;max-height:30px}
+ul.ing li .ie svg.pic{width:26px;height:26px}
+.pi .e svg.pic{width:30px;height:30px}
+.hs .e svg.pic{width:20px;height:20px}
+/* ── холодильник */
+.fstats{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.fstats span{padding:6px 10px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font:600 12.5px/1.2 var(--f);color:var(--ink2)}
+.fstats b{color:var(--ink)}.fstats .lw{background:#fff1e0;color:#b65a00}
+.fridge{position:relative;margin:12px 6px 10px 0;padding:10px;border-radius:26px;background:linear-gradient(150deg,#fdfeff 0%,#e3eaf0 55%,#cfd9e2 100%);box-shadow:0 24px 40px -22px rgba(30,60,100,.55),0 2px 0 #fff inset,0 -3px 0 rgba(120,140,160,.25) inset}
+.fridge .fdoor{position:absolute;right:-5px;top:16px;width:7px;height:40px;border-radius:5px;background:linear-gradient(90deg,#f6f8fa,#a8b4c0);box-shadow:0 4px 8px rgba(30,50,80,.3)}
+.fridge .fdoor:after{content:"";position:absolute;left:0;top:76px;width:7px;height:70px;border-radius:5px;background:inherit;box-shadow:inherit}
+.fz{border-radius:18px;margin-bottom:9px;background:linear-gradient(180deg,#eaf6ff,#d3e9f8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 -8px 16px rgba(120,170,210,.25)}
+.fin{position:relative;border-radius:18px;padding:2px 0 4px;background:radial-gradient(130% 70% at 50% 0%,rgba(255,250,214,calc(.25 + var(--fill)*.75)) 0%,#f3f8fb 45%,#e4edf3 100%);box-shadow:inset 0 0 0 2px #fff,inset 0 14px 28px rgba(255,236,170,calc(var(--fill)*.5))}
+.fin:before{content:"";position:absolute;left:50%;top:0;width:46px;height:5px;margin-left:-23px;border-radius:0 0 6px 6px;background:#fff8d6;box-shadow:0 0 18px 6px rgba(255,240,170,calc(.2 + var(--fill)*.7))}
+.fempty{padding:22px 12px 6px;text-align:center;color:#7d8c99;font:600 13px/1.4 var(--f)}
+.shelf{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 0;min-height:74px;padding:22px 4px 10px}
+.shelf:after{content:"";position:absolute;left:6px;right:6px;bottom:2px;height:6px;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(160,195,220,.75));box-shadow:0 4px 7px rgba(70,110,150,.22)}
+.shelf.empty{min-height:46px;align-items:center}
+.shelf .tag{position:absolute;top:5px;left:10px;font:700 10.5px/1 var(--f);color:#6f8191;letter-spacing:.1px}
+.shelf .none{width:100%;text-align:center;font:500 11.5px var(--f);color:#a3b1bd;padding-top:2px}
+.fz .shelf:after{background:linear-gradient(180deg,#fff,#bcdcf2)}
+.shelf.crisper{margin:6px 6px 2px;padding-top:22px;border-radius:14px;background:linear-gradient(180deg,rgba(200,236,206,.35),rgba(150,205,170,.55));box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 3px 8px rgba(60,120,90,.15)}
+.shelf.crisper:after{display:none}
+.shelf.ready .tag{color:#c0531f}
+.fi{position:relative;width:25%;max-width:76px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 0;background:none;border:0;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.fi:active{transform:scale(.9)}
+.fi svg.pic{width:44px;height:44px;filter:drop-shadow(0 3px 2px rgba(40,30,20,.16))}
+.fi .e{font-size:32px;line-height:44px}
+.fi .fn{max-width:70px;font:600 10px/1.15 var(--f);color:var(--ink2);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fi .fq{position:absolute;top:-2px;right:2px;z-index:1;padding:0 5px;border-radius:8px;background:linear-gradient(135deg,#3a8dff,#2563eb);color:#fff;font:800 9.5px/16px var(--f);box-shadow:0 2px 5px rgba(37,99,235,.35);white-space:nowrap}
+.fi.low .fq{background:linear-gradient(135deg,#ffa33a,#ff6a1a);box-shadow:0 2px 5px rgba(255,106,26,.4)}
+.fi.dish .fq{background:linear-gradient(135deg,#ff8a3d,#ff2f6d)}
+.fi.drop{animation:fdrop .55s cubic-bezier(.25,1.6,.5,1)}
+@keyframes fdrop{0%{transform:translateY(-40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.ffeet{display:flex;justify-content:space-between;margin:6px 18px -14px}
+.ffeet i{width:22px;height:7px;border-radius:0 0 6px 6px;background:#9aa7b4}
+.cab{margin:22px 0 6px;padding:10px;border-radius:22px;background:linear-gradient(160deg,#d9a46a,#b0743f);box-shadow:0 20px 34px -22px rgba(110,60,20,.7),inset 0 2px 0 rgba(255,255,255,.35)}
+.cabtop{font:800 13px/1 var(--f);color:#fff;padding:2px 6px 9px;text-shadow:0 1px 2px rgba(80,40,10,.4)}
+.cin{border-radius:14px;background:linear-gradient(180deg,#fff6e8,#f6e3c8);box-shadow:inset 0 6px 14px rgba(120,70,20,.18)}
+.cin .shelf:after{background:linear-gradient(180deg,#e2ad72,#b47a44);box-shadow:0 4px 7px rgba(120,70,20,.25)}
+.cin .shelf .tag{color:#9a6a3c}
+.fhint{margin:10px 4px 4px;font:500 12px/1.45 var(--f);color:var(--mut)}
+.lowl{display:grid;gap:8px}
+.lowi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--card);box-shadow:var(--sh)}
+.lowi svg.pic{width:36px;height:36px}
+.lowi span{flex:1;display:flex;flex-direction:column}.lowi small{color:#c46a00;font-weight:600}
+.qhead{display:flex;align-items:center;gap:12px}.qhead svg.pic{width:64px;height:64px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
+.qstep{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 10px}
+.qstep output{min-width:110px;text-align:center;font:800 28px/1 var(--f)}
+.qb{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;font:800 26px/1 var(--f);box-shadow:0 8px 16px -8px rgba(255,60,60,.7)}
+.qstep.s{margin:0;gap:8px}.qstep.s .qb{width:34px;height:34px;font-size:20px}.qstep.s output{min-width:28px;font-size:18px}
+.qpre{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
+.qpre .chip{padding:7px 12px;border-radius:14px;background:var(--fill);font:700 13px var(--f)}
+ul.cookl{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;max-height:46vh;overflow:auto}
+ul.cookl li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:var(--fill)}
+ul.cookl svg.pic{width:28px;height:28px}ul.cookl .nm{flex:1;font:600 13.5px/1.2 var(--f)}
+ul.cookl .ql{display:flex;align-items:center;gap:4px;font:600 13px var(--f);color:var(--ink2)}
+ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font:700 15px var(--f);text-align:right;background:#fff}
+.dlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:14px;background:#fff1e6;font:700 13.5px var(--f);margin-bottom:6px}
+.tms{flex:none;padding:3px 7px;border-radius:9px;background:#e8f1ff;color:#2563eb;font:800 11.5px/1 var(--f)}
 </style>
 </head>
 <body>
@@ -1420,7 +1483,7 @@ const qd=new Map(),busy=new Set();
 function put(p,d){if(!ready)return;qd.set(p,d);pump(p)}
 async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.delete(p);busy.add(p);try{if(!dbOff)await db.doc(p).set(d)}catch(e){if(!dbOff){dbOff=true;toast("Нотатки зберігаються на цьому телефоні")}}busy.delete(p);pump(p)}
 const local=()=>{try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[]});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -1437,7 +1500,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry))}
+ if(st){S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}))}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -1498,6 +1561,156 @@ async function cookMode(btn){try{if(wl){await wl.release();wl=null;btn.classList
  wl=await navigator.wakeLock.request("screen");btn.classList.add("on");btn.textContent="💡 Екран не гасне ✓";toast("Екран не згасне, поки готуєш");wl.addEventListener("release",()=>{wl=null;document.querySelectorAll("[data-wake]").forEach(b=>{b.classList.remove("on");b.textContent="💡 Екран не гасне"})})}
  catch(e){toast("Цей браузер не дозволяє тримати екран увімкненим")}}
 
+// Намальовані іконки продуктів (SVG 48x48, м'який 3D-стиль)
+const PIC=(()=>{
+const hx=c=>{if(c.length==4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
+const mix=(c,t,a)=>"#"+hx(c).map((v,i)=>Math.round(v+(t[i]-v)*a).toString(16).padStart(2,"0")).join("");
+const L=(c,a=.28)=>mix(c,[255,255,255],a),D=(c,a=.22)=>mix(c,[0,0,0],a);
+let defs,n=0,uid;
+const G=c=>{const id=uid+"g"+(n++);defs+=`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L(c)}"/><stop offset="1" stop-color="${D(c)}"/></linearGradient>`;return `url(#${id})`};
+const R=c=>{const id=uid+"r"+(n++);defs+=`<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${L(c,.4)}"/><stop offset=".6" stop-color="${c}"/><stop offset="1" stop-color="${D(c,.3)}"/></radialGradient>`;return `url(#${id})`};
+const SH=(rx=15,cy=44)=>`<ellipse cx="24" cy="${cy}" rx="${rx}" ry="2.6" fill="#3a2010" opacity=".14"/>`;
+const HL=(x,y,rx,ry,r=-25,o=.5)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="#fff" opacity="${o}"/>`;
+const st=c=>` stroke="${D(c,.35)}" stroke-width="1"`;
+const T={
+// упаковки
+bottle:(b,cap="#e23b2e",lab="#fff")=>SH(9)+`<rect x="20" y="4" width="8" height="6" rx="1.5" fill="${G(cap)}"/><path d="M19 10h10v4c4 2 6 5 6 9v17a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V23c0-4 2-7 6-9z" fill="${G(b)}"${st(b)}/><rect x="15" y="24" width="18" height="11" rx="2" fill="${lab}" opacity=".92"/>`+HL(17,20,1.6,6,0,.45),
+oil:(b,cap="#2f6b2a")=>SH(8)+`<rect x="21" y="3" width="6" height="6" rx="1.5" fill="${G(cap)}"/><path d="M21 9h6v6c3 2 4 4 4 7v19a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V22c0-3 1-5 4-7z" fill="${G(b)}" opacity=".95"${st(b)}/><rect x="18.5" y="26" width="11" height="9" rx="1.5" fill="#fff8e6"/>`+HL(20.5,21,1.3,5,0,.5),
+jar:(b,lid="#d8442f",lab="#fff4dc")=>SH(13)+`<rect x="13" y="7" width="22" height="7" rx="2" fill="${G(lid)}"/><path d="M12 14h24v25a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="${G(b)}"${st(b)}/><rect x="14" y="22" width="20" height="12" rx="2" fill="${lab}" opacity=".9"/>`+HL(15,19,1.6,4,0,.5),
+can:(b,lab="#fff",top="#c9ccd3")=>SH(13)+`<path d="M11 11v26c0 3 6 5 13 5s13-2 13-5V11z" fill="${G(b)}"${st(b)}/><rect x="11" y="19" width="26" height="12" fill="${lab}" opacity=".95"/><ellipse cx="24" cy="11" rx="13" ry="4.5" fill="${G(top)}" stroke="#9aa0ab" stroke-width="1"/><ellipse cx="24" cy="11" rx="9" ry="2.8" fill="none" stroke="#9aa0ab" stroke-width=".8"/>`+HL(14,24,1.3,5,0,.35),
+flat:(b,lab="#fff",top="#c9ccd3")=>SH(16,42)+`<path d="M6 22v12c0 3 8 6 18 6s18-3 18-6V22z" fill="${G(b)}"${st(b)}/><rect x="6" y="26" width="36" height="6" fill="${lab}" opacity=".9"/><ellipse cx="24" cy="22" rx="18" ry="6" fill="${G(top)}" stroke="#9aa0ab"/><path d="M14 21h20" stroke="#8a909b" stroke-width="2" stroke-linecap="round"/>`,
+carton:(b,acc="#2a7bd8")=>SH(11)+`<path d="M14 12l3-7h14l3 7z" fill="${G(L(b,.1))}"${st(b)}/><path d="M14 12h20v29a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="${G(b)}"${st(b)}/><rect x="14" y="20" width="20" height="11" fill="${acc}"/><rect x="22" y="3" width="4" height="3" rx="1" fill="${acc}"/>`+HL(16.5,16,1.3,3,0,.6),
+tub:(b,lid="#2a7bd8",lab=null)=>SH(14)+`<path d="M11 17h26l-3 23a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="${G(b)}"${st(b)}/>${lab?`<path d="M12.2 24h23.6l-1 8H13.2z" fill="${lab}"/>`:""}<rect x="9" y="12" width="30" height="6" rx="3" fill="${G(lid)}"/>`+HL(15,27,1.3,5,-8,.5),
+bag:(b,lab="#fff",win=null)=>SH(13)+`<path d="M12 9h24l1 31a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="${G(b)}"${st(b)}/><path d="M12 9l2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3" fill="none" stroke="${D(b,.3)}" stroke-width="1"/><rect x="14" y="17" width="20" height="13" rx="3" fill="${lab}" opacity=".95"/>${win?`<ellipse cx="24" cy="23.5" rx="7" ry="4.5" fill="${win}"/>`:""}`+HL(15,32,1.2,5,0,.4),
+frozen:(b,food)=>SH(13)+`<path d="M12 9h24l1 31a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="${G(b)}"${st(b)}/><rect x="14" y="15" width="20" height="16" rx="4" fill="#fff" opacity=".95"/>${food}<path d="M17 37l2-2 2 2m-2-2v4m9-2l2-2 2 2m-2-2v4" stroke="#fff" stroke-width="1.2" fill="none"/>`,
+box:(b,lab="#fff",pic="")=>SH(14)+`<path d="M11 10l4-4h22l-4 4z" fill="${G(L(b,.25))}"/><path d="M33 10l4-4v32l-4 4z" fill="${D(b,.25)}"/><rect x="11" y="10" width="22" height="32" rx="1" fill="${G(b)}"/><rect x="13" y="17" width="18" height="16" rx="2" fill="${lab}" opacity=".95"/>${pic}`,
+spice:(c,cap="#c0392b")=>SH(9)+`<rect x="16" y="7" width="16" height="7" rx="2" fill="${G(cap)}"/><rect x="15" y="14" width="18" height="28" rx="4" fill="#eef3f6" opacity=".9" stroke="#b8c2c9"/><rect x="16.5" y="22" width="15" height="18.5" rx="3" fill="${R(c)}"/><rect x="16.5" y="17" width="15" height="6" fill="#fff" opacity=".9"/>`+HL(18,28,1.2,5,0,.45),
+cup:(c,cup="#fff",steam=1)=>SH(15)+`<path d="M10 18h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z" fill="${G(cup)}" stroke="#c9bfb5"/><path d="M34 22h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#c9bfb5" stroke-width="3"/><ellipse cx="22" cy="18" rx="12" ry="3.2" fill="${R(c)}"/>${steam?`<path d="M18 13c-2-3 2-4 0-7m6 7c-2-3 2-4 0-7" stroke="#c9bfb5" stroke-width="1.6" fill="none" stroke-linecap="round"/>`:""}`,
+sauce:(c)=>SH(15)+`<path d="M9 22h30l-3 15a6 6 0 0 1-6 5H18a6 6 0 0 1-6-5z" fill="${G("#f3efe9")}" stroke="#cfc6bb"/><ellipse cx="24" cy="22" rx="15" ry="5" fill="${R(c)}"/>`+HL(19,21,4,1.5,0,.5),
+// молочне
+wedge:(c,holes=1,rind=null)=>SH(16)+`<path d="M6 25L38 13l4 6v14L10 41l-4-3z" fill="${G(D(c,.08))}"${st(c)}/><path d="M6 25L38 13l4 6L10 32z" fill="${G(L(c,.2))}"/><path d="M10 32l32-13v14L10 41z" fill="${G(c)}"/>${rind?`<path d="M42 19v14" stroke="${rind}" stroke-width="2.5"/>`:""}${holes?`<ellipse cx="20" cy="35" rx="2.2" ry="1.6" fill="${D(c,.25)}"/><ellipse cx="31" cy="29" rx="1.6" ry="1.3" fill="${D(c,.25)}"/><ellipse cx="25" cy="23" rx="2" ry="1" fill="${D(c,.18)}"/>`:""}`,
+wheel:(c,rind)=>SH(17)+`<path d="M6 22v10c0 5 8 9 18 9s18-4 18-9V22z" fill="${G(rind)}"/><path d="M24 31L42 22v10c0 5-8 9-18 9z" fill="${G(c)}"/><ellipse cx="24" cy="22" rx="18" ry="8" fill="${G(L(rind,.15))}"/><path d="M24 22l18 0c0 4-6 8-18 9z" fill="${L(c,.2)}"/>`,
+ball:(c,wrap=null)=>SH(14)+`<circle cx="24" cy="27" r="14" fill="${R(c)}"${st(c)}/>${wrap?`<path d="M17 15c3 4 11 4 14 0l-3-4c-2 2-6 2-8 0z" fill="${R(wrap)}"/>`:""}`+HL(19,21,4,2.5),
+block:(c,top=null,lab=null)=>SH(16)+`<path d="M8 20l8-6h24l-8 6z" fill="${top||L(c,.35)}"/><path d="M32 20l8-6v16l-8 6z" fill="${D(c,.2)}"/><rect x="8" y="20" width="24" height="16" rx="1" fill="${G(c)}"/>${lab?`<rect x="8" y="24" width="24" height="7" fill="${lab}"/>`:""}`,
+eggs:()=>SH(16)+`<ellipse cx="17" cy="28" rx="9" ry="12" fill="${R("#f6ead8")}" stroke="#d9c6ad"/><ellipse cx="31" cy="30" rx="8.5" ry="11" fill="${R("#eecfa8")}" stroke="#d3ae84"/>`+HL(14,22,2,3.5)+HL(28,25,1.8,3),
+// м'ясо
+steak:(c,fat="#fbe9df")=>SH(17)+`<path d="M8 22c0-8 10-12 20-11 9 1 14 7 13 14-1 9-9 14-19 13C12 37 8 31 8 22z" fill="${fat}" stroke="${D(fat,.2)}"/><path d="M11 22c0-6 8-9 17-8 7 1 11 5 10 11-1 7-8 11-16 10-8-1-11-6-11-13z" fill="${R(c)}"/><path d="M16 21c4 2 9 1 13 4m-10 6c3-1 7 0 10-2" stroke="${L(c,.35)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+mince:(c,tray="#e9eef2")=>SH(18)+`<path d="M5 26h38l-3 12a3 3 0 0 1-3 2H11a3 3 0 0 1-3-2z" fill="${G(tray)}" stroke="#b9c3cb"/><path d="M8 27c0-7 7-11 16-11s16 4 16 11z" fill="${R(c)}"/>${[[14,22],[20,19],[27,20],[33,23],[17,25],[25,24],[31,26]].map(([x,y])=>`<path d="M${x-2} ${y}q2-2 4 0" stroke="${D(c,.3)}" stroke-width="1.2" fill="none"/>`).join("")}`,
+fillet:(c="#f3c2b0")=>SH(17)+`<path d="M7 28c2-10 14-16 26-14 8 1 10 6 7 11-4 8-17 13-27 11-5-1-7-4-6-8z" fill="${R(c)}"${st(c)}/><path d="M14 28c6-1 13-5 18-9" stroke="${L(c,.4)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+drum:(c="#d98a4a")=>SH(15)+`<path d="M30 30l7 7" stroke="#f4eee6" stroke-width="4.5" stroke-linecap="round"/><circle cx="38.5" cy="37" r="2.6" fill="#f4eee6"/><circle cx="36" cy="39.5" r="2.6" fill="#f4eee6"/><path d="M10 20c0-8 8-13 15-10 7 3 9 12 6 19-2 4-6 5-9 3-5-2-12-4-12-12z" fill="${R(c)}"${st(c)}/>`+HL(17,16,4,2.2),
+wing:(c="#e0a066")=>SH(16)+`<path d="M8 30c2-8 7-12 13-12l5-6c3-3 8-2 9 2 1 3-1 5-3 7l-4 4c3 3 3 8-1 11-6 4-16 2-19-6z" fill="${R(c)}"${st(c)}/><path d="M22 25l7-7" stroke="${D(c,.2)}" stroke-width="1.2"/>`+HL(15,26,3.5,2),
+thigh:(c="#e3a77a")=>SH(16)+`<path d="M9 26c0-9 8-15 17-14 8 1 13 7 12 14-1 9-8 14-16 13-8-1-13-5-13-13z" fill="${R(c)}"${st(c)}/><path d="M20 38c2-3 6-3 8 0" stroke="#f4eee6" stroke-width="3" stroke-linecap="round"/>`+HL(18,19,4.5,2.4),
+whole:(c="#f1c9a4")=>SH(18)+`<path d="M8 28c0-9 8-14 17-14s16 5 16 13c0 8-7 13-16 13S8 36 8 28z" fill="${R(c)}"${st(c)}/><path d="M37 21c3-3 6-2 6 1s-3 3-5 2M33 37c2 3 5 4 6 2s-1-4-3-4" fill="${c}" stroke="${D(c,.3)}"/><path d="M11 31c4 4 14 5 22 1" stroke="${D(c,.15)}" stroke-width="1.2" fill="none"/>`+HL(19,21,6,2.6),
+turkey:()=>T.thigh("#c98a55"),
+sausage:(c="#e98d7c",k=2)=>SH(17)+(k==2?`<rect x="6" y="16" width="34" height="9" rx="4.5" transform="rotate(-8 23 20)" fill="${G(c)}"${st(c)}/><rect x="8" y="27" width="34" height="9" rx="4.5" transform="rotate(-8 25 31)" fill="${G(c)}"${st(c)}/>`:`<rect x="5" y="20" width="38" height="10" rx="5" transform="rotate(-12 24 25)" fill="${G(c)}"${st(c)}/>`)+HL(14,19,5,1.2,-10,.5),
+kabanos:(c="#8f3b2a")=>SH(17)+[0,1,2].map(i=>`<rect x="5" y="${15+i*7}" width="38" height="5" rx="2.5" transform="rotate(-14 24 ${17+i*7})" fill="${G(c)}"/>`).join(""),
+ring:(c="#9c4a35")=>SH(16)+`<path d="M10 30a14 12 0 1 1 28 0" fill="none" stroke="${D(c,.2)}" stroke-width="9" stroke-linecap="round"/><path d="M10 30a14 12 0 1 1 28 0" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M14 24a11 9 0 0 1 12-7" stroke="${L(c,.4)}" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="31" r="1.5" fill="#d8c3a5"/>`,
+salami:(c="#b8343a")=>SH(17)+`<ellipse cx="24" cy="26" rx="16" ry="14" fill="${D(c,.25)}"/><ellipse cx="24" cy="25" rx="15" ry="13" fill="${R(c)}"/>${[[18,20],[27,19],[31,27],[21,30],[25,25],[16,26],[29,33]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="1.2" fill="#fbe3d7"/>`).join("")}`,
+bacon:(c="#d3545a")=>SH(17)+[0,1].map(i=>`<path d="M5 ${18+i*11}q6-5 12 0t12 0t13 0v6q-7-5-13 0t-12 0t-12 0z" fill="${G(c)}"/><path d="M5 ${21+i*11}q6-5 12 0t12 0t13 0" stroke="#f8dcd2" stroke-width="1.6" fill="none"/>`).join(""),
+ham:(c="#ef9a9c")=>SH(17)+`<ellipse cx="24" cy="26" rx="18" ry="13" fill="#f9e4df"/><ellipse cx="25" cy="26" rx="15" ry="10.5" fill="${R(c)}"/>`+HL(19,22,5,2),
+salo:()=>T.block("#f7eee6","#fbf6f1")+`<rect x="8" y="20" width="24" height="4" fill="#c97b62"/>`,
+ribs:(c="#b55a3a")=>SH(18)+`<path d="M6 22c10-6 26-6 36 0v12c-10 6-26 6-36 0z" fill="${R(c)}"${st(c)}/>${[13,20,27,34].map(x=>`<path d="M${x} 18v20" stroke="#f3e6d6" stroke-width="2.4" stroke-linecap="round"/>`).join("")}`,
+// риба
+fishf:(c="#f58a5c",ln="#fde2d4")=>SH(17)+`<path d="M5 26c4-8 16-12 28-10 6 1 10 5 10 9s-4 8-10 9c-12 2-24-2-28-8z" fill="${R(c)}"${st(c)}/>${[14,20,26,32].map(x=>`<path d="M${x} 18c-2 5-2 11 0 16" stroke="${ln}" stroke-width="1.3" fill="none"/>`).join("")}`,
+fish:(c="#8fa7bd",b="#e9eef2")=>SH(18)+`<path d="M5 25c6-9 18-11 28-6l8-6v22l-8-6c-10 5-22 3-28-4z" fill="${G(c)}"${st(c)}/><path d="M7 27c7 5 18 6 26 1" stroke="${b}" stroke-width="2" fill="none"/><circle cx="12" cy="23" r="1.8" fill="#222"/>`+HL(19,20,6,1.5,-5,.45),
+shrimp:(c="#f2845d")=>SH(15)+`<path d="M34 12c-10-3-22 3-22 14 0 8 7 13 15 11l-2-5c-5 1-8-2-8-6 0-6 7-10 15-8z" fill="${R(c)}"${st(c)}/>${[[18,20],[16,27],[19,33]].map(([x,y])=>`<path d="M${x} ${y}l5 1" stroke="#fde0d2" stroke-width="1.3"/>`).join("")}<path d="M27 37l6 4-1-7" fill="${D(c,.1)}"/>`,
+crab:()=>SH(17)+[0,1,2].map(i=>`<g transform="rotate(-12 24 ${17+i*8})"><rect x="6" y="${13+i*8}" width="36" height="7" rx="1.5" fill="#fbf7f2" stroke="#e2d8cc"/><rect x="6" y="${13+i*8}" width="36" height="3" rx="1.5" fill="#e8463a"/></g>`).join(""),
+squid:(c="#f4ece4")=>SH(17)+[[16,24],[30,22],[23,33]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8.5" ry="6.5" fill="none" stroke="${D(c,.15)}" stroke-width="5.5"/><ellipse cx="${x}" cy="${y}" rx="8.5" ry="6.5" fill="none" stroke="${c}" stroke-width="4"/>`).join(""),
+mussel:()=>SH(16)+`<path d="M8 32c2-12 12-20 24-21 6 0 9 4 7 9-3 10-14 17-25 16-4 0-6-2-6-4z" fill="${G("#2d3346")}"/><path d="M12 30c6-6 14-11 22-13" stroke="#5d6a8c" stroke-width="1.2" fill="none"/><path d="M13 33c8-1 17-6 22-13" stroke="#f3b27c" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+caviar:()=>SH(16)+`<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" fill="${G("#e9eef2")}" stroke="#b9c3cb"/><ellipse cx="24" cy="24" rx="17" ry="5" fill="#d43a1f"/>${[[14,23],[18,21.5],[22,24],[26,22],[30,23.5],[34,22.5],[20,26],[28,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="${R("#ff6b2c")}"/>`).join("")}`,
+// хліб, тісто
+loaf:(c="#d9984f")=>SH(18)+`<path d="M6 30c0-10 8-16 18-16s18 6 18 16v4a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="${R(c)}"${st(c)}/>${[14,22,30].map(x=>`<path d="M${x} 20l5 6" stroke="${L(c,.4)}" stroke-width="2" stroke-linecap="round"/>`).join("")}`,
+baguette:(c="#dca15c")=>SH(18)+`<rect x="3" y="20" width="42" height="11" rx="5.5" transform="rotate(-18 24 25)" fill="${R(c)}"${st(c)}/>${[12,20,28,36].map(x=>`<path d="M${x-2} ${30-(x-12)*.32}l5-5" stroke="${L(c,.45)}" stroke-width="2" stroke-linecap="round"/>`).join("")}`,
+bun:(c="#e2a35a",seed=1)=>SH(16)+`<path d="M8 29h32v3a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="${G(c)}"/><path d="M8 28c0-9 7-15 16-15s16 6 16 15z" fill="${R(c)}"${st(c)}/>${seed?[[16,19],[22,17],[28,19],[32,23],[20,23],[26,22]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.1" ry=".6" fill="#fff5dd"/>`).join(""):""}`,
+croissant:(c="#e3a250")=>SH(17)+`<path d="M5 31c2-9 9-15 19-15s17 6 19 15c-3 2-6 1-8-1-3-6-6-8-11-8s-8 2-11 8c-2 2-5 3-8 1z" fill="${R(c)}"${st(c)}/>${[17,24,31].map(x=>`<path d="M${x} 17c-1 4-1 7 0 10" stroke="${D(c,.25)}" stroke-width="1.2" fill="none"/>`).join("")}`,
+bagel:(c="#d99a55")=>SH(17)+`<ellipse cx="24" cy="27" rx="17" ry="12" fill="${R(c)}"${st(c)}/><ellipse cx="24" cy="26" rx="5" ry="3" fill="#7a4b26" opacity=".55"/>`+[[14,22],[20,19],[30,20],[34,26],[16,31],[30,33]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1" ry=".6" fill="#fff"/>`).join(""),
+flatb:(c="#f1dcb0",sp=1)=>SH(18)+`<ellipse cx="24" cy="28" rx="19" ry="10" fill="${D(c,.08)}"/><ellipse cx="24" cy="26" rx="19" ry="10" fill="${R(c)}"/>${sp?[[15,24],[22,22],[30,25],[26,29],[18,29],[33,28]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.8" ry="1" fill="${D(c,.25)}" opacity=".6"/>`).join(""):""}`,
+rolled:(c="#efd9ad")=>SH(17)+`<path d="M6 18h30l6 6v12H12l-6-6z" fill="${G(c)}"${st(c)}/><ellipse cx="9" cy="24" rx="3" ry="6" fill="${L(c,.2)}" stroke="${D(c,.3)}"/>`,
+pizzad:()=>T.flatb("#f6e5c4",0)+`<circle cx="24" cy="26" r="5" fill="#f2d7a6" opacity=".7"/>`,
+noodle:(c="#f2d48b",nest=1)=>SH(16)+`<ellipse cx="24" cy="28" rx="16" ry="11" fill="${D(c,.15)}"/>`+[0,1,2,3,4,5].map(i=>`<path d="M${9+i*2} ${24+(i%2)*3}c5-6 12 6 17 0s8-3 ${8-i}  1" stroke="${i%2?c:L(c,.25)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("")+`<ellipse cx="24" cy="29" rx="13" ry="7" fill="none" stroke="${c}" stroke-width="2"/>`,
+sheet:(c,line=null,k=1)=>SH(17)+[...Array(k)].map((_,i)=>`<rect x="${9+i*3}" y="${14-i*3}" width="28" height="24" rx="2" fill="${G(c)}"${st(c)}/>`).join("")+(line?`<path d="M${12+(k-1)*3} ${20-(k-1)*3}h22m-22 6h22m-22 6h22" stroke="${line}" stroke-width="1"/>`:""),
+cookie:(c="#e2b06c",k=3)=>SH(17)+[[16,30],[30,30],[23,20]].slice(0,k).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${R(c)}"${st(c)}/><circle cx="${x-3}" cy="${y-1}" r="1" fill="${D(c,.3)}"/><circle cx="${x+3}" cy="${y+2}" r="1" fill="${D(c,.3)}"/>`).join(""),
+lady:(c="#ecc685")=>SH(17)+[0,1,2].map(i=>`<rect x="6" y="${15+i*8}" width="36" height="7" rx="3.5" transform="rotate(-10 24 ${18+i*8})" fill="${G(c)}"/><path d="M10 ${17+i*8}h28" transform="rotate(-10 24 ${18+i*8})" stroke="#fff" stroke-width="1.3" stroke-dasharray="1 3"/>`).join(""),
+tart:(c="#e4b06b")=>SH(16)+[[16,28],[32,28]].map(([x,y])=>`<path d="M${x-9} ${y-4}h18l-3 9a2 2 0 0 1-2 1h-8a2 2 0 0 1-2-1z" fill="${G(c)}"${st(c)}/><path d="M${x-9} ${y-4}q1.5-2 3 0t3 0t3 0t3 0t3 0t3 0" fill="${L(c,.2)}"/>`).join(""),
+grains:(c,bowl="#f3efe9")=>SH(16)+`<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" fill="${G(bowl)}" stroke="#cfc6bb"/><path d="M9 24c2-6 9-9 15-9s13 3 15 9z" fill="${R(c)}"/>${[[16,21],[22,18],[28,20],[33,22],[19,23],[25,22],[30,23.5]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.4" ry=".9" fill="${D(c,.3)}"/>`).join("")}`,
+// солодке
+choco:(c="#6b3a24",foil="#d9dde3")=>SH(17)+`<g transform="rotate(-10 24 26)"><rect x="6" y="14" width="36" height="24" rx="2" fill="${G(c)}"/>${[0,1,2].map(i=>[0,1].map(j=>`<rect x="${9+i*11}" y="${17+j*10}" width="8" height="7" rx="1" fill="${L(c,.12)}"/>`).join("")).join("")}<path d="M28 14h14v24H22z" fill="${G(foil)}" opacity=".95"/></g>`,
+icecream:()=>SH(9)+`<path d="M15 24l9 19 9-19z" fill="${G("#e0a45a")}"/><path d="M17 26l12 6m-12 0l12-6" stroke="#b97c39" stroke-width="1"/><circle cx="24" cy="17" r="9" fill="${R("#fbd7e0")}"/><circle cx="18" cy="22" r="5" fill="${R("#fbefd9")}"/><circle cx="30" cy="22" r="5" fill="${R("#7a4a2e")}"/>`,
+dump:(c="#f4ead8",k=3)=>SH(17)+[[16,30],[31,30],[24,20]].slice(0,k).map(([x,y])=>`<path d="M${x-9} ${y+2}c0-7 4-11 9-11s9 4 9 11c-3 2-15 2-18 0z" fill="${R(c)}"${st(c)}/><path d="M${x-6} ${y-3}c2 1 4-1 6 0s4-1 6 0" stroke="${D(c,.2)}" fill="none"/>`).join(""),
+fries:()=>SH(12)+[16,20,24,28,32].map((x,i)=>`<rect x="${x-1.8}" y="${6+(i%2)*4}" width="3.6" height="22" rx="1" fill="${G("#f5c84c")}"/>`).join("")+`<path d="M12 20h24l-3 22H15z" fill="${G("#e53935")}"/><circle cx="24" cy="30" r="4" fill="#ffd54f"/>`,
+nuts:(c,shape="alm")=>SH(16)+[[15,28],[27,31],[33,22],[21,20]].map(([x,y],i)=>shape=="alm"?`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" transform="rotate(${i*40-30} ${x} ${y})" fill="${R(c)}"${st(c)}/>`:shape=="wal"?`<circle cx="${x}" cy="${y}" r="6.5" fill="${R(c)}"${st(c)}/><path d="M${x} ${y-6}v12M${x-5} ${y-2}q5 3 10 0" stroke="${D(c,.3)}" fill="none"/>`:`<ellipse cx="${x}" cy="${y}" rx="3" ry="5.5" transform="rotate(${i*40-30} ${x} ${y})" fill="${R(c)}" stroke="#fff" stroke-width="1"/>`).join(""),
+dots:(c,bg=null)=>SH(14)+(bg?`<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" fill="${G(bg)}" stroke="#cfc6bb"/>`:"")+[...Array(26)].map((_,i)=>`<ellipse cx="${11+(i*7)%27}" cy="${bg?24+((i*5)%6)-2:16+((i*11)%22)}" rx="1.6" ry="1" transform="rotate(${i*37} ${11+(i*7)%27} ${16+((i*11)%22)})" fill="${i%3?c:D(c,.2)}"/>`).join(""),
+powder:(c,bowl="#f3efe9")=>SH(16)+`<path d="M7 26h34c0 9-7 15-17 15S7 35 7 26z" fill="${G(bowl)}" stroke="#cfc6bb"/><path d="M9 26c3-7 9-10 15-10s12 3 15 10z" fill="${R(c)}"/>`,
+// фрукти й овочі
+round:(c,leaf="#3f9a3a",stem=1)=>SH(15)+`<circle cx="24" cy="27" r="15" fill="${R(c)}"${st(c)}/>${stem?`<path d="M24 13c0-3 1-5 2-6" stroke="#6b4a2b" stroke-width="2" stroke-linecap="round"/><path d="M26 11c4-4 9-3 10-2-3 4-7 4-10 2z" fill="${G(leaf)}"/>`:""}`+HL(18,21,4,2.6),
+tomato:(c="#e8352b")=>SH(15)+`<ellipse cx="24" cy="28" rx="16" ry="14" fill="${R(c)}"${st(c)}/><path d="M24 16l-6-3 3 5-6 1 6 2-2 4 5-4 5 4-2-4 6-2-6-1 3-5z" fill="${G("#3d8b2f")}"/>`+HL(17,24,3.5,2.2),
+cherry:()=>SH(16)+[[15,31],[29,30],[22,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${R("#e8352b")}"/><path d="M${x} ${y-8}l-3-2m3 2l3-2m-3 2v-3" stroke="#3d8b2f" stroke-width="1.6" stroke-linecap="round"/>`).join(""),
+lemon:(c="#f7d43a")=>SH(16)+`<ellipse cx="24" cy="27" rx="17" ry="12" fill="${R(c)}"${st(c)}/><path d="M6 27l-2 0m40 0l2 0" stroke="${D(c,.2)}" stroke-width="3" stroke-linecap="round"/>`+HL(18,22,5,2.2),
+orange:()=>T.round("#f8941e","#3f9a3a",1)+[[18,25],[28,22],[30,32],[20,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".7" fill="#d9700c"/>`).join(""),
+kiwi:()=>SH(16)+`<ellipse cx="18" cy="27" rx="11" ry="13" fill="${R("#8a6a3e")}"/><circle cx="29" cy="28" r="12" fill="#7a5a33"/><circle cx="29" cy="28" r="10.5" fill="${R("#8fc43a")}"/><circle cx="29" cy="28" r="3.5" fill="#f1f5d8"/>${[...Array(10)].map((_,i)=>`<circle cx="${29+6*Math.cos(i*.628)}" cy="${28+6*Math.sin(i*.628)}" r=".8" fill="#222"/>`).join("")}`,
+pear:(c="#b9cc45")=>SH(14)+`<path d="M24 12c-4 0-5 4-5 8 0 3-7 6-7 13 0 6 5 10 12 10s12-4 12-10c0-7-7-10-7-13 0-4-1-8-5-8z" fill="${R(c)}"${st(c)}/><path d="M24 12c0-3 1-5 2-6" stroke="#6b4a2b" stroke-width="2"/>`+HL(19,30,3,4,-15),
+mango:()=>SH(16)+`<path d="M9 30c0-10 8-18 18-18 8 0 13 6 12 13-1 10-10 17-20 16-6-1-10-5-10-11z" fill="${R("#f8b21e")}"/><path d="M30 13c3-2 8-2 10 1-3 2-7 2-10-1z" fill="#3f9a3a"/><path d="M12 33c2-8 10-14 20-15" stroke="#e85d2a" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`,
+grapes:()=>SH(13)+[[18,18],[26,18],[34,19],[14,25],[22,25],[30,26],[18,32],[26,33],[22,39]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${R("#7d3fa6")}"/>`).join("")+`<path d="M24 14c0-4 2-6 4-7" stroke="#6b4a2b" stroke-width="2"/><path d="M27 11c4-3 9-2 10 0-4 3-7 3-10 0z" fill="#3f9a3a"/>`,
+berries:()=>SH(15)+[[16,28,"#2f3d8f"],[25,32,"#c41f3a"],[31,25,"#2f3d8f"],[21,20,"#c41f3a"],[33,34,"#c41f3a"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6" fill="${R(c)}"/>`).join("")+`<path d="M29 13c3-2 7 0 7 2-3 2-6 1-7-2z" fill="#3f9a3a"/>`,
+straw:()=>SH(13)+`<path d="M24 42c-8-5-14-12-13-20 1-6 7-8 13-6 6-2 12 0 13 6 1 8-5 15-13 20z" fill="${R("#e8262f")}"/><path d="M15 15l5 2 4-5 4 5 5-2-2 4H17z" fill="#3d8b2f"/>${[[18,24],[24,22],[30,24],[21,30],[27,30],[24,36]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx=".9" ry="1.3" fill="#ffe08a"/>`).join("")}`,
+banana:()=>SH(16)+`<path d="M8 22c4 13 20 19 33 9l1-4c-11 7-24 4-30-7z" fill="${G("#f5d33a")}" stroke="#c9a417"/><path d="M12 20c3 9 14 14 26 9l3-3c-10 5-22 2-27-8z" fill="${G("#f8df5b")}" stroke="#c9a417"/><path d="M40 27l3-3" stroke="#5b4a2b" stroke-width="2.4" stroke-linecap="round"/>`,
+avocado:()=>SH(15)+`<path d="M24 7c-6 0-8 8-10 14-3 8-3 21 10 21s13-13 10-21c-2-6-4-14-10-14z" fill="${G("#3c5a1f")}"/><path d="M24 10c-4 0-6 7-8 12-2 7-2 17 8 17s10-10 8-17c-2-5-4-12-8-12z" fill="${R("#d8e58a")}"/><circle cx="24" cy="30" r="6" fill="${R("#8a5a2e")}"/>`,
+potato:(c="#d6a85f")=>SH(16)+`<path d="M7 27c0-8 8-13 18-13s16 5 16 12-7 13-17 13S7 34 7 27z" fill="${R(c)}"${st(c)}/>${[[16,23],[28,21],[33,30],[21,32]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.3" ry=".8" fill="${D(c,.35)}"/>`).join("")}`,
+carrot:(c="#f5821f")=>SH(14)+`<path d="M32 16c3 3 2 6-1 9L14 42c-2 1-3 0-2-2l14-21c2-4 5-5 6-3z" fill="${G(c)}"/>${[[22,26],[18,32],[26,22]].map(([x,y])=>`<path d="M${x} ${y}l3 2" stroke="${D(c,.25)}" stroke-width="1.2"/>`).join("")}<path d="M31 17c0-5 2-9 4-10m-2 11c3-3 7-4 9-3m-8 1c1-5 5-7 6-6" stroke="#3f9a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+onion:(c="#c98a4b")=>SH(15)+`<path d="M24 10c2 4 15 9 15 19 0 8-7 13-15 13S9 37 9 29c0-10 13-15 15-19z" fill="${R(c)}"${st(c)}/><path d="M24 12c-3 6-6 12-6 20m6-20c3 6 6 12 6 20" stroke="${L(c,.3)}" stroke-width="1.2" fill="none"/><path d="M24 10V5" stroke="${D(c,.2)}" stroke-width="2" stroke-linecap="round"/>`,
+cucumber:(c="#3f8f3a")=>SH(17)+`<rect x="5" y="20" width="38" height="11" rx="5.5" transform="rotate(-20 24 25)" fill="${G(c)}"/>${[[13,28],[20,25],[28,22],[34,20],[17,30],[25,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="${L(c,.5)}"/>`).join("")}`,
+zucchini:()=>T.cucumber("#4f8f2a")+`<path d="M40 15l3-2" stroke="#6b8f3a" stroke-width="3" stroke-linecap="round"/>`,
+eggplant:()=>SH(16)+`<path d="M30 14c6 2 9 9 6 17-3 9-14 13-21 9-5-3-5-9 0-14 4-4 6-6 7-10 1-3 4-4 8-2z" fill="${R("#5b2a7a")}"/><path d="M27 12c3-3 7-2 9 1-2 2-5 3-9 2z" fill="#3f8a3a"/><path d="M33 12l3-5" stroke="#3f8a3a" stroke-width="2"/>`,
+broccoli:(c="#3f9a3a",st2="#8cc56a")=>SH(14)+`<path d="M20 30h8l2 12h-12z" fill="${G(st2)}"/>${[[16,22],[24,17],[32,22],[20,28],[28,28],[24,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${R(c)}"/>`).join("")}`,
+cauli:()=>T.broccoli("#f3ead2","#9bc47a")+`<path d="M8 28c3-3 6-2 8 0m24 0c-3-3-6-2-8 0" stroke="#5a9a3a" stroke-width="3" fill="none"/>`,
+cabbage:(c="#a9d06a",sauer=0)=>SH(16)+`<circle cx="24" cy="27" r="16" fill="${R(c)}"${st(c)}/><path d="M24 11c-6 6-6 26 0 32M24 11c6 6 6 26 0 32M10 22c8 3 20 3 28 0" stroke="${L(c,.35)}" stroke-width="1.4" fill="none"/>`,
+sauer:()=>SH(16)+`<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" fill="${G("#e9eef2")}" stroke="#b9c3cb"/>`+[...Array(10)].map((_,i)=>`<path d="M${10+i*3} ${24-(i%3)}q3 -6 6 0" stroke="${i%2?"#e9e2a8":"#d9d08a"}" stroke-width="1.8" fill="none"/>`).join(""),
+lettuce:()=>SH(16)+`<path d="M8 30c-2-10 6-18 16-18s18 8 16 18c-3 9-11 12-16 12S11 39 8 30z" fill="${R("#7dc44a")}"/><path d="M12 28c3-6 8-9 12-9s9 3 12 9M24 19v22" stroke="#c9eaa6" stroke-width="1.6" fill="none"/><path d="M8 30q4-4 8 0t8 0t8 0t8 0" stroke="#4f9a2a" stroke-width="1.6" fill="none"/>`,
+beet:()=>SH(14)+`<circle cx="24" cy="29" r="13" fill="${R("#8c1d40")}"/><path d="M24 42l1 4" stroke="#8c1d40" stroke-width="2"/><path d="M22 16c-3-5-8-7-10-6 1 4 5 7 10 6zm4 0c3-6 8-8 10-7-1 4-5 7-10 7z" fill="#4f8a3a"/>`,
+radish:()=>SH(13)+`<circle cx="24" cy="29" r="11" fill="${R("#e33d5a")}"/><path d="M18 34c3 3 9 3 12 0-1 4-3 6-6 6s-5-2-6-6z" fill="#fff"/><path d="M24 40v5" stroke="#e33d5a" stroke-width="1.5"/><path d="M22 18c-3-5-7-6-9-5 1 3 5 6 9 5zm4 0c3-6 7-7 9-6-1 3-5 6-9 6z" fill="#4f9a3a"/>`,
+pumpkin:()=>SH(17)+`<ellipse cx="24" cy="29" rx="18" ry="13" fill="${R("#f28a1e")}"/>${[16,24,32].map(x=>`<path d="M${x} 17c${x<24?-4:x>24?4:0} 5 ${x<24?-4:x>24?4:0} 18 0 24" stroke="#c9650f" stroke-width="1.4" fill="none"/>`).join("")}<path d="M24 17c0-4 1-6 3-7" stroke="#5b7a2a" stroke-width="3" stroke-linecap="round"/>`,
+batat:()=>T.potato("#c25a4a")+`<path d="M8 27c-2 0-4 1-5 2m42-3c2 0 3-1 3-2" stroke="#a6463a" stroke-width="2" stroke-linecap="round"/>`,
+parsnip:()=>T.carrot("#efe3bf"),
+leek:()=>SH(18)+`<rect x="4" y="22" width="26" height="7" rx="3.5" transform="rotate(-15 17 25)" fill="${G("#f2f4e4")}"/><path d="M28 21l16-8m-16 10l17-3m-17 5l15 3" stroke="#4f9a3a" stroke-width="4.5" stroke-linecap="round"/>`,
+gonion:()=>SH(17)+[0,1,2].map(i=>`<path d="M6 ${24+i*4}l14 ${-2+i}" stroke="#f2f4e4" stroke-width="3" stroke-linecap="round"/><path d="M20 ${22+i*5}l22 ${-8+i*4}" stroke="${i%2?"#3f9a3a":"#5bb043"}" stroke-width="3" stroke-linecap="round"/>`).join(""),
+herbs:(c="#4f9a3a",fine=0)=>SH(15)+`<path d="M24 44V20" stroke="${D(c,.2)}" stroke-width="2"/>${[[18,18],[30,16],[16,28],[32,27],[24,12]].map(([x,y],i)=>fine?`<path d="M24 ${y+6}l${x-24} -8" stroke="${c}" stroke-width="1.6"/>${[0,1,2,3].map(j=>`<path d="M${24+(x-24)*j/4} ${y+6-2*j}l${j%2?2:-2} -3" stroke="${c}" stroke-width="1.2"/>`).join("")}`:`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" transform="rotate(${(x-24)*4} ${x} ${y})" fill="${R(c)}"/>`).join("")}`,
+ginger:()=>SH(16)+`<path d="M8 28c0-5 4-7 8-6 1-4 5-6 8-4 3-3 8-2 9 2 4 0 7 3 6 7-1 5-6 6-9 5-3 3-8 3-10 0-4 2-12 1-12-4z" fill="${R("#d9b072")}"${st("#d9b072")}/>`,
+mush:()=>SH(14)+`<path d="M18 28h12l2 12a3 3 0 0 1-3 3h-10a3 3 0 0 1-3-3z" fill="${G("#f3ece2")}"/><path d="M7 28c0-9 8-16 17-16s17 7 17 16c-4 2-30 2-34 0z" fill="${R("#e8dccb")}"${st("#d8c9b3")}/>`+HL(17,20,5,2),
+spinachb:()=>T.frozen("#2f8a5a",`<ellipse cx="24" cy="23" rx="7" ry="5" fill="#3f9a3a"/><path d="M19 23h10" stroke="#8cc56a"/>`),
+pickles:()=>T.jar("#9bbf5a","#c0392b")+`<rect x="17" y="18" width="5" height="20" rx="2.5" fill="#4f7a2a" opacity=".7"/><rect x="25" y="17" width="5" height="21" rx="2.5" fill="#4f7a2a" opacity=".7"/>`,
+olives:()=>SH(15)+`<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" fill="${G("#f3efe9")}" stroke="#cfc6bb"/>`+[[14,22],[21,20],[28,21],[34,23],[18,25],[25,25],[31,26]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${R(i%2?"#5a6b2a":"#2e2a28")}"/>`).join(""),
+nori:()=>T.sheet("#1f3a2a","#2f5a3a",2),
+wasabi:()=>SH(12)+`<path d="M10 30c2-8 8-12 14-12s12 4 14 12c-4 4-24 4-28 0z" fill="${R("#9cc43a")}"/><path d="M14 34h20" stroke="#cfc6bb" stroke-width="4" stroke-linecap="round"/>`,
+ginpick:()=>SH(14)+[0,1,2].map(i=>`<path d="M${10+i*6} ${34-i*4}c4-10 14-12 20-8-5 0-12 4-14 10z" fill="${R("#f6b3b0")}" opacity=".95"/>`).join(""),
+honey:()=>T.jar("#f2a516","#7a4a1e","#fff4dc")+`<path d="M18 26h12l2 4-2 4H18l-2-4z" fill="#f2a516"/>`,
+yeast:()=>T.box("#f2c94c","#fff",`<circle cx="22" cy="25" r="3" fill="#e0b04a"/><circle cx="26" cy="23" r="2.5" fill="#e0b04a"/>`),
+};
+// продукт -> [шаблон, ...аргументи]
+const M={
+// м'ясо
+bacon:["bacon"],beef:["steak","#b52a2a"],chicken:["fillet"],chickenwhole:["whole"],chickmince:["mince","#f0b3a0"],drumsticks:["drum"],ham:["ham"],kabanos:["kabanos"],mince:["mince","#c2474a"],pork:["steak","#e07a76","#fff3ec"],porkmince:["mince","#e48b83"],porkribs:["ribs"],salami:["salami"],salo:["salo"],sausage:["sausage","#e98d7c",2],smokedsausage:["ring"],thigh:["thigh"],turkey:["turkey"],whitesausage:["sausage","#efe2d0",2],wings:["wing"],
+// риба
+caviar:["caviar"],cod:["fishf","#f3ede4","#fff"],crab:["crab"],eel:["fish","#6b4a2e","#c99a5a"],herring:["fish","#7f95ab","#e8eef3"],mackerel:["fish","#b8863f","#f1c27a"],mussels:["mussel"],salmon:["fishf","#f6835a"],shrimp:["shrimp"],squid:["squid"],ssalmon:["fishf","#ff8f6a","#ffd5c2"],trout:["fishf","#f29a74","#fde7da"],
+// молочне
+brie:["wheel","#fbf1d6","#f4f1ea"],burrata:["ball","#fbfaf5","#f2f2ec"],butter:["block","#f9e27a",null,"#3a7bd5"],ccheese:["tub","#fff","#3a7bd5","#e8f0fb"],cheddar:["wedge","#f39c2a",0],cheese:["wedge","#f7d14a",1],cream:["carton","#fff","#f2a516"],eggs:["eggs"],feta:["block","#fbfaf3"],gorgonzola:["wheel","#efe8c8","#e6dfc0"],kefir:["bottle","#fff","#2a9d5c","#e4f3ea"],mascarpone:["tub","#fff8e8","#c9a25a"],melted:["tub","#f8e8a8","#e0442f","#fff"],milk:["carton","#fff","#2a7bd8"],mozz:["ball","#fffdf7"],parm:["wedge","#f2dc8a",0,"#c99a3a"],ricotta:["tub","#fff","#7fb5e0"],smetana:["tub","#fff","#e04a3a","#fff3f0"],smokedcheese:["wedge","#d98a3a",0,"#8a4a1e"],twarog:["tub","#fff","#3aa0d5"],yogurt:["tub","#fff","#2a9dd8","#e6f4fb"],
+// риба/консерви
+sprats:["flat","#d9a640","#fff3d8","#d6b05a"],saury:["can","#2a6ab8"],tuna:["can","#2a8ad8","#fff"],corn:["can","#f2c230","#2f8a3a"],coconutmilk:["can","#f4f1ea","#5a3a26"],cannedpeach:["can","#f8a43a"],pineapple:["can","#f6d43a","#2f8a3a"],passata:["bottle","#d8302a","#2f6b2a","#fff"],tomatopaste:["can","#d8302a","#fff"],cannedmush:["jar","#d8c6a8","#2f6b2a"],pickles:["pickles"],olives:["olives"],
+// бакалія
+almonds:["nuts","#c98a4a","alm"],walnuts:["nuts","#b98a5a","wal"],sunflower:["nuts","#3a3a3a","seed"],raisins:["dots","#6b2a4a"],bakingpowder:["box","#e53935","#fff"],cornstarch:["bag","#f4f4ef","#3a7bd5"],flour:["bag","#f4ede0","#e0442f"],honey:["honey"],peanutbutter:["jar","#c98a4a","#e0442f"],stock:["box","#f2a516","#fff",`<rect x="17" y="22" width="10" height="7" rx="1" fill="#f6c04a"/>`],yeast:["yeast"],zur:["bottle","#f2ead8","#c0392b","#fff"],
+// хліб
+bagel:["bagel"],biscuits:["cookie"],bread:["baguette"],brioche:["bun","#e9a24a",0],buckwheat:["grains","#8a5a32"],bulgur:["grains","#e2c27a"],buns:["bun"],cornflakes:["box","#f2a516","#fff",`<path d="M17 26l4-3 4 3-4 3zM22 23l4-3 4 3-4 3z" fill="#f2b84a"/>`],cornmeal:["bag","#f6d25a","#fff"],crackers:["box","#e0442f","#fff",`<rect x="17" y="21" width="10" height="8" rx="1" fill="#e9b45a"/>`],croissant:["croissant"],crumbs:["bag","#e8b45a","#fff","#e8c27a"],enoodle:["noodle","#f6cf5a"],frozenpizza:["pizzad"],glassnoodles:["noodle","#eef2f5"],granola:["grains","#c98a4a","#f3efe9"],instant:["box","#e8432f","#fff",`<rect x="16" y="20" width="12" height="9" rx="1" fill="#f2c84a"/>`],kataifi:["noodle","#f2dca8"],lasagna:["sheet","#f4dc8a","#e8c45a",3],lavash:["rolled"],nachos:["bag","#f2a516","#fff","#f6c84a"],nori:["nori"],oats:["bag","#f4ede0","#3f9a3a","#e8d4a8"],pancakemix:["bottle","#f6e8c8","#e0442f","#fff"],pasta:["box","#2a6ab8","#fff",`<path d="M17 21l10 8m-10-4l10 8m-10-12l10 8" stroke="#f2c84a" stroke-width="1.6"/>`],pita:["flatb","#f1dcb0",1],puff:["sheet","#f6e8c8","#ecd7ac",2],ramen:["noodle","#f2d48b"],rice:["bag","#f4f4ef","#e0442f","#fff"],ricepaper:["sheet","#f4f1ea","#ddd6c8",2],savoiardi:["lady"],semolina:["bag","#f4ede0","#f2a516","#f6e7b8"],srice:["bag","#fff","#1f3a2a","#fff"],tartlets:["tart"],toast:["loaf","#e8b46a"],tortilla:["flatb","#f2deb0",1],udon:["noodle","#f6efe0"],
+// солодке й напої
+chocolate:["choco"],cocoa:["cup","#6b3a24"],coffee:["cup","#4a2a18"],cola:["bottle","#5a2a1a","#e53935","#e53935"],condmilk:["can","#f4f1ea","#2a7bd8"],gelatin:["box","#f6f1e4","#fff"],jam:["jar","#c41f3a","#f2f2ec"],juice:["carton","#f8a43a","#3f9a3a"],nutella:["jar","#6b3a24","#fff","#fff"],pistachio:["jar","#9ab84a","#6b3a24"],sugarpowder:["powder","#ffffff"],tea:["cup","#c9a24a"],
+// соуси й спеції
+balsamic:["oil","#3a1f1a","#2e2a28"],basil:["spice","#4f8a3a","#3a7a2a"],bayleaf:["herbs","#7a9a4a"],bbq:["bottle","#6b2a1a","#2e2a28","#f2a516"],cheesesauce:["sauce","#f6b72a"],cinnamon:["spice","#a8622e","#7a3a1a"],curry:["spice","#e0a21e","#c0392b"],hollandaise:["sauce","#f6dc6a"],ketchup:["bottle","#d8302a","#fff","#fff"],mayo:["bottle","#f8f4e6","#2a7bd8","#2a7bd8"],mustard:["bottle","#e9b21a","#fff","#fff"],nutmeg:["spice","#a87a4a","#6b3a24"],oliveoil:["oil","#b9b23a"],oregano:["spice","#6b8a3a","#2f6b2a"],oystersauce:["bottle","#3a2418","#c0392b","#f2a516"],pickledginger:["ginpick"],ricevin:["oil","#f4f1ea","#c0392b"],sesame:["dots","#f1e4c4","#f3efe9"],sesameoil:["oil","#c98a2a","#6b3a24"],soy:["bottle","#2a1a14","#e53935","#fff"],sweetsour:["sauce","#f56a2a"],sweetsoy:["bottle","#3a1a10","#f2a516","#fff"],teriyaki:["bottle","#4a2414","#2e2a28","#e0442f"],thyme:["spice","#7a8a4a","#5a6b2a"],turmeric:["spice","#f2b21e","#2a7bd8"],unagi:["bottle","#3a1a10","#2e2a28","#f2c84a"],vanilla:["bag","#fff7e6","#6b3a24","#f6e7c8"],vinegar:["oil","#e9eef2","#2a7bd8"],wasabi:["wasabi"],
+// овочі й фрукти
+apple:["round","#d92b2b"],avocado:["avocado"],banana:["banana"],batat:["batat"],beet:["beet"],berries:["berries"],broccoli:["broccoli"],cabbage:["cabbage"],carrot:["carrot"],cauliflower:["cauli"],cherrytom:["cherry"],cucumber:["cucumber"],dill:["herbs","#4f9a3a",1],eggplant:["eggplant"],ginger:["ginger"],gonion:["gonion"],grapes:["grapes"],kiwi:["kiwi"],leek:["leek"],lemon:["lemon"],lettuce:["lettuce"],mango:["mango"],mush:["mush"],onion:["onion"],orange:["orange"],parsnip:["parsnip"],pear:["pear"],potato:["potato"],pumpkin:["pumpkin"],radish:["radish"],sauerkraut:["sauer"],spinach:["herbs","#2f7a3a"],strawberries:["straw"],tomato:["tomato"],zucchini:["zucchini"],
+// заморожене
+frozendumplings:["dump","#f4ead8",3],frozenfries:["fries"],frozenspinach:["spinachb"],frozenveg:["frozen","#2a8ad8",`<circle cx="20" cy="23" r="3" fill="#f5821f"/><circle cx="27" cy="21" r="3" fill="#f2c230"/><circle cx="26" cy="27" r="3" fill="#3f9a3a"/>`],icecream:["icecream"],pelmeni:["dump","#f6efe2",3],vareniki:["dump","#f6e8cc",2],
+};
+const C={};
+return k=>{if(C[k])return C[k];const m=M[k];if(!m)return null;defs="";n=0;uid="i"+k.replace(/[^a-z0-9]/gi,"");const body=T[m[0]](...m.slice(1));return C[k]=`<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`};
+})();
 // ════════ іконки, поради, заміни, міри, режим готування ════════
 const IE={chicken:"🍗",thigh:"🍗",pork:"🥩",beef:"🥩",mince:"🥩",sausage:"🌭",ham:"🍖",bacon:"🥓",turkey:"🦃",wings:"🍗",drumsticks:"🍗",chickenwhole:"🐔",porkribs:"🍖",porkmince:"🥩",chickmince:"🍗",salami:"🍕",kabanos:"🌭",whitesausage:"🌭",smokedsausage:"🌭",salo:"🥓",
 salmon:"🍣",ssalmon:"🍣",caviar:"🔴",crab:"🦀",shrimp:"🦐",cod:"🐟",trout:"🐟",herring:"🐟",mackerel:"🐟",mussels:"🦪",squid:"🦑",eel:"🐟",
@@ -1508,7 +1721,7 @@ rice:"🍚",srice:"🍙",nori:"🟩",pasta:"🍝",udon:"🍜",enoodle:"🍜",ins
 pelmeni:"🥟",vareniki:"🥟",icecream:"🍨",frozenveg:"🥦",frozenfries:"🍟",frozendumplings:"🥟",frozenspinach:"🥬",
 soy:"🍶",mayo:"🥚",ketchup:"🍅",teriyaki:"🍶",ricevin:"🍶",sesame:"⚪",mustard:"🟡",oregano:"🌿",bayleaf:"🍃",vanilla:"🍦",cinnamon:"🟤",curry:"🟡",turmeric:"🟡",basil:"🌿",thyme:"🌿",nutmeg:"🌰",bbq:"🍖",sweetsoy:"🍶",oystersauce:"🦪",sesameoil:"🫗",balsamic:"🍷",vinegar:"🫗",oliveoil:"🫒",unagi:"🍶",wasabi:"🟢",pickledginger:"🫚",hollandaise:"🍳",sweetsour:"🍯",cheesesauce:"🧀",
 cocoa:"🍫",coffee:"☕",condmilk:"🥛",nutella:"🍫",jam:"🍓",chocolate:"🍫",juice:"🧃",cola:"🥤",tea:"🍵",sugarpowder:"🍬",gelatin:"🍮",pistachio:"🟢"};
-const ie=k=>IE[k]||"🛒";
+const ie=k=>PIC(k)||IE[k]||"🛒";
 const GE={m:["🥩","c-pk"],f:["🐟","c-bl"],d:["🧀","c-ye"],v:["🥦","c-gr"],g:["🍞","c-or"],b:["🥫","c-vi"],s:["🧂","c-te"],n:["🍫","c-pk"],z:["🧊","c-bl"]};
 const MOODE={lazy:["😴","c-vi"],have:["🧊","c-te"],left:["♻️","c-gr"],healthy:["🥗","c-gr"],slim:["🏃","c-bl"],protein:["💪","c-or"],fest:["🎉","c-pk"],prep:["📦","c-ye"],quick:["⚡","c-ye"],trend:["🔥","c-or"]};
 const TAGE={lazy:"😴",healthy:"🥗",slim:"🏃",protein:"💪",fest:"🎉",prep:"📦",cheap:"💸",kids:"🧒"};
@@ -1579,6 +1792,111 @@ $("cook").addEventListener("click",e=>{const t=e.target;if(!CK)return;
  if(t.closest("[data-cp]")){CK.i=Math.max(0,CK.i-1);return renderCook()}
  if(t.closest("[data-cn]")){CK.i++;return renderCook()}
  if(t.closest("[data-cdone]")){const id=CK.id;closeCook();askLeft(id)}});
+// ── Холодильник: полиці, кількості, списання після готування, залишки страв
+if(!S.qty||typeof S.qty!="object")S.qty={};
+if(!Array.isArray(S.dl))S.dl=[];
+// Єдина точка змін холодильника. n: число (>0), null = «є, без кількості», 0/false = немає
+function setStock(k,n,u){if(!ING[k])return;if(n===0||n===false||(typeof n=="number"&&n<=0)){P.delete(k);delete S.qty[k]}else{P.add(k);if(n==null)delete S.qty[k];else S.qty[k]={n:Math.round(n*10)/10,u:u||(S.qty[k]&&S.qty[k].u)||UNITS(k)||"шт"}}}
+function addStock(k,d){const q=qOf(k);if(!q)return;setStock(k,q.n+d,q.u)}
+// розбір кількості з рецепту → {n,u} (u: г | мл | шт)
+const QU=(()=>{const cnt={};const add=(k,u)=>{(cnt[k]=cnt[k]||{})[u]=(cnt[k][u]||0)+1};
+ for(const r of R)for(const x of r.i){const p=parseQ(x.q,null);if(p)add(x.k,p.u)}
+ const o={};for(const k in ING){const c=cnt[k];if(!c){o[k]=/^[sb]$/.test(ING[k][1])?"":"г";continue}const tot=Object.values(c).reduce((a,b)=>a+b,0);const w=(c["г"]||0)>=(c["мл"]||0)?"г":"мл";o[k]=(c[w]||0)>=tot*.3?w:"шт"}
+ for(const k of["eggs","apple","avocado","banana","lemon","orange","pear","kiwi","mango","buns","croissant","bagel","pita","tortilla","lavash","brioche"])if(ING[k])o[k]="шт";
+ for(const k of["milk","cream","kefir","juice","cola","soy","ricevin","teriyaki","coconutmilk","sweetsoy","sweetsour","cheesesauce","bbq"])if(ING[k])o[k]="мл";
+ for(const k of["cheese","mozz","cheddar","condmilk","icecream","strawberries","grapes","cherrytom","berries"])if(ING[k])o[k]="г";
+ if(ING.stock)o.stock="шт";for(const k in o)if(!o[k])o[k]="г";
+ return o})();
+function parseQ(q,unit){if(!q)return null;q=String(q).trim().replace(",",".");
+ const m=q.match(/^(\d+\/\d+|\d+(?:\.\d+)?|½|¼|¾)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(.*)$/);if(!m)return null;
+ const fr={"½":.5,"¼":.25,"¾":.75};let n=fr[m[1]]??(m[1].includes("/")?m[1].split("/")[0]/m[1].split("/")[1]:+m[1]);if(m[2])n=(n+ +m[2])/2;
+ const t=m[3].toLowerCase();let u=null;
+ if(/^кг\b/.test(t)){n*=1000;u="г"}else if(/^г\b/.test(t))u="г";else if(/^л\b/.test(t)){n*=1000;u="мл"}else if(/^мл\b/.test(t))u="мл";
+ else if(/^(шт|куб|скиб|яйц|великі|стебл|філе|багет|пачк|банк|листи?|лист|сосиск|качан|кульк)/.test(t)||t==""){u="шт"}
+ else if(/^ст\.?\s*л/.test(t)){n*=15;u=unit=="мл"?"мл":"г"}else if(/^ч\.?\s*л/.test(t)){n*=5;u=unit=="мл"?"мл":"г"}
+ if(!u)return null;return{n,u}}
+const UNITS=k=>QU[k]||"г";
+const qOf=k=>S.qty[k]&&S.qty[k].n>0?S.qty[k]:null;
+const fmtN=(n,u)=>u=="г"&&n>=1000?(Math.round(n/100)/10+" кг").replace(".",","):u=="мл"&&n>=1000?(Math.round(n/100)/10+" л").replace(".",","):(Math.round(n*10)/10+" "+u).replace(".",",");
+const LOWAT={шт:1,г:150,мл:200};
+const isLow=k=>{const q=qOf(k);return !!q&&q.n<=LOWAT[q.u]};
+// скільки разів вистачить на страву
+function times(r){let t=Infinity,known=0;for(const x of r.i){if(x.o)continue;const q=qOf(x.k);if(!q)continue;const need=parseQ(x.q,q.u);if(!need||need.u!=q.u||!need.n)continue;known++;t=Math.min(t,Math.floor(q.n/need.n))}return known?t:null}
+// полиці
+const SHELVES=[["z","❄️ Морозилка"],["d","Молочне, сири, яйця"],["m","Мʼясо й ковбаси"],["f","Риба й морепродукти"],["v","Овочі й фрукти"]];
+const CAB=[["g","Хліб, крупи, тісто"],["b","Бакалія й консерви"],["n","Солодке й напої"],["s","Соуси й спеції"]];
+let LASTADD=null;
+function fiHTML(k){const q=qOf(k);return `<button class="fi${isLow(k)?" low":""}${LASTADD==k?" drop":""}" data-fq="${k}" aria-label="${esc(ING[k][0])}${q?", "+fmtN(q.n,q.u):""}">${q?`<span class="fq">${fmtN(q.n,q.u)}</span>`:""}${PIC(k)||`<span class="e">${IE[k]||"🛒"}</span>`}<span class="fn">${esc(ING[k][0])}</span></button>`}
+function shelfHTML(g,label,cls=""){const ks=[...P].filter(k=>ING[k]&&ING[k][1]==g).sort((a,b)=>ING[a][0].localeCompare(ING[b][0],"uk"));
+ return `<div class="shelf${cls}${ks.length?"":" empty"}"><span class="tag">${label}${ks.length?` · ${ks.length}`:""}</span>${ks.length?ks.map(fiHTML).join(""):`<span class="none">порожньо</span>`}</div>`}
+function fridgeHTML(){
+ const inF=[...P].filter(k=>ING[k]&&"zdmfv".includes(ING[k][1])).length,inC=[...P].filter(k=>ING[k]&&"gbns".includes(ING[k][1])).length;
+ const fill=Math.min(1,inF/28);
+ const dl=S.dl.filter(d=>BY[d.id]&&d.n>0);
+ const low=[...P].filter(isLow);
+ const html=`<div class="fstats"><span>🧊 <b>${inF}</b> у холодильнику</span><span>🗄️ <b>${inC}</b> у шафці</span>${low.length?`<span class="lw">⚠️ <b>${low.length}</b> закінчується</span>`:""}</div>
+ <div class="fridge" style="--fill:${fill.toFixed(2)}"><div class="fdoor"></div>
+  <div class="fz">${shelfHTML("z","❄️ Морозилка"," frost")}</div>
+  <div class="fin">${P.size?"":`<div class="fempty">Холодильник порожній. Додай продукти нижче 👇</div>`}
+   ${shelfHTML("d","🧀 Молочне, сири, яйця")}${shelfHTML("m","🥩 Мʼясо й ковбаси")}${shelfHTML("f","🐟 Риба")}
+   ${dl.length?`<div class="shelf ready"><span class="tag">🍲 Готові страви · ${dl.length}</span>${dl.map(d=>`<button class="fi dish" data-dl="${d.id}"><span class="fq">${d.n} порц.</span>${POT}<span class="fn">${esc(BY[d.id].n)}</span></button>`).join("")}</div>`:""}
+   ${shelfHTML("v","🥦 Овочі й фрукти"," crisper")}
+  </div><div class="ffeet"><i></i><i></i></div></div>
+ <div class="cab"><div class="cabtop">🗄️ Шафка</div><div class="cin">${CAB.map(([g,l])=>shelfHTML(g,l)).join("")}</div></div>
+ <p class="fhint">Торкнись продукту на полиці, щоб вказати, скільки його є. Тоді я рахуватиму, на скільки страв вистачить, і після готування спишу використане.</p>
+ ${low.length?`<h3 class="grp"><span class="ico s c-or e">⚠️</span>Закінчується<i>${low.length}</i></h3><div class="lowl">${low.map(k=>{const q=qOf(k);return `<div class="lowi">${PIC(k)||""}<span><b>${esc(ING[k][0])}</b><small>лишилось ${fmtN(q.n,q.u)}</small></span><button class="plus" data-add="${k}" aria-label="Додати в покупки">+</button></div>`}).join("")}</div>`:""}`;
+ LASTADD=null;return html}
+const POT=`<svg class="pic" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="15" ry="2.6" fill="#3a2010" opacity=".14"/><rect x="8" y="18" width="32" height="22" rx="5" fill="#e9eef2" stroke="#b9c3cb"/><rect x="8" y="24" width="32" height="8" fill="#ff8a3d" opacity=".85"/><rect x="6" y="13" width="36" height="7" rx="3" fill="#ff5a36"/><rect x="20" y="9" width="8" height="5" rx="2" fill="#e2401f"/></svg>`;
+// діалог кількості
+function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:u=="мл"?500:500);const step=u=="шт"?1:50;
+ const pre=u=="шт"?[1,2,4,6,10]:u=="мл"?[250,500,1000,2000]:[100,250,500,1000];
+ $("leftBody").innerHTML=`<div class="qhead">${PIC(k)||""}<div><h2 class="t2">${esc(ING[k][0])}</h2><p class="sub">Скільки є вдома?</p></div></div>
+ <div class="qstep"><button class="qb" data-qs="-1">−</button><output id="qV">${fmtN(v,u)}</output><button class="qb" data-qs="1">+</button></div>
+ <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}</div>
+ <div class="acts"><button class="btn p w" id="qOk">Зберегти</button></div>
+ <div class="acts"><button class="btn" id="qNone">🫙 Закінчився</button><button class="btn" id="qAny">Є, без кількості</button></div>`;
+ const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);out.textContent=fmtN(v,u)};
+ $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
+ $("qOk").onclick=()=>{setStock(k,v,u);done()};
+ $("qNone").onclick=()=>{setStock(k,0);addShopAsk(k);done()};
+ $("qAny").onclick=()=>{setStock(k,null);done()};
+ const done=()=>{$("leftBody").onclick=null;$("leftDlg").close();dirty=true;saveState();refresh()};
+ $("leftDlg").showModal()}
+function addShopAsk(k){if(!S.shop.some(s=>s.k==k&&!s.done)){addShop([k]);toast("Закінчився. Додав у покупки")}}
+// діалог страви із залишків
+const LEFTUSE=[[/rice|srice/,["fried-rice","rice-patties","a-fried-rice-ham","onigiri"],"Вчорашній рис ідеально підходить для смаженого рису чи котлеток."],
+ [/potato/,["mash-cutlets","a-deruny-mince","potato-hash","a-croquettes"],"Картоплю можна підсмажити або зробити з неї котлетки."],
+ [/pasta|udon|ramen|enoodle/,["wok-noodles","a-instant-stirfry","mac-cheese"],"Макарони чи локшину швидко підсмаж на сковороді з яйцем."],
+ [/chicken|thigh|beef|pork|mince|turkey/,["shawarma","quesadilla","a-hot-sandwiches","b-kebab-bun"],"Мʼясо загорни в лаваш або зроби гарячі бутерброди."]];
+function openDish(id){const d=S.dl.find(x=>x.id==id);const r=BY[id];if(!d||!r)return;
+ const keys=r.i.map(x=>x.k).join(" ");const m=LEFTUSE.find(([re])=>re.test(keys));const ideas=m?m[1].filter(i=>BY[i]&&i!=id).slice(0,3):[];
+ $("leftBody").innerHTML=`<div class="qhead">${POT}<div><h2 class="t2">${esc(r.n)}</h2><p class="sub">Лишилось ${d.n} порц. · ${new Date(d.ts).toLocaleDateString("uk-UA",{day:"numeric",month:"long"})}</p></div></div>
+ ${/суп|борщ|бульйон|росіл|журек/i.test(r.n)?'<p class="sub">Суп тримай у холодильнику до 3 днів. Розігрівай лише порцію, яку їстимеш, і подавай із грінками.</p>':'<p class="sub">Тримай у закритому контейнері до 2–3 днів. Розігрівай на сковороді або в духовці, так буде смачніше, ніж у мікрохвильовці.</p>'}
+ ${m?`<p class="sub" style="margin-top:8px">💡 ${m[2]}</p>${ideas.length?`<div class="list">${ideas.map(i=>mrow(BY[i])).join("")}</div>`:""}`:""}
+ <div class="acts"><button class="btn p w" id="dEat">😋 Зʼїв порцію</button></div><div class="acts"><button class="btn" id="dAll">Усе зʼїдено</button><button class="btn" id="dX">Закрити</button></div>`;
+ $("dEat").onclick=()=>{d.n--;fin()};$("dAll").onclick=()=>{d.n=0;fin()};$("dX").onclick=()=>$("leftDlg").close();
+ $("leftBody").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{$("leftDlg").close();openReader([b.dataset.r],b.dataset.r,"pantry")});
+ const fin=()=>{S.dl=S.dl.filter(x=>x.n>0);$("leftDlg").close();saveState();refresh()};
+ $("leftDlg").showModal()}
+// після готування: списати продукти, записати залишки
+function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r.sv||1;const f=sv/(r.sv||1);
+ const rows=[];const seen=new Set();for(const x of r.i){if(seen.has(x.k)||!P.has(x.k))continue;seen.add(x.k);const q=qOf(x.k);const need=q?parseQ(x.q,q.u):null;
+  if(q&&need&&need.u==q.u)rows.push({k:x.k,type:"q",left:Math.max(0,Math.round((q.n-need.n*f)*10)/10),u:q.u,used:need.n*f});else rows.push({k:x.k,type:"c"})}
+ $("leftBody").innerHTML=`<h2 class="t2">Смачного! 😋</h2><p class="sub" style="margin-top:6px">Я списав використані продукти. Виправ, якщо лишилось інакше.</p>
+ <ul class="cookl">${rows.map((o,i)=>`<li>${PIC(o.k)||""}<span class="nm">${esc(ING_N(o.k))}</span>${o.type=="q"?`<span class="ql"><input type="number" inputmode="decimal" min="0" step="any" data-i="${i}" value="${o.left}"> ${o.u}</span>`:`<label class="ql"><input type="checkbox" data-i="${i}" ${P.has(o.k)?"checked":""}> ще є</label>`}</li>`).join("")}</ul>
+ <div class="dlrow"><span>🍲 Лишилось порцій страви</span><span class="qstep s"><button class="qb" data-ds="-1">−</button><output id="dlV">0</output><button class="qb" data-ds="1">+</button></span></div>
+ <div class="acts"><button class="btn p w" id="lOk">Готово</button><button class="btn" id="lNo">Скасувати</button></div>`;
+ let dln=0;$("leftBody").onclick=e=>{const b=e.target.closest("[data-ds]");if(b){dln=Math.max(0,Math.min(20,dln+ +b.dataset.ds));$("dlV").textContent=dln}};
+ $("leftDlg").showModal();$("lNo").onclick=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
+ $("lOk").onclick=()=>{const left=[];const gone=[];
+  $("leftBody").querySelectorAll("[data-i]").forEach(el=>{const o=rows[+el.dataset.i];
+   if(o.type=="q"){const v=parseFloat(String(el.value).replace(",","."));if(v>0){setStock(o.k,v,o.u);left.push(o.k);if(isLow(o.k))gone.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}}
+   else if(el.checked){if(!P.has(o.k))setStock(o.k,null);left.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}});
+  if(dln>0){S.dl=S.dl.filter(x=>x.id!=id);S.dl.unshift({id,n:dln,ts:Date.now()});S.dl=S.dl.slice(0,12)}
+  S.left={from:id,keys:left,ts:Date.now()};S.log.unshift({id,ts:Date.now()});S.log=S.log.slice(0,30);saveState();
+  $("leftBody").onclick=null;$("leftDlg").close();dirty=true;PT="have";go("pantry");
+  toast(gone.length?`Закінчується: ${gone.slice(0,3).map(k=>ING_N(k)).join(", ")}`:"Холодильник оновлено")};
+}
 
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
@@ -1784,17 +2102,6 @@ $("tabbar").onclick=e=>{const b=e.target.closest("[data-v]");if(b){$("toast").cl
 function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();renderShop();dirty=true}
 
 // ── залишки
-function askLeft(id){
- const r=BY[id];const keys=[...new Set(r.i.map(x=>x.k))];
- $("leftBody").innerHTML=`<h2 class="t2">Смачного! Що залишилось?</h2><p class="sub" style="margin-top:6px">Зніми галочку з того, що закінчилось. З решти я підкажу, що приготувати далі.</p>
- <ul>${keys.map(k=>`<li><label><input type="checkbox" data-k="${k}" checked> ${esc(ING_N(k))}</label></li>`).join("")}</ul>
- <div class="acts"><button class="btn p w" id="lOk">Показати ідеї</button><button class="btn" id="lNo">Скасувати</button></div>`;
- $("leftDlg").showModal();
- $("lNo").onclick=()=>$("leftDlg").close();
- $("lOk").onclick=()=>{const left=[];$("leftBody").querySelectorAll("[data-k]").forEach(c=>{if(c.checked){left.push(c.dataset.k);P.add(c.dataset.k)}else P.delete(c.dataset.k)});
-  S.left={from:id,keys:left,ts:Date.now()};S.log.unshift({id,ts:Date.now()});S.log=S.log.slice(0,30);saveState();
-  $("leftDlg").close();dirty=true;PT="ideas";go("pantry");toast("Ось що можна зробити з залишків")};
-}
 
 // ── холодильник
 const ing2=(name,q)=>{const qs=parseQ(q);if(!qs.length)return false;const t=tok(name);return qs.every(al=>al.some(a=>t.some(w=>wm(a,w))))};
@@ -1810,9 +2117,9 @@ function renderPantry(){
   const mine=[...P].filter(k=>ING[k]).sort((a,b)=>ING[a][0].localeCompare(ING[b][0],"uk"));
   $("v-pantry").innerHTML=head+`<label class="sfield">${IC.search}<input id="pSearch" type="search" placeholder="Знайти продукт" value="${esc(PQ)}" autocomplete="off"></label>
   <div class="acts"><button class="btn" data-basic><span class="e">✨</span>Базовий набір</button>${P.size?'<button class="btn" data-pclear><span class="e">🗑️</span>Очистити все</button>':""}</div>
-  ${P.size?`<button class="summary" data-pt="ideas"><span class="e">👨‍🍳</span><span><b>${nCan?`Можна приготувати: ${nCan} ${pl(nCan)}`:"Поки нічого повністю. Глянь ідеї"}</b><small>Вдома ${P.size} ${pp(P.size)} · сіль, цукор, олія є завжди</small></span><span class="go">›</span></button>
-  <h3 class="grp"><span class="ico s c-gr e">✅</span>Вдома<i>${mine.length}</i></h3><div class="home-strip">${mine.map(k=>`<button class="hs" data-k="${k}" aria-label="Прибрати ${esc(ING[k][0])}"><span class="e">${ie(k)}</span>${esc(ING[k][0])}<b>×</b></button>`).join("")}</div>`:""}
-  <h3 class="grp"><span class="ico s c-or e">🧺</span>Усі продукти<i>${Object.keys(ING).length}</i></h3>
+  ${P.size?`<button class="summary" data-pt="ideas"><span class="e">👨‍🍳</span><span><b>${nCan?`Можна приготувати: ${nCan} ${pl(nCan)}`:"Поки нічого повністю. Глянь ідеї"}</b><small>Вдома ${P.size} ${pp(P.size)} · сіль, цукор, олія є завжди</small></span><span class="go">›</span></button>`:""}
+  ${q?"":fridgeHTML()}
+  <h3 class="grp"><span class="ico s c-or e">➕</span>Додати продукти<i>${Object.keys(ING).length}</i></h3>
   <div id="pantryList">${items.map(([g,its])=>{const on=its.filter(([k])=>P.has(k)).length;const open=!!q||POPEN.has(g);return `<div class="pgrp${open?" open":""}"><button class="pgh" data-pg="${g}" aria-expanded="${open}"><span class="ico ${GE[g]?.[1]||"c-or"} e">${GE[g]?.[0]||"🛒"}</span><b>${esc(GROUPS[g])}</b><span class="cnt${on?" has":""}">${on?on+" з "+its.length:its.length}</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pgrid">${its.map(([k,v])=>`<button class="pi${P.has(k)?" on":""}" data-k="${k}" aria-pressed="${P.has(k)}"><span class="e">${ie(k)}</span><span>${esc(v[0])}</span></button>`).join("")}</div></div>`}).join("")||'<p class="empty"><span class="e">🔍</span>Такого продукту немає в списку.</p>'}</div></div>`;
   const ps=$("pSearch");ps.oninput=()=>{PQ=ps.value;clearTimeout(pT);pT=setTimeout(()=>{const pos=ps.selectionStart;renderPantry();const n=$("pSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
   return}
@@ -1823,7 +2130,7 @@ function renderPantry(){
  if(!P.size)html+=`<div class="empty"><span class="e">🧊</span>Спершу відміть продукти у вкладці «Що є».</div>`;
  else{const can=R.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t);
   const near=R.map(r=>[r,miss(r)]).filter(([,m])=>m.length&&m.length<=2).sort((a,b)=>a[1].length-b[1].length).slice(0,30);
-  html+=`<h3 class="grp"><span class="ico s c-te e">👨‍🍳</span>Можна готувати зараз<i>${can.length}</i></h3>${can.length?`<div class="list">${can.map(r=>{const mo=missO(r);return mrow(r,{subHTML:mo.length?`<span class="need o">Можна й без: ${mo.map(k=>esc(ING_N(k))).join(", ")}</span>`:undefined,extra:rate(r.id)?`<span class="stars">★ ${rate(r.id)}</span>`:""})}).join("")}</div>`:'<p class="sub" style="margin:0 4px">Поки нічого повністю. Глянь нижче, чого бракує.</p>'}
+  html+=`<h3 class="grp"><span class="ico s c-te e">👨‍🍳</span>Можна готувати зараз<i>${can.length}</i></h3>${can.length?`<div class="list">${can.map(r=>{const mo=missO(r);return mrow(r,{subHTML:mo.length?`<span class="need o">Можна й без: ${mo.map(k=>esc(ING_N(k))).join(", ")}</span>`:undefined,extra:(()=>{const tm=times(r);return (tm!=null&&tm<99?`<span class="tms">×${tm}</span>`:"")+(rate(r.id)?`<span class="stars">★ ${rate(r.id)}</span>`:"")})()})}).join("")}</div>`:'<p class="sub" style="margin:0 4px">Поки нічого повністю. Глянь нижче, чого бракує.</p>'}
   <h3 class="grp"><span class="ico s c-or e">🛒</span>Докупити 1–2 продукти</h3>${near.length?`<div class="list">${near.map(([r,m])=>mrow(r,{subHTML:`<span class="need">Бракує: ${m.map(k=>esc(ING_N(k))).join(", ")}</span>`,extra:`<button class="plus" data-add="${m.join(",")}" aria-label="Додати в покупки">+</button>`})).join("")}</div>`:'<p class="sub" style="margin:0 4px">Немає страв, де бракує лише 1–2 продуктів.</p>'}`}
  $("v-pantry").innerHTML=html+"</div>";
 }
@@ -1831,7 +2138,9 @@ let pT;
 $("v-pantry").addEventListener("click",e=>{const t=e.target;
  const pt=t.closest("[data-pt]");if(pt){PT=pt.dataset.pt;renderPantry();$("v-pantry").scrollTop=0;return}
  const pg=t.closest("[data-pg]");if(pg){const g=pg.dataset.pg;POPEN.has(g)?POPEN.delete(g):POPEN.add(g);const box=pg.parentNode;box.classList.toggle("open",POPEN.has(g));pg.setAttribute("aria-expanded",POPEN.has(g));return}
- const k=t.closest("[data-k]");if(k){const key=k.dataset.k;P.has(key)?P.delete(key):P.add(key);dirty=true;saveState();document.querySelectorAll(`#v-pantry .pi[data-k="${key}"]`).forEach(x=>{x.classList.toggle("on",P.has(key));x.setAttribute("aria-pressed",P.has(key))});if(k.classList.contains("hs"))k.remove();if(document.activeElement?.id!="pSearch"){const y=$("v-pantry").scrollTop;renderPantry();$("v-pantry").scrollTop=y}else{const sg=document.querySelector("#v-pantry [data-pt=have]");if(sg)sg.textContent="✅ Що є · "+P.size}return}
+ const fq=t.closest("[data-fq]");if(fq)return openQty(fq.dataset.fq);
+ const dlb=t.closest("[data-dl]");if(dlb)return openDish(dlb.dataset.dl);
+ const k=t.closest("[data-k]");if(k){const key=k.dataset.k;if(P.has(key)){setStock(key,0)}else{setStock(key,null);LASTADD=key;toast("Поклав у холодильник. Торкнись його там, щоб вказати кількість")}dirty=true;saveState();document.querySelectorAll(`#v-pantry .pi[data-k="${key}"]`).forEach(x=>{x.classList.toggle("on",P.has(key));x.setAttribute("aria-pressed",P.has(key))});if(k.classList.contains("hs"))k.remove();if(document.activeElement?.id!="pSearch"){const y=$("v-pantry").scrollTop;renderPantry();$("v-pantry").scrollTop=y}else{const sg=document.querySelector("#v-pantry [data-pt=have]");if(sg)sg.textContent="✅ Що є · "+P.size}return}
  const a=t.closest("[data-add]");if(a){addShop(a.dataset.add.split(","));a.disabled=true;a.textContent="✓";toast("Додано в покупки");return}
  if(t.closest("[data-basic]")){BASIC.forEach(k=>P.add(k));dirty=true;saveState();renderPantry();toast("Додано базовий набір");return}
  if(t.closest("[data-pclear]")){const was=[...P];P.clear();U.have=false;dirty=true;saveState();renderPantry();toast("Очищено",()=>{was.forEach(k=>P.add(k));saveState();renderPantry()});return}
@@ -1881,11 +2190,11 @@ function renderMine(){
  if(DL)$("dl").onclick=saveBook;
 }
 $("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left})))))}
+ if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl})))))}
  if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
  });
 function importData(v){if(!v)return;try{if(!v.startsWith("CHUSH1:"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
-  const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
+  const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
   if(d.notes)for(const[id,n]of Object.entries(d.notes))if(BY[id]&&(!S.notes[id]||(n.ts||0)>(S.notes[id].ts||0))){S.notes[id]=n;saveNote(id)}
   if(Array.isArray(d.log))S.log=[...d.log,...S.log].filter((x,i,a)=>a.findIndex(y=>y.id==x.id&&y.ts==x.ts)==i).sort((a,b)=>b.ts-a.ts).slice(0,30);
   saveState();dirty=true;renderMine();renderShop();toast("Дані перенесено")}catch(er){toast("Код не підходить")}}
