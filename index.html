@@ -73,7 +73,7 @@ h1,h2,h3,h4,p{margin:0}
 .chip .e{font-size:16px}
 .chip.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(255,60,60,.6)}
 /* країни */
-.cth~.list .cu{display:none}
+.cth:not(.oc)~.list .cu{display:none}
 #fSheet .foot{z-index:4}
 .cts{display:grid;gap:10px}
 .cts.car2{grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:112px;overflow-x:auto;margin:0 -16px;padding:2px 16px 14px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}
@@ -107,6 +107,25 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .cth .ctd{right:12px;top:18px;bottom:auto;z-index:2;width:96px;height:96px;border-width:4px}
 .flm{display:inline-block;width:17px;height:12.75px;margin-right:5px;border-radius:3px;vertical-align:-1.5px;box-shadow:0 0 0 .5px rgba(60,30,10,.35)}
 .cu .e,.kick .e{margin-right:4px}.hero .flm{position:static;width:20px;height:15px;vertical-align:-2px}
+/* нагоди: та сама плитка, що й у країн, лише замість прапорця візерунок */
+.o-sweet{background:repeating-linear-gradient(45deg,#ff8fb8 0 9px,#ffd3e3 9px 18px)}
+.o-snack{background:radial-gradient(circle at 25% 30%,#fff3c4 0 3px,transparent 4px) 0 0/22px 22px,radial-gradient(circle at 75% 75%,#ff9d3d 0 3px,transparent 4px) 0 0/22px 22px,linear-gradient(140deg,#ffd257,#ffb02e)}
+.o-beer{background:radial-gradient(circle at 50% 0,#fff 0 13px,transparent 14px) 0 6px/20px 100% repeat-x,linear-gradient(#fff 0 9px,transparent 9px),radial-gradient(circle,rgba(255,255,255,.65) 0 2px,transparent 3px) 0 0/19px 23px,linear-gradient(180deg,#ffc93c,#e88a12)}
+.o-film{background:linear-gradient(180deg,transparent 78%,rgba(60,0,10,.45)),repeating-linear-gradient(90deg,#8f0f22 0,#d9263f 8px,#f0485c 12px,#c21a33 17px,#8f0f22 22px)}
+.o-ny{background:radial-gradient(circle,#fff 0 1.7px,transparent 2.4px) 0 0/21px 19px,radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.7px) 9px 7px/17px 23px,linear-gradient(170deg,#0f4f3c,#1b8a5a)}
+.o-guests{background:radial-gradient(circle,#ffe9a8 0 1.6px,transparent 2.3px) 0 0/16px 18px,radial-gradient(circle,#fff 0 1px,transparent 1.7px) 6px 9px/23px 21px,linear-gradient(150deg,#8a5cff,#c04fe0)}
+.o-date{background:radial-gradient(circle at 24% 24%,rgba(255,205,130,.85),transparent 42%),linear-gradient(150deg,#7a1034,#d1235a 60%,#8b0f3c)}
+.o-kids{background:radial-gradient(circle,#fff 0 4px,transparent 5px) 0 0/26px 26px,radial-gradient(circle,#ffd23d 0 4px,transparent 5px) 13px 13px/26px 26px,linear-gradient(150deg,#4fc3ff,#3d8bff)}
+.o-picnic{background:linear-gradient(90deg,rgba(226,38,54,.55) 50%,transparent 50%) 0 0/20px 20px,linear-gradient(rgba(226,38,54,.55) 50%,transparent 50%) 0 0/20px 20px,#fff}
+.o-togo{background:linear-gradient(90deg,transparent 47%,#fff 47% 53%,transparent 53%) 0 0/100% 100%,repeating-linear-gradient(0deg,transparent 0 9px,rgba(13,120,120,.95) 9px 18px),linear-gradient(#0db3a6,#0d9a96)}
+.o-grill{background:repeating-linear-gradient(90deg,rgba(20,10,8,.85) 0 3px,transparent 3px 15px),radial-gradient(ellipse at 50% 110%,#ffd23d,#ff6a1f 45%,#8f1b0c 85%)}
+.o-cold{background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.35) 14px 17px),repeating-linear-gradient(0deg,#2f6fd0 0 14px,#5a9bf0 14px 22px,#e9f2ff 22px 26px)}
+.o-sad{background:repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.4) 13px 14.5px),linear-gradient(180deg,#6f86b8,#a9b6de)}
+.o-after{background:radial-gradient(circle,#ff4f8b 0 2px,transparent 3px) 0 0/27px 24px,radial-gradient(circle,#ffb800 0 2px,transparent 3px) 9px 13px/31px 22px,radial-gradient(circle,#3d7bff 0 2px,transparent 3px) 18px 5px/23px 29px,linear-gradient(150deg,#d9f5e4,#a6e3c6)}
+.o-brunch{background:repeating-conic-gradient(from 0deg at 50% 115%,#ffe08a 0 11deg,#ffc24a 11deg 22deg)}
+.ct.oc .ctf .flb,.cth.oc .flb{z-index:0}
+.ocr{align-items:flex-start}
+.ocd{margin-top:22px}
 /* настрої — кольорові плитки */
 .moods{display:grid;grid-auto-flow:column;grid-auto-columns:92px;gap:10px;overflow-x:auto;margin:16px -16px 0;padding:4px 16px 10px;scrollbar-width:none}
 .moods::-webkit-scrollbar{display:none}
@@ -3029,7 +3048,7 @@ const ING_N=k=>ING[k]?ING[k][0]:k;
 
 // ── стан
 let S={pantry:[],shop:[],left:null,log:[],notes:{}};
-let U={v:"book",q:"",b:"",c:"",t:"",s:"",tags:[],have:false,left:false,cur:"",kd:"f"};
+let U={v:"book",q:"",b:"",c:"",o:"",t:"",s:"",tags:[],have:false,left:false,cur:"",kd:"f"};
 let SEED={};try{SEED=JSON.parse($("seed").textContent||"{}")||{}}catch(e){}
 try{const l=JSON.parse(localStorage.getItem(LK)||"null");if(l)S=Object.assign(S,l);else if(SEED.state)S=Object.assign(S,SEED.state)}catch(e){}
 const fixKeys=a=>[...new Set((a||[]).map(k=>ING_MERGE[k]||k).filter(k=>ING[k]))];
@@ -3102,7 +3121,7 @@ function filtered(all){
  let rs=R.filter(r=>{
   if(kindOf(r)!=(U.kd||"f"))return false;
   if(!all&&U.kd=="f"&&!vis(r))return false;
-  if(U.b&&r.b!=U.b)return false;if(U.c&&ctOf(r.c).k!=U.c)return false;
+  if(U.b&&r.b!=U.b)return false;if(U.c&&ctOf(r.c).k!=U.c)return false;if(U.o&&!ocHas(ocBy(U.o),r))return false;
   if(U.t){const t=+U.t;if(t==61?r.t<=60:r.t>t)return false}
   for(const t of U.tags)if(!r.tg.includes(t))return false;
   if(U.have&&miss(r).length)return false;
@@ -3118,7 +3137,7 @@ function filtered(all){
  else rs.sort((a,b)=>bi(a.b)-bi(b.b));
  return rs;
 }
-const nFilters=()=>(U.b?1:0)+(U.c?1:0)+(U.t?1:0)+(U.s?1:0)+U.tags.length+(U.have?1:0)+(U.left?1:0);
+const nFilters=()=>(U.b?1:0)+(U.c?1:0)+(U.o?1:0)+(U.t?1:0)+(U.s?1:0)+U.tags.length+(U.have?1:0)+(U.left?1:0);
 
 // ── порції, таймери
 const SV={};
@@ -3716,7 +3735,7 @@ const ctRow=(sel,any)=>`<div class="ctr">${any?`<button class="cr${sel?"":" on"}
 function ctHead(){const c=U.c&&ctBy(U.c);if(!c)return "";const p=ctCover(c);
  return `<div class="cth">${ctFlag(c,"flb")}<div class="ctt"><h3>${esc(c.n)}</h3>${c.d?`<p>${esc(c.d)}</p>`:""}</div><em class="e a">${c.em[0]}</em><em class="e b">${c.em[1]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="">`:""}</div>${ctRow(U.c)}`}
 const ctKeep=()=>{const el=document.querySelector(".view:not([hidden]) .ctr");return el?el.scrollLeft:0};
-function ctSee(root,x){const el=root.querySelector(".ctr"),on=el&&el.querySelector(".on");if(!el)return;if(x!=null)el.scrollLeft=x;if(on){const a=on.offsetLeft-el.offsetLeft;if(a<el.scrollLeft+16||a+on.offsetWidth>el.scrollLeft+el.clientWidth-16)el.scrollLeft=a-(el.clientWidth-on.offsetWidth)/2}}
+function ctSee(root,x){const el=root.querySelector(".ctr:not(.ocr)"),on=el&&el.querySelector(".on");if(!el)return;if(x!=null)el.scrollLeft=x;if(on){const a=on.offsetLeft-el.offsetLeft;if(a<el.scrollLeft+16||a+on.offsetWidth>el.scrollLeft+el.clientWidth-16)el.scrollLeft=a-(el.clientWidth-on.offsetWidth)/2}}
 function openCountry(k){clearF();U.c=k;openList(ctBy(k).n);ctSee($("v-list"))}
 function openCountries(){$("fBody").innerHTML=`<div class="grab"></div><h2 class="t2" style="text-align:center">Обери країну</h2><div class="cts grid">${ctList().map(ctTile).join("")}</div><div class="foot"><button class="btn w" data-tclose>Закрити</button></div>`;$("fSheet").hidden=false;$("fBody").scrollTop=0}
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
@@ -3724,6 +3743,97 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  const o=t.closest("[data-ct]");if(o){e.stopPropagation();closeFilter();return openCountry(o.dataset.ct)}
  const r=t.closest("[data-ctr]");if(r){e.stopPropagation();const sh=r.closest("#fSheet"),x=r.parentNode.scrollLeft;U.c=r.dataset.ctr;
   if(sh){renderFilter();ctSee(sh,x)}else{TITLE=ctBy(U.c).n;renderList();$("v-list").scrollTop=0;ctSee($("v-list"),x)}}},true);
+// ── нагоди: під пиво, під фільм, солодке, снеки…
+// [ключ, назва, символи, підпис, обкладинки, страви, напої, слова для пошуку]
+// Страва потрапляє в нагоду, якщо її id є у списку або в самому рецепті є поле oc:["beer",…]. Приховані (без фото) зʼявляться самі.
+const OCS=[
+["sweet","Солодке",["🍬","🧁"],"Цукерки, тістечка, торти й млинці",["b-brownies","tiramisu","cheesecake"],
+ "a-french-toast a-drozdzowka c-croffles c-souffle-pancakes c-pancake-cereal n-korvapuusti n-scones n-mekitsi",
+ "d-cappuccino d-latte d-hotchoc d-milkshake d-cocoa d-matcha","солодке|солоденьк|солодощ|цукерк|пирожн|пироже|тістечк|десерт до чаю"],
+["snack","Снеки",["🥨","🧀"],"Чипси, картопля й сирні закуски",["b-nachos","c-airfryer-chips","b-mozz-sticks"],
+ "c-airfryer-chips c-pasta-chips c-potato-stacks c-hash-browns b-nachos b-mozz-sticks b-sausage-puff a-sausage-rolls b-corn-dog c-korean-corndog b-loaded-fries batat-fries oven-fries a-wedges a-smashed-potatoes nuggets b-honey-soy-wings a-teriyaki-wings cheese-plate sprats-toasts pizza-toasts n-cheese-crackers n-pretzels n-corn-cheese n-honey-butter-chicken c-salmon-bites a-croquettes",
+ "d-cola d-lemonade d-iced-tea d-lemonade-orange","снек|чіпс|чипс|джерк|похрум|похруст|щось погризти"],
+["beer","Під пиво",["🍺","🥨"],"Солоне, хрустке й мʼясне",["b-honey-soy-wings","a-ribs-bbq","a-wedges"],
+ "c-airfryer-chips c-pasta-chips b-nachos b-mozz-sticks b-honey-soy-wings a-teriyaki-wings a-ribs-bbq n-ribs-apple a-wedges oven-fries b-loaded-fries a-smashed-potatoes c-potato-stacks nuggets cheese-plate sprats-toasts mundir-sprats b-sausage-puff a-sausage-rolls hotdog b-corn-dog b-smash-burger a-fish-chips c-hash-browns n-pretzels n-cheese-crackers n-honey-butter-chicken n-drumsticks n-jagerschnitzel n-cevapi n-yakitori n-corn-cheese zapiekanka",
+ "","під пиво|до пива|пивна закуск|закуска до пив"],
+["film","Під фільм",["🎬","🍿"],"Щоб їсти руками й не відволікатись",["a-pepperoni","c-pizzadilla","nuggets"],
+ "a-pepperoni pizza-4cheese c-detroit-pizza pizza-pita pizza-toasts c-pizza-pull-apart c-pizzadilla quesadilla b-quesadilla-ham b-nachos c-airfryer-chips c-pasta-chips nuggets oven-fries batat-fries b-loaded-fries b-mozz-sticks b-honey-soy-wings b-corn-dog c-korean-corndog hotdog b-french-hotdog cheese-plate b-sausage-puff c-dubai-strawberries c-tanghulu b-brownies b-mug-cake b-nice-cream c-crookie n-churros n-cheese-crackers n-honey-butter-chicken",
+ "d-cola d-lemonade-orange d-milkshake d-milkshake-choco d-hotchoc d-lemonade","фільм|кіно|серіал|попкорн|мультик"],
+["ny","Новий рік і Різдво",["🎄","🎁"],"Салати, гаряче й солодке на свята",["a-roast-chicken","b-shuba","olivier"],
+ "olivier b-shuba mimosa b-jarzynowa crab-salad b-crab-avocado b-sprats-layered b-salmon-egg-salad b-chicken-pineapple caviar-toasts b-caviar-tartlets sprats-toasts cheese-plate a-gunkan b-lavash-crab-roll a-roast-chicken a-schab-pieczony a-golabki a-myaso-fr a-hasselback a-gratin a-trout-oven b-borscht homemade-pelmeni n-kholodets n-buzhenyna n-duck-grapes n-rabbit-smetana n-julienne n-vinegret n-lezhen b-sernik cheesecake tiramisu b-szarlotka b-baked-apples n-medovik n-napoleon n-ptashyne n-red-velvet n-korvapuusti n-strudel",
+ "d-uzvar x-mulled x-eggnog d-hotchoc x-mimosa d-nmulled","новий рік|новорічн|різдв|святвеч|свята"],
+["guests","Для гостей",["🥂","🍽️"],"Ситно, гарно й на всю компанію",["philadelphia","lasagna","khachapuri"],
+ "lasagna a-roast-chicken a-schab-pieczony a-ribs-bbq a-myaso-fr a-golabki kyiv-cutlet a-hasselback a-cottage-pie c-chicken-pot-pie a-trout-oven philadelphia sushi-bake a-baked-rolls khachapuri pizza-home a-focaccia caesar b-caprese b-shuba olivier c-cobb-salad c-burrata-tomato caviar-toasts b-caviar-tartlets cheese-plate b-lavash-crab-roll a-croquettes tiramisu cheesecake b-sernik b-szarlotka n-paella n-plov n-buzhenyna n-duck-grapes n-musaka n-khinkali n-napoleon n-medovik n-red-velvet n-carrot-cake n-tres-leches n-iskender",
+ "d-lemonade d-mors x-spritz x-sangria d-npunch x-mojito","гост|на компанію|святковий стіл|день народження"],
+["date","Романтична вечеря",["🌹","🕯️"],"На двох, красиво й без метушні",["steak-mash","c-burrata-tomato","carbonara"],
+ "steak-mash carbonara c-mushroom-risotto a-chicken-alfredo a-udon-shrimp salmon-teriyaki a-trout-oven a-stroganoff chicken-mush-cream c-marry-me-chicken c-tuscan-salmon philadelphia a-dragon-roll a-nigiri maki-salmon c-chirashi c-burrata-tomato b-caprese avo-salmon-salad cheese-plate tiramisu b-strawberry-mascarpone c-dubai-strawberries n-cod-shrimp n-saganaki n-sea-bass n-paella",
+ "x-spritz x-mimosa x-cosmo x-strawdaiquiri d-nojito x-espmartini","романтич|побачен|на двох|валентин"],
+["kids","Для дітей",["🎈","🧸"],"Знайоме, мʼяке й весело подане",["b-corn-dog","c-pancake-cereal","mac-cheese"],
+ "c-pancake-cereal pancakes b-american-pancakes banana-pancakes syrnyky a-leniwe nalesniki c-cloud-eggs egg-muffins omelet-ham nuggets mac-cheese mash-cutlets meatballs-tomato cutlets a-chicken-cutlets-cheese a-turkey-meatballs c-swedish-meatballs baked-pelmeni a-omurice b-corn-dog a-sausage-rolls b-sausage-puff pizza-toasts pizza-home chicken-noodle-soup b-cheese-meatball-soup b-nice-cream b-crepes-nutella b-mug-cake b-lazy-biscuit-cake c-banana-pudding n-oven-syrnyky n-milk-jelly n-waffle-meat",
+ "d-kompot-strawberry d-kisil d-milkshake-straw d-sm-strawberry d-kompot-apple d-cocoa","діт|дитин|дитяч|малюк|школяр"],
+["picnic","На пікнік",["🧺","🌳"],"Не розмокне в дорозі й смачне холодним",["shawarma","a-focaccia","burger"],
+ "shawarma beef-pita pita-nuggets b-pita-salmon tuna-sandwich b-salmon-sandwich c-tamago-sando b-french-hotdog burger quesadilla b-quesadilla-ham a-focaccia a-pierozki puff-ham a-sausage-rolls b-sausage-puff b-lavash-crab-roll onigiri c-onigirazu c-kimbap c-tortilla-hack b-pasta-tuna-salad b-german-potato tomato-feta cheese-plate a-drumsticks-honey b-honey-soy-wings egg-muffins b-brownies n-tortilla-es n-empanada-tuna n-cornish-pasty n-piragi n-shashlik n-souvlaki n-drumsticks n-cheese-crackers",
+ "d-lemonade d-lemonade-cucumber d-kompot-berry d-mors d-iced-tea d-lemonade-strawberry","пікнік|на природу|на природі"],
+["togo","З собою",["🎒","🥪"],"Обід на роботу, навчання чи в дорогу",["chicken-rice-box","c-onigirazu","tuna-sandwich"],
+ "chicken-rice-box overnight-oats egg-muffins onigiri c-onigirazu c-kimbap c-sushi-burrito tuna-sandwich b-salmon-sandwich c-tamago-sando a-egg-wrap c-feta-egg-wrap a-breakfast-burrito c-tortilla-hack puff-ham a-pierozki b-pasta-tuna-salad b-chicken-cucumber-light c-cucumber-salad tuna-egg-salad a-turkey-meatballs a-honey-soy-chicken fried-rice poke-tuna a-poke-chicken rice-patties c-ramen-crunch-salad n-empanada-tuna n-tortilla-es n-cornish-pasty n-oyakodon",
+ "d-iced-latte d-sm-berry d-uzvar d-lemonade-cucumber","з собою|на роботу|в дорогу|ланч|у школу"],
+["grill","Гриль і мангал",["🔥","🍢"],"Шашлик, крильця й мʼясо з димком",["n-shashlik","n-galbi","n-drumsticks"],
+ "n-shashlik n-sis-tavuk n-galbi n-yakitori n-drumsticks n-souvlaki n-cevapi n-kofte",
+ "d-lemonade d-lemonade-ginger d-mors d-iced-tea","гриль|мангал|шашлик|барбекю|bbq"],
+["cold","Коли холодно",["🧣","🍲"],"Супи, тушковане й запечене",["b-borscht","ramen","beef-stew"],
+ "b-borscht b-rosol b-solyanka zurek b-pomidorowa b-kartoflanka cheese-soup b-cheese-meatball-soup b-mushroom-cream b-pumpkin-cream b-broccoli-cream batat-soup salmon-soup chicken-noodle-soup ramen b-shoyu-ramen udon-soup c-dumpling-soup c-french-onion-soup c-lasagna-soup c-roasted-tomato-soup beef-stew stewed-potato a-gratin a-golabki a-cottage-pie b-baked-apples b-szarlotka n-pho n-nikujaga n-lezhen n-thit-kho n-sticky-toffee",
+ "d-hotchoc x-mulled d-uzvar d-ginger-tea d-cocoa d-nmulled","холодно|зігріт|змерз|зимов"],
+["sad","Коли сумно",["🫂","🍫"],"Сирне, тепле й шоколадне",["mac-cheese","b-mug-cake","b-grilled-cheese"],
+ "mac-cheese b-grilled-cheese c-roasted-tomato-soup baked-pelmeni a-pelmeni-cream-mush mivina-pro a-instant-cheese carbonara c-udon-carbonara mash-cutlets a-gratin c-twice-baked-potato b-loaded-fries pizza-4cheese vareniki-onion ramen b-mug-cake b-brownies b-crepes-nutella c-crookie b-nice-cream tiramisu c-banana-pudding n-alplermagronen n-kaiserschmarrn n-churros",
+ "d-hotchoc d-milkshake-choco d-sm-choco d-cocoa","сумн|поганий настрій|поганий день|втішит"],
+["after","Після вечірки",["🛋️","🍳"],"Бульйон, яйця й солоне, щоб ожити",["b-solyanka","potato-hash","a-jajecznica"],
+ "b-solyanka b-rosol zurek chicken-noodle-soup ramen udon-soup c-dumpling-soup b-borscht mivina-pro a-instant-stirfry a-jajecznica potato-hash omelet-ham eggs-tomato-feta a-fried-pelmeni a-hot-sandwiches b-grilled-cheese a-croissant-ham c-gilgeori-toast n-kholodets n-pho n-tomato-eggs",
+ "d-mors d-kompot-apple d-lemonade-ginger d-uzvar d-sm-green","після вечірк|похміл|після свят"],
+["brunch","Вихідний ранок",["🥞","☕"],"Довгий сніданок, коли нікуди не треба",["a-eggs-benedict","b-american-pancakes","syrnyky"],
+ "a-eggs-benedict syrnyky b-american-pancakes c-souffle-pancakes pancakes nalesniki b-crepes-nutella a-french-toast croque avo-toast salmon-scramble a-salmon-bagel a-croissant-ham a-rosti a-placki-salmon c-cloud-eggs eggs-tomato-feta a-leniwe a-smoothie-bowl c-croffles khachapuri n-oven-syrnyky n-mekitsi n-kaiserschmarrn n-karelian c-baked-oats",
+ "d-cappuccino d-latte d-dalgona d-raf d-sm-berry x-mimosa","бранч|вихідн|недільн|пізній сніданок"]
+].map(([k,n,em,d,cv,ids,dr,w])=>({k,n,em,d,cv,ids:new Set(ids.split(" ")),dr:dr?dr.split(" "):[],w:new RegExp("(^|[^а-яіїєґʼ])("+w+")","i")}));
+const ocBy=k=>OCS.find(o=>o.k==k);
+const ocHas=(o,r)=>o.ids.has(r.id)||!!r.oc?.includes(o.k)||o.k=="sweet"&&r.b=="Десерт";
+// Солодке і снеки діляться на свої групи, решта нагод на звичайні розділи
+const OCG={
+sweet:[["🍬","Цукерки й фрукти в шоколаді"],["🧁","Тістечка й печиво"],["🍰","Торти й пироги"],["🥞","Млинці й грінки"],["🍨","Морозиво, креми, пудинги"]],
+snack:[["🍿","Чипси й хрустке"],["🍟","Картопля"],["🍗","Мʼясні снеки"],["🧀","Сирні та інші закуски"]]};
+const OCGX={"n-gummies":0,"n-fruit-tart":2,"n-honey-peanuts":0,"n-candied-nuts":0,"c-dubai-strawberries":0,"c-tanghulu":0,"c-cloud-bread":1,"b-baked-apples":4,"b-strawberry-mascarpone":4,"yogurt-parfait":4,"n-mango-rice":4,"n-kurtos":1,"n-mekitsi":1,"n-hotteok":3,"twarog-bake":2,"b-sernik":2,
+"b-corn-dog":2,"c-korean-corndog":2,"c-salmon-bites":3,"c-hash-browns":1,"nuggets":2,"cheese-plate":3};
+function ocG(k,r){if(r.id in OCGX)return OCGX[r.id];const n=r.n.toLowerCase(),h=x=>x.test(n);
+ if(k=="sweet")return h(/торт|пиріг|пирог|чізкейк|тірамісу|штрудель|запіканк|сирник/)?2:h(/пудинг|желе/)?4:h(/цукерк|трюфел|мармелад|зефір|маршмел|батончик|халв|рафаел|козинак|пастил|нуг[аи]|льодяник|іриск|шоколадна плитка/)?0:h(/млин|панкейк|грінк|вафл|оладк|крофл|кайзершмаррн|ліниві/)?3:h(/морозив|мус|парфе|йогурт|панакот|боул/)?4:1;
+ return h(/чипс|чіпс|крекер|начос|сухарик|попкорн|бретцел|соломк|хлібц|горіш|насінн/)?0:h(/джерк|вʼялен|кабанос|ковбас|сосис|крильц|курк|бекон|нагетс|мʼяс|свин|ялович|індич/)&&!h(/фрі|картоп/)?2:h(/картоп|фрі|батат/)?1:3}
+// Нагоди, де вже є бодай три страви. Перед святами святкова стоїть третьою, влітку пікнік
+function ocList(){const m=new Date().getMonth(),up=m==11||m==0?"ny":m>3&&m<9?"picnic":"";
+ const l=OCS.map(c=>({c,n:R.filter(r=>visD(r)&&ocHas(c,r)).length})).filter(x=>x.n>2),i=l.findIndex(x=>x.c.k==up);
+ if(i>2)l.splice(2,0,l.splice(i,1)[0]);if(up!="ny"){const j=l.findIndex(x=>x.c.k=="ny");if(j>=0)l.push(l.splice(j,1)[0])}return l}
+const ocCover=c=>pickPh(c.cv)||pickPh(R.filter(r=>visD(r)&&ocHas(c,r)).map(r=>r.id));
+const ocTile=({c,n})=>{const p=ocCover(c);return `<button class="ct oc" data-oc="${c.k}"><span class="ctf"><span class="flb o-${c.k}"></span><em class="e">${c.em[0]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="" loading="lazy">`:`<span class="ctd e">${c.em[1]}</span>`}</span><b>${esc(c.n)}</b><small>${n} ${pl(n)}</small></button>`};
+function ocTiles(){const l=ocList();if(l.length<3)return "";
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-pk e">🍿</span>Під настрій</h2><button class="link" data-oca>Усі ${l.length}</button></div><div class="cts car2">${l.map(ocTile).join("")}</div></div>`}
+const ocRow=(sel,any)=>`<div class="ctr ocr">${any?`<button class="cr${sel?"":" on"}" data-ocr=""><span class="crf"><span class="flc fl0 e">🍽️</span></span>Будь-який</button>`:""}${ocList().map(({c})=>`<button class="cr${sel==c.k?" on":""}" data-ocr="${c.k}"><span class="crf"><span class="flc o-${c.k}"></span><em class="e">${c.em[0]}</em></span>${esc(c.n)}</button>`).join("")}</div>`;
+function ocHead(){const c=U.o&&ocBy(U.o);if(!c)return "";const p=ocCover(c);
+ return `<div class="cth oc"><span class="flb o-${c.k}"></span><div class="ctt"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></div><em class="e a">${c.em[0]}</em><em class="e b">${c.em[1]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="">`:""}</div>${ocRow(U.o)}`}
+// Список солодкого й снеків за своїми групами
+function ocBody(l){const g=OCG[U.o];return g&&g.map(([e,n],i)=>[e,n,l.filter(r=>ocG(U.o,r)==i)]).filter(x=>x[2].length).map(([e,n,rs])=>`<h3 class="grp"><span class="ico s c-or e">${e}</span>${n}<i>${rs.length}</i></h3><div class="list">${rs.map(r=>mrowX(r)).join("")}</div>`).join("")}
+// Порядок гортання такий самий, як на екрані
+const ocSort=l=>OCG[U.o]?l.map((r,i)=>[r,i]).sort((a,b)=>ocG(U.o,a[0])-ocG(U.o,b[0])||a[1]-b[1]).map(x=>x[0]):l;
+const ocDrinks=()=>{const c=U.o&&ocBy(U.o);return c&&!U.b&&!U.c&&!U.t&&!U.have&&!U.left&&!U.tags.length?c.dr.map(i=>BY[i]).filter(r=>r&&hasPh(r.id)):[]};
+function ocDr(){const l=ocDrinks();return l.length<2?"":`<div class="sec ocd"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🥤</span>Що до цього випити</h2></div><div class="car">${l.map(r=>card(r).replace("data-r=","data-od=")).join("")}</div></div>`}
+// Страви нагоди в пошуку, коли за самими словами нічого не знайшлося
+const ocOf=q=>{const x=ocList().find(x=>x.c.w.test(q));return x?R.filter(r=>visD(r)&&hasPh(r.id)&&ocHas(x.c,r)):[]};
+// Підказка в пошуку: «під пиво», «чіпси», «цукерки»
+function ocFind(q){const l=ocList().filter(x=>x.c.w.test(q));return l.length?`<div class="cts grid" style="margin:0 0 16px">${l.slice(0,3).map(ocTile).join("")}</div>`:""}
+function ocSee(root,x){const el=root.querySelector(".ocr"),on=el&&el.querySelector(".on");if(!el)return;if(x!=null)el.scrollLeft=x;if(on){const a=on.offsetLeft-el.offsetLeft;if(a<el.scrollLeft+16||a+on.offsetWidth>el.scrollLeft+el.clientWidth-16)el.scrollLeft=a-(el.clientWidth-on.offsetWidth)/2}}
+function openOc(k){clearF();U.o=k;openList(ocBy(k).n);ocSee($("v-list"))}
+function openOcs(){$("fBody").innerHTML=`<div class="grab"></div><h2 class="t2" style="text-align:center">Який сьогодні настрій?</h2><div class="cts grid">${ocList().map(ocTile).join("")}</div><div class="foot"><button class="btn w" data-tclose>Закрити</button></div>`;$("fSheet").hidden=false;$("fBody").scrollTop=0}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("[data-oca]")){e.stopPropagation();return openOcs()}
+ const o=t.closest("[data-oc]");if(o){e.stopPropagation();closeFilter();$("q").blur();return openOc(o.dataset.oc)}
+ const d=t.closest("[data-od]");if(d){e.stopPropagation();return openReader(ocDrinks().map(r=>r.id),d.dataset.od,"list")}
+ const r=t.closest("[data-ocr]");if(r){e.stopPropagation();const sh=r.closest("#fSheet"),x=r.parentNode.scrollLeft;U.o=r.dataset.ocr;
+  if(sh){renderFilter();ocSee(sh,x)}else{TITLE=ocBy(U.o).n;renderList();$("v-list").scrollTop=0;ocSee($("v-list"),x)}}},true);
 // ── Холодильник: полиці, кількості, списання після готування, залишки страв
 if(!S.qty||typeof S.qty!="object")S.qty={};
 if(!Array.isArray(S.dl))S.dl=[];
@@ -4065,7 +4175,7 @@ const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)
 const pickPh=ids=>ids.find(id=>BY[id]&&hasPh(id));
 function blockCover(b){return pickPh(COVER[b]||[])||pickPh(R.filter(r=>r.b==b).map(r=>r.id))}
 function moodOn(k){return k=="have"?U.have:k=="left"?U.left:k=="quick"?U.t=="15":U.tags.includes(k)}
-function clearF(){U.kd="f";U.q="";U.b="";U.c="";U.t="";U.s="";U.tags=[];U.have=false;U.left=false}
+function clearF(){U.kd="f";U.q="";U.b="";U.c="";U.o="";U.t="";U.s="";U.tags=[];U.have=false;U.left=false}
 function setMood(k){clearF();if(k=="have")U.have=true;else if(k=="left")U.left=true;else if(k=="quick")U.t="15";else U.tags=[k]}
 
 // ── головна
@@ -4083,6 +4193,7 @@ function renderHome(){
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
  <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
  <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>${ctTag(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
+ ${ocTiles()}
  ${mkTiles(["f","w","t"])}
  ${later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:""}
  ${P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`}
@@ -4117,34 +4228,37 @@ let FIXED=null;
 function openList(title,fixed){TITLE=title;FIXED=fixed||null;push();show("list");renderList();$("v-list").scrollTop=0}
 function renderList(){
  const my=FIXED?.my;LIST=my?myList(my):FIXED?FIXED.filter(r=>(!U.b||r.b==U.b)):filtered();const kd=FIXED?"f":U.kd,hid=!FIXED&&kd=="f"&&S.hc?.v?filtered(1).length-LIST.length:0;if(!my&&!U.s&&!U.have&&!U.left)LIST=LIST.map((r,i)=>[r,i]).sort((a,b)=>(hasPh(b[0].id)-hasPh(a[0].id))||a[1]-b[1]).map(x=>x[0]);
- const nf=FIXED?0:nFilters()-(U.b&&TITLE==(SHORT[U.b]||U.b)?1:0)-(U.tags.length==1&&TITLE==TAGS[U.tags[0]]?1:0)-(U.c&&TITLE==ctBy(U.c)?.n?1:0)-(U.have&&TITLE=="З того, що є"?1:0)-(U.t=="15"&&TITLE=="До 15 хвилин"?1:0);
+ if(U.o&&!FIXED&&!U.s&&!U.have&&!U.left)LIST=ocSort(LIST);
+ const nf=FIXED?0:nFilters()-(U.b&&TITLE==(SHORT[U.b]||U.b)?1:0)-(U.tags.length==1&&TITLE==TAGS[U.tags[0]]?1:0)-(U.c&&TITLE==ctBy(U.c)?.n?1:0)-(U.o&&TITLE==ocBy(U.o)?.n?1:0)-(U.have&&TITLE=="З того, що є"?1:0)-(U.t=="15"&&TITLE=="До 15 хвилин"?1:0);
  const byBlock=!FIXED&&(kd=="f"||kd=="d")&&!U.b&&!U.s&&!U.have&&!U.left;
  let body;
  if(my)body=myBody(my,LIST);
  else if(!LIST.length)body=`<div class="empty"><span class="e">🤷</span>Нічого не знайшлося.<br><br><button class="btn" data-clear>Скинути фільтри</button></div>`;
+ else if(byBlock&&U.o&&OCG[U.o])body=ocBody(LIST);
  else if(byBlock)body=(kd=="d"?DBLOCKS:BLOCKS).map(b=>[b,LIST.filter(r=>r.b==b)]).filter(g=>g[1].length).map(([b,rs])=>`<h3 class="grp"><span class="ico s c-or e">${BIC[b]||"🍽"}</span>${esc(SHORT[b]||b)}<i>${rs.length}</i></h3><div class="list">${rs.map(r=>mrowX(r)).join("")}</div>`).join("");
  else body=`<div class="list">${LIST.map(r=>mrowX(r)).join("")}</div>`;
  $("v-list").innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>${esc(TITLE)}</h2>${FIXED||kd!="f"?'<span class="sp"></span>':`<button class="ib${nf?" on":""}" data-filt aria-label="Фільтр">${IC.filt}${nf?`<span class="dot">${nf}</span>`:""}</button>`}</div>
- <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}${FIXED?"":ctHead()+kindBar()}<div class="lhead"><span class="sub">${LIST.length} ${FIXED?plL(LIST):plK(LIST.length,kd)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}</div>`;
+ <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}${FIXED?"":(U.o?ocHead():ctHead())+kindBar()}<div class="lhead"><span class="sub">${LIST.length} ${FIXED?plL(LIST):plK(LIST.length,kd)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}${FIXED?"":ocDr()}</div>`;
 }
 function mrowX(r){const m=P.size?miss(r):null;
  const st=rate(r.id);return mrow(r,{metaHTML2:m&&!m.length?'<span class="okk">✓ усе є вдома</span>':undefined})}
 $("v-list").addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-back]"))return back();
  if(t.closest("[data-filt]"))return openFilter();
- if(t.closest("[data-clear]")){const k=U.kd;if(U.c&&TITLE==ctBy(U.c)?.n)TITLE="Усі страви";clearF();U.kd=k;return renderList()}
+ if(t.closest("[data-clear]")){const k=U.kd;if(U.c&&TITLE==ctBy(U.c)?.n||U.o&&TITLE==ocBy(U.o)?.n)TITLE="Усі страви";clearF();U.kd=k;return renderList()}
  if(t.closest("[data-flip]"))return openReader(LIST.map(r=>r.id),LIST[0].id,"list");
  const r=t.closest("[data-r]");if(r)openReader(LIST.map(r=>r.id),r.dataset.r,"list");
 });
 
 // ── фільтр (нижня панель)
-function openFilter(){renderFilter();$("fSheet").hidden=false;ctSee($("fSheet"))}
+function openFilter(){renderFilter();$("fSheet").hidden=false;ctSee($("fSheet"));ocSee($("fSheet"))}
 function closeFilter(){$("fSheet").hidden=true}
 function renderFilter(){const cnt=filtered().length;
  $("fBody").innerHTML=`<div class="grab"></div><h2 class="t2" style="text-align:center">Фільтр</h2>
  <h3><span class="e">📖</span>Розділ</h3><div class="chips">${[["","Усі"],...BLOCKS.map(b=>[b,SHORT[b]||b])].map(([v,l])=>`<button class="chip${U.b==v?" on":""}" data-fb="${esc(v)}">${esc(l)}</button>`).join("")}</div>
  <h3><span class="e">😋</span>Що хочеться</h3><div class="chips">${Object.entries(TAGS).map(([k,l])=>`<button class="chip${U.tags.includes(k)?" on":""}" data-ft="${k}">${l}</button>`).join("")}<button class="chip${U.have?" on":""}" data-fh>З того, що є</button>${S.left?`<button class="chip${U.left?" on":""}" data-fl>З залишків</button>`:""}</div>
  <h3><span class="e">⏱️</span>Час</h3><div class="chips">${[["","Будь-який"],["15","До 15 хв"],["30","До 30 хв"],["60","До години"],["61","Довше"]].map(([v,l])=>`<button class="chip${U.t==v?" on":""}" data-ftm="${v}">${l}</button>`).join("")}</div>
+ <h3><span class="e">🍿</span>Під настрій</h3>${ocRow(U.o,1)}
  <h3><span class="e">🌍</span>Країна</h3>${ctRow(U.c,1)}
  <h3><span class="e">↕️</span>Порядок</h3><div class="chips">${[["","За розділами"],["t","Найшвидші"],["r","Мої найкращі"],["m","З наявного"]].map(([v,l])=>`<button class="chip${U.s==v?" on":""}" data-fs="${v}">${l}</button>`).join("")}</div>
  <div class="foot"><button class="btn" data-freset>Скинути</button><button class="btn p w" data-fgo${cnt?"":" disabled"}>${cnt?`Показати ${cnt} ${pl(cnt)}`:"Нічого не знайдено"}</button></div>`}
@@ -4156,7 +4270,7 @@ $("fSheet").addEventListener("click",e=>{const t=e.target;if(t==$("fSheet")||t.c
  const tmv=t.closest("[data-ftm]");if(tmv){U.t=tmv.dataset.ftm;return renderFilter()}
  const s=t.closest("[data-fs]");if(s){U.s=s.dataset.fs;return renderFilter()}
  if(t.closest("[data-freset]")){const q=U.q;clearF();U.q=q;return renderFilter()}
- if(t.closest("[data-fgo]")){closeFilter();TITLE=U.b?(SHORT[U.b]||U.b):U.c?ctBy(U.c).n:U.tags.length==1?TAGS[U.tags[0]]:U.have?"З того, що є":U.left?"Із залишків":U.t=="15"?"До 15 хвилин":"Усі страви";renderList();$("v-list").scrollTop=0;ctSee($("v-list"))}});
+ if(t.closest("[data-fgo]")){closeFilter();TITLE=U.b?(SHORT[U.b]||U.b):U.o?ocBy(U.o).n:U.c?ctBy(U.c).n:U.tags.length==1?TAGS[U.tags[0]]:U.have?"З того, що є":U.left?"Із залишків":U.t=="15"?"До 15 хвилин":"Усі страви";renderList();$("v-list").scrollTop=0;ctSee($("v-list"));ocSee($("v-list"))}});
 $("fSheet").addEventListener("change",e=>{if(/^m[UP]$/.test(e.target.id))calcM()});
 $("fSheet").addEventListener("input",e=>{if(e.target.id=="mN")calcM()});
 
@@ -4224,7 +4338,7 @@ document.addEventListener("keydown",e=>{if(U.v!="read"||/INPUT|TEXTAREA|SELECT/.
 let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(U.v=="read"){book.style.scrollSnapType="none";book.scrollLeft=RI*book.clientWidth;book.style.scrollSnapType=""}},120)});
 
 // ── пошук
-const SUG=["щось з лососем","щось з яйцем","з куркою","з картоплею","суші","швидко","удон","піца","з сиром","без мʼяса","десерт","соус","смузі","кава","коктейль"];
+const SUG=["під пиво","під фільм","щось солодке","щось з лососем","щось з яйцем","з куркою","з картоплею","суші","швидко","удон","піца","з сиром","без мʼяса","десерт","соус","смузі","кава","коктейль"];
 let SRES=[];
 function openSearch(q){push();show("search");if(q!=null)$("q").value=q;renderSres();setTimeout(()=>$("q").focus(),60)}
 function renderSres(){const el=$("sres");const q=$("q").value.trim();SRES=[];
@@ -4232,11 +4346,12 @@ function renderSres(){const el=$("sres");const q=$("q").value.trim();SRES=[];
  const o=searchAll(q);const list0=l=>`<div class="list">${l.map(r=>mrow(r)).join("")}</div>`;const list=l=>{const g=byKind(l);return g.length<2&&(!g[0]||g[0][0]=="f")?list0(l):g.map(([k,x])=>`<h4 class="sgh"><span class="ico s ${KH[k][1]} e">${KH[k][0]}</span><span>${KH[k][2]} · ${x.length}</span></h4>`+list0(x)).join("")};const chips=n=>`<div class="chips">${SUG.slice(0,n).map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
  const h4=(e,c,x)=>`<h4 class="sgh"><span class="ico s ${c} e">${e}</span><span>${x}</span></h4>`;
  const fix=o.fix.length?`<p class="sub" style="margin:0 4px 10px">Показую за словом «${o.fix.map(x=>esc(x[1])).join("», «")}».</p>`:"";
- SRES=[...flatK(o.main),...flatK(o.also)];
+ const oc=ocFind(q);SRES=[...flatK(o.main),...flatK(o.also)];
  if(SRES.length){const two=o.lab&&o.main.length&&o.also.length;
-  el.innerHTML=`<div class="res-h"><b>Знайдено ${SRES.length} ${plL(SRES)}</b><button class="link" data-sall>Гортати як книгу ›</button></div>`+fix+
+  el.innerHTML=oc+`<div class="res-h"><b>Знайдено ${SRES.length} ${plL(SRES)}</b><button class="link" data-sall>Гортати як книгу ›</button></div>`+fix+
   (o.main.length?(two?h4("🎯","c-or",`Головний продукт: ${esc(o.lab)} · ${o.main.length}`):"")+list(o.main):"")+
   (o.also.length?h4("🧩","c-bl",`${o.main.length?"Також є":"Є"} у складі · ${o.also.length}`)+list(o.also):"");return}
+ if(oc){SRES=ocOf(q);el.innerHTML=oc+list0(SRES);return}
  if(!o.any){el.innerHTML=`<div class="empty"><span class="e">🔍</span><b style="color:var(--ink)">Напиши продукт або страву</b></div>`+chips(6);return}
  const g=o.gone[0];const say=g?(g.abs=="x"?`Книга складена без цього продукту: ${esc(g.lab)}.`:g.abs=="d"?`Такої страви в книзі поки немає: ${esc(g.lab)}.`:`Страв із цим продуктом поки немає: ${esc(g.lab)}.`):o.part.length&&!o.unk.length?"Страв, де все це разом, поки немає.":`Нічого не знайшлось за словом «${esc(o.unk[0]||q)}».`;
  const more=o.part.length?o.part:o.alt;SRES=[...new Set(more.flatMap(x=>flatK(x[1])))];
@@ -4253,7 +4368,7 @@ $("sres").addEventListener("click",e=>{const t=e.target;
 // ── навігація
 const VIEWS=["home","list","read","pantry","shop","mine","search"];
 const TABOF={home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine"};
-function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,t:U.t,s:U.s,tags:[...U.tags],have:U.have,left:U.left},rl:RL,ri:RI,sq:$("q").value}}
+function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],have:U.have,left:U.left},rl:RL,ri:RI,sq:$("q").value}}
 let HP=0;
 function push(){NAV.push(snap());if(NAV.length>30)NAV.shift();try{history.pushState({ch:1},"");HP++}catch(e){}}
 function back(){if(!NAV.length)return goHome();if(HP>0){HP--;history.back()}else restore(NAV.pop())}
@@ -4397,4 +4512,4 @@ const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=22"></script></body></html>
+<script type="module" src="cloud.js?v=23"></script></body></html>
