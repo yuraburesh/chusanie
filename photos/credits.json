@@ -2059,5 +2059,85 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/d/x-mojito.webp"
+},
+"d-cappuccino": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-cappuccino.webp"
+},
+"d-dalgona": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-dalgona.webp"
+},
+"d-espresso-tonic": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-espresso-tonic.webp"
+},
+"d-frappe": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-frappe.webp"
+},
+"d-hotchoc": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-hotchoc.webp"
+},
+"d-iced-latte": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-iced-latte.webp"
+},
+"d-lassi": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-lassi.webp"
+},
+"d-latte": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-latte.webp"
+},
+"d-milkshake-choco": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-milkshake-choco.webp"
+},
+"d-milkshake-straw": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-milkshake-straw.webp"
+},
+"d-milkshake": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-milkshake.webp"
+},
+"d-nojito": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-nojito.webp"
+},
+"d-sm-choco": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/d-sm-choco.webp"
+},
+"x-gt": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-gt.webp"
+},
+"x-margarita": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-margarita.webp"
+},
+"x-spritz": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-spritz.webp"
 }
 }
