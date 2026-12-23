@@ -298,7 +298,7 @@ function init() {
     const avg = all.length ? (all.reduce((a, x) => a + x.r, 0) / all.length).toFixed(1).replace(".", ",") : "";
     const row = x => `<li>${ava(x.emo)}<div><b>${esc(x.name)}${friends.some(f => f.uid == x.uid) ? ' <em>друг</em>' : ""}</b>${stars(x.r)}${x.t ? `<p>${esc(x.t)}</p>` : ""}</div>${user && x.uid != user.uid ? `<button class="cl-more" data-c="rmenu" data-id="${esc(rid)}" data-u="${esc(x.uid)}" aria-label="Дії з відгуком">⋯</button>` : ""}</li>`;
     return `<div class="card tint-vi"><div class="ch">${ico("c-vi", "💬")}<h3>Відгуки людей</h3>${avg ? `<small>★ ${avg} · ${all.length >= 20 ? "20+" : all.length}</small>` : ""}</div>
-    ${all.length ? `<ul class="cl-rev">${all.map(row).join("")}</ul>` : `<p class="sub">${c?.off ? "Відгуки зʼявляться, коли буде інтернет." : c?.list ? "Ще ніхто не написав. Поділись порадою першим." : "Завантажую відгуки…"}</p>`}
+    ${all.length ? `<ul class="cl-rev">${all.map(row).join("")}</ul>` : `<p class="sub">${c?.off ? "Відгуки зʼявляться, коли буде інтернет." : c?.list ? "Відгуків ще немає. Напиши перший!" : "Завантажую відгуки…"}</p>`}
     <div class="acts"><button class="btn w" data-c="review" data-id="${esc(rid)}"><span class="e">✍️</span>${mine ? "Змінити мій відгук" : "Написати відгук або пораду"}</button></div></div>`;
   }
   function accHTML() {
@@ -336,7 +336,7 @@ function init() {
       <form data-cf="${reg ? "reg" : "login"}" class="cl-f">${reg ? '<input name="name" placeholder="Як тебе звати" aria-label="Імʼя" maxlength="30" autocomplete="name" required>' : ""}
       <input name="email" type="email" placeholder="Пошта" aria-label="Пошта" autocomplete="email" required><input name="pass" type="password" placeholder="Пароль${reg ? ", від 6 символів" : ""}" aria-label="Пароль" minlength="6" autocomplete="${reg ? "new" : "current"}-password" required>
       <p class="cl-err" role="alert" hidden></p><button class="btn p w">${reg ? "Створити акаунт" : "Увійти"}</button></form>
-      <div class="cl-row"><button class="link" data-c="${reg ? "login" : "regform"}">${reg ? "У мене вже є акаунт" : "Створити акаунт"}</button>${reg ? "" : '<button class="link" data-c="forgot">Забув пароль</button>'}</div>
+      <div class="cl-row"><button class="link" data-c="${reg ? "login" : "regform"}">${reg ? "У мене вже є акаунт" : "Створити акаунт"}</button>${reg ? "" : '<button class="link" data-c="forgot">Не памʼятаю пароль</button>'}</div>
       <div class="foot"><button class="btn w" data-tclose>Поки без входу</button></div>`,
     account: () => `${top("c-or", "👤", "Мій акаунт", esc(user.email || ""))}
       <form data-cf="prof" class="cl-f"><input name="name" value="${esc(prof.name)}" maxlength="30" aria-label="Імʼя" required><div class="cl-emo">${EMO.map(e => `<label><input type="radio" name="emo" value="${e}"${e == prof.emo ? " checked" : ""}><span class="e">${e}</span></label>`).join("")}</div>
@@ -351,7 +351,7 @@ function init() {
       ${own ? "" : `<div class="acts"><button class="btn w cl-del" data-c="leave" data-sure="Точно вийти?">Вийти із сімʼї</button></div>`}${done}`;
     },
     friends: () => `${top("c-pk", "🫶", "Друзі", "")}
-      <label class="cl-sw"><span><b>Показувати друзям мої страви</b><small>Що готував і як оцінив, починаючи з моменту ввімкнення. Нотаток і продуктів не видно.</small></span><input type="checkbox" data-cshare${priv.share ? " checked" : ""}></label>
+      <label class="cl-sw"><span><b>Показувати друзям мої страви</b><small>Що ти готуєш і як оцінюєш, починаючи з моменту ввімкнення. Нотаток і продуктів не видно.</small></span><input type="checkbox" data-cshare${priv.share ? " checked" : ""}></label>
       ${friends.length ? `<ul class="cl-l">${friends.map(f => `<li><button data-c="friend" data-u="${esc(f.uid)}">${ava(f.emo)}<span><b>${esc(f.name)}</b><small>${f.items ? f.items.length ? `остання страва: ${esc(CH.BY[f.items[0].id].n)}` : "ще немає страв" : "не ділиться стравами"}</small></span><span class="go">›</span></button></li>`).join("")}</ul>` : `<p class="sub cl-e">Тут поки нікого. Надішли другу запрошення.</p>`}
       <h3>Додати друга</h3><p class="sub">Хто відкриє посилання, одразу стане твоїм другом. Код діє 30 днів.</p><div id="clCode"><button class="btn p w" data-c="mkfriend"><span class="e">✉️</span>Створити запрошення</button></div>
       <h3>Маєш код від друга?</h3>${codeForm("Додати")}${done}`,
@@ -439,7 +439,7 @@ function init() {
       flush(); pushPrivate();
       const ok = await Promise.race([waitForPendingWrites(db).then(() => 1), new Promise(r => setTimeout(r, 6000))]);
       if (!ok) throw { say: "Ще не все збережено. Увімкни інтернет і спробуй знову" };
-      await signOut(auth); wipeLocal(); closeSheet(); toast("Ти вийшов. Дані збережено в акаунті");
+      await signOut(auth); wipeLocal(); closeSheet(); toast("Вихід виконано. Дані збережено в акаунті");
     },
     async delacc() {
       const u = user, id = hid;
