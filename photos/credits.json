@@ -2199,5 +2199,30 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/d/x-sunrise.webp"
+},
+"x-eggnog": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-eggnog.webp"
+},
+"x-irish": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-irish.webp"
+},
+"x-mimosa": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-mimosa.webp"
+},
+"x-paloma": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-paloma.webp"
+},
+"x-strawdaiquiri": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-strawdaiquiri.webp"
 }
 }
