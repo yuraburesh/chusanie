@@ -1,0 +1,124 @@
+rules_version = '2';
+// Правила доступу книги «Чушаньє». Вставити у Firebase → Firestore → Rules.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function signed() { return request.auth != null; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function pair(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function friends(a, b) { return exists(/databases/$(db)/documents/friends/$(pair(a, b))); }
+    function invite(c) { return get(/databases/$(db)/documents/invites/$(c)).data; }
+
+    // Імʼя та значок. Бачать лише ті, хто увійшов.
+    match /profiles/{uid} {
+      allow get: if signed();
+      allow create, update: if signed() && me() == uid
+        && request.resource.data.keys().hasOnly(['name', 'emo'])
+        && str(request.resource.data.name, 30) && request.resource.data.name.size() > 0
+        && str(request.resource.data.emo, 8);
+      allow delete: if signed() && me() == uid;
+    }
+
+    // Особисте: нотатки, оцінки, історія. Бачить лише власник.
+    match /private/{uid} {
+      allow read, write: if signed() && me() == uid;
+    }
+
+    // Холодильник і покупки однієї сімʼї.
+    match /homes/{hid} {
+      function old() { return resource.data; }
+      function neu() { return request.resource.data; }
+      function shape() {
+        return neu().keys().hasOnly(['owner', 'members', 'stock', 'shop', 'dl', 'custom', 'left', 'inv'])
+          && neu().members is map && neu().members.size() <= 12
+          && neu().stock is map && neu().stock.size() <= 800
+          && neu().shop is map && neu().shop.size() <= 500
+          && neu().dl is map && neu().dl.size() <= 200
+          && neu().custom is map && neu().custom.size() <= 300;
+      }
+      function mem() { return neu().members.diff(old().members); }
+      function ownerRemoves() {
+        return me() == old().owner && mem().affectedKeys() == mem().removedKeys();
+      }
+      function joins() {
+        return !(me() in old().members)
+          && neu().diff(old()).affectedKeys().hasOnly(['members'])
+          && mem().affectedKeys() == [me()].toSet()
+          && mem().addedKeys() == [me()].toSet()
+          && old().inv is map
+          && neu().members[me()].c == old().inv.c
+          && old().inv.exp > request.time;
+      }
+      allow get: if signed() && (resource == null ? me() == hid : me() in resource.data.members);
+      allow create: if signed() && me() == hid && shape()
+        && neu().owner == me() && neu().members.keys().hasOnly([me()]) && me() in neu().members;
+      allow update: if signed() && shape() && neu().owner == old().owner && (
+        (me() in old().members && (mem().affectedKeys().hasOnly([me()]) || ownerRemoves())
+          && old().owner in neu().members)
+        || joins());
+      allow delete: if signed() && me() == old().owner;
+    }
+
+    // Коди запрошень. Знайти можна лише за точним кодом, переглянути список не можна.
+    match /invites/{code} {
+      allow get: if signed();
+      allow create: if signed() && code.size() == 10
+        && request.resource.data.keys().hasOnly(['k', 'by', 'hid', 'exp'])
+        && request.resource.data.by == me()
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp < request.time + duration.value(31, 'd')
+        && (request.resource.data.k == 'f'
+          || (request.resource.data.k == 'h'
+            && me() in get(/databases/$(db)/documents/homes/$(request.resource.data.hid)).data.members));
+      allow delete: if signed() && resource.data.by == me();
+    }
+
+    // Дружба: створює той, хто отримав код від друга.
+    match /friends/{id} {
+      allow read: if signed() && me() in resource.data.u;
+      allow create: if signed()
+        && request.resource.data.keys().hasOnly(['u', 'c'])
+        && request.resource.data.u.size() == 2
+        && me() in request.resource.data.u
+        && request.resource.data.u[0] < request.resource.data.u[1]
+        && id == request.resource.data.u[0] + '_' + request.resource.data.u[1]
+        && invite(request.resource.data.c).k == 'f'
+        && invite(request.resource.data.c).by in request.resource.data.u
+        && invite(request.resource.data.c).by != me()
+        && invite(request.resource.data.c).exp > request.time;
+      allow delete: if signed() && me() in resource.data.u;
+    }
+
+    // Що готував і як оцінив. Документ існує, лише коли людина сама це ввімкнула.
+    match /feed/{uid} {
+      allow get: if signed() && (me() == uid || friends(me(), uid));
+      allow create, update: if signed() && me() == uid
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list && request.resource.data.items.size() <= 40;
+      allow delete: if signed() && me() == uid;
+    }
+
+    // Публічні відгуки на страви: один від людини на страву.
+    match /dishes/{rid}/reviews/{uid} {
+      allow read: if true;
+      allow create, update: if signed() && me() == uid && rid.size() <= 60
+        && request.resource.data.keys().hasOnly(['name', 'emo', 'r', 't', 'ts'])
+        && str(request.resource.data.name, 30) && request.resource.data.name.size() > 0
+        && str(request.resource.data.emo, 8)
+        && request.resource.data.r is int && request.resource.data.r >= 1 && request.resource.data.r <= 5
+        && str(request.resource.data.t, 600)
+        && request.resource.data.ts == request.time;
+      allow delete: if signed() && me() == uid;
+    }
+
+    // Скарги бачить лише власник проєкту в консолі Firebase.
+    match /reports/{id} {
+      allow create: if signed()
+        && request.resource.data.keys().hasOnly(['rid', 'uid', 'by', 'ts'])
+        && request.resource.data.by == me()
+        && request.resource.data.ts == request.time
+        && str(request.resource.data.rid, 60) && str(request.resource.data.uid, 128)
+        && id == request.resource.data.rid + '_' + request.resource.data.uid + '_' + me();
+    }
+  }
+}

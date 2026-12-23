@@ -1,6 +1,6 @@
 // Чушаньє: офлайн-кеш. Змінюй PH, коли змінюються фото з тими самими назвами.
-const APP="app-v5",PH="ph-v4";
-const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","photos/credits.json"];
+const APP="app-v6",PH="ph-v4";
+const CORE=["./","index.html","cloud.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","photos/credits.json"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil((async()=>{
  const c=await caches.open(APP);await c.addAll(CORE);
  try{const cr=await (await fetch("photos/credits.json",{cache:"no-store"})).json();const pc=await caches.open(PH);

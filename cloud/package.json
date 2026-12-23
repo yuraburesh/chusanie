@@ -1,0 +1,1 @@
+{"name":"chushanie-cloud","private":true,"type":"module","scripts":{"build":"esbuild cloud.mjs --bundle --format=esm --minify --target=safari15 --outfile=cloud.js"},"dependencies":{"firebase":"13.5.1"},"devDependencies":{"esbuild":"*"}}
