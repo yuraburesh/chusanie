@@ -385,6 +385,9 @@ ul.cookl svg.pic{width:28px;height:28px}ul.cookl .nm{flex:1;font:600 13.5px/1.2 
 ul.cookl .ql{display:flex;align-items:center;gap:4px;font:600 13px var(--f);color:var(--ink2)}
 ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font:700 15px var(--f);text-align:right;background:#fff}
 .dlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:14px;background:#fff1e6;font:700 13.5px var(--f);margin-bottom:6px}
+.addmine{display:block;width:100%;margin:12px 0 4px;padding:14px;border-radius:16px;border:2px dashed #f2a07a;background:#fff7f1;color:#d9531e;font:700 14px/1.3 var(--f)}
+.cin2{width:100%;height:46px;margin-top:12px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px var(--f);background:#fff}
+.cg .chip.on{background:var(--grad);color:#fff}
 .tms{flex:none;padding:3px 7px;border-radius:9px;background:#e8f1ff;color:#2563eb;font:800 11.5px/1 var(--f)}
 </style>
 </head>
@@ -1398,6 +1401,27 @@ const ING_MERGE={fries:"frozenfries",frozenberries:"berries",olivesgreen:"olives
  for(const k of Object.keys(GROUPS))delete GROUPS[k];
  Object.assign(GROUPS,{m:"Мʼясо й ковбаси",f:"Риба й морепродукти",d:"Молочне, сири, яйця",v:"Овочі, фрукти, зелень",g:"Хліб, тісто, крупи, локшина",b:"Бакалія й консерви",s:"Соуси, спеції, олія",n:"Солодке й напої",z:"Заморожене"});
 })();
+// Додаткові продукти (як у Biedronka / Lidl)
+Object.assign(ING,{duck:["Качка (філе, ніжки)", "m"], smokedchicken:["Копчена курка", "m"], dorado:["Дорадо / сібас", "f"], tunasteak:["Тунець свіжий (стейк)", "f"], fruityogurt:["Йогурт фруктовий", "d"], homog:["Сирок / сирна маса", "d"], halloumi:["Халумі", "d"], whipcream:["Збиті вершки (балончик)", "d"], oatmilk:["Рослинне молоко", "d"], cornonthecob:["Кукурудза в качанах", "v"], pekin:["Пекінська капуста", "v"], brussels:["Брюссельська капуста", "v"], celeriac:["Корінь селери", "v"], asparagus:["Спаржа", "v"], grapefruit:["Грейпфрут", "v"], plum:["Сливи", "v"], peach:["Персики / нектарини", "v"], apricot:["Абрикоси", "v"], cherries:["Черешні / вишні", "v"], watermelon:["Кавун", "v"], melon:["Диня", "v"], pomegranate:["Гранат", "v"], ryebread:["Житній / цільнозерновий хліб", "g"], barley:["Перлова / ячна крупа", "g"], millet:["Пшоно", "g"], ricenoodle:["Рисова локшина", "g"], gnocchi:["Ньоки / копитка", "g"], tortellini:["Тортеліні / равіолі", "g"], shortcrust:["Пісочне тісто готове", "g"], ricecakes:["Рисові хлібці", "g"], wafflesready:["Вафлі", "n"], coconutflakes:["Кокосова стружка", "b"], peanuts:["Арахіс", "b"], chia:["Насіння чіа", "b"], sundried:["Вʼялені томати", "b"], capers:["Каперси", "b"], horseradish:["Хрін", "s"], tartarsauce:["Соус тартар", "s"], caesarsauce:["Соус цезар", "s"], mirin:["Мірин", "s"], maplesyrup:["Кленовий сироп", "n"], caramel:["Карамельний топінг", "n"], marshmallow:["Маршмелоу", "n"], oreo:["Шоколадне печиво (Oreo)", "n"], sprinkles:["Кондитерська посипка", "n"], pudding:["Пудинг / кисіль (пакетик)", "n"], gummies:["Мармелад / желейки", "n"], popcorn:["Попкорн", "n"], wine:["Вино (для готування)", "n"], nuggetsfz:["Нагетси заморожені", "z"], fishsticks:["Рибні палички", "z"], frozenpizzaready:["Піца заморожена готова", "z"], frozencutlets:["Котлети / шніцелі заморожені", "z"], hashbrowns:["Хешбрауни заморожені", "z"], frozencrepes:["Млинці з начинкою заморожені", "z"]});
+// Злиття майже однакових продуктів. Рецепти переходять на спільний продукт, а різниця стає приміткою в кількості.
+const MERGE2={frozendumplings:["pelmeni","гьоза"],sweetsoy:["soy","солодкий"],unagi:["teriyaki","унагі"],ricevin:["vinegar","рисовий"],balsamic:["vinegar","бальзамічний"],
+ basil:["oregano"],thyme:["oregano"],turmeric:["curry","куркума"],ramen:["enoodle"],lavash:["tortilla","тонкий лаваш"],cheddar:["cheese","чеддер"],
+ porkmince:["mince","свинячий"],frozenspinach:["spinach"],hazel:["walnuts"],sunflower:["sunflower"]};
+delete MERGE2.hazel;delete MERGE2.sunflower;
+(()=>{const NM={pelmeni:"Пельмені / гьоза заморожені",soy:"Соєвий соус (звичайний чи солодкий)",teriyaki:"Соус теріякі / унагі",vinegar:"Оцет (столовий, рисовий, бальзамічний)",
+ oregano:"Сушені трави (орегано, базилік, чебрець)",curry:"Каррі / куркума",enoodle:"Яєчна локшина / рамен",tortilla:"Тортилья / тонкий лаваш",cheese:"Твердий сир (гауда, едам, чеддер)",
+ mince:"Фарш (свинячий, яловичий, змішаний)",chickmince:"Фарш курячий / з індички",spinach:"Шпинат (свіжий чи заморожений)",berries:"Ягоди (малина, чорниця, свіжі чи заморожені)",
+ yogurt:"Йогурт натуральний / грецький / скір",kefir:"Кефір / маслянка",twarog:"Сир кисломолочний / зернистий",smokedcheese:"Копчений сир / осципек",pork:"Свинина (шийка, корейка)",
+ ham:"Шинка / вʼялена шинка",cod:"Біла риба (тріска, минтай, хек)",saury:"Рибні консерви (сардини, сайра, горбуша)",lemon:"Лимон / лайм",orange:"Апельсини / мандарини",
+ onion:"Цибуля (ріпчаста чи червона)",cabbage:"Капуста (біла чи червона)",mush:"Гриби (печериці, гливи)",rice:"Рис (звичайний, басмати, жасмин)",glassnoodles:"Рисова локшина / фунчоза",
+ walnuts:"Горіхи (волоські, фундук, кешʼю)",sunflower:"Насіння (соняшник, гарбуз)",raisins:"Сухофрукти (родзинки, курага, фініки)",broccoli:"Броколі (свіжа чи заморожена)",sausage:"Сосиски / ковбаса варена",trout:"Форель (свіжа чи копчена)"};
+ for(const r of R){const seen=new Map();const out=[];for(const x of r.i){const m=MERGE2[x.k];let y=x;if(m){y={...x,k:m[0]};if(m[1])y.q=((x.q||"").trim()+" ("+m[1]+")").trim()}
+  if(seen.has(y.k)){const p=seen.get(y.k);if(p.o&&!y.o)p.o=false;continue}seen.set(y.k,y);out.push(y)}r.i=out}
+ for(const k in MERGE2){delete ING[k];ING_MERGE[k]=MERGE2[k][0]}
+ for(const k in ING_MERGE)if(ING_MERGE[ING_MERGE[k]])ING_MERGE[k]=ING_MERGE[ING_MERGE[k]];
+ for(const k in NM)if(ING[k])ING[k][0]=NM[k];
+ if(ING.ricenoodle)delete ING.ricenoodle;
+})();
 </script>
 <script>
 {
@@ -1483,7 +1507,7 @@ const qd=new Map(),busy=new Set();
 function put(p,d){if(!ready)return;qd.set(p,d);pump(p)}
 async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.delete(p);busy.add(p);try{if(!dbOff)await db.doc(p).set(d)}catch(e){if(!dbOff){dbOff=true;toast("Нотатки зберігаються на цьому телефоні")}}busy.delete(p);pump(p)}
 const local=()=>{try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[]});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[]});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -1500,7 +1524,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}))}
+ if(st){S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -1707,6 +1731,8 @@ balsamic:["oil","#3a1f1a","#2e2a28"],basil:["spice","#4f8a3a","#3a7a2a"],bayleaf
 apple:["round","#d92b2b"],avocado:["avocado"],banana:["banana"],batat:["batat"],beet:["beet"],berries:["berries"],broccoli:["broccoli"],cabbage:["cabbage"],carrot:["carrot"],cauliflower:["cauli"],cherrytom:["cherry"],cucumber:["cucumber"],dill:["herbs","#4f9a3a",1],eggplant:["eggplant"],ginger:["ginger"],gonion:["gonion"],grapes:["grapes"],kiwi:["kiwi"],leek:["leek"],lemon:["lemon"],lettuce:["lettuce"],mango:["mango"],mush:["mush"],onion:["onion"],orange:["orange"],parsnip:["parsnip"],pear:["pear"],potato:["potato"],pumpkin:["pumpkin"],radish:["radish"],sauerkraut:["sauer"],spinach:["herbs","#2f7a3a"],strawberries:["straw"],tomato:["tomato"],zucchini:["zucchini"],
 // заморожене
 frozendumplings:["dump","#f4ead8",3],frozenfries:["fries"],frozenspinach:["spinachb"],frozenveg:["frozen","#2a8ad8",`<circle cx="20" cy="23" r="3" fill="#f5821f"/><circle cx="27" cy="21" r="3" fill="#f2c230"/><circle cx="26" cy="27" r="3" fill="#3f9a3a"/>`],icecream:["icecream"],pelmeni:["dump","#f6efe2",3],vareniki:["dump","#f6e8cc",2],
+// додаткові
+porkneck:["steak","#d9675f","#fbe0d6"],schab:["steak","#eb9a8f","#fff3ec"],beefmince:["mince","#a8323a"],turkeymince:["mince","#f2b9a8"],duck:["thigh","#c9864a"],smokedchicken:["drum","#b8662e"],prosciutto:["bacon","#c9474f"],hearts:["dots","#a8323a","#f6d8cf"],parowki:["sausage","#f0a08c",3],pangasius:["fishf","#f6f0e8","#fff"],dorado:["fish","#a9b8c6","#eef2f5"],tunasteak:["steak","#b8343f","#f6c2c2"],smokedtrout:["fishf","#d9874a","#f7d7b5"],sardines:["flat","#2a6ab8","#fff","#c9ccd3"],plainyogurt:["tub","#fff","#5aa0d8","#f4f8fb"],fruityogurt:["tub","#fff","#e0447a","#fde6ee"],skyr:["tub","#fff","#1f3a6b","#e8eef8"],buttermilk:["bottle","#fff","#f2a516","#fff6e0"],wiejski:["tub","#fff","#3f9a3a","#eef8ea"],homog:["tub","#fff","#f2a516","#fff6e0"],gouda:["wedge","#f6c443",0,"#e24a2a"],emmental:["wedge","#f8e08a",1],halloumi:["block","#f8f2e0","#e9d8a8"],oscypek:["wedge","#d99a4a",0,"#8a4a1e"],whipcream:["bottle","#f4f6f8","#2a7bd8","#fff"],oatmilk:["carton","#f4ede0","#3f9a3a"],redonion:["onion","#8a2f5a"],cornonthecob:["carrot","#f2c230"],pekin:["cabbage","#dbeaa8"],redcabbage:["cabbage","#8a3a7a"],brussels:["dots","#5a9a3a"],celeriac:["potato","#e6dcc0"],asparagus:["leek"],oystermush:["mush"],lime:["lemon","#7cc23a"],grapefruit:["round","#f2774a"],mandarin:["round","#f8992a"],plum:["round","#5a2a6b"],peach:["round","#f6a05a"],apricot:["round","#f7b34a"],cherries:["cherry"],blueberries:["dots","#3a4a8a"],raspberries:["berries"],watermelon:["round","#3f8a3a"],melon:["round","#f2d06a"],pomegranate:["round","#c4223a"],ryebread:["loaf","#8a5a32"],basmati:["bag","#fff","#2a8a5a","#fff"],barley:["grains","#d8c08a"],millet:["grains","#f2cf4a"],quinoa:["grains","#e8d8b0"],soba:["noodle","#a8805a"],ricenoodle:["noodle","#f4f1ea"],gnocchi:["dump","#f2e0b0",3],tortellini:["dump","#f4d88a",2],shortcrust:["sheet","#f2d8a0","#e4c48a",1],ricecakes:["cookie","#f0e2c0",3],wafflesready:["cookie","#e8b45a",2],coconutflakes:["powder","#ffffff"],dates:["dots","#6b3a24"],driedapricot:["dots","#f2a53a"],prunes:["dots","#3a2a2a"],hazelnuts:["nuts","#b07a4a","wal"],cashews:["nuts","#e6c896","alm"],peanuts:["nuts","#c99a5a","alm"],pumpkinseeds:["nuts","#4f7a3a","seed"],chia:["dots","#4a4a4a"],sundried:["jar","#b8343a","#2f6b2a"],capers:["jar","#6b7a3a","#2f6b2a"],cannedtomato:["can","#d8302a","#2f8a3a"],horseradish:["jar","#f4f1ea","#2a7bd8"],tartarsauce:["sauce","#f4f1e0"],caesarsauce:["sauce","#f2e6c4"],mirin:["bottle","#f6e7b8","#2e2a28","#fff"],honeymustard:["sauce","#f2c230"],rosemary:["spice","#5a8a3a","#2f6b2a"],italianherbs:["spice","#6b8a3a","#c0392b"],cardamom:["spice","#9ab84a","#6b3a24"],cloves:["spice","#5a3a24","#6b3a24"],cumin:["spice","#8a6a3a","#2a7bd8"],groundginger:["spice","#e2c27a","#f2a516"],maplesyrup:["bottle","#b8661e","#6b3a24","#fff"],caramel:["bottle","#d9822b","#6b3a24","#fff"],marshmallow:["dots","#ffe0ec","#fff"],oreo:["cookie","#3a2418",3],sprinkles:["dots","#e0447a","#fff"],pudding:["box","#f2c230","#fff"],gummies:["dots","#e8432f","#fff"],popcorn:["powder","#fff6d8"],wine:["bottle","#7a1f3a","#2e2a28","#f6e7c8"],sparkling:["bottle","#cfe8f8","#2a7bd8","#fff"],nuggetsfz:["frozen","#f2a516","<circle cx=\"21\" cy=\"24\" r=\"4\" fill=\"#e2a35a\"/><circle cx=\"28\" cy=\"23\" r=\"3.5\" fill=\"#d99a4a\"/>"],fishsticks:["frozen","#2a6ab8","<rect x=\"17\" y=\"21\" width=\"12\" height=\"4\" rx=\"1.5\" fill=\"#f2b84a\"/><rect x=\"17\" y=\"26\" width=\"12\" height=\"4\" rx=\"1.5\" fill=\"#e8a83a\"/>"],frozenberries:["frozen","#8a2a5a","<circle cx=\"20\" cy=\"24\" r=\"3\" fill=\"#c4223a\"/><circle cx=\"26\" cy=\"22\" r=\"3\" fill=\"#3a4a8a\"/><circle cx=\"26\" cy=\"28\" r=\"3\" fill=\"#e0447a\"/>"],frozenbroccoli:["frozen","#3f9a3a","<circle cx=\"21\" cy=\"23\" r=\"4\" fill=\"#5aa83a\"/><circle cx=\"27\" cy=\"24\" r=\"3.5\" fill=\"#3f8a2a\"/>"],frozenpizzaready:["pizzad"],frozencutlets:["frozen","#c0392b","<ellipse cx=\"24\" cy=\"25\" rx=\"7\" ry=\"4.5\" fill=\"#c98a4a\"/>"],hashbrowns:["frozen","#f2a516","<rect x=\"18\" y=\"21\" width=\"11\" height=\"8\" rx=\"3\" fill=\"#e8b45a\"/>"],frozencrepes:["frozen","#e0442f","<rect x=\"17\" y=\"22\" width=\"13\" height=\"6\" rx=\"3\" fill=\"#f2d08a\"/>"],
 };
 const C={};
 return k=>{if(C[k])return C[k];const m=M[k];if(!m)return null;defs="";n=0;uid="i"+k.replace(/[^a-z0-9]/gi,"");const body=T[m[0]](...m.slice(1));return C[k]=`<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`};
@@ -1795,19 +1821,28 @@ $("cook").addEventListener("click",e=>{const t=e.target;if(!CK)return;
 // ── Холодильник: полиці, кількості, списання після готування, залишки страв
 if(!S.qty||typeof S.qty!="object")S.qty={};
 if(!Array.isArray(S.dl))S.dl=[];
+if(!Array.isArray(S.custom))S.custom=[];
+// свої продукти користувача
+function geIcon(g){try{return GE[g]?.[0]}catch(e){return null}}
+function loadCustom(){for(const c of S.custom)if(c&&c.k&&!ING[c.k]){ING[c.k]=[c.n,c.g];if(!IE[c.k])IE[c.k]=geIcon(c.g)||"🛒"}}
+// старі ключі після злиття продуктів → нові
+function normStock(){loadCustom();for(const k of Object.keys(S.qty)){const t=ING_MERGE[k];if(t){if(!S.qty[t])S.qty[t]=S.qty[k];delete S.qty[k]}else if(!ING[k])delete S.qty[k]}
+ for(const s of S.shop)if(s&&s.k&&ING_MERGE[s.k])s.k=ING_MERGE[s.k];
+ for(const k of [...P])if(!ING[k])P.delete(k)}
+loadCustom();for(const k of fixKeys(S.pantry))P.add(k);normStock();
 // Єдина точка змін холодильника. n: число (>0), null = «є, без кількості», 0/false = немає
 function setStock(k,n,u){if(!ING[k])return;if(n===0||n===false||(typeof n=="number"&&n<=0)){P.delete(k);delete S.qty[k]}else{P.add(k);if(n==null)delete S.qty[k];else S.qty[k]={n:Math.round(n*10)/10,u:u||(S.qty[k]&&S.qty[k].u)||UNITS(k)||"шт"}}}
 function addStock(k,d){const q=qOf(k);if(!q)return;setStock(k,q.n+d,q.u)}
 // розбір кількості з рецепту → {n,u} (u: г | мл | шт)
 const QU=(()=>{const cnt={};const add=(k,u)=>{(cnt[k]=cnt[k]||{})[u]=(cnt[k][u]||0)+1};
- for(const r of R)for(const x of r.i){const p=parseQ(x.q,null);if(p)add(x.k,p.u)}
+ for(const r of R)for(const x of r.i){const p=parseAmt(x.q,null);if(p)add(x.k,p.u)}
  const o={};for(const k in ING){const c=cnt[k];if(!c){o[k]=/^[sb]$/.test(ING[k][1])?"":"г";continue}const tot=Object.values(c).reduce((a,b)=>a+b,0);const w=(c["г"]||0)>=(c["мл"]||0)?"г":"мл";o[k]=(c[w]||0)>=tot*.3?w:"шт"}
  for(const k of["eggs","apple","avocado","banana","lemon","orange","pear","kiwi","mango","buns","croissant","bagel","pita","tortilla","lavash","brioche"])if(ING[k])o[k]="шт";
  for(const k of["milk","cream","kefir","juice","cola","soy","ricevin","teriyaki","coconutmilk","sweetsoy","sweetsour","cheesesauce","bbq"])if(ING[k])o[k]="мл";
  for(const k of["cheese","mozz","cheddar","condmilk","icecream","strawberries","grapes","cherrytom","berries"])if(ING[k])o[k]="г";
  if(ING.stock)o.stock="шт";for(const k in o)if(!o[k])o[k]="г";
  return o})();
-function parseQ(q,unit){if(!q)return null;q=String(q).trim().replace(",",".");
+function parseAmt(q,unit){if(!q)return null;q=String(q).trim().replace(",",".");
  const m=q.match(/^(\d+\/\d+|\d+(?:\.\d+)?|½|¼|¾)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(.*)$/);if(!m)return null;
  const fr={"½":.5,"¼":.25,"¾":.75};let n=fr[m[1]]??(m[1].includes("/")?m[1].split("/")[0]/m[1].split("/")[1]:+m[1]);if(m[2])n=(n+ +m[2])/2;
  const t=m[3].toLowerCase();let u=null;
@@ -1821,7 +1856,7 @@ const fmtN=(n,u)=>u=="г"&&n>=1000?(Math.round(n/100)/10+" кг").replace(".",",
 const LOWAT={шт:1,г:150,мл:200};
 const isLow=k=>{const q=qOf(k);return !!q&&q.n<=LOWAT[q.u]};
 // скільки разів вистачить на страву
-function times(r){let t=Infinity,known=0;for(const x of r.i){if(x.o)continue;const q=qOf(x.k);if(!q)continue;const need=parseQ(x.q,q.u);if(!need||need.u!=q.u||!need.n)continue;known++;t=Math.min(t,Math.floor(q.n/need.n))}return known?t:null}
+function times(r){let t=Infinity,known=0;for(const x of r.i){if(x.o)continue;const q=qOf(x.k);if(!q)continue;const need=parseAmt(x.q,q.u);if(!need||need.u!=q.u||!need.n)continue;known++;t=Math.min(t,Math.floor(q.n/need.n))}return known?t:null}
 // полиці
 const SHELVES=[["z","❄️ Морозилка"],["d","Молочне, сири, яйця"],["m","Мʼясо й ковбаси"],["f","Риба й морепродукти"],["v","Овочі й фрукти"]];
 const CAB=[["g","Хліб, крупи, тісто"],["b","Бакалія й консерви"],["n","Солодке й напої"],["s","Соуси й спеції"]];
@@ -1829,7 +1864,7 @@ let LASTADD=null;
 function fiHTML(k){const q=qOf(k);return `<button class="fi${isLow(k)?" low":""}${LASTADD==k?" drop":""}" data-fq="${k}" aria-label="${esc(ING[k][0])}${q?", "+fmtN(q.n,q.u):""}">${q?`<span class="fq">${fmtN(q.n,q.u)}</span>`:""}${PIC(k)||`<span class="e">${IE[k]||"🛒"}</span>`}<span class="fn">${esc(ING[k][0])}</span></button>`}
 function shelfHTML(g,label,cls=""){const ks=[...P].filter(k=>ING[k]&&ING[k][1]==g).sort((a,b)=>ING[a][0].localeCompare(ING[b][0],"uk"));
  return `<div class="shelf${cls}${ks.length?"":" empty"}"><span class="tag">${label}${ks.length?` · ${ks.length}`:""}</span>${ks.length?ks.map(fiHTML).join(""):`<span class="none">порожньо</span>`}</div>`}
-function fridgeHTML(){
+function fridgeHTML(){normStock();
  const inF=[...P].filter(k=>ING[k]&&"zdmfv".includes(ING[k][1])).length,inC=[...P].filter(k=>ING[k]&&"gbns".includes(ING[k][1])).length;
  const fill=Math.min(1,inF/28);
  const dl=S.dl.filter(d=>BY[d.id]&&d.n>0);
@@ -1854,12 +1889,13 @@ function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:u
  <div class="qstep"><button class="qb" data-qs="-1">−</button><output id="qV">${fmtN(v,u)}</output><button class="qb" data-qs="1">+</button></div>
  <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}</div>
  <div class="acts"><button class="btn p w" id="qOk">Зберегти</button></div>
- <div class="acts"><button class="btn" id="qNone">🫙 Закінчився</button><button class="btn" id="qAny">Є, без кількості</button></div>`;
+ <div class="acts"><button class="btn" id="qNone">🫙 Закінчився</button><button class="btn" id="qAny">Є, без кількості</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button></div>':""}`;
  const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);out.textContent=fmtN(v,u)};
  $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
  $("qOk").onclick=()=>{setStock(k,v,u);done()};
  $("qNone").onclick=()=>{setStock(k,0);addShopAsk(k);done()};
  $("qAny").onclick=()=>{setStock(k,null);done()};
+ if($("qDel"))$("qDel").onclick=()=>{setStock(k,0);S.custom=S.custom.filter(c=>c.k!=k);delete ING[k];done()};
  const done=()=>{$("leftBody").onclick=null;$("leftDlg").close();dirty=true;saveState();refresh()};
  $("leftDlg").showModal()}
 function addShopAsk(k){if(!S.shop.some(s=>s.k==k&&!s.done)){addShop([k]);toast("Закінчився. Додав у покупки")}}
@@ -1880,7 +1916,7 @@ function openDish(id){const d=S.dl.find(x=>x.id==id);const r=BY[id];if(!d||!r)re
  $("leftDlg").showModal()}
 // після готування: списати продукти, записати залишки
 function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r.sv||1;const f=sv/(r.sv||1);
- const rows=[];const seen=new Set();for(const x of r.i){if(seen.has(x.k)||!P.has(x.k))continue;seen.add(x.k);const q=qOf(x.k);const need=q?parseQ(x.q,q.u):null;
+ const rows=[];const seen=new Set();for(const x of r.i){if(seen.has(x.k)||!P.has(x.k))continue;seen.add(x.k);const q=qOf(x.k);const need=q?parseAmt(x.q,q.u):null;
   if(q&&need&&need.u==q.u)rows.push({k:x.k,type:"q",left:Math.max(0,Math.round((q.n-need.n*f)*10)/10),u:q.u,used:need.n*f});else rows.push({k:x.k,type:"c"})}
  $("leftBody").innerHTML=`<h2 class="t2">Смачного! 😋</h2><p class="sub" style="margin-top:6px">Я списав використані продукти. Виправ, якщо лишилось інакше.</p>
  <ul class="cookl">${rows.map((o,i)=>`<li>${PIC(o.k)||""}<span class="nm">${esc(ING_N(o.k))}</span>${o.type=="q"?`<span class="ql"><input type="number" inputmode="decimal" min="0" step="any" data-i="${i}" value="${o.left}"> ${o.u}</span>`:`<label class="ql"><input type="checkbox" data-i="${i}" ${P.has(o.k)?"checked":""}> ще є</label>`}</li>`).join("")}</ul>
@@ -1897,6 +1933,21 @@ function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r
   $("leftBody").onclick=null;$("leftDlg").close();dirty=true;PT="have";go("pantry");
   toast(gone.length?`Закінчується: ${gone.slice(0,3).map(k=>ING_N(k)).join(", ")}`:"Холодильник оновлено")};
 }
+
+// діалог «свій продукт»
+function openCustom(name){let g="b";
+ $("leftBody").innerHTML=`<h2 class="t2">➕ Свій продукт</h2><p class="sub" style="margin-top:6px">Додай те, чого немає в списку. Він стане на полицю, і йому можна вказати кількість.</p>
+ <input id="cName" class="cin2" type="text" maxlength="40" placeholder="Назва, наприклад «Сирні палички»" value="${esc(name)}">
+ <p class="sub" style="margin:10px 0 6px">Куди поставити:</p><div class="qpre cg">${Object.keys(GROUPS).map(x=>`<button class="chip${x==g?" on":""}" data-cg="${x}">${geIcon(x)||""} ${esc(GROUPS[x])}</button>`).join("")}</div>
+ <div class="acts"><button class="btn p w" id="cOk">Додати в холодильник</button></div><div class="acts"><button class="btn" id="cNo">Скасувати</button></div>`;
+ $("leftBody").onclick=e=>{const b=e.target.closest("[data-cg]");if(b){g=b.dataset.cg;$("leftBody").querySelectorAll("[data-cg]").forEach(x=>x.classList.toggle("on",x==b))}};
+ const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
+ $("cNo").onclick=close;
+ $("cOk").onclick=()=>{const n=$("cName").value.trim().replace(/\s+/g," ");if(!n){$("cName").focus();return}
+  const same=Object.keys(ING).find(k=>norm(ING[k][0])==norm(n));
+  if(same){setStock(same,P.has(same)&&qOf(same)?qOf(same).n:null);LASTADD=same;close();PQ="";dirty=true;saveState();refresh();toast("Такий продукт уже є, поставив його на полицю");return}
+  const k="my_"+Date.now().toString(36);S.custom.push({k,n,g});loadCustom();setStock(k,null);LASTADD=k;close();PQ="";dirty=true;saveState();refresh();toast("Додав «"+n+"» у холодильник")};
+ $("leftDlg").showModal();setTimeout(()=>$("cName").focus(),50)}
 
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
@@ -2120,7 +2171,7 @@ function renderPantry(){
   ${P.size?`<button class="summary" data-pt="ideas"><span class="e">👨‍🍳</span><span><b>${nCan?`Можна приготувати: ${nCan} ${pl(nCan)}`:"Поки нічого повністю. Глянь ідеї"}</b><small>Вдома ${P.size} ${pp(P.size)} · сіль, цукор, олія є завжди</small></span><span class="go">›</span></button>`:""}
   ${q?"":fridgeHTML()}
   <h3 class="grp"><span class="ico s c-or e">➕</span>Додати продукти<i>${Object.keys(ING).length}</i></h3>
-  <div id="pantryList">${items.map(([g,its])=>{const on=its.filter(([k])=>P.has(k)).length;const open=!!q||POPEN.has(g);return `<div class="pgrp${open?" open":""}"><button class="pgh" data-pg="${g}" aria-expanded="${open}"><span class="ico ${GE[g]?.[1]||"c-or"} e">${GE[g]?.[0]||"🛒"}</span><b>${esc(GROUPS[g])}</b><span class="cnt${on?" has":""}">${on?on+" з "+its.length:its.length}</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pgrid">${its.map(([k,v])=>`<button class="pi${P.has(k)?" on":""}" data-k="${k}" aria-pressed="${P.has(k)}"><span class="e">${ie(k)}</span><span>${esc(v[0])}</span></button>`).join("")}</div></div>`}).join("")||'<p class="empty"><span class="e">🔍</span>Такого продукту немає в списку.</p>'}</div></div>`;
+  <div id="pantryList">${items.map(([g,its])=>{const on=its.filter(([k])=>P.has(k)).length;const open=!!q||POPEN.has(g);return `<div class="pgrp${open?" open":""}"><button class="pgh" data-pg="${g}" aria-expanded="${open}"><span class="ico ${GE[g]?.[1]||"c-or"} e">${GE[g]?.[0]||"🛒"}</span><b>${esc(GROUPS[g])}</b><span class="cnt${on?" has":""}">${on?on+" з "+its.length:its.length}</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pgrid">${its.map(([k,v])=>`<button class="pi${P.has(k)?" on":""}" data-k="${k}" aria-pressed="${P.has(k)}"><span class="e">${ie(k)}</span><span>${esc(v[0])}</span></button>`).join("")}</div></div>`}).join("")||'<p class="empty"><span class="e">🔍</span>Такого продукту немає в списку.</p>'}</div><button class="addmine" data-mycustom>➕ ${q?`Додати «${esc(q)}» як свій продукт`:"Додати свій продукт, якого немає в списку"}</button></div>`;
   const ps=$("pSearch");ps.oninput=()=>{PQ=ps.value;clearTimeout(pT);pT=setTimeout(()=>{const pos=ps.selectionStart;renderPantry();const n=$("pSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
   return}
  let html=head;
@@ -2139,6 +2190,7 @@ $("v-pantry").addEventListener("click",e=>{const t=e.target;
  const pt=t.closest("[data-pt]");if(pt){PT=pt.dataset.pt;renderPantry();$("v-pantry").scrollTop=0;return}
  const pg=t.closest("[data-pg]");if(pg){const g=pg.dataset.pg;POPEN.has(g)?POPEN.delete(g):POPEN.add(g);const box=pg.parentNode;box.classList.toggle("open",POPEN.has(g));pg.setAttribute("aria-expanded",POPEN.has(g));return}
  const fq=t.closest("[data-fq]");if(fq)return openQty(fq.dataset.fq);
+ const mc=t.closest("[data-mycustom]");if(mc)return openCustom(PQ.trim());
  const dlb=t.closest("[data-dl]");if(dlb)return openDish(dlb.dataset.dl);
  const k=t.closest("[data-k]");if(k){const key=k.dataset.k;if(P.has(key)){setStock(key,0)}else{setStock(key,null);LASTADD=key;toast("Поклав у холодильник. Торкнись його там, щоб вказати кількість")}dirty=true;saveState();document.querySelectorAll(`#v-pantry .pi[data-k="${key}"]`).forEach(x=>{x.classList.toggle("on",P.has(key));x.setAttribute("aria-pressed",P.has(key))});if(k.classList.contains("hs"))k.remove();if(document.activeElement?.id!="pSearch"){const y=$("v-pantry").scrollTop;renderPantry();$("v-pantry").scrollTop=y}else{const sg=document.querySelector("#v-pantry [data-pt=have]");if(sg)sg.textContent="✅ Що є · "+P.size}return}
  const a=t.closest("[data-add]");if(a){addShop(a.dataset.add.split(","));a.disabled=true;a.textContent="✓";toast("Додано в покупки");return}
@@ -2190,11 +2242,11 @@ function renderMine(){
  if(DL)$("dl").onclick=saveBook;
 }
 $("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl})))))}
+ if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom})))))}
  if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
  });
 function importData(v){if(!v)return;try{if(!v.startsWith("CHUSH1:"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
-  const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
+  if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
   if(d.notes)for(const[id,n]of Object.entries(d.notes))if(BY[id]&&(!S.notes[id]||(n.ts||0)>(S.notes[id].ts||0))){S.notes[id]=n;saveNote(id)}
   if(Array.isArray(d.log))S.log=[...d.log,...S.log].filter((x,i,a)=>a.findIndex(y=>y.id==x.id&&y.ts==x.ts)==i).sort((a,b)=>b.ts-a.ts).slice(0,30);
   saveState();dirty=true;renderMine();renderShop();toast("Дані перенесено")}catch(er){toast("Код не підходить")}}
