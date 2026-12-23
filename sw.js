@@ -1,0 +1,15 @@
+// Чушаньє: офлайн-кеш. Змінюй PH, коли змінюються фото з тими самими назвами.
+const APP="app-v1",PH="ph-v1";
+const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","photos/credits.json"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil((async()=>{
+ const c=await caches.open(APP);await c.addAll(CORE);
+ try{const cr=await (await fetch("photos/credits.json",{cache:"no-store"})).json();const pc=await caches.open(PH);
+  const urls=Object.entries(cr).map(([id,v])=>v&&typeof v.src=="string"&&/^photos\/[a-z0-9\/-]+\.webp$/.test(v.src)?v.src:"photos/"+id+".webp");
+  for(let i=0;i<urls.length;i+=8)await Promise.all(urls.slice(i,i+8).map(async u=>{if(!(await pc.match(u)))try{await pc.add(u)}catch(e){}}))}catch(e){}
+})())});
+self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!=APP&&k!=PH)await caches.delete(k);await self.clients.claim()})())});
+async function netFirst(req){const c=await caches.open(APP);try{const r=await Promise.race([fetch(req,{cache:"no-store"}),new Promise((_,j)=>setTimeout(()=>j("t"),5000))]);if(r&&r.ok)c.put(req,r.clone());return r}catch(e){return (await c.match(req,{ignoreSearch:true}))||(await c.match("index.html"))||Response.error()}}
+async function cacheFirst(req){const c=await caches.open(PH);const hit=await c.match(req);if(hit)return hit;try{const r=await fetch(req);if(r.ok)c.put(req,r.clone());return r}catch(e){return Response.error()}}
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!="GET")return;const u=new URL(r.url);if(u.origin!=location.origin)return;
+ if(/\/photos\/.+\.webp$/.test(u.pathname))e.respondWith(cacheFirst(r));
+ else e.respondWith(netFirst(r))});
