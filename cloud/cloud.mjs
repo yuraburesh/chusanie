@@ -247,22 +247,39 @@ function init() {
     if (left > 0) { H.tm = setTimeout(settle, left, H); return }
     // Поки відкрите вікно з кількістю чи залишками, не підміняємо під ним дані.
     if (CH.$("leftDlg").open) return;
-    if (H.lost && resend(H)) return;
+    if (H.lost) {
+      if (missing(H, H.doc).length) { recover(H); return }
+      H.lost = null;
+    }
     delete sync.wait[H.id];
     take(H);
   }
-  // Застосунок закрили одразу після зміни: надсилаємо знову лише те, чого в документі справді немає.
-  function resend(H) {
-    const was = H.lost, x = entry(H.id);
+  // Застосунок закрили одразу після зміни. Чого з неї справді немає в документі?
+  function missing(H, d) {
+    const x = entry(H.id), key = p => JSON.stringify(p[0]);
+    if (!x) return [];
+    const seen = new Set(diffHome(H.lost, { ...H.lost, ...readHome(d, { ing: CH.ING, groups: CH.groups }) }).map(key));
+    return diffHome(H.lost, viewOf(x)).filter(p => !seen.has(key(p)));
+  }
+  // Запис попередньої сторінки може ще бути в дорозі, а повторне віднімання спише продукт двічі.
+  // Тому чекаємо, поки черга спорожніє, і звіряємось із сервером. Без інтернету лишаємо на екрані те, що відмітила людина.
+  async function recover(H) {
+    if (H.busy) return;
+    H.busy = true;
+    let d = null;
+    try {
+      await waitForPendingWrites(db);
+      await new Promise(ok => setTimeout(ok, 800));
+      d = await fresh(ref("homes", H.id));
+    } catch (e) {}
+    H.busy = false;
+    if (homes.get(H.id) != H || !H.lost) return;
+    if (!d) { setTimeout(settle, 5000, H); return }
+    const up = missing(H, d), x = entry(H.id);
     H.lost = null;
-    if (!x) return false;
-    const now = viewOf(x), key = p => JSON.stringify(p[0]);
-    const seen = new Set(diffHome(was, { ...was, ...readHome(H.doc, { ing: CH.ING, groups: CH.groups }) }).map(key));
-    const up = diffHome(was, now).filter(p => !seen.has(key(p)));
-    if (!up.length) return false;
-    sync.bases[H.id] = now; saveSync();
-    write(H.id, up);
-    return true;
+    if (x && up.length) { sync.bases[H.id] = viewOf(x); saveSync(); write(H.id, up) }
+    H.at = Date.now();
+    settle(H);
   }
   function take(H) {
     const { id, doc: d } = H, x = entry(id);

@@ -31,7 +31,7 @@ service cloud.firestore {
       function shape() {
         return neu().keys().hasOnly(['owner', 'members', 'stock', 'shop', 'dl', 'custom', 'left', 'inv', 'name', 'ic'])
           && (!('name' in neu()) || neu().name == null || str(neu().name, 30))
-          && (!('ic' in neu()) || neu().ic == null || str(neu().ic, 12))
+          && (!('ic' in neu()) || neu().ic == null || str(neu().ic, 20))
           && neu().members is map && neu().members.size() <= 12
           && neu().stock is map && neu().stock.size() <= 800
           && neu().shop is map && neu().shop.size() <= 500

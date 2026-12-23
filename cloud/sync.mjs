@@ -36,7 +36,7 @@ export function readHome(d, { ing = null, groups = null } = {}) {
     if (typeof v.n != "number") stock[k] = {};
     else if (r2(v.n) > 0 && UNIT.has(v.u)) stock[k] = { n: r2(v.n), u: v.u };
   }
-  return { stock: byKey(stock), shop: byKey(shop), dl: byKey(dl), custom: byKey(custom), left: d.left ? norm(d.left) : null, name: typeof d.name == "string" && d.name.trim() ? d.name.slice(0, 30) : null, ic: typeof d.ic == "string" && d.ic ? d.ic.slice(0, 12) : null };
+  return { stock: byKey(stock), shop: byKey(shop), dl: byKey(dl), custom: byKey(custom), left: d.left ? norm(d.left) : null, name: typeof d.name == "string" && d.name.trim() ? d.name.slice(0, 30) : null, ic: typeof d.ic == "string" && d.ic ? d.ic.slice(0, 20) : null };
 }
 // Список змін: [шлях, значення]; undefined = видалити, {inc} = додати до числа.
 export function diffHome(a, b) {
