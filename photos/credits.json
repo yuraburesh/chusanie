@@ -2169,5 +2169,35 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/d/x-whiskysour.webp"
+},
+"x-cosmo": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-cosmo.webp"
+},
+"x-daiquiri": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-daiquiri.webp"
+},
+"x-espmartini": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-espmartini.webp"
+},
+"x-mulled": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-mulled.webp"
+},
+"x-sangria": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-sangria.webp"
+},
+"x-sunrise": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/d/x-sunrise.webp"
 }
 }
