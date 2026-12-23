@@ -40,7 +40,7 @@ function init() {
   let user = null, authKnown = false, prof = null, priv = null, sync = null;
   const homes = new Map(), codes = new Set();
   let applying = false, unsubs = [], unFriends = null;
-  let friends = [], friendsAt = 0, sent = { notes: {}, log: "", feed: null }, privT = 0;
+  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
   const revs = new Map();
 
@@ -58,7 +58,7 @@ function init() {
   });
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
-    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, log: "", feed: null };
+    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null };
   }
   function wipeLocal() {
     applying = true;
@@ -107,12 +107,12 @@ function init() {
   function applyPrivate() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
-    const log = [...S.log, ...(priv.log || [])].filter((x, i, a) => a.findIndex(y => y.id == x.id && y.ts == x.ts) == i)
-      .sort((a, b) => b.ts - a.ts).slice(0, 30);
-    const changed = m.changed || JSON.stringify(log) != JSON.stringify(S.log);
+    const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), changed = m.changed || mine;
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
-    sent.log = JSON.stringify(priv.log || []);
-    if (changed) { applying = true; S.notes = m.notes; S.log = log; CH.local(); applying = false; CH.soft() }
+    sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0;
+    sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
+    if (changed) { applying = true; S.notes = m.notes; CH.local(); applying = false; CH.soft() }
     queuePrivate();
   }
   function queuePrivate() { clearTimeout(privT); privT = setTimeout(pushPrivate, 900) }
@@ -124,8 +124,16 @@ function init() {
       const v = { r: n.r || 0, n: String(n.n || "").slice(0, 4000), ts: n.ts || 1 };
       up.push(new FieldPath("notes", id), v); sent.notes[id] = v.ts;
     }
-    const log = JSON.stringify(S.log);
-    if (log != sent.log) { up.push("log", JSON.parse(log)); sent.log = log }
+    // Історія: кожен запис окремо (1 є, 0 видалено). Поле log лишилось від старих версій, його тільки читаємо.
+    for (const l of S.log) { const k = l.id + "_" + l.ts; if (sent.h[k] === undefined) { up.push(new FieldPath("h", k), 1); sent.h[k] = 1 } }
+    for (const k of S.logx || []) if (sent.h[k] !== 0) { up.push(new FieldPath("h", k), 0); sent.h[k] = 0 }
+    // Лайки, «пізніше» й топ: кожна позначка окремо, щоб зміни з двох телефонів не затирали одна одну.
+    for (const [id, m] of Object.entries(S.mk || {})) for (const f of ["f", "w", "t"]) {
+      if (Math.abs(m[f] || 0) <= Math.abs(sent.mk[id]?.[f] || 0)) continue;
+      up.push(new FieldPath("mk", id, f), m[f]); (sent.mk[id] ??= {})[f] = m[f];
+      if (f == "t") up.push(new FieldPath("mk", id, "p"), m.p || 0);
+    }
+    if ((S.hc?.ts || 0) > sent.hc) { up.push("hc", { v: S.hc.v, ts: S.hc.ts }); sent.hc = S.hc.ts }
     if (up.length) updateDoc(ref("private", user.uid), ...up).catch(fail);
     pushFeed();
   }
