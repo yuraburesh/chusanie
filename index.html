@@ -386,7 +386,11 @@ ul.cookl .ql{display:flex;align-items:center;gap:4px;font:600 13px var(--f);colo
 ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font:700 15px var(--f);text-align:right;background:#fff}
 .dlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:14px;background:#fff1e6;font:700 13.5px var(--f);margin-bottom:6px}
 .addmine{display:block;width:100%;margin:12px 0 4px;padding:14px;border-radius:16px;border:2px dashed #f2a07a;background:#fff7f1;color:#d9531e;font:700 14px/1.3 var(--f)}
-.cin2{width:100%;height:46px;margin-top:12px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px var(--f);background:#fff}
+.dlg input.cin2{display:block;width:100%;height:48px;margin-top:12px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px/1.2 var(--f);color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;outline:0;accent-color:auto}
+.dlg input.cin2:focus{border-color:#ff7a3d;box-shadow:0 0 0 3px rgba(255,122,61,.18)}
+.dlg input.cin2::placeholder{color:var(--mut);font-weight:500}
+dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
+dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
 .tms{flex:none;padding:3px 7px;border-radius:9px;background:#e8f1ff;color:#2563eb;font:800 11.5px/1 var(--f)}
 </style>
@@ -1895,7 +1899,7 @@ function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:u
  <div class="qstep"><button class="qb" data-qs="-1">−</button><output id="qV">${fmtN(v,u)}</output><button class="qb" data-qs="1">+</button></div>
  <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}</div>
  <div class="acts"><button class="btn p w" id="qOk">Зберегти</button></div>
- <div class="acts"><button class="btn" id="qNone">🫙 Закінчився</button><button class="btn" id="qAny">Є, без кількості</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button></div>':""}`;
+ <div class="acts"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qAny">Є, без кількості</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button></div>':""}`;
  const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);out.textContent=fmtN(v,u)};
  $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
  $("qOk").onclick=()=>{setStock(k,v,u);done()};
@@ -1904,7 +1908,7 @@ function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:u
  if($("qDel"))$("qDel").onclick=()=>{setStock(k,0);S.custom=S.custom.filter(c=>c.k!=k);delete ING[k];done()};
  const done=()=>{$("leftBody").onclick=null;$("leftDlg").close();dirty=true;saveState();refresh()};
  $("leftDlg").showModal()}
-function addShopAsk(k){if(!S.shop.some(s=>s.k==k&&!s.done)){addShop([k]);toast("Закінчився. Додав у покупки")}}
+function addShopAsk(k){if(!S.shop.some(s=>s.k==k&&!s.done)){addShop([k]);toast("Закінчилось, додав у покупки")}}
 // діалог страви із залишків
 const LEFTUSE=[[/rice|srice/,["fried-rice","rice-patties","a-fried-rice-ham","onigiri"],"Вчорашній рис ідеально підходить для смаженого рису чи котлеток."],
  [/potato/,["mash-cutlets","a-deruny-mince","potato-hash","a-croquettes"],"Картоплю можна підсмажити або зробити з неї котлетки."],
@@ -1943,17 +1947,21 @@ function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r
 // діалог «свій продукт»
 function openCustom(name){let g="b";
  $("leftBody").innerHTML=`<h2 class="t2">➕ Свій продукт</h2><p class="sub" style="margin-top:6px">Додай те, чого немає в списку. Він стане на полицю, і йому можна вказати кількість.</p>
- <input id="cName" class="cin2" type="text" maxlength="40" placeholder="Назва, наприклад «Сирні палички»" value="${esc(name)}">
+ <input id="cName" class="cin2" type="text" maxlength="40" enterkeyhint="done" autocomplete="off" placeholder="Назва, наприклад «Сирні палички»" value="${esc(name)}">
+ <div class="acts"><button class="btn p w" id="cOk">Додати в холодильник</button></div>
  <p class="sub" style="margin:10px 0 6px">Куди поставити:</p><div class="qpre cg">${Object.keys(GROUPS).map(x=>`<button class="chip${x==g?" on":""}" data-cg="${x}">${geIcon(x)||""} ${esc(GROUPS[x])}</button>`).join("")}</div>
- <div class="acts"><button class="btn p w" id="cOk">Додати в холодильник</button></div><div class="acts"><button class="btn" id="cNo">Скасувати</button></div>`;
+ <div class="acts"><button class="btn" id="cNo">Скасувати</button></div>`;
  $("leftBody").onclick=e=>{const b=e.target.closest("[data-cg]");if(b){g=b.dataset.cg;$("leftBody").querySelectorAll("[data-cg]").forEach(x=>x.classList.toggle("on",x==b))}};
  const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
- $("cNo").onclick=close;
+ $("cNo").onclick=close;$("cName").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("cOk").click()}};
  $("cOk").onclick=()=>{const n=$("cName").value.trim().replace(/\s+/g," ");if(!n){$("cName").focus();return}
   const same=Object.keys(ING).find(k=>norm(ING[k][0])==norm(n));
   if(same){setStock(same,P.has(same)&&qOf(same)?qOf(same).n:null);LASTADD=same;close();PQ="";dirty=true;saveState();refresh();toast("Такий продукт уже є, поставив його на полицю");return}
   const k="my_"+Date.now().toString(36);S.custom.push({k,n,g});loadCustom();setStock(k,null);LASTADD=k;close();PQ="";dirty=true;saveState();refresh();toast("Додав «"+n+"» у холодильник")};
  $("leftDlg").showModal();setTimeout(()=>$("cName").focus(),50)}
+
+// клавіатура на iPhone: вікно лишається над нею
+if(window.visualViewport){const vv=visualViewport;const fit=()=>{document.documentElement.style.setProperty("--vvh",vv.height+"px");const kb=vv.height<innerHeight*.8;document.querySelectorAll("dialog[open]").forEach(d=>d.classList.toggle("kbo",kb))};vv.addEventListener("resize",fit);fit()}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
