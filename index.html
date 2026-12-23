@@ -404,6 +404,50 @@ dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-ove
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
 .tms{flex:none;padding:3px 7px;border-radius:9px;background:#e8f1ff;color:#2563eb;font:800 11.5px/1 var(--f)}
+/* ── моє: лайки, пізніше, топ, історія */
+.mm>span.ck{height:auto;padding:2px 7px;line-height:17px;background:var(--ok-l);color:#0b7a48}
+.mm>span.rt{background:var(--yel-l);color:#a86b00}
+.mkc{flex:none;display:flex;flex-direction:column;margin-right:6px}
+.mk{display:grid;place-items:center;width:42px;height:42px;color:#b3a497}
+.mk svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.mk.on svg{transform:scale(1.08)}
+.mk-f.on{color:var(--acc2)}.mk-f.on svg{fill:currentColor}
+.mk-w.on{color:var(--blue)}.mk-w.on svg{fill:var(--blue-l)}
+.mk-t.on{color:#d99400}.mk-t.on svg{fill:#ffe08a}
+.mk.solo{margin-right:6px;flex:none}
+.mkbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mkbar .mk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto;height:62px;border-radius:var(--r2);background:var(--card);box-shadow:var(--sh);color:var(--ink2)}
+.mkbar .mk span{font:800 12.5px/1.1 var(--f)}
+.mkbar .mk-f.on{background:var(--pink-l);color:#d81e5b}.mkbar .mk-w.on{background:var(--blue-l);color:#2459d6}.mkbar .mk-t.on{background:var(--yel-l);color:#a86b00}
+.hist{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 14px;border-radius:var(--r2);background:var(--card);box-shadow:var(--sh);text-align:left}
+.hist .e{font-size:22px}.hist b{display:block;font:800 14px/1.25 var(--f)}.hist small{display:block;color:var(--mut);font-size:12.5px}
+.hist.has{background:var(--ok-l)}.hist.has small{color:#0b7a48}
+.hist .go{margin-left:auto;color:var(--mut);font-size:22px;font-weight:800}
+.mktiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mktiles .tool{min-width:0;padding:11px 10px}.mktiles .tool>span:last-child{min-width:0}.mktiles .tool b{white-space:normal;font-size:13.5px}
+.mktiles.n3{grid-template-columns:repeat(3,1fr);gap:8px}.mktiles.n3 .tool{flex-direction:column;text-align:center;gap:6px;padding:12px 6px}.mktiles.n3 .tool b{font-size:12.5px;min-height:30px;display:grid;place-items:center}
+.mktabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:16px;background:#f6e4d6;margin:4px 0 14px}
+.mktabs button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;color:var(--ink2);font-size:14px}
+.mktabs .e{font-size:18px}.mktabs button.on{background:var(--card);box-shadow:var(--sh);color:var(--acc-d)}
+.tlist{overflow:visible}
+.trow{position:relative;display:flex;align-items:stretch;border-top:1px solid var(--line);background:var(--card)}
+.trow:first-child{border-top:0;border-radius:var(--r3) var(--r3) 0 0}.trow:last-child{border-radius:0 0 var(--r3) var(--r3)}.trow:only-child{border-radius:var(--r3)}
+.trow .mrow{flex:1;min-width:0;border:0}.trow .mr{padding-left:2px}
+.dh{flex:none;width:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.dh:active{transform:none}.dh b{font:900 18px/1 var(--fd);color:var(--acc-d)}
+.dh i{width:18px;height:8px;border-top:2.5px solid #cbbcae;border-bottom:2.5px solid #cbbcae;border-radius:1px}
+.trow.drag{z-index:3;border-radius:var(--r2);border-color:transparent;box-shadow:0 14px 30px -8px rgba(80,40,10,.45)}
+.swr{display:flex;align-items:center;gap:14px;cursor:pointer}
+.swr>span{flex:1}.swr b{display:block;font:800 15px/1.25 var(--f)}.swr small{display:block;margin-top:3px;color:var(--mut);font-size:12.5px;line-height:1.35}
+.swr input{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:52px;height:32px;margin:0;border-radius:16px;background:#d9cbbf;transition:background .2s;cursor:pointer}
+.swr input:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
+.swr input:checked{background:var(--ok)}.swr input:checked:after{transform:translateX(20px)}
+.hidn{margin:-4px 2px 12px;font-size:13px;color:var(--mut)}
+.hl li{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line);font-weight:600}
+.hl li:first-child{border-top:0}.hl button{width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--mut)}
+.hadd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-weight:700}
+.dlg .hadd input{width:auto;min-width:150px;height:44px;border:0;border-radius:12px;padding:0 12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-size:16px}
+.mk:focus-visible,.dh:focus-visible,.hist:focus-visible,.mktabs button:focus-visible,.swr input:focus-visible{outline:3px solid rgba(61,123,255,.55);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2303,7 +2347,7 @@ document.addEventListener("error",e=>{const t=e.target;if(t.tagName!="IMG"||t.da
 const BIC={"Сніданок":"🍳","Основна страва":"🍖","Суші й поке":"🍣","Суп":"🍲","Салат":"🥗","Стріт-фуд і перекус":"🌯","Піца й випічка":"🍕","Десерт":"🍰","Соус":"🥫"};
 const hasPh=id=>!!(CRED[id]||PHD[id]);
 const thumb=r=>hasPh(r.id)?`<img class="th" src="${esc(photo(r.id))}" alt="" loading="lazy" decoding="async">`:`<span class="th th0" aria-hidden="true">${BIC[r.b]||"🍽"}</span>`;
-function mrow(r,o={}){return `<div class="mrow${o.cls?" "+o.cls:""}"><button class="mr" data-r="${r.id}">${thumb(r)}<span class="mb"><b>${esc(r.n)}</b><span class="md">${o.subHTML??esc(o.sub??r.d)}</span><span class="mm"><span>⏱ ${tm(r.t)}</span>${o.metaHTML2||`<span class="cu">${esc(o.meta??r.c)}</span>`}${VID[r.id]?'<span class="v">▶ відео</span>':""}</span></span></button>${o.extra||""}</div>`}
+function mrow(r,o={}){return `<div class="mrow${o.cls?" "+o.cls:""}"><button class="mr" data-r="${r.id}">${thumb(r)}<span class="mb"><b>${esc(r.n)}</b><span class="md">${o.subHTML??esc(o.sub??r.d)}</span><span class="mm"><span>⏱ ${tm(r.t)}</span>${o.metaHTML2||`<span class="cu">${esc(o.meta??r.c)}</span>`}${VID[r.id]?'<span class="v">▶ відео</span>':""}${rate(r.id)?`<span class="rt">★ ${rate(r.id)}</span>`:""}${ckChip(r.id)}</span></span></button>${o.extra||""}${o.nomk?"":mkCol(r.id)}</div>`}
 
 // ── розумний пошук
 const norm=x=>String(x||"").toLowerCase().replace(/[ʼ'’`]/g,"").replace(/ё/g,"е").replace(/ы/g,"и").replace(/э/g,"е");
@@ -2316,7 +2360,7 @@ async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.de
 const local=()=>{try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
 // Місце на сторінці, яке заповнює cloud.js (вхід, друзі, відгуки)
 const slot=(k,id="")=>{queueMicrotask(()=>self.CHC?.paint());return `<div data-cs="${k}"${id?` data-id="${id}"`:""}></div>`};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],fr:S.fr||null});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -2333,7 +2377,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
+ if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -2353,10 +2397,11 @@ const starTxt=n=>n?"★".repeat(n)+"☆".repeat(5-n):"";
 
 // ── фільтр
 const CUIS=[...new Set(R.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,"uk"));
-function filtered(){
+function filtered(all){
  const SC=new Map();let ISC=null;
  if(U.q){const o=searchAll(U.q);if(o.any){ISC=new Map();[...o.main,...o.also].forEach((r,i)=>ISC.set(r.id,100000-i))}}
  let rs=R.filter(r=>{
+  if(!all&&!vis(r))return false;
   if(U.b&&r.b!=U.b)return false;if(U.c&&r.c!=U.c)return false;
   if(U.t){const t=+U.t;if(t==61?r.t<=60:r.t>t)return false}
   for(const t of U.tags)if(!r.tg.includes(t))return false;
@@ -2990,7 +3035,7 @@ function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r
    if(o.type=="q"){const v=parseFloat(String(el.value).replace(",","."));if(v>0){setStock(o.k,v,o.u);left.push(o.k);if(isLow(o.k))gone.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}}
    else if(el.checked){if(!P.has(o.k))setStock(o.k,null);left.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}});
   if(dln>0){S.dl=S.dl.filter(x=>x.id!=id);S.dl.unshift({id,n:dln,ts:Date.now()});S.dl=S.dl.slice(0,12)}
-  S.left={from:id,keys:left,ts:Date.now()};S.log.unshift({id,ts:Date.now()});S.log=S.log.slice(0,30);saveState();
+  S.left={from:id,keys:left,ts:Date.now()};logCook(id);if(mkOn(id,"w"))mkPut(id,"w",false);saveState();
   $("leftBody").onclick=null;$("leftDlg").close();dirty=true;PT="have";go("pantry");
   toast(gone.length?`Закінчується: ${gone.slice(0,3).map(k=>ING_N(k)).join(", ")}`:"Холодильник оновлено")};
 }
@@ -3075,8 +3120,105 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset||f.dataset
 .frc.on{background:var(--ink);color:#fff;box-shadow:none}.frc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.75}.frc.add{padding:0 14px;color:var(--acc-d)}
 .frh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.frf{display:flex;flex-direction:column;gap:12px;margin-top:12px}.frf>div{display:flex;gap:8px}.frf input{height:48px;min-width:0;border:0;border-radius:var(--r1);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);padding:0 14px;font-size:16px;color:var(--ink);flex:1}.frf [name=ic]{flex:none;width:56px;padding:0;text-align:center;font-size:26px}.frf .sub{margin:-4px 0 0}.frf .btn{flex:none}
 [data-cs=share] .btn.w{width:100%;margin-top:10px}.frd{color:#c2201a}`;document.head.appendChild(s)}
+// ── моє: вподобані, «приготувати пізніше», мій топ, історія приготувань
+// S.mk[id]={f,w,t,p}: f вподобано, w пізніше, t у топі; число = час зміни, відʼємне = знято. p = місце в топі.
+// S.log=[{id,ts}] приготування, S.logx=["id_ts"] видалені записи, S.hc={v,ts}: v=1 ховає вже приготоване.
+const MKI={f:'<svg viewBox="0 0 24 24"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l.6.6.6-.6a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z"/></svg>',
+ w:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg>',
+ t:'<svg viewBox="0 0 24 24"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 5.5H4.2c0 3 1.2 4.8 3.6 5.2M16.5 5.5h3.3c0 3-1.2 4.8-3.6 5.2M12 14v3.2M8.5 20h7M9.8 20c0-1.7.8-2.8 2.2-2.8s2.2 1.1 2.2 2.8"/></svg>'};
+const MKL={f:["❤️","Вподобані","c-pk","Торкнись сердечка біля страви, і вона буде тут."],w:["🕒","Приготувати пізніше","c-bl","Торкнись годинника біля страви, яку плануєш приготувати."],t:["🏆","Мій топ","c-ye","Відкрий страву й натисни «В мій топ». Місця можна міняти перетягуванням."],c:["🍳","Уже приготовано","c-gr","Після «Страву приготовано» тут зʼявиться страва з датою."]};
+const LOGMAX=1000;
+const mkOn=(id,f)=>((S.mk||{})[id]?.[f]||0)>0;
+function mkPut(id,f,on){S.mk=S.mk||{};const m=S.mk[id]=S.mk[id]||{};m[f]=Math.max(Date.now(),Math.abs(m[f]||0)+1)*(on?1:-1)}
+const topIds=()=>Object.keys(S.mk||{}).filter(id=>BY[id]&&mkOn(id,"t")).sort((a,b)=>(S.mk[a].p||0)-(S.mk[b].p||0)||S.mk[a].t-S.mk[b].t);
+let CKC={};
+function cooks(){if(CKC.l!==S.log||CKC.n!=S.log.length){const m=new Map();for(const x of S.log){const o=m.get(x.id);if(o){o.n++;o.ts=Math.max(o.ts,x.ts)}else m.set(x.id,{n:1,ts:x.ts})}CKC={l:S.log,n:S.log.length,m}}return CKC.m}
+const vis=r=>!S.hc?.v||!cooks().has(r.id);
+function myList(k){
+ if(k=="t")return topIds().map(id=>BY[id]);
+ if(k=="c")return [...cooks()].filter(([id])=>BY[id]).sort((a,b)=>b[1].ts-a[1].ts).map(([id])=>BY[id]);
+ return Object.keys(S.mk||{}).filter(id=>BY[id]&&mkOn(id,k)).sort((a,b)=>S.mk[b][k]-S.mk[a][k]).map(id=>BY[id])}
+const rz=n=>n+" "+(n%10==1&&n%100!=11?"раз":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"рази":"разів");
+const dShort=ts=>new Date(ts).toLocaleDateString("uk-UA",{day:"numeric",month:"short",...(new Date(ts).getFullYear()!=new Date().getFullYear()?{year:"numeric"}:{})});
+const dLong=ts=>new Date(ts).toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
+const ckChip=id=>{const c=cooks().get(id);return c?`<span class="ck">✓ скуштовано ${c.n>1?rz(c.n)+" · ":""}${dShort(c.ts)}</span>`:""};
+const MKA={f:["Вподобати","Прибрати з вподобаних"],w:["Приготувати пізніше","Прибрати з «Приготувати пізніше»"],t:["Додати в мій топ","Прибрати з мого топу"]};
+const mkBtn=(id,f,cls="")=>`<button class="mk mk-${f}${cls}${mkOn(id,f)?" on":""}" data-mk="${f}:${id}" aria-pressed="${mkOn(id,f)}" aria-label="${MKA[f][mkOn(id,f)?1:0]}">${MKI[f]}</button>`;
+const mkCol=id=>`<span class="mkc">${mkBtn(id,"f")}${mkBtn(id,"w")}</span>`;
+const mkTxt=(id,f)=>f=="f"?(mkOn(id,f)?"Вподобано":"Вподобати"):f=="w"?(mkOn(id,f)?"У планах":"Пізніше"):mkOn(id,f)?"Топ № "+(topIds().indexOf(id)+1):"В мій топ";
+// Кнопки на сторінці страви
+const mkBar=id=>`<div class="mkbar">${["f","w","t"].map(f=>`<button class="mk mk-${f}${mkOn(id,f)?" on":""}" data-mk="${f}:${id}" aria-pressed="${mkOn(id,f)}">${MKI[f]}<span>${mkTxt(id,f)}</span></button>`).join("")}</div>`;
+const histRow=id=>{const c=cooks().get(id);return `<button class="hist${c?" has":""}" data-hist="${id}"><span class="e">${c?"✅":"🗓️"}</span><span>${c?`<b>Приготовано ${rz(c.n)}</b><small>востаннє ${dLong(c.ts)}</small>`:"<b>Ще не готувалась</b><small>Додай дату, якщо це не так</small>"}</span><span class="go">›</span></button>`};
+function mkPaint(){document.querySelectorAll("[data-mk]").forEach(b=>{const[f,id]=b.dataset.mk.split(":"),on=mkOn(id,f);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);const s=b.querySelector("span");if(s)s.textContent=mkTxt(id,f);else b.setAttribute("aria-label",MKA[f][on?1:0])})}
+function mkToggle(f,id){const on=!mkOn(id,f),was=S.mk?.[id]?.p;
+ mkPut(id,f,on);if(f=="t"&&on)S.mk[id].p=Math.max(0,...topIds().filter(x=>x!=id).map(x=>S.mk[x].p||0))+1;
+ dirty=true;saveState();mkPaint();
+ const undo=()=>{mkPut(id,f,!on);if(was!=null)S.mk[id].p=was;dirty=true;saveState();refresh()};
+ if(U.v=="home"||U.v=="mine"){const el=$("v-"+U.v),y=el.scrollTop,xs=[...el.querySelectorAll(".car,.moods")].map(c=>c.scrollLeft);refresh();el.scrollTop=y;[...el.querySelectorAll(".car,.moods")].forEach((c,i)=>c.scrollLeft=xs[i]||0)}
+ toast(on?(f=="t"?`У твоєму топі, місце ${topIds().indexOf(id)+1}`:`Додано: «${MKL[f][1]}»`):`Прибрано: «${MKL[f][1]}»`,on?null:undo)}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ const b=t.closest("[data-mk]");if(b){e.stopPropagation();const[f,id]=b.dataset.mk.split(":");return mkToggle(f,id)}
+ const h=t.closest("[data-hist]");if(h){e.stopPropagation();return openHist(h.dataset.hist)}
+ const m=t.closest("[data-my]");if(m){e.stopPropagation();return m.closest("#v-list")?swMy(m.dataset.my):openMy(m.dataset.my)}
+ if(t.closest("[data-hcoff]")){e.stopPropagation();setHide(false);return renderList()}},true);
+
+// Історія однієї страви: дати, додати, видалити
+function logCook(id,ts=Date.now()){const x=new Set(S.logx||[]);while(x.has(id+"_"+ts)||S.log.some(l=>l.id==id&&l.ts==ts))ts++;
+ S.log=[...S.log,{id,ts}].sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX)}
+function openHist(id){const r=BY[id];if(!r)return;const td=new Date(),iso=[td.getFullYear(),String(td.getMonth()+1).padStart(2,"0"),String(td.getDate()).padStart(2,"0")].join("-");
+ const draw=()=>{const ls=S.log.filter(l=>l.id==id);
+  $("leftBody").innerHTML=`<h2 class="t2">${esc(r.n)}</h2><p class="sub" style="margin-top:6px">${ls.length?`Приготовано ${rz(ls.length)}`:"Ще немає жодної дати"}</p>
+  ${ls.length?`<ul class="hl">${ls.map(l=>`<li><span>${dLong(l.ts)}</span><button data-hx="${l.ts}" aria-label="Видалити ${dLong(l.ts)}">×</button></li>`).join("")}</ul>`:""}
+  <label class="hadd"><span>Додати дату</span><input type="date" id="hD" max="${iso}" value="${iso}"></label>
+  <div class="acts"><button class="btn p w" id="hA">Додати</button><button class="btn" id="hC">Закрити</button></div>`;
+  $("hC").onclick=()=>$("leftDlg").close();
+  $("hA").onclick=()=>{const v=$("hD").value;if(!/^\d{4}-\d\d-\d\d$/.test(v)||v>iso||v<"2000"){toast("Вибери дату не пізніше за сьогодні");return}
+   logCook(id,v==iso?Date.now():new Date(v+"T12:00").getTime());done()};
+  $("leftBody").querySelectorAll("[data-hx]").forEach(b=>b.onclick=()=>{const ts=+b.dataset.hx;S.log=S.log.filter(l=>!(l.id==id&&l.ts==ts));S.logx=[...new Set([...(S.logx||[]),id+"_"+ts])].sort();done()})};
+ const done=()=>{dirty=true;saveState();draw();
+  document.querySelectorAll(`[data-hist="${id}"]`).forEach(b=>b.outerHTML=histRow(id))};
+ $("leftBody").onclick=null;draw();$("leftDlg").showModal();
+ $("leftDlg").addEventListener("close",()=>{if(U.v=="list"||U.v=="mine"){const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}},{once:true})}
+
+function setHide(on){S.hc={v:on?1:0,ts:Math.max(Date.now(),(S.hc?.ts||0)+1)};dirty=true;saveState()}
+
+// Власні списки: екран «меню» з вкладками
+function openMy(k){const f=[];f.my=k;openList(MKL[k][1],f)}
+function swMy(k){FIXED=[];FIXED.my=k;TITLE=MKL[k][1];renderList();$("v-list").scrollTop=0}
+const mkTabs=k=>`<div class="mktabs">${Object.entries(MKL).map(([x,[e,l]])=>`<button class="${x==k?"on":""}" data-my="${x}" aria-label="${l}"><span class="e">${e}</span><b>${myList(x).length}</b></button>`).join("")}</div>`;
+const mkTiles=ks=>`<div class="mktiles n${ks.length}">${ks.map(k=>{const[e,l,c]=MKL[k];return `<button class="tool" data-my="${k}"><span class="ico ${c} e">${e}</span><span><b>${l}</b><small>${myList(k).length} ${pl(myList(k).length)}</small></span></button>`}).join("")}</div>`;
+function myBody(k,rs){const[e,,,hint]=MKL[k];
+ if(!rs.length)return `<div class="empty"><span class="e">${e}</span>${hint}</div>`;
+ if(k!="t")return `<div class="list">${rs.map(r=>mrow(r)).join("")}</div>`;
+ return `<div class="list tlist" id="topL">${rs.map((r,i)=>`<div class="trow" data-tid="${r.id}"><button class="dh" aria-label="Місце ${i+1}. Перетягни, щоб змінити"><b>${i+1}</b><i></i></button>${mrow(r,{nomk:1,extra:mkBtn(r.id,"t"," solo")})}</div>`).join("")}</div>`}
+
+// Перетягування в топі. Рухаємо сусідні рядки, а не взятий: iPhone губить дотик, якщо переставити елемент під пальцем.
+function topSave(L){const ids=[...L.children].map(x=>x.dataset.tid);let ch=false;ids.forEach((id,i)=>{if(S.mk[id].p!=i+1){S.mk[id].p=i+1;mkPut(id,"t",true);ch=true}});
+ [...L.children].forEach((x,i)=>{x.querySelector(".dh b").textContent=i+1;x.querySelector(".dh").setAttribute("aria-label",`Місце ${i+1}. Перетягни, щоб змінити`)});
+ LIST=ids.map(id=>BY[id]);if(ch){dirty=true;saveState()}}
+$("v-list").addEventListener("pointerdown",e=>{const h=e.target.closest(".dh");if(!h||e.button)return;e.preventDefault();
+ const row=h.parentNode,L=row.parentNode,V=$("v-list");let y=e.clientY,off=y-row.getBoundingClientRect().top,af=0;
+ row.classList.add("drag");
+ const step=()=>{row.style.transform="";let top=row.getBoundingClientRect().top;const want=y-off,mid=want+row.offsetHeight/2;
+  for(let p;(p=row.previousElementSibling)&&mid<p.getBoundingClientRect().top+p.offsetHeight/2;)row.after(p);
+  for(let n;(n=row.nextElementSibling)&&mid>n.getBoundingClientRect().top+n.offsetHeight/2;)row.before(n);
+  top=row.getBoundingClientRect().top;row.style.transform=`translateY(${want-top}px)`};
+ const loop=()=>{const b=V.getBoundingClientRect(),d=y<b.top+90?-9:y>b.bottom-70?9:0;if(d){V.scrollTop+=d;step()}af=requestAnimationFrame(loop)};af=requestAnimationFrame(loop);
+ const mv=x=>{if(x.pointerId!=e.pointerId)return;y=x.clientY;step()},up=x=>{if(x.pointerId!=e.pointerId)return;cancelAnimationFrame(af);row.style.transform="";row.classList.remove("drag");for(const n of ["pointerup","pointercancel"])removeEventListener(n,up);removeEventListener("pointermove",mv);topSave(L)};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+$("v-list").addEventListener("keydown",e=>{const h=e.target.closest?.(".dh");if(!h||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const row=h.parentNode,o=e.key=="ArrowUp"?row.previousElementSibling:row.nextElementSibling;if(!o)return;e.key=="ArrowUp"?row.after(o):row.before(o);topSave(row.parentNode);h.focus()});
+
+// Обʼєднати з іншим пристроєм або кодом даних. Для кожної позначки перемагає новіша, історія додається.
+function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof x=="number"&&isFinite(x)?x:0,okId=x=>typeof x=="string"&&/^[a-z0-9-]{1,60}$/.test(x);
+ const was=JSON.stringify([S.mk,S.log,S.logx,S.hc]);const mk={...(S.mk||{})};
+ for(const[id,v]of Object.entries(d.mk||{})){if(!okId(id)||!v)continue;const o=mk[id]={...mk[id]};
+  for(const f of ["f","w","t"])if(Math.abs(num(v[f]))>Math.abs(o[f]||0)){o[f]=num(v[f]);if(f=="t")o.p=num(v.p)}}
+ const lx=[...new Set([...(S.logx||[]),...(Array.isArray(d.logx)?d.logx.filter(x=>typeof x=="string"&&x.length<90):[])])].sort(),X=new Set(lx),seen=new Set();
+ const log=[...S.log,...(Array.isArray(d.log)?d.log.filter(l=>l&&okId(l.id)&&num(l.ts)>0).map(l=>({id:l.id,ts:l.ts})):[])].filter(l=>{const k=l.id+"_"+l.ts;if(X.has(k)||seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX);
+ S.mk=mk;S.logx=lx;S.log=log;if(d.hc&&num(d.hc.ts)>(S.hc?.ts||0))S.hc={v:d.hc.v?1:0,ts:d.hc.ts};
+ return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc])}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
-self.CH={$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
+self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
  // Замінити холодильник, покупки й залишки даними сімʼї. Наявні обʼєкти зберігаються, бо на них можуть посилатися відкриті вікна.
  setHome(id,h,meta){const x=FR().list.find(y=>y.id==id);if(!x)return;Object.assign(x,meta);
@@ -3090,7 +3232,7 @@ self.CH={$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){ret
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{mk:{},logx:[],hc:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
@@ -3102,7 +3244,7 @@ const COVER={"Сніданок":["syrnyky","avo-toast","a-eggs-benedict"],"Ос�
 const SHORT={"Стріт-фуд і перекус":"Стріт-фуд","Основна страва":"Основні страви","Піца й випічка":"Піца й випічка","Суші й поке":"Суші й поке","Сніданок":"Сніданки","Суп":"Супи","Салат":"Салати","Десерт":"Десерти","Соус":"Соуси"};
 let LIST=[],TITLE="Усі страви",RL=[],RI=0,NAV=[],dirty=false,HID="";
 const imgOf=(id,cls)=>hasPh(id)?`<img src="${esc(photo(id))}" alt="" loading="lazy" decoding="async"${cls?` class="${cls}"`:""}>`:`<div class="noph">${BIC[BY[id]?.b]||"🍽"}</div>`;
-const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>⏱ ${tm(r.t)}${rate(r.id)?` · <span style="color:#ffae00">★ ${rate(r.id)}</span>`:""}</small></button>`;
+const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>⏱ ${tm(r.t)}${rate(r.id)?` · <span style="color:#ffae00">★ ${rate(r.id)}</span>`:""}${cooks().has(r.id)?` · <span style="color:#0b7a48">✓ ${cooks().get(r.id).n}×</span>`:""}</small></button>`;
 const pickPh=ids=>ids.find(id=>BY[id]&&hasPh(id));
 function blockCover(b){return pickPh(COVER[b]||[])||pickPh(R.filter(r=>r.b==b).map(r=>r.id))}
 function moodOn(k){return k=="have"?U.have:k=="left"?U.left:k=="quick"?U.t=="15":U.tags.includes(k)}
@@ -3111,11 +3253,12 @@ function setMood(k){clearF();if(k=="have")U.have=true;else if(k=="left")U.left=t
 
 // ── головна
 function renderHome(){
- const pool=R.filter(r=>hasPh(r.id));if(!HID||!BY[HID]||(!hasPh(HID)&&pool.length))HID=(pool[Math.floor(Math.random()*pool.length)]||R[0]).id;const h=BY[HID];
- const can=P.size?R.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t):[];
- const fav=Object.entries(S.notes).filter(([id,n])=>BY[id]&&n.r>=4).sort((a,b)=>b[1].r-a[1].r).map(([id])=>BY[id]);
- const trend=R.filter(r=>r.id.startsWith("c-")).sort((a,b)=>hasPh(b.id)-hasPh(a.id));
- const quick=R.filter(r=>r.t<=15).sort((a,b)=>hasPh(b.id)-hasPh(a.id)||a.t-b.t);
+ const RV=R.filter(vis);const pool=RV.filter(r=>hasPh(r.id));if(!HID||!BY[HID]||(!vis(BY[HID])&&pool.length)||(!hasPh(HID)&&pool.length))HID=(pool[Math.floor(Math.random()*pool.length)]||R[0]).id;const h=BY[HID];
+ const can=P.size?RV.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t):[];
+ const later=myList("w"),liked=myList("f");
+ const fav=[...liked,...Object.entries(S.notes).filter(([id,n])=>BY[id]&&n.r>=4&&!mkOn(id,"f")).sort((a,b)=>b[1].r-a[1].r).map(([id])=>BY[id])];
+ const trend=RV.filter(r=>r.id.startsWith("c-")).sort((a,b)=>hasPh(b.id)-hasPh(a.id));
+ const quick=RV.filter(r=>r.t<=15).sort((a,b)=>hasPh(b.id)-hasPh(a.id)||a.t-b.t);
  const moods=MOODS.filter(m=>m[0]!="left"||S.left);
  const sec=(t,rs0,act,em,cl)=>{const rs=rs0.filter(r=>hasPh(r.id));return rs.length>=3?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico ${cl} e">${em}</span>${t}</h2>${act||""}</div><div class="car">${rs.slice(0,14).map(card).join("")}</div></div>`:""};
  $("v-home").innerHTML=`<div class="wrap">
@@ -3123,9 +3266,11 @@ function renderHome(){
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
  <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
  <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>🌍 ${esc(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
+ ${mkTiles(["f","w","t"])}
+ ${later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:""}
  ${P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`}
  <div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-ye e">📖</span>Розділи</h2><button class="link" data-all>Усі страви</button></div>
- <div class="cats">${BLOCKS.map(b=>{const c=blockCover(b);const n=R.filter(r=>r.b==b).length;return `<button class="cat" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>
+ <div class="cats">${BLOCKS.map(b=>{const c=blockCover(b);const n=RV.filter(r=>r.b==b).length;return `<button class="cat" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>
  ${slot("feed")}
  ${sec("Твої улюблені",fav,"","❤️","c-pk")}
  ${sec("Тренди TikTok",trend,`<button class="link" data-trend>Усі</button>`,"🔥","c-or")}
@@ -3137,14 +3282,14 @@ function renderHome(){
  </div>`;
 }
 $("v-home").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-shuf]")){const pool=R.filter(r=>hasPh(r.id)&&r.id!=HID);HID=pool[Math.floor(Math.random()*pool.length)].id;return renderHome()}
+ if(t.closest("[data-shuf]")){const pool=R.filter(r=>vis(r)&&hasPh(r.id)&&r.id!=HID);if(!pool.length)return;HID=pool[Math.floor(Math.random()*pool.length)].id;return renderHome()}
  const r=t.closest("[data-r]");if(r){const sib=[...r.parentNode.querySelectorAll("[data-r]")].map(x=>x.dataset.r);return openReader(sib.length>1?sib:[r.dataset.r],r.dataset.r,"home")}
  if(t.closest("[data-search]"))return openSearch();
  const tl=t.closest("[data-tool]");if(tl)return openTool(tl.dataset.tool);
  const m=t.closest("[data-mood]");if(m){const k=m.dataset.mood;if(k=="have"&&!P.size){toast("Спершу познач продукти в холодильнику");return go("pantry")}setMood(k);return openList(MOODS.find(x=>x[0]==k)[1])}
  const b=t.closest("[data-block]");if(b){clearF();U.b=b.dataset.block;return openList(SHORT[U.b]||U.b)}
  if(t.closest("[data-all]")){clearF();return openList("Усі страви")}
- if(t.closest("[data-trend]")){clearF();U.q="";return openList("Тренди з TikTok і YouTube",R.filter(r=>r.id.startsWith("c-")))}
+ if(t.closest("[data-trend]")){clearF();U.q="";return openList("Тренди з TikTok і YouTube",R.filter(r=>vis(r)&&r.id.startsWith("c-")))}
  const v=t.closest("[data-v]");if(v)go(v.dataset.v);
 });
 
@@ -3152,18 +3297,19 @@ $("v-home").addEventListener("click",e=>{const t=e.target;
 let FIXED=null;
 function openList(title,fixed){TITLE=title;FIXED=fixed||null;push();show("list");renderList();$("v-list").scrollTop=0}
 function renderList(){
- LIST=FIXED?FIXED.filter(r=>(!U.b||r.b==U.b)):filtered();if(!U.s&&!U.have&&!U.left)LIST=LIST.map((r,i)=>[r,i]).sort((a,b)=>(hasPh(b[0].id)-hasPh(a[0].id))||a[1]-b[1]).map(x=>x[0]);
+ const my=FIXED?.my;LIST=my?myList(my):FIXED?FIXED.filter(r=>(!U.b||r.b==U.b)):filtered();const hid=!FIXED&&S.hc?.v?filtered(1).length-LIST.length:0;if(!my&&!U.s&&!U.have&&!U.left)LIST=LIST.map((r,i)=>[r,i]).sort((a,b)=>(hasPh(b[0].id)-hasPh(a[0].id))||a[1]-b[1]).map(x=>x[0]);
  const nf=FIXED?0:nFilters()-(U.b&&TITLE==(SHORT[U.b]||U.b)?1:0)-(U.tags.length==1&&TITLE==TAGS[U.tags[0]]?1:0)-(U.have&&TITLE=="З того, що є"?1:0)-(U.t=="15"&&TITLE=="До 15 хвилин"?1:0);
  const byBlock=!FIXED&&!U.b&&!U.s&&!U.have&&!U.left;
  let body;
- if(!LIST.length)body=`<div class="empty"><span class="e">🤷</span>Нічого не знайшлося.<br><br><button class="btn" data-clear>Скинути фільтри</button></div>`;
+ if(my)body=myBody(my,LIST);
+ else if(!LIST.length)body=`<div class="empty"><span class="e">🤷</span>Нічого не знайшлося.<br><br><button class="btn" data-clear>Скинути фільтри</button></div>`;
  else if(byBlock)body=BLOCKS.map(b=>[b,LIST.filter(r=>r.b==b)]).filter(g=>g[1].length).map(([b,rs])=>`<h3 class="grp"><span class="ico s c-or e">${BIC[b]||"🍽"}</span>${esc(SHORT[b]||b)}<i>${rs.length}</i></h3><div class="list">${rs.map(r=>mrowX(r)).join("")}</div>`).join("");
  else body=`<div class="list">${LIST.map(r=>mrowX(r)).join("")}</div>`;
  $("v-list").innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>${esc(TITLE)}</h2>${FIXED?'<span class="sp"></span>':`<button class="ib${nf?" on":""}" data-filt aria-label="Фільтр">${IC.filt}${nf?`<span class="dot">${nf}</span>`:""}</button>`}</div>
- <div class="wrap" style="padding-top:4px"><div class="lhead"><span class="sub">${LIST.length} ${pl(LIST.length)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${body}</div>`;
+ <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}<div class="lhead"><span class="sub">${LIST.length} ${pl(LIST.length)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано вже приготованих: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}</div>`;
 }
 function mrowX(r){const m=P.size?miss(r):null;
- const st=rate(r.id);return mrow(r,{metaHTML2:m&&!m.length?'<span class="okk">✓ усе є вдома</span>':undefined,extra:st?`<span class="stars">★ ${st}</span>`:""})}
+ const st=rate(r.id);return mrow(r,{metaHTML2:m&&!m.length?'<span class="okk">✓ усе є вдома</span>':undefined})}
 $("v-list").addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-back]"))return back();
  if(t.closest("[data-filt]"))return openFilter();
@@ -3217,10 +3363,12 @@ function pageHTML(r,i){
  const nb=(x,j,cls,lab)=>x?`<button class="${cls}" data-flip="${j}">${hasPh(x.id)?`<img src="${esc(photo(x.id))}" alt="" loading="lazy">`:`<span class="pe e">${BIC[x.b]||"🍽"}</span>`}<span><small>${lab}</small><b>${esc(x.n)}</b></span><span class="ar">${cls?"›":"‹"}</span></button>`:"";
  return `${phHTML(r)}<div class="pc"><div class="in">
  <div class="kick"><span>${BIC[r.b]||"🍽"} ${esc(r.b)}</span><span>🌍 ${esc(r.c)}</span></div><h1>${esc(r.n)}</h1>
+ ${mkBar(r.id)}
  <div class="facts"><div class="fact c-or"><span class="e">⏱️</span><b>${tm(r.t)}</b><small>час</small></div><div class="fact c-bl"><span class="e">👥</span><b>${r.sv}</b><small>${r.sv==1?"порція":r.sv<5?"порції":"порцій"}</small></div><div class="fact c-te"><span class="e">${r.f>30?"❄️":"🧊"}</span><b>${r.f>30?Math.round(r.f/30)+" міс":r.f==0?"одразу":r.f+" "+dd(r.f)}</b><small>${r.f>30?"у морозилці":r.f==0?"їсти":"зберігається"}</small></div></div>
  <div class="pills">${lh?'<span class="pill left">♻️ із залишків</span>':""}${m&&!m.length?(missO(r).length?'<span class="pill ok">✓ основне є вдома</span>':'<span class="pill ok">✓ усе є вдома</span>'):m&&m.length<=2?`<span class="pill near">🛒 бракує ${m.length}</span>`:""}${r.tg.map(t=>`<span class="pill">${TAGE[t]||"🏷️"} ${TAGS[t]}</span>`).join("")}</div>
  <p class="desc"><span class="e">💬</span><span>${esc(r.d)}</span></p>
  <button class="startc" data-cookm="${r.id}"><span class="e">👨‍🍳</span>Почати готувати</button>
+ ${histRow(r.id)}
  ${v?`<a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="vp">▶</span><span><b>Короткий відеорецепт</b><small>${esc(v.t)}</small></span></a>`:""}
  <div class="card tint-gr"><div class="ch"><span class="ico c-gr e">🛒</span><h3>Продукти</h3><span class="svc" data-svid="${r.id}"><button data-svd="-1" aria-label="Менше порцій">−</button><b>${sv} порц.</b><button data-svd="1" aria-label="Більше порцій">+</button></span></div>
  <ul class="ing">${r.i.map(x=>`<li class="${x.o?"opt":""}${m?(P.has(x.k)?" has":x.o?" misso":" miss"):""}"><span class="ie e">${ie(x.k)}</span><span class="nm">${esc(ING_N(x.k))}</span><i data-q="${esc(x.q)}">${esc(fmtQ(x.q,sv/r.sv))}</i></li>`).join("")}</ul>
@@ -3311,7 +3459,7 @@ function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();
 const BASIC=["eggs","milk","butter","cheese","potato","onion","carrot","rice","pasta","flour","soy","mayo","ketchup","bread","tomato","cucumber"];
 let PT="have",PQ="";const POPEN=new Set(["m"]);
 function renderPantry(){
- const nCan=P.size?R.filter(r=>!miss(r).length).length:0;
+ const nCan=P.size?R.filter(r=>vis(r)&&!miss(r).length).length:0;
  const head=`<div class="wrap"><h1 class="t1"><span class="e">🧊</span> Холодильник</h1><p class="sub" style="margin-top:4px">Познач, що є вдома, і побачиш, що з цього приготувати.</p>
  ${frBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>`;
  if(PT=="have"){
@@ -3327,12 +3475,12 @@ function renderPantry(){
   const ps=$("pSearch");ps.oninput=()=>{PQ=ps.value;clearTimeout(pT);pT=setTimeout(()=>{const pos=ps.selectionStart;renderPantry();const n=$("pSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
   return}
  let html=head;
- if(S.left&&BY[S.left.from]){const ideas=R.filter(r=>leftHits(r)).map(r=>[r,miss(r)]).filter(([,m])=>m.length<=2).sort((a,b)=>leftHits(b[0])-leftHits(a[0])||a[1].length-b[1].length).slice(0,8);
+ if(S.left&&BY[S.left.from]){const ideas=R.filter(r=>vis(r)&&leftHits(r)).map(r=>[r,miss(r)]).filter(([,m])=>m.length<=2).sort((a,b)=>leftHits(b[0])-leftHits(a[0])||a[1].length-b[1].length).slice(0,8);
   html+=`<h3 class="grp"><span class="ico s c-gr e">♻️</span>Із залишків після «${esc(BY[S.left.from].n)}»</h3><p class="sub" style="margin:-4px 4px 8px">Залишилось: ${S.left.keys.map(k=>esc(ING_N(k))).join(", ")||"нічого"}. <button class="link" data-lclear>Прибрати</button></p>
   ${ideas.length?`<div class="list">${ideas.map(([r,m])=>mrow(r,{subHTML:`<span class="need">${m.length?"Докупити: "+m.map(k=>esc(ING_N(k))).join(", "):"Усе є вдома"}</span>`})).join("")}</div>`:'<p class="sub">Ідей не знайшлось.</p>'}`}
  if(!P.size)html+=`<div class="empty"><span class="e">🧊</span>Спершу познач продукти у вкладці «Що є».</div>`;
- else{const can=R.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t);
-  const near=R.map(r=>[r,miss(r)]).filter(([,m])=>m.length&&m.length<=2).sort((a,b)=>a[1].length-b[1].length).slice(0,30);
+ else{const can=R.filter(r=>vis(r)&&!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t);
+  const near=R.filter(vis).map(r=>[r,miss(r)]).filter(([,m])=>m.length&&m.length<=2).sort((a,b)=>a[1].length-b[1].length).slice(0,30);
   html+=`<h3 class="grp"><span class="ico s c-te e">👨‍🍳</span>Можна готувати зараз<i>${can.length}</i></h3>${can.length?`<div class="list">${can.map(r=>{const mo=missO(r);return mrow(r,{subHTML:mo.length?`<span class="need o">Можна й без: ${mo.map(k=>esc(ING_N(k))).join(", ")}</span>`:undefined,extra:(()=>{const tm=times(r);return (tm!=null&&tm<99?`<span class="tms">×${tm}</span>`:"")+(rate(r.id)?`<span class="stars">★ ${rate(r.id)}</span>`:"")})()})}).join("")}</div>`:'<p class="sub" style="margin:0 4px">Поки нічого повністю. Глянь нижче, чого бракує.</p>'}
   <h3 class="grp"><span class="ico s c-or e">🛒</span>Докупити 1–2 продукти</h3>${near.length?`<div class="list">${near.map(([r,m])=>mrow(r,{subHTML:`<span class="need">Бракує: ${m.map(k=>esc(ING_N(k))).join(", ")}</span>`,extra:`<button class="plus" data-add="${m.join(",")}" aria-label="Додати в покупки">+</button>`})).join("")}</div>`:'<p class="sub" style="margin:0 4px">Немає страв, де бракує лише 1–2 продуктів.</p>'}`}
  $("v-pantry").innerHTML=html+"</div>";
@@ -3358,7 +3506,7 @@ function addShop(keys){for(const k of keys){if(!S.shop.some(s=>s.k==k&&!s.done))
 function renderShop(){
  const open=S.shop.filter(s=>!s.done).length;$("shopN").hidden=!open;$("shopN").textContent=open;
  if(U.v!="shop")return;
- const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length).slice(0,10):[];
+ const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.filter(vis).map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length).slice(0,10):[];
  $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Куплене саме потрапляє в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}.</p>${frBar()}
  <form class="addf" id="addForm"><input id="addIn" placeholder="Додати продукт…" aria-label="Новий продукт" autocomplete="off"><button class="btn p"><span class="e">➕</span>Додати</button></form>
  <div class="card" style="margin-top:4px">${S.shop.length?`<ul class="shopl">${S.shop.map(s=>`<li class="${s.done?"done":""}"><label><input type="checkbox" data-sid="${esc(s.id)}" ${s.done?"checked":""}><span class="e">${s.k?ie(s.k):"🛒"}</span>${esc(s.name)}</label><button class="x" data-del="${esc(s.id)}" aria-label="Видалити">×</button></li>`).join("")}</ul>`:'<p class="sub" style="text-align:center;padding:10px 0">Список порожній. Додай продукти з рецепта кнопкою «Додати в покупки» або вручну.</p>'}
@@ -3378,10 +3526,12 @@ $("v-shop").addEventListener("click",e=>{const t=e.target;
 let DL=null;
 function renderMine(){
  const rated=Object.entries(S.notes).filter(([id,n])=>BY[id]&&(n.r||n.n)).sort((a,b)=>(b[1].r||0)-(a[1].r||0));
- const log=S.log.filter(l=>BY[l.id]).slice(0,10);
+ const done=myList("c");
  $("v-mine").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">⭐</span> Моє</h1>${slot("acc")}
- <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d,extra:n.r?`<span class="stars">★ ${n.r}</span>`:""})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Тут збереться твій особистий топ.</p></div>'}
- <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно приготовано</h3>${log.length?`<div class="list">${log.map(l=>mrow(BY[l.id],{meta:new Date(l.ts).toLocaleDateString("uk-UA",{day:"numeric",month:"short"})})).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страву приготовано» на сторінці страви, і тут буде історія.</p></div>'}
+ ${mkTiles(["f","w","t","c"])}
+ <div class="card"><label class="swr"><span><b>Показувати вже приготовані страви</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
+ <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Вони зберуться тут.</p></div>'}
+ <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно приготовано${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страву приготовано» на сторінці страви, і тут буде історія.</p></div>'}
  <h3 class="grp"><span class="ico s c-bl e">📲</span>Книга з собою</h3><div class="card"><p class="sub">${DL?"Можна зберегти книгу файлом з усіма фото, оцінками й нотатками: він відкривається на телефоні навіть без інтернету.":"Свої оцінки й нотатки можна скопіювати текстом."}</p>
  <div class="acts">${DL?'<button class="btn p w" id="dl">📥 Завантажити книгу</button>':""}<button class="btn w" data-copyall><span class="e">📋</span>Скопіювати нотатки</button></div>
  <div class="acts"><button class="btn w" data-exp><span class="e">📤</span>Код моїх даних</button><button class="btn w" data-imp><span class="e">📥</span>Вставити код</button></div>
@@ -3390,13 +3540,14 @@ function renderMine(){
  if(DL)$("dl").onclick=saveBook;
 }
 $("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,fr:S.fr})))))}
+ if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,fr:S.fr,mk:S.mk,logx:S.logx,hc:S.hc})))))}
  if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
  });
+$("v-mine").addEventListener("change",e=>{if("hcv" in e.target.dataset)setHide(!e.target.checked)});
 function importData(v){if(!v)return;try{if(!v.startsWith("CHUSH1:"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
   if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}frImport(d.fr);const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
   if(d.notes)for(const[id,n]of Object.entries(d.notes))if(BY[id]&&(!S.notes[id]||(n.ts||0)>(S.notes[id].ts||0))){S.notes[id]=n;saveNote(id)}
-  if(Array.isArray(d.log))S.log=[...d.log,...S.log].filter((x,i,a)=>a.findIndex(y=>y.id==x.id&&y.ts==x.ts)==i).sort((a,b)=>b.ts-a.ts).slice(0,30);
+  mergeMine(d);
   saveState();dirty=true;renderMine();renderShop();toast("Дані перенесено")}catch(er){toast("Код не підходить")}}
 $("v-mine").addEventListener("click",e=>{const t=e.target;
  const tl=t.closest("[data-tool]");if(tl)return openTool(tl.dataset.tool);
