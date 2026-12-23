@@ -2904,7 +2904,7 @@ function renderCook(){const r=BY[CK.id];const n=r.s.length;const i=CK.i;const sv
  <div class="bar"><i style="width:${Math.round(Math.min(i+1,n)/n*100)}%"></i></div>
  <div class="cs">${i==0?`<div class="cing"><b>🛒 Підготуй (${sv} порц.):</b><br>${r.i.map(x=>`${ie(x.k)} ${esc(ING_N(x.k))} — ${esc(fmtQ(x.q,sv/r.sv))}`).join("<br>")}</div>`:""}
  ${i<n?`<span class="cn">${i+1}</span><div class="ct">${stepHTML(r.s[i])}</div>`:`<div style="text-align:center"><div class="e" style="font-size:72px">🎉</div><div class="ct" style="margin-top:10px">Готово! Смачного!</div></div>`}</div>
- <div class="cnav"><button data-cp${i==0?" disabled":""}>‹ Назад</button>${i<n?`<button class="p" data-cn>${i==n-1?"Готово ✓":"Далі ›"}</button>`:`<button class="p" data-cdone>Страву приготовано</button>`}</div>`}
+ <div class="cnav"><button data-cp${i==0?" disabled":""}>‹ Назад</button>${i<n?`<button class="p" data-cn>${i==n-1?"Готово ✓":"Далі ›"}</button>`:`<button class="p" data-cdone>Страва готова</button>`}</div>`}
 $("cook").addEventListener("click",e=>{const t=e.target;if(!CK)return;
  if(t.closest("[data-cx]"))return closeCook();
  const tmr=t.closest("[data-tm]");if(tmr)return startTimer(+tmr.dataset.tm,BY[CK.id].n);
@@ -3126,7 +3126,7 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset||f.dataset
 const MKI={f:'<svg viewBox="0 0 24 24"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l.6.6.6-.6a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z"/></svg>',
  w:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg>',
  t:'<svg viewBox="0 0 24 24"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 5.5H4.2c0 3 1.2 4.8 3.6 5.2M16.5 5.5h3.3c0 3-1.2 4.8-3.6 5.2M12 14v3.2M8.5 20h7M9.8 20c0-1.7.8-2.8 2.2-2.8s2.2 1.1 2.2 2.8"/></svg>'};
-const MKL={f:["❤️","Вподобані","c-pk","Торкнись сердечка біля страви, і вона буде тут."],w:["🕒","Приготувати пізніше","c-bl","Торкнись годинника біля страви, яку плануєш приготувати."],t:["🏆","Мій топ","c-ye","Відкрий страву й натисни «В мій топ». Місця можна міняти перетягуванням."],c:["🍳","Уже приготовано","c-gr","Після «Страву приготовано» тут зʼявиться страва з датою."]};
+const MKL={f:["❤️","Вподобані","c-pk","Торкнись сердечка біля страви, і вона буде тут."],w:["🕒","Приготувати пізніше","c-bl","Торкнись годинника біля страви, яку плануєш приготувати."],t:["🏆","Мій топ","c-ye","Відкрий страву й натисни «В мій топ». Місця можна міняти перетягуванням."],c:["🍳","Уже готували","c-gr","Натисни «Страва готова» після готування, і тут зʼявиться страва з датою."]};
 const LOGMAX=1000;
 const mkOn=(id,f)=>((S.mk||{})[id]?.[f]||0)>0;
 function mkPut(id,f,on){S.mk=S.mk||{};const m=S.mk[id]=S.mk[id]||{};m[f]=Math.max(Date.now(),Math.abs(m[f]||0)+1)*(on?1:-1)}
@@ -3141,14 +3141,14 @@ function myList(k){
 const rz=n=>n+" "+(n%10==1&&n%100!=11?"раз":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"рази":"разів");
 const dShort=ts=>new Date(ts).toLocaleDateString("uk-UA",{day:"numeric",month:"short",...(new Date(ts).getFullYear()!=new Date().getFullYear()?{year:"numeric"}:{})});
 const dLong=ts=>new Date(ts).toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
-const ckChip=id=>{const c=cooks().get(id);return c?`<span class="ck">✓ скуштовано ${c.n>1?rz(c.n)+" · ":""}${dShort(c.ts)}</span>`:""};
+const ckChip=id=>{const c=cooks().get(id);return c?`<span class="ck">✓ готували ${c.n>1?rz(c.n)+" · ":""}${dShort(c.ts)}</span>`:""};
 const MKA={f:["Вподобати","Прибрати з вподобаних"],w:["Приготувати пізніше","Прибрати з «Приготувати пізніше»"],t:["Додати в мій топ","Прибрати з мого топу"]};
 const mkBtn=(id,f,cls="")=>`<button class="mk mk-${f}${cls}${mkOn(id,f)?" on":""}" data-mk="${f}:${id}" aria-pressed="${mkOn(id,f)}" aria-label="${MKA[f][mkOn(id,f)?1:0]}">${MKI[f]}</button>`;
 const mkCol=id=>`<span class="mkc">${mkBtn(id,"f")}${mkBtn(id,"w")}</span>`;
 const mkTxt=(id,f)=>f=="f"?(mkOn(id,f)?"Вподобано":"Вподобати"):f=="w"?(mkOn(id,f)?"У планах":"Пізніше"):mkOn(id,f)?"Топ № "+(topIds().indexOf(id)+1):"В мій топ";
 // Кнопки на сторінці страви
 const mkBar=id=>`<div class="mkbar">${["f","w","t"].map(f=>`<button class="mk mk-${f}${mkOn(id,f)?" on":""}" data-mk="${f}:${id}" aria-pressed="${mkOn(id,f)}">${MKI[f]}<span>${mkTxt(id,f)}</span></button>`).join("")}</div>`;
-const histRow=id=>{const c=cooks().get(id);return `<button class="hist${c?" has":""}" data-hist="${id}"><span class="e">${c?"✅":"🗓️"}</span><span>${c?`<b>Приготовано ${rz(c.n)}</b><small>востаннє ${dLong(c.ts)}</small>`:"<b>Ще не готувалась</b><small>Додай дату, якщо це не так</small>"}</span><span class="go">›</span></button>`};
+const histRow=id=>{const c=cooks().get(id);return `<button class="hist${c?" has":""}" data-hist="${id}"><span class="e">${c?"✅":"🗓️"}</span><span>${c?`<b>Цю страву готували ${rz(c.n)}</b><small>востаннє ${dLong(c.ts)}</small>`:"<b>Цю страву ще не готували</b><small>Додай дату, якщо це не так</small>"}</span><span class="go">›</span></button>`};
 function mkPaint(){document.querySelectorAll("[data-mk]").forEach(b=>{const[f,id]=b.dataset.mk.split(":"),on=mkOn(id,f);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);const s=b.querySelector("span");if(s)s.textContent=mkTxt(id,f);else b.setAttribute("aria-label",MKA[f][on?1:0])})}
 function mkToggle(f,id){const on=!mkOn(id,f),was=S.mk?.[id]?.p;
  mkPut(id,f,on);if(f=="t"&&on)S.mk[id].p=Math.max(0,...topIds().filter(x=>x!=id).map(x=>S.mk[x].p||0))+1;
@@ -3167,7 +3167,7 @@ function logCook(id,ts=Date.now()){const x=new Set(S.logx||[]);while(x.has(id+"_
  S.log=[...S.log,{id,ts}].sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX)}
 function openHist(id){const r=BY[id];if(!r)return;const td=new Date(),iso=[td.getFullYear(),String(td.getMonth()+1).padStart(2,"0"),String(td.getDate()).padStart(2,"0")].join("-");
  const draw=()=>{const ls=S.log.filter(l=>l.id==id);
-  $("leftBody").innerHTML=`<h2 class="t2">${esc(r.n)}</h2><p class="sub" style="margin-top:6px">${ls.length?`Приготовано ${rz(ls.length)}`:"Ще немає жодної дати"}</p>
+  $("leftBody").innerHTML=`<h2 class="t2">${esc(r.n)}</h2><p class="sub" style="margin-top:6px">${ls.length?`Цю страву готували ${rz(ls.length)}`:"Цю страву ще не готували"}</p>
   ${ls.length?`<ul class="hl">${ls.map(l=>`<li><span>${dLong(l.ts)}</span><button data-hx="${l.ts}" aria-label="Видалити ${dLong(l.ts)}">×</button></li>`).join("")}</ul>`:""}
   <label class="hadd"><span>Додати дату</span><input type="date" id="hD" max="${iso}" value="${iso}"></label>
   <div class="acts"><button class="btn p w" id="hA">Додати</button><button class="btn" id="hC">Закрити</button></div>`;
@@ -3262,7 +3262,7 @@ function renderHome(){
  const moods=MOODS.filter(m=>m[0]!="left"||S.left);
  const sec=(t,rs0,act,em,cl)=>{const rs=rs0.filter(r=>hasPh(r.id));return rs.length>=3?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico ${cl} e">${em}</span>${t}</h2>${act||""}</div><div class="car">${rs.slice(0,14).map(card).join("")}</div></div>`:""};
  $("v-home").innerHTML=`<div class="wrap">
- <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>${R.length} ${pl(R.length)} під твої смаки · без часнику й перцю</p>
+ <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>Що сьогодні смачненького? Обирай і готуй!</p>
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
  <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
  <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>🌍 ${esc(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
@@ -3306,7 +3306,7 @@ function renderList(){
  else if(byBlock)body=BLOCKS.map(b=>[b,LIST.filter(r=>r.b==b)]).filter(g=>g[1].length).map(([b,rs])=>`<h3 class="grp"><span class="ico s c-or e">${BIC[b]||"🍽"}</span>${esc(SHORT[b]||b)}<i>${rs.length}</i></h3><div class="list">${rs.map(r=>mrowX(r)).join("")}</div>`).join("");
  else body=`<div class="list">${LIST.map(r=>mrowX(r)).join("")}</div>`;
  $("v-list").innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>${esc(TITLE)}</h2>${FIXED?'<span class="sp"></span>':`<button class="ib${nf?" on":""}" data-filt aria-label="Фільтр">${IC.filt}${nf?`<span class="dot">${nf}</span>`:""}</button>`}</div>
- <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}<div class="lhead"><span class="sub">${LIST.length} ${pl(LIST.length)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано вже приготованих: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}</div>`;
+ <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}<div class="lhead"><span class="sub">${LIST.length} ${pl(LIST.length)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}</div>`;
 }
 function mrowX(r){const m=P.size?miss(r):null;
  const st=rate(r.id);return mrow(r,{metaHTML2:m&&!m.length?'<span class="okk">✓ усе є вдома</span>':undefined})}
@@ -3375,7 +3375,7 @@ function pageHTML(r,i){
  <div class="fn">🧂 сіль, цукор і олія не вказані${m&&(m.length||missO(r).length)?" · червоним те, чого немає вдома":""}</div>
  ${m&&m.length?`<div class="acts"><button class="btn p w" data-shop="${r.id}"><span class="e">🛒</span>Додати в покупки (${m.length})</button></div>`:""}</div>
  <div class="card tint-or"><div class="ch"><span class="ico c-or e">🔪</span><h3>Як готувати</h3><small>торкнись кроку ✓</small></div><ol class="st">${r.s.map(s=>`<li data-step>${stepHTML(s)}</li>`).join("")}</ol>${r.nb?`<p class="sub" style="margin:8px 2px 0">ℹ️ ${esc(r.nb)}</p>`:""}
- <div class="acts"><button class="btn g w" data-cook="${r.id}"><span class="e">✅</span>Страву приготовано</button><button class="btn${wl?" on":""}" data-wake>${wl?"💡 Екран не гасне ✓":"💡 Екран не гасне"}</button></div></div>
+ <div class="acts"><button class="btn g w" data-cook="${r.id}"><span class="e">✅</span>Страва готова</button><button class="btn${wl?" on":""}" data-wake>${wl?"💡 Екран не гасне ✓":"💡 Екран не гасне"}</button></div></div>
  ${tips.length?`<div class="card tint-ye tips"><div class="ch"><span class="ico c-ye e">💡</span><h3>Поради шефа</h3></div><ul>${tips.map(([e,t])=>`<li><span class="e">${e}</span><span>${t}</span></li>`).join("")}</ul></div>`:""}
  ${subs.length?`<div class="card tint-vi tips"><div class="ch"><span class="ico c-vi e">🔄</span><h3>Чим замінити</h3></div><ul>${subs.map(k=>`<li><span class="e">${ie(k)}</span><span><b>${esc(SUBN[k])}</b> → ${esc(SUBS[k])}</span></li>`).join("")}</ul></div>`:""}
  <div class="card tint-bl"><div class="rate" data-rid="${r.id}"><span class="rl"><span class="ico c-ye e">⭐</span>Оцінка</span>${[1,2,3,4,5].map(k=>`<button data-s="${k}" class="${k<=n.r?"on":""}" aria-label="${k} з 5">★</button>`).join("")}</div>
@@ -3529,9 +3529,9 @@ function renderMine(){
  const done=myList("c");
  $("v-mine").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">⭐</span> Моє</h1>${slot("acc")}
  ${mkTiles(["f","w","t","c"])}
- <div class="card"><label class="swr"><span><b>Показувати вже приготовані страви</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
+ <div class="card"><label class="swr"><span><b>Показувати страви, які вже готували</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
  <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Вони зберуться тут.</p></div>'}
- <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно приготовано${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страву приготовано» на сторінці страви, і тут буде історія.</p></div>'}
+ <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно готували${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страва готова» на сторінці страви, і тут буде історія.</p></div>'}
  <h3 class="grp"><span class="ico s c-bl e">📲</span>Книга з собою</h3><div class="card"><p class="sub">${DL?"Можна зберегти книгу файлом з усіма фото, оцінками й нотатками: він відкривається на телефоні навіть без інтернету.":"Свої оцінки й нотатки можна скопіювати текстом."}</p>
  <div class="acts">${DL?'<button class="btn p w" id="dl">📥 Завантажити книгу</button>':""}<button class="btn w" data-copyall><span class="e">📋</span>Скопіювати нотатки</button></div>
  <div class="acts"><button class="btn w" data-exp><span class="e">📤</span>Код моїх даних</button><button class="btn w" data-imp><span class="e">📥</span>Вставити код</button></div>
