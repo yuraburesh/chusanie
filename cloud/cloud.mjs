@@ -40,7 +40,7 @@ function init() {
   let user = null, authKnown = false, prof = null, priv = null, sync = null;
   const homes = new Map(), codes = new Set();
   let applying = false, unsubs = [], unFriends = null;
-  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null }, privT = 0;
+  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, hl: {}, feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
   // Запити на продукти: askS = що вже в акаунті, askD = список, який бачить щотижневе завдання.
   const ASK = "ask-product";
@@ -62,7 +62,7 @@ function init() {
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
     askS = {}; askD = "";
-    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null };
+    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, hl: {}, feed: null };
   }
   function wipeLocal() {
     applying = true;
@@ -112,10 +112,11 @@ function init() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
     const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
-    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
     askS = Object.fromEntries(Object.entries(priv.ask || {}).map(([k, v]) => [k, v.ts])); askD = priv.askD || "";
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0;
+    sent.hl = Object.fromEntries(Object.entries(priv.hl || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
     if (changed) { applying = true; S.notes = m.notes; CH.local(); applying = false; CH.soft() }
     queuePrivate();
@@ -139,6 +140,8 @@ function init() {
       if (f == "t") up.push(new FieldPath("mk", id, "p"), m.p || 0);
     }
     if ((S.hc?.ts || 0) > sent.hc) { up.push("hc", { v: S.hc.v, ts: S.hc.ts }); sent.hc = S.hc.ts }
+    // Вигляд головного екрана: кожен список окремо.
+    for (const [k, v] of Object.entries(S.hl || {})) if (v.ts > (sent.hl[k] || 0)) { up.push(new FieldPath("hl", k), v); sent.hl[k] = v.ts }
     for (const [k, v] of Object.entries(S.ask || {})) if (Math.abs(v.ts) > Math.abs(askS[k] || 0)) { up.push(new FieldPath("ask", k), { n: v.n, ts: v.ts }); askS[k] = v.ts }
     if (up.length) updateDoc(ref("private", user.uid), ...up).catch(fail);
     pushAsk();
@@ -549,6 +552,7 @@ function init() {
     account: () => `${top("c-or", "👤", "Мій акаунт", esc(user.email || ""))}
       <form data-cf="prof" class="cl-f"><input name="name" value="${esc(prof.name)}" maxlength="30" aria-label="Імʼя" required><div class="cl-emo">${EMO.map(e => `<label><input type="radio" name="emo" value="${e}"${e == prof.emo ? " checked" : ""}><span class="e">${e}</span></label>`).join("")}</div>
       <p class="sub">Імʼя і значок бачать друзі, сімʼя та всі, хто читає твої відгуки.</p><button class="btn p w">Зберегти</button></form>
+      <button class="tool lkgo" data-look>${ico("c-or", "🍜")}<span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
       <div class="acts"><button class="btn w" data-c="logout">Вийти</button><button class="btn w cl-del" data-c="delacc" data-sure="Точно видалити все?">Видалити акаунт</button></div>${done}`,
     friends: () => `${top("c-pk", "🫶", "Друзі", "")}
       <label class="cl-sw"><span><b>Показувати друзям мої страви</b><small>Що ти готуєш і як оцінюєш, починаючи з моменту ввімкнення. Нотаток і продуктів не видно.</small></span><input type="checkbox" data-cshare${priv.share ? " checked" : ""}></label>
