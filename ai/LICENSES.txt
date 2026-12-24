@@ -1,0 +1,5 @@
+Розпізнавання за фото працює на пристрої. Використано:
+vis-0…3: SigLIP 2 base patch16-224 (Google), ONNX q4 від onnx-community, Apache License 2.0
+ort*: ONNX Runtime Web 1.31.1 (Microsoft), MIT License
+tesseract*, worker.min.js: Tesseract.js 7 і Tesseract OCR, Apache License 2.0
+pol.traineddata: tesseract-ocr/tessdata_fast, Apache License 2.0
