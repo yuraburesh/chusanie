@@ -1,5 +1,5 @@
 // Чушаньє: офлайн-кеш. Змінюй PH, коли змінюються фото з тими самими назвами.
-const APP="app-v39",PH="ph-v4",AI="ai-v1"; // AI: файли розпізнавання за фото, зʼявляються в кеші після першого використання
+const APP="app-v40",PH="ph-v4",AI="ai-v1"; // AI: файли розпізнавання за фото, зʼявляються в кеші після першого використання
 const CORE=["./","index.html","cloud.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","photos/credits.json"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil((async()=>{
  const c=await caches.open(APP);await c.addAll(CORE);

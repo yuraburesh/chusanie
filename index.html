@@ -3772,7 +3772,7 @@ function resolve(w){const kk=norm(w);if(RC.has(kk))return RC.get(kk);if(kk=="п�
  o=o||{cs:[]};if(RC.size>500)RC.clear();RC.set(kk,o);return o}
 // бали: 6 у назві, 5 головний продукт або розділ, 3 у складі, 2 спосіб приготування, 1 лише в описі
 const NMS=new Map(),nmS=r=>{let v=NMS.get(r.id);if(!v)NMS.set(r.id,v=" "+nmT(r).trim().split(" ").map(stem).join(" ")+" ");return v};
-function cScore(r,c,multi){let b=0;if(c.abs)return 0;
+function cScore(r,c,multi){let b=0;if(c.abs)return 0;if(c.mean)return c.f&&c.f(r)?5:0;
  if(c.n&&c.n.test(nmT(r)))b=6;else if(c.ps&&nmS(r).includes(c.ps))b=6;else if(c.ns&&nmT(r).split(" ").some(t=>t&&stem(t)==c.ns))b=6;
  if(b<5&&(c.b&&c.b.includes(r.b)||c.c&&c.c.includes(r.c)||c.tg&&r.tg.includes(c.tg)||c.t&&r.t<=c.t||c.id&&r.id.startsWith(c.id)))b=5;
  if(!b&&multi&&c.lab=="соус"&&/ соус/.test(nmT(r)))b=6;
@@ -3781,32 +3781,37 @@ function cScore(r,c,multi){let b=0;if(c.abs)return 0;
  if(b<4&&c.d&&c.d.test(dsT(r)))b=Math.max(b,4);
  if(!b&&c.ds&&dsT(r).split(" ").some(t=>t&&stem(t)==c.ds))b=1;return b}
 const wScore=(r,g,multi)=>Math.max(0,...g.cs.map(c=>cScore(r,c,multi)));
-const hasC=(r,c)=>!!((c.k&&r.i.some(x=>c.k.includes(x.k)))||(c.n&&!c.k&&c.n.test(nmT(r)))||(c.ns&&nmT(r).split(" ").some(t=>t&&stem(t)==c.ns))||(c.s&&c.s.test(stepsT(r)))||(c.b&&c.b.includes(r.b)));
-function parseS(q){let t=norm(q);let max=0;t=t.replace(/(?:до|за|менше)?\s*(\d+)\s*(?:хв|мин|хвилин[аиу]?|минут)(?![а-яіїєґ])/,(m,n)=>{max=+n;return " "});
- const ws=t.split(/[^a-zа-яіїєґ0-9żółęśćńźą]+/).filter(Boolean);const need=[],no=[];let neg=false;
- for(let i=0;i<ws.length;i++){const w=ws[i];if(w=="без"){neg=true;continue}if(neg&&["з","із","зі","с"].includes(w)){neg=false;continue}
+const hasC=(r,c)=>!!(c.mean&&c.f&&c.f(r)||c.c&&c.c.includes(r.c)||c.tg&&r.tg.includes(c.tg)||(c.k&&r.i.some(x=>c.k.includes(x.k)))||(c.n&&!c.k&&c.n.test(nmT(r)))||(c.ns&&nmT(r).split(" ").some(t=>t&&stem(t)==c.ns))||(c.s&&c.s.test(stepsT(r)))||(c.b&&c.b.includes(r.b)));
+function parseS(q,plain){let t=norm(q);let max=0,nums=[];if(!plain){t=mnHours(t);[t,nums]=meanNums(t)}t=t.replace(/(?:до|за|менше)?\s*(\d+)\s*(?:хв|мин|хвилин[аиу]?|минут)(?![а-яіїєґ])/,(m,n)=>{max=+n;return " "});
+ const ws=t.split(/[^a-zа-яіїєґ0-9żółęśćńźą]+/).filter(Boolean);const need=[...nums],no=[];let neg=false,not=false;const cut=[];
+ for(let i=0;i<ws.length;i++){const w=ws[i];const m=plain?null:meanAt(ws,i);if(neg&&m&&ws[i-1]!="без")neg=false;if(m&&!PHR.some(([ps])=>ps.length>=m.n&&ps.every((p,j)=>ws[i+j]&&stem(ws[i+j])==p))){const l=ws.slice(i,i+m.n).join(" ");if(neg||not)cut.push(l);(neg||not?no:need).push({w:l,cs:[m.c]});i+=m.n-1;not=false;if(m.c.ph.some(p=>p[0]=="без"))neg=false;continue}if(w=="не"){not=true;continue}if(w=="без"){neg=true;continue}if(neg&&["з","із","зі","с"].includes(w)){neg=false;continue}
   let g=null;for(const [ps,c] of PHR)if(ps.every((p,j)=>ws[i+j]&&(stem(ws[i+j])==p))){g={w:ws.slice(i,i+ps.length).join(" "),cs:[c]};i+=ps.length-1;break}
-  if(!g){if(w.length<2||S_STOP.has(w)||["з","із","зі","с","і","й","та","а","у","в"].includes(w)||/^\d+$/.test(w))continue;g={w,...resolve(w)}}
-  (neg?no:need).push(g)}
+  if(!g){if(w.length<2||S_STOP.has(w)||["з","із","зі","с","і","й","та","а","у","в"].includes(w)||/^\d+$/.test(w))continue;g={w,...resolve(w)};if(!plain&&(g.fix||!g.cs.length)){const c=meanNear(w,g.fix);if(c)g={w,cs:[c]}}}
+  if(neg&&ws[i-1]!="без"&&g.cs.some(c=>c.t||c.tg))neg=false;if(not)cut.push(g.w);(neg||not?no:need).push(g);not=false}
+ if(need.length+no.length>1||max)for(let i=need.length;i--;)if(need[i].cs[0]?.any&&need.length+no.length+(max?1:0)>1)need.splice(i,1);
+ if(!plain&&!need.length&&!no.length&&!max&&ws.some(w=>w.length>2&&w!="без"))need.push({w:t,cs:[MEAN[MEAN.length-1]]});
+ const skip=[];if([...need,...no].some(g=>g.cs[0]?.mean))for(const l of [need,no])for(let i=l.length;i--;)if(!l[i].cs.length)skip.unshift(...l.splice(i,1).map(g=>g.w));
  const gen=g=>!g.cs.length&&GEN.has(stem(g.w));if(need.some(g=>!gen(g)))for(let i=need.length;i--;)if(gen(need[i]))need.splice(i,1);
- const raw=ws.filter(w=>w.length>1).map(stem);return{need,no,max,raw}}
+ const raw=ws.filter(w=>w.length>1).map(stem);return{need,no,max,raw:nums.length?[]:raw,skip,cut}}
 // усі слова запиту стоять у назві страви
 const fullN=(raw,max)=>raw.length<2?[]:R.filter(r=>(!max||r.t<=max)&&raw.every(s=>nmS(r).includes(" "+s+" "))).sort((a,b)=>nmS(a).length-nmS(b).length);
-function rankS(need,no,max){const out=[];const noA=!need.length&&no.some(g=>g.cs.some(c=>c.lab=="алкоголь"));for(const r of R){if(max&&r.t>max||noA&&!isDrink(r))continue;
+function rankS(need,no,max){const out=[];const noA=!need.length&&no.some(g=>g.cs.some(c=>c.lab=="алкоголь"));const sees=meanSees([...need,...no]);for(const r of R){if(sees&&!sees(r))continue;if(max&&r.t>max||noA&&!isDrink(r))continue;
   if(no.some(g=>g.cs.some(c=>c.lab=="мясо"?r.i.some(x=>ING[x.k]&&ING[x.k][1]=="m"):!c.abs&&hasC(r,c))))continue;
   let t=0,lo=9,ok=true;for(const g of need){const s=wScore(r,g,need.length>1);if(!s){ok=false;break}t+=s;if(s<lo)lo=s}if(ok)out.push([r,t,lo])}
  // порядок серед рівних: назва починається з шуканого, далі шукане є в назві, соуси наприкінці
  const wantS=need.some(g=>g.cs.some(c=>c.b&&c.b.includes("Соус")||c.lab=="соус"));
  const first=r=>{const n=nmT(r);let a=kindOf(r)!="f"&&!wantS?-3:0;for(const g of need)for(const c of g.cs){const i=c.n?n.search(c.n):c.ns?n.split(" ").filter(Boolean).findIndex(x=>stem(x)==c.ns):-1;if(i>=0){a+=i<2?2:1;break}}return a};
  const fs=new Map(out.map(x=>[x[0].id,first(x[0])]));
- return out.sort((a,b)=>b[1]-a[1]||fs.get(b[0].id)-fs.get(a[0].id)||rate(b[0].id)-rate(a[0].id)||a[0].t-b[0].t)}
+ return out.sort((a,b)=>b[1]-a[1]||mnOrd(a[0],need)-mnOrd(b[0],need)||fs.get(b[0].id)-fs.get(a[0].id)||rate(b[0].id)-rate(a[0].id)||a[0].t-b[0].t)}
 // страви, де всі слова запиту є у власній нотатці
 const inNotes=(need,max)=>{const ks=need.map(g=>stem(g.w));return !ks.length?[]:R.filter(r=>{const n=S.notes[r.id]?.n;if(!n||max&&r.t>max)return false;const w=new Set(norm(n).split(/[^a-zа-яіїєґ0-9]+/).map(stem));return ks.every(k=>w.has(k))})};
 // усе для екрана пошуку: головне, у складі, чого немає, що схоже
-function searchAll(q){const {need,no,max,raw}=parseS(q);const full=fullN(raw,max),mine=no.length?[]:inNotes(need,max);const o={main:[],also:[],gone:[],unk:[],fix:[],alt:[],part:[],lab:"",any:need.length||no.length||max};
+function searchAll(q){const {need,no,max,raw,skip,cut}=parseS(q);const full=fullN(raw,max),mine=no.length?[]:inNotes(need,max);const o={main:[],also:[],gone:[],unk:[],fix:[],alt:[],part:[],lab:"",mean:[...need,...no.filter(g=>g.cs[0]?.note)].flatMap(g=>g.cs.filter(c=>c.mean)),skip,cut,max,any:need.length||no.length||max};
  if(!o.any)return o;
  for(const g of need){if(!g.cs.length)o.unk.push(g.w);else if(g.cs.every(c=>c.abs))o.gone.push(g.cs[0]);if(g.fix)o.fix.push([g.w,g.fix])}
- const zero=need.filter(g=>g.cs.length&&!g.cs.every(c=>c.abs)&&!R.some(r=>wScore(r,g,need.length>1)));
+ for(const g of need)if(g.cs[0]?.mean&&g.cs[0].none&&!R.some(r=>cScore(r,g.cs[0])))o.gone.push({abs:"v",msg:g.cs[0].none,lab:g.cs[0].lab});
+ for(const g of no)if(!g.cs.length)o.unk.push(g.w);
+ const zero=need.filter(g=>g.cs.length&&!g.cs[0].none&&!g.cs.every(c=>c.abs)&&!R.some(r=>wScore(r,g,need.length>1)));
  for(const g of zero)o.gone.push({abs:"p",lab:g.cs[0].lab,alt:{m:"курка",f:"риба",v:"овочі",z:"",d:"сир",g:"",b:"",s:"",n:"десерт"}[g.cs[0].k&&ING[g.cs[0].k[0]]?ING[g.cs[0].k[0]][1]:""]||""});
  if(full.length||mine.length){o.gone=[];o.unk=[];o.fix=[]}
  if(!o.gone.length&&!o.unk.length){const rs=rankS(need,no,max);
@@ -3814,14 +3819,15 @@ function searchAll(q){const {need,no,max,raw}=parseS(q);const full=fullN(raw,max
   if(full.length){const f=new Set(full);o.main=[...full,...o.main.filter(r=>!f.has(r))];o.also=o.also.filter(r=>!f.has(r))}
   for(const r of mine)if(!o.main.includes(r)&&!o.also.includes(r))o.main.push(r);
   if(!pr&&!o.main.length){o.main=o.also;o.also=[]}
+  if(need.length==1&&need[0].cs[0]?.any)o.main=meanDaily(o.main);
   o.lab=need.filter(g=>g.cs.some(c=>c.k)).map(g=>g.cs.find(c=>c.k).lab).join(" + ")}
  if(!o.main.length&&!o.also.length){
   const rest=need.filter(g=>g.cs.length&&!g.cs.every(c=>c.abs)&&!zero.includes(g));
-  if(need.length>1)for(const g of rest){const l=rankS([g],no,max).filter(x=>x[2]>=3).slice(0,rest.length>1?4:8).map(x=>x[0]);if(l.length)o.part.push([g.cs[0].lab,l])}
+  if(need.length>1)for(const g of rest){const l=rankS([g],no,max).filter(x=>x[2]>=3).slice(0,rest.length>1?4:8).map(x=>x[0]);if(l.length)o.part.push([g.cs[0].say||g.cs[0].lab,l])}
   if(!o.part.length)for(const a of o.gone)if(a.alt){const p=parseS(a.alt);const l=rankS(p.need,no,max).filter(x=>x[2]>=5).slice(0,6).map(x=>x[0]);if(l.length)o.alt.push([a.alt,l]);break}}
  return o}
 // ключі продуктів за словом, для списку холодильника
-function prodFind(q){const {need}=parseS(q);if(!need.length)return new Set();let S0=null;for(const g of need){const s=new Set(g.cs.flatMap(c=>c.k||[]));for(const v of [stem(g.w)])for(const k of PROD.get(v)||[])s.add(k);S0=S0?new Set([...S0].filter(k=>s.has(k))):s}return S0}
+function prodFind(q){const {need}=parseS(q,1);if(!need.length)return new Set();let S0=null;for(const g of need){const s=new Set(g.cs.flatMap(c=>c.k||[]));for(const v of [stem(g.w)])for(const k of PROD.get(v)||[])s.add(k);S0=S0?new Set([...S0].filter(k=>s.has(k))):s}return S0}
 // Намальовані іконки продуктів (SVG 48x48, м'який 3D-стиль)
 const PIC_SVG=(()=>{
 const hx=c=>{if(c.length==4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
@@ -4316,6 +4322,147 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  const d=t.closest("[data-od]");if(d){e.stopPropagation();return openReader(ocDrinks().map(r=>r.id),d.dataset.od,"list")}
  const r=t.closest("[data-ocr]");if(r){e.stopPropagation();const sh=r.closest("#fSheet"),x=r.parentNode.scrollLeft;U.o=r.dataset.ocr;
   if(sh){renderFilter();ocSee(sh,x)}else{TITLE=ocBy(U.o).n;renderList();$("v-list").scrollTop=0;ocSee($("v-list"),x)}}},true);
+// ════════ пошук за змістом: «малокалорійне», «до футболу», «на вечір», «з 3 продуктів» ════════
+// parseS (search.js) питає meanAt() раніше, ніж шукає слово серед продуктів. Збіг стає таким самим поняттям, як у CON,
+// тільки з перевіркою f(страва), тому поєднується з рештою запиту: «малокалорійне з куркою», «не солодке до чаю».
+// [фрази через |, підпис «Показую: …», {f, o: порядок (менше = вище), kd: види, tl: плитки «Під настрій», note, none}]
+// Слово у фразі це початок слова, $ на кінці означає слово повністю.
+const mnN=r=>NUT[r.id]||[9999,0,999,999];
+const MEAL=["Основна страва","Суп","Салат","Сніданок","Суші й поке"],mnMeal=r=>MEAL.includes(r.b),mnSweet=r=>r.b=="Десерт"||ocBy("sweet").ids.has(r.id);
+// Дрібне (цукерка, печиво, снек) мало важить саме собою, тож малокалорійним вважаємо лише те, що ще й корисне або білкове
+const mnLow=r=>{const [k,p]=mnN(r),d=kindOf(r);return d!="f"?k<=(d=="a"?150:100):mnMeal(r)?k<=350:k<=200&&(r.tg.includes("slim")||r.tg.includes("healthy")||p>=15)};
+const mnLight=r=>{const [k,,f]=mnN(r);return kindOf(r)=="f"&&mnMeal(r)?k<=400&&f<=20:mnLow(r)};
+const mnK=r=>(mnMeal(r)?0:1e5)+mnN(r)[0];
+const mnReq=r=>new Set(r.i.filter(x=>!x.o).map(x=>x.k)).size;
+const mnIn=s=>{const a=s.split(" ");return{f:r=>a.includes(r.id),o:r=>a.indexOf(r.id)}};
+const mnOc=(...k)=>{const l=k.map(ocBy);return{f:r=>l.some(o=>ocHas(o,r)||o.dr.includes(r.id)),o:r=>{const i=[...l[0].ids].indexOf(r.id);return i<0?999:i},tl:k}};
+const mnHas=(r,...g)=>r.i.some(x=>g.some(k=>k.length==1?ING[x.k]?.[1]==k:k==x.k));
+const mnTx=r=>norm(r.s.join(" "));
+const MILKY="d chocolate nutella condmilk caramel cheesesauce hollandaise caesarsauce icecream brioche croissant biscuits savoiardi pudding oreo vareniki wafflesready frozencutlets nuggetsfz".split(" ");
+const mnMilk=r=>r.i.some(x=>x.k!="eggs"&&x.k!="oatmilk"&&(MILKY.includes(x.k)||ING[x.k]?.[1]=="d"))||/вершк|сметан|молок/.test(mnTx(r).replace(/кокосов\S* молок\S*|молок\S* кокосов\S*/g,""));
+const GLUT="flour bread toast tortilla pita puff pasta udon enoodle instant lasagna buns savoiardi biscuits granola oats crumbs semolina bulgur barley ryeflour brioche croissant crackers frozenpizza bagel kataifi wafersheets shortcrust gnocchi tortellini pelmeni vareniki gyozawrap phyllo nuggetsfz fishsticks frozencutlets wafflesready oreo cornflakes soy teriyaki oystersauce hoisin beer tartlets zur stock cheesesauce".split(" ");
+const mnGlut=r=>mnHas(r,...GLUT)||/борошн|сухар|манк/.test(mnTx(r).replace(/(кукурудзян|мигдальн|рисов)\S* борошн\S*/g,""));
+const mnSugar=r=>mnHas(r,"honey","sugarpowder","condmilk","dulce","nutella","jam","chocolate","maplesyrup","caramel","marshmallow","oreo","sprinkles","pudding","biscuits","savoiardi","icecream","cola","grenadine","tonic","gingerale","wafflesready","vanilla","fruityogurt","teriyaki","bbq","ketchup","sweetsour","hoisin","raisins","granola","homog","brioche","triplesec","coffeeliq","aperol")||/цукр|цукор|сироп|мед(у|ом)( |,|\.|$)/.test(mnTx(r).replace(/без цукру/g,""));
+const mnAnimal=r=>mnMilk(r)||mnHas(r,"m","f","eggs","honey","gelatin","mayo","tuna","sprats","saury","stock","fishsauce","oystersauce","tartarsauce","marshmallow","enoodle","pelmeni","tortellini","gnocchi","fishsticks");
+const HEAT=/(^| )(з|від|о|про|роз|під|у|в|ви|при)?(вар|смаж|печ|пік|запік|запеч|кип|грі|розтоп|тушк|туш[иі])|духов|сковор|мікрохвил|гриль|тостер|каструл|окроп|плит[аіу]/;
+const mnLate=["Основна страва","Суп","Салат","Суші й поке"];
+const mnSnackKd=r=>r.b=="Стріт-фуд і перекус"||ocHas(ocBy("snack"),r);
+const MEAN=[
+// калорії й склад
+["малокал|мало кал|низькокал|низкокал|низько кал|не дуже кал|не кал|некал|менше кал|мінімум кал|найменше кал|без кал|нуль кал|0 кал","до 350 ккал на порцію, десерти й снеки до 200",{f:mnLow,o:mnK}],
+["легк|легеньк|легше|полегш|не важк|неважк|не ситн|не жирн вечер","легкі страви, до 400 ккал і без зайвого жиру",{f:mnLight,o:mnK}],
+["висококал|багатокал|багато кал|найбільше кал|дуже кал|калорійн","від 800 ккал на порцію",{f:r=>mnN(r)[0]>=800&&mnN(r)[0]<9999,o:r=>-mnN(r)[0]}],
+["ситн|ситно|наїст|наїдк|наїдат|голодн|поживн|питатель|голод$|сильн голод|щоб не хотілос|тривал ситіст|набит живіт","ситні страви: від 600 ккал і 30 г білка",{f:r=>mnMeal(r)&&mnN(r)[0]>=600&&mnN(r)[1]>=30&&mnN(r)[0]<9999,o:r=>-mnN(r)[1]}],
+["після трен|перед трен|тренув|тренаж|треню|спортзал|качалк|фітнес|фитнес|після спорт|для спорт|спортсмен|мяз|набір мас|набрат мас|набрати ваг|набор масс|для мас|рельєф|зал$|після зал|пробіжк|воркаут","від 35 г білка на порцію",{f:r=>mnMeal(r)&&mnN(r)[1]>=35&&mnN(r)[0]<=800,o:r=>-mnN(r)[1]/mnN(r)[0]}],
+["багато білк|більше білк|високобілк|білков|протеїн|протеин|багат білк|високий вміст білк","від 30 г білка на порцію",{f:r=>mnN(r)[1]>=(mnMeal(r)?30:15),o:r=>(mnMeal(r)?0:1)-mnN(r)[1]/mnN(r)[0]}],
+["мало жир|менше жир|не жирн|нежирн|знежирен|без жир|пісна вечер","до 12 г жиру на порцію",{f:r=>mnMeal(r)&&mnN(r)[2]<=12,o:r=>mnN(r)[2]}],
+["жирн|жирненьк","від 45 г жиру на порцію",{f:r=>mnMeal(r)&&mnN(r)[2]>=45&&mnN(r)[2]<999,o:r=>-mnN(r)[2]}],
+["кето|безвуглевод|без вуглевод|низьковуглевод|мало вуглевод|менше вуглевод|низкоуглевод|кетодієт","до 15 г вуглеводів на порцію",{f:r=>mnMeal(r)&&mnN(r)[3]<=15,o:r=>mnN(r)[3]}],
+["без цукр|без сахар|безцукр|діабет|мало цукр|менше цукр","без цукру, меду й шоколаду в складі",{f:r=>!mnSugar(r),o:r=>mnSweet(r)?0:1,kd:"fd"}],
+["без глютен|безглютен|глютен фрі|gluten|целіакі","без борошна, хліба, макаронів і соєвого соусу",{f:r=>!mnGlut(r),note:"Якщо глютен тобі шкодить, перевір склад на упаковках: його додають у ковбаси й готові соуси."}],
+["без лактоз|безлактоз|без молочн|без молок|без молочк|лактоз|непереносим","без молочних продуктів",{f:r=>!mnMilk(r),note:"Якщо молочне тобі шкодить, перевір склад на упаковках готових продуктів."}],
+["веган|пісн$|пісна$|пісне$|пісні$|пісний$|пісного$|постн|в піст|у піст|на піст|піст$|рослинн|без тваринн","без мʼяса, риби, яєць, меду й молочного",{f:r=>!mnAnimal(r),o:r=>mnMeal(r)?0:1}],
+["дієт|диет|на диет|худн|схудн|схуд|похуд|для фігур|фігур|стрункі","страви з позначкою «Для схуднення»",{f:r=>r.tg.includes("slim"),o:mnK}],
+["корисн|здоров|полезн|пп$|правильн харч|вітамін","страви з позначкою «Корисне»",{f:r=>r.tg.includes("healthy"),o:mnK}],
+["гостр|остр$|остро|гостреньк|пекуч|спайсі|spicy","",{none:"Гострого в книзі немає: усі рецепти складені без перцю."}],
+// нагоди
+["футбол|матч$|матчу$|матчі$|матчем$|хоке|бокс$|боксу$|баскетбол|теніс|волейбол|спорт|ліг чемпіон|євро$|чемпіонат|перегони|формул|уболіва|вболіва|болільник|посиденьк|друз|хлопц|покер|настіл|настолк|гра$|гри$|гру$|ігри$|ігор$|ігров|плейстейшн|приставк|геймер|кібер|танчик","закуски до матчу й компанії: солоне, хрустке, їсти руками",{f:r=>ocHas(ocBy("beer"),r)||ocHas(ocBy("film"),r)&&!mnSweet(r),o:r=>(ocHas(ocBy("beer"),r)?0:2)+(ocHas(ocBy("film"),r)?0:1),tl:["beer","film"]}],
+["під пив|до пив|к пив|з пив|пивн закуск|закуск до пив|пивк|пивас","закуски до пива",{...mnOc("beer")}],
+["фільм|кіно$|кіношк|серіал|мультик|мультфільм|нетфлікс|netflix|ютуб|youtube|перед телевізор|до телевізор|телевізор|марафон|руками|без виделк|на диван","зручно їсти руками перед екраном",{...mnOc("film")}],
+["новий рік|нового рок|новому роц|новорічн|новогодн|новий год|різдв|рождеств|святвеч|свят вечір|свят вечер|сочельник|коляд|корпоратив|миколая","страви на Новий рік і Різдво",{...mnOc("ny")}],
+["велик$|великден|великод|пасх","страви на великодній стіл",mnIn("n-buzhenyna a-schab-pieczony zurek b-jarzynowa n-kholodets n-lezhen e-radish-salad olivier b-shuba a-golabki b-sernik twarog-bake n-medovik n-duck-grapes n-rabbit-smetana")],
+["гост|на компані|для компані|велик компані|багато люд|на натовп|вечірк|туса|туси$|тусовк|фуршет|застілл|святков стіл|на стіл|теща|тещі|свекрух|батьк|іменин|ювіле|новосілл|весілл","ситне й гарне на всю компанію",{...mnOc("guests")}],
+["день народж|дні народж|дня народж|днюх|бірздей|birthday|др$","гарний стіл і торт на день народження",{f:r=>ocHas(ocBy("guests"),r)||r.b=="Десерт"&&/ торт( |$)|чізкейк/.test(nmT(r)),o:r=>/ торт( |$)|чізкейк/.test(nmT(r))?0:1,tl:["guests"]}],
+["романт|побачен|на двох|для двох|валентин|14 лют|річниц|дівчин|дівчат|жінк|для дружин|для чоловік|коханн|коханій|коханом|кохан|8 берез|восьм берез|свічк|інтимн","вечеря на двох",{...mnOc("date")}],
+["вразит|вразити|здивув|здивуват|ресторан|шикарн|вишукан|елегантн|красив|гарно вигляда|ефектн|мішлен|преміум|дорог","святкові страви, що виглядають як із ресторану",{f:r=>r.tg.includes("fest")&&(ocHas(ocBy("date"),r)||ocHas(ocBy("guests"),r)),tl:["date"]}],
+["діт|дитин|дитяч|малюк|малеч|малят|школяр|ребен|дете|детям|детск|синов|доньк|онук|для син|садочок","знайоме й мʼяке для дітей",{...mnOc("kids")}],
+["пікнік|пикник|на природ|на пляж|пляж|похід$|в похід|на озер|в парк|кемпінг|шашлик природ","не розмокне в дорозі й смачне холодним",{...mnOc("picnic")}],
+["з собою|із собою|на робот|в офіс|офіс|ланч|в школ|у школ|на навчан|в універ|універ|в дорог|у дорог|дорог поїзд|в поїзд|поїзд|потяг|літак|судочк|контейнер|тормозок|в машин|на пар$","можна взяти з собою",{...mnOc("togo")}],
+["холодно|мороз$|морозн|мерзн|змерз|замерз|зігрі|зимов|взимк|зим$|зима|зиму|зимою|узимк|сніг|тепленьк|гаряченьк|гаряч$|гаряче|горяче|тепле$|теплого|для тепла|ковдр|дощ|дощов|злив|хмарн|прохолодн вечір|затишн|заварюх|хуртовин","супи, тушковане й запечене, щоб зігрітись",{...mnOc("cold")}],
+["сумн|груст|поган настрі|поган день|погано на душ|втішит|розрад|депрес|стрес|розлуч|розстав|самотн|тужлив|тривог|плак|важк день|комфортн їж|комфорт|обійм|нудьг|нудно|месячн|місячн|пмс","тепле, сирне й шоколадне для настрою",{...mnOc("sad")}],
+["після вечірк|похміл|похмел|бодун|перепив|після свят|сушняк|після алкогол","бульйон, яйця й солоне, щоб ожити",{...mnOc("after")}],
+["бранч|вихідн|недільн|недiл|неділ|субот|пізн сніданок|викенд|уікенд","довгий сніданок у вихідний",{...mnOc("brunch")}],
+["мангал|на барбекю|на вогн|на вугіл|багатт|з димком","для гриля й мангала",{...mnOc("grill")}],
+["похрум|похруст|погриз|пожув|щось до пляшк","чипси, картопля й сирні закуски",{...mnOc("snack")}],
+["хвор|захвор|застуд|простуд|болить горл|болит горл|горло|температур|грип$|нежит|кашл|ангін|одужа","мʼякі теплі супи й питво під час застуди",{...mnIn("chicken-noodle-soup b-rosol e-krupnik b-pumpkin-cream batat-soup e-cauliflower-soup d-ginger-tea d-mors d-mors-currant d-uzvar d-golden d-kisil d-kompot-apple"),kd:"fd"}],
+["до чаю|до кав|до кави|до какао|чаюват|чаєпит|з чаєм|з кавою","випічка й солодке до чаю",{f:r=>mnSweet(r)&&ocG("sweet",r)<3&&!/ фрукти| полуниц| арахіс/.test(nmT(r)),o:r=>[1,0,2][ocG("sweet",r)]}],
+["під вино|до вин|з вином|під винц|винн вечір|до шампанськ|під шампанськ|до просекко","закуски й страви до вина",mnIn("cheese-plate c-burrata-tomato b-caprese e-melon-ham caviar-toasts b-caviar-tartlets n-parm-crisps a-focaccia c-upside-down-tarts n-saganaki n-cod-shrimp n-sea-bass salmon-broccoli a-trout-oven steak-mash c-mushroom-risotto carbonara n-paella e-halloumi-watermelon n-candied-nuts")],
+["під горілк|до горілк|під чарк|під міцн|під самогон|під коньяк|під віск|до віск","закуски до міцного",mnIn("n-kholodets sprats-toasts mundir-sprats b-shuba n-buzhenyna caviar-toasts n-vinegret b-solyanka e-mackerel-spread homemade-pelmeni cheese-plate n-beef-jerky n-chicken-jerky n-rye-croutons")],
+["масниц|масляниц|масленица","млинці й сирні страви",{f:r=>/ млин| налисник| оладк| панкейк| сирник| вареник/.test(nmT(r))}],
+// час, сили, гроші
+["швиденьк|на швидку рук|нашвидкуруч|поспіша|поспіх|спізню|нема час|немає час|мало час|бігом|зараз же|терміново|експрес|за кілька хвилин|за пару хвилин|за хвилин","до 15 хвилин",{f:r=>r.t<=15,o:r=>r.t}],
+["після робот|втом|устал|нема сил|немає сил|без сил|не хоч готув|не хочет готув|не хочу готув|лінь$|ліньк|лінощ|ледач|лень|ліниво|на лінив|без заморо|не заморочу","просте й швидке, до 30 хвилин",{f:r=>mnMeal(r)&&r.t<=30&&(r.tg.includes("lazy")||r.t<=20),o:r=>(mnLate.includes(r.b)?0:1e3)+(mnHas(r,"instant")?200:0)+r.t}],
+["прост|простеньк|нескладн|не складн|елементарн|легко приготув|легк рецепт|легк приготув|легк в приготув|легк у приготув|не вмі|не умею|початківц|новачк|новичк|перш раз готу","прості рецепти: до 5 кроків і до 40 хвилин",{f:r=>r.s.length<=5&&r.t<=40&&mnReq(r)<=8,o:r=>r.s.length*10+r.t+(mnLate.includes(r.b)?0:mnMeal(r)?300:600)+(mnHas(r,"instant")?200:0)}],
+["складн|заморочит|челендж|виклик$|кулінарн подвиг|довг готув|довго|на весь день|повільн|томлен","ті, що потребують часу: від 90 хвилин",{f:r=>r.t>=90,o:r=>-r.t}],
+["мало інгр|мало прод|мінімум інгр|мінімум прод|кілька інгр|кілька прод|пара прод|з нічого|порожн холод|пуст холод","не більше 4 продуктів",{f:r=>mnReq(r)<=4,o:r=>mnReq(r)+(mnMeal(r)?0:9)}],
+["без плит|без готув|не готув|без варін|без вогн|без електр|нема світл|немає світл|без світл|блекаут|відключен","не треба ні плити, ні духовки",{f:r=>!HEAT.test(mnTx(r)),o:r=>mnMeal(r)?0:1}],
+["що є вдом|що є в холод|що є у холод|що вдома|з того що є|те що є|з мого холод|з холодильник|мо продукт|є вдома|з наявн","страви, для яких усе є в холодильнику",{f:r=>P.size>0&&!miss(r).length,none:"Поки немає страви, для якої вдома є все. Познач продукти в холодильнику."}],
+["дешев|бюджет|недорог|не дорог|економ|за копійк|копійк|перед зарплат|до зарплат|нема грош|немає грош|мало грош|без грош|студент|гуртожит|общаг","до 5 zł за порцію, солодке й снеки до 3 zł",{f:r=>r.z<=(mnMeal(r)?5:3),o:r=>(mnMeal(r)?0:1e3)+r.z}],
+["на кілька дн|на пару дн|на декілька дн|на тиждень|на завтра|наперед|мілпреп|meal|впрок|про запас|розігрі","можна приготувати наперед",{f:r=>r.tg.includes("prep"),o:r=>mnMeal(r)?0:1}],
+["замороз|в морозил|у морозил|на замороз","можна зберігати в морозилці",{f:r=>r.f>30}],
+["на вечір|ввечер|увечер|вечором|вечор|вечір$|на вечор","страви на вечерю",{f:r=>mnLate.includes(r.b)&&r.t<=90,o:r=>mnHas(r,"instant")?9:mnLate.indexOf(r.b)}],
+["легк вечер|вечер легк|на ніч|перед сном|вночі|уночі|нічн|пізн вечер|пізно ввечер|пізно","легке на вечір, до 400 ккал",{f:r=>mnMeal(r)?!mnSweet(r)&&mnLight(r)&&mnN(r)[1]>=8&&r.t<=60:r.b!="Десерт"&&mnLow(r),o:mnK}],
+["зранк|вранц|вранiц|ранок|ранк|на ранок|утром|до школи","сніданки",{f:r=>r.b=="Сніданок"}],
+["опівдн|вдень|в обід|на обід","обідні страви й супи",{f:r=>["Основна страва","Суп","Суші й поке","Салат"].includes(r.b)}],
+// сезони
+["спек|жарко$|жаркий|жаркого$|жара$|жару$|літн|літо$|літом|влітк|улітк|лето|летом|прохолодн|холоденьк|холодне$|холодного$|освіж|освеж","легке й прохолодне на спеку",{...mnIn("tomato-feta c-cucumber-salad e-radish-salad e-halloumi-watermelon e-melon-ham c-burrata-tomato b-caprese avo-salmon-salad e-grapefruit-shrimp poke-salmon a-poke-shrimp poke-tuna a-poke-chicken maki-salmon a-smoothie-bowl yogurt-parfait overnight-oats e-chia-pudding e-yogurt-bark b-nice-cream c-cottage-icecream n-milk-jelly b-strawberry-mascarpone d-lemonade d-lemonade-cucumber d-lemonade-strawberry d-lemonade-orange d-lemonade-ginger d-iced-tea d-iced-latte d-frappe d-coldbrew d-nojito d-palmer d-mors d-kompot-strawberry d-kompot-berry d-sm-strawberry d-sm-berry d-lassi d-milkshake d-npina"),kd:"fd"}],
+["весн|весін","свіже й зелене навесні",mnIn("e-radish-salad a-young-potato e-asparagus-hollandaise a-trout-oven tomato-feta c-cucumber-salad twarozek b-chicken-cucumber-light c-burrata-tomato b-caprese")],
+["осін|осен|восени","гарбуз, яблука, сливи й гриби",mnIn("b-pumpkin-cream b-mushroom-cream fried-potato e-buckwheat-mush n-julienne c-mushroom-risotto b-baked-apples b-szarlotka n-strudel e-knedle-plum e-currant-crumble n-apple-chips n-apple-cocoa stewed-potato n-duck-grapes")],
+// смак і подача
+["солоненьк|солон$|солоне|солоного|солена|соленьк|солоні$","солоні закуски",{f:r=>(ocHas(ocBy("beer"),r)||ocHas(ocBy("snack"),r))&&!mnSweet(r)}],
+["хруст|хрумк|хрустк|хрустящ","хрустке",{f:r=>/ хруст| чипс| чіпс| крекер| сухарик| безе| попкорн| нагетс| фрі( |$)| панірован| тонкацу| клярі/.test(nmT(r))||/ хруст/.test(dsT(r)),o:r=>/ хруст| чипс/.test(nmT(r))?0:1}],
+["ніжн|кремов|тане в рот","ніжне й кремове",{f:r=>/ ніжн| кремов| вершков/.test(nmT(r)+dsT(r))}],
+["шкідлив|фастфуд|фаст фуд|джанк|чітміл|чит міл|читміл|читмiл|забороне|нездоров","бургери, фрі, піца й інший фастфуд",{f:r=>/ бургер| фрі( |$)| піца| нагетс| хот дог| корн дог| шаурм| крильц| кебаб| кесадиль| начос| мак енд/.test(nmT(r))&&r.b!="Суші й поке"&&mnN(r)[0]>=400,o:r=>-mnN(r)[0]}],
+["макдональд|макдак|мак$|мака$|маку$|mcdonald|макдон|бургер кінг","як у «Макдональдсі»",mnIn("burger b-smash-burger b-crispy-chicken-burger nuggets oven-fries c-hash-browns e-fishburger e-caesar-wrap d-cola d-milkshake")],
+["kfc|кфс|кфц","як у KFC",mnIn("e-cornflake-chicken b-crispy-chicken-burger nuggets b-honey-soy-wings a-teriyaki-wings e-cola-wings oven-fries e-caesar-wrap")],
+["гарнір|на гарнір|гарнир","гарніри",mnIn("oven-fries a-smashed-potatoes a-young-potato a-wedges batat-fries a-hasselback a-gratin e-cauliflower-crumbs e-cauliflower-cheese e-brussels-bacon e-buckwheat-mush e-elote n-corn-cheese c-potato-stacks c-cucumber-salad e-radish-salad")],
+["перше$|на перше|перш страв|рідк|юшк|похльобк","супи",{f:r=>r.b=="Суп",o:r=>mnHas(r,"instant","pelmeni")?1:0}],
+["друге$|на друге|друг страв|основн страв","основні страви",{f:r=>r.b=="Основна страва",o:r=>mnHas(r,"instant")?1:0}],
+["намазк|на хліб|на бутерброд|паштет","намазки й бутерброди",mnIn("e-mackerel-spread twarozek b-guacamole caviar-toasts sprats-toasts avo-toast a-hot-sandwiches")],
+// кухні й настрій кухні
+["бабус|як у дитинств|дитинств|ностальг|радянськ|по домашн|традиційн|класик|мамин|як вдома","знайоме з дитинства, домашнє",{f:r=>["Українська","Домашня"].includes(r.c)&&(mnMeal(r)||r.b=="Десерт")&&!/^(c|d)-/.test(r.id),o:r=>r.c=="Українська"?0:1}],
+["екзот|незвичн|незвичайн|необичн|оригінальн|дивн|цікав|інш країн|мандр|подорож","страви кухонь, які рідко готують удома",{f:r=>["Вʼєтнамська","Тайська","Індійська","Угорська","Фінська","Латвійська","Болгарська","Балканська","Швейцарська","Австрійська","Корейська","Гавайська","Іспанська"].includes(r.c)&&!mnHas(r,"instant"),o:r=>["Вʼєтнамська","Тайська","Індійська","Угорська","Латвійська","Болгарська","Балканська"].includes(r.c)?0:1}],
+["щось нов|новинк|нове$|новеньк|недавно додан|нов рецепт|нов страв|ще не готув|не пробув","нещодавно додані страви",{f:r=>/^[ne]-/.test(r.id)}],
+["європейськ|европейск","європейські кухні",{f:r=>["Європейська","Французька","Італійська","Німецька","Австрійська","Швейцарська","Іспанська","Британська","Польська","Скандинавська","Шведська","Фінська"].includes(r.c)}],
+["середземномор","середземноморські кухні",{f:r=>["Грецька","Італійська","Іспанська","Турецька","Близькосхідна"].includes(r.c)&&r.b!="Соус"}],
+["східн|восточн|арабськ","близькосхідна й турецька кухні",{f:r=>["Близькосхідна","Турецька"].includes(r.c)}],
+// напої
+["збадьор|бадьор|прокинут|сонн|енергі|кофеїн|не заснут","кава й матча, щоб прокинутись",{...mnIn("d-espresso-tonic d-coldbrew d-cappuccino d-latte d-raf d-iced-latte d-frappe d-dalgona d-bumble d-matcha"),kd:"d"}],
+["що випит|щось випит|спраг|попит$|пит хоч|хоч пит","напої без алкоголю",{f:r=>kindOf(r)=="d",kd:"d"}],
+["гаряч напі|гаряч напо|тепл напі|зігріваюч напі|гаряч пит","гарячі напої",{...mnIn("d-hotchoc d-cocoa d-ginger-tea d-uzvar d-nmulled d-golden d-chai d-latte d-cappuccino d-matcha x-mulled"),kd:"da"}],
+// своє
+["улюблен|любим|вподобан|мої лайк|з лайк|мо топ","вподобане й оцінене на 4–5",{f:r=>mkOn(r.id,"f")||mkOn(r.id,"t")||rate(r.id)>=4,none:"Вподобаних страв поки немає. Постав сердечко на тих, що сподобались."}],
+["не знаю|що поїст|що їст|що зїст|що приготув|що зготув|що зварит|що сьогодн|щось смачн|смачн|смачненьк|будь що|що небудь|что нибудь|щось так|все одно|однаков|здивуй|порад|запропон|підкаж|випадков|рандом|навмання|на твій вибір|вибер","12 страв на сьогодні, завтра будуть інші",{f:r=>mnMeal(r),any:1}]
+].map(([p,say,o])=>({mean:1,lab:p.split("|")[0],say,...o,ph:p.split("|").map(x=>x.split(" ").map(norm))}));
+// Слова, що не несуть змісту в запиті
+for(const w of "сьогодні сьогоднішній завтра зараз треба потрібно хочеться хочется хотілось дай дайте покажи знайди придумай ідея ідеї варіант варіанти якесь якусь якийсь якась якісь яке який яка які такого таке такий таку типу наприклад всякий усякий шо чо про при під над між щоб аби був була було мій моя моє мої мене моєї собі нам нас ми ти ви тебе він вона воно це цей ця для нього неї них час часу день дня вдома дома дому дім люди людей людини особи осіб персон порція порцій порції їжа їжі їжу їда їди поїсть зїсти зїсть готую приготую готуємо приготуй зроби зготувати зготуй варто можу можемо було б би же ж ось десь так ну будемо буду будуть більш більше менш самий найбільш приблизно близько після перед чоловік чоловіка чоловіку чоловікові дружина дружині дружину погода погоду погоди сімя сімї сімю родина родини родиною шістьох пятьох чотирьох трьох привід настрій настрою ккал калорій калорії вечеряти снідати обідати раз разів и в с к на".split(" "))S_STOP.add(norm(w));
+const mnTok=(p,w)=>p.endsWith("$")?w==p.slice(0,-1):w.startsWith(p);
+// Найдовша фраза, що починається зі слова i
+function meanAt(ws,i){let b=null,bl=0;for(const c of MEAN)for(const p of c.ph){if(p.length<=ws.length-i&&p.every((x,j)=>mnTok(x,ws[i+j]))){const l=p.length*100+p.join("").length;if(l>bl){bl=l;b={c,n:p.length}}}}return b}
+// Недописане слово або одрук, коли серед продуктів і страв точного збігу немає
+function meanNear(w,fix){if(w.length<4)return null;let b=null,bd=fix?Math.min(dist(stem(w),stem(fix),2),dist(w,fix,2)):9;for(const c of MEAN)for(const p of c.ph){if(p.length>1)continue;const x=p[0].replace("$","");if(x.length>=5&&x.startsWith(w))return c;if(x.length<6||x[0]!=w[0])continue;const max=x.length>7?1.5:1;for(const n of [x.length,x.length-1,x.length+1]){const d=dist(w.slice(0,n),x,max)+Math.abs(n-x.length)/100;if(d<=max&&d<bd){bd=d;b=c}}}return b}
+// «за пів години», «до 2 годин» → хвилини, далі їх читає parseS
+const mnHours=t=>(" "+t).replace(/ (?:пів ?годин[а-яіїєґ]*|півгодин[а-яіїєґ]*|полчаса)/g," 30 хв").replace(/ (за|до|менше|максимум) (?:одну |1 )?(?:годин[а-яіїєґ]*|час$)/g," $1 60 хв").replace(/ (\d+) ?(?:годин[а-яіїєґ]*|год(?![а-яіїєґ]))/g,(m,n)=>" "+n*60+" хв").replace(/ (дві|двох|пару) годин[а-яіїєґ]*/g," 120 хв").trim();
+const mnNum={двох:2,два:2,дві:2,трьох:3,три:3,чотирьох:4,чотири:4,пяти:5,пять:5};
+// Числа: «до 500 ккал», «від 300 до 500 калорій», «30 г білка», «з 3 продуктів», «до 10 злотих». Повертає [текст без них, поняття]
+function meanNums(t){const out=[];const add=(lab,say,f,o)=>{out.push({w:lab,cs:[{mean:1,lab,say,f,o}]});return " "};
+ const U0="(ккал|калор[а-яіїєґ]*|кал(?![а-яіїєґ])|kcal|(?:г |гр |грам[а-яіїєґ]* )?(?:білк|белк|протеїн|жир|вуглевод|углевод)[а-яіїєґ]*)";
+ const nt=u=>/білк|белк|протеїн/.test(u)?[1,"г білка"]:/жир/.test(u)?[2,"г жиру"]:/углевод/.test(u)?[3,"г вуглеводів"]:[0,"ккал"];
+ const ord=i=>r=>(mnMeal(r)?0:1e5)+(i==1?-1:1)*mnN(r)[i],kn=r=>!!NUT[r.id];
+ t=t.replace(new RegExp("(?:від |з |між )?(\\d+)(?: ?(?:до|-|–|і|та) ?)(\\d+) ?"+U0),(m,a,b,u)=>{const [i,n]=nt(u);a=+a;b=+b;if(a>b)[a,b]=[b,a];return add("ккал",`від ${a} до ${b} ${n} на порцію`,r=>kn(r)&&mnN(r)[i]>=a&&mnN(r)[i]<=b,ord(i))});
+ t=t.replace(new RegExp("(від |понад |більше |більш |не менше |не менш |мінімум |вище |от )?(до |менше |не більше |максимум |на |близько |в межах |під )?(\\d+) ?"+U0,"g"),(m,mn,mx,v,u)=>{const [i,n]=nt(u);v=+v;const min=mn||i==1&&!mx;
+  return add("ккал",`${min?"від":"до"} ${v} ${n} на порцію`,r=>kn(r)&&(min?mnN(r)[i]>=v:mnN(r)[i]<=v),ord(i))});
+ t=t.replace(/(?:з |із |до |на )?(\d+|двох|два|дві|трьох|три|чотирьох|чотири|пяти|пять) (?:інгредієнт|інгрідієнт|продукт|складник|компонент)[а-яіїєґ]*/,(m,n)=>{n=mnNum[n]||+n;return add("продуктів",`не більше ${n} продуктів`,r=>mnReq(r)<=n,r=>(mnMeal(r)?0:9)-mnReq(r)/10)});
+ t=t.replace(/(?:до |за |менше |на )?(\d+) ?(?:зл(?![а-яіїєґ])|злот[а-яіїєґ]*|zl|zł|pln)/,(m,n)=>add("ціна",`до ${n} zł за порцію`,r=>r.z<=+n,r=>(mnMeal(r)?0:1e3)+r.z));
+ return[t,out]}
+const mnOrd=(r,need)=>{let s=0;for(const g of need)for(const c of g.cs)if(c.mean&&c.o)s+=c.o(r);return s};
+// Коли запит лише про зміст, без продукту чи напою: показуємо страви з фото, а напої тоді, коли поняття їх дозволяє
+function meanSees(need){const ms=need.filter(g=>g.cs.some(c=>c.mean));if(!ms.length||ms.length<need.length)return null;const kd=ms.reduce((a,g)=>[...a].filter(k=>(g.cs[0].kd||"f").includes(k)).join(""),"fdsa")||"f";return r=>kd.includes(kindOf(r))&&vis(r)&&hasPh(r.id)}
+// 12 страв дня: однакові весь день, завтра інші
+function meanDaily(l){const d=Math.floor(Date.now()/864e5),h=s=>{let x=d*7919;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x};return [...l].sort((a,b)=>h(a.id)-h(b.id)).slice(0,12)}
+const meanTiles=o=>{const k=[...new Set(o.mean.flatMap(c=>c.tl||[]))];return k.length?`<div class="cts grid" style="margin:0 0 16px">${ocList().filter(x=>k.includes(x.c.k)).slice(0,3).map(ocTile).join("")}</div>`:""};
+const meanLine=o=>{const s=[...o.mean.map(c=>c.say),o.max&&"до "+tm(o.max)].filter(Boolean),n=o.mean.map(c=>c.note).filter(Boolean),p=x=>`<p class="sub" style="margin:0 4px 10px">${x}</p>`;
+ return(s.length?p("Показую: "+s.map(esc).join("; ")+"."):"")+(o.cut.length?p(`Прибрано: «${o.cut.map(esc).join("», «")}».`):"")+(o.skip.length?p(`Без уваги лишилось: «${o.skip.map(esc).join("», «")}».`):"")+n.map(x=>p(esc(x))).join("")};
 // Відповіді на запити «Попросити додати продукт». Ключ: назва із запиту (будь-який регістр).
 // Значення: ключ продукту в ING, якщо його додано чи він уже був під іншою назвою, або "!причина", якщо не додаємо.
 // Приклад: "сирні палички":"cheesesticks", "корм для кота":"!у книзі лише продукти для страв"
@@ -5635,22 +5782,22 @@ document.addEventListener("keydown",e=>{if(U.v!="read"||/INPUT|TEXTAREA|SELECT/.
 let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(U.v=="read"){book.style.scrollSnapType="none";book.scrollLeft=RI*book.clientWidth;book.style.scrollSnapType=""}},120)});
 
 // ── пошук
-const SUG=["під пиво","під фільм","щось солодке","щось з лососем","щось з яйцем","з куркою","з картоплею","суші","швидко","удон","піца","з сиром","без мʼяса","десерт","соус","смузі","кава","коктейль"];
+const SUG=["щось малокалорійне","до футболу","під фільм","щось солодке","після тренування","вечеря за 30 хвилин","під пиво","дешево й ситно","щось з лососем","щось з яйцем","з куркою","з картоплею","суші","швидко","удон","піца","з сиром","без мʼяса","десерт","соус","смузі","кава","коктейль"];
 let SRES=[];
 function openSearch(q){push();show("search");if(q!=null)$("q").value=q;renderSres();setTimeout(()=>$("q").focus(),60)}
 function renderSres(){const el=$("sres");const q=$("q").value.trim();SRES=[];
- if(!q){el.innerHTML=`<p class="sub" style="margin:4px 4px 14px">Пиши назву, кухню чи настрій. Напиши «щось з лососем» або «з яйцем і сиром», і першими будуть страви, де цей продукт головний. Помилки не страшні.</p><div class="chips">${SUG.map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;return}
+ if(!q){el.innerHTML=`<p class="sub" style="margin:4px 4px 14px">Пиши назву, продукт або просто опиши, чого хочеться: «малокалорійне на вечерю», «до футболу», «до 400 ккал із куркою». Напиши «щось з лососем» або «з яйцем і сиром», і першими будуть страви, де цей продукт головний. Помилки не страшні.</p><div class="chips">${SUG.map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;return}
  const o=searchAll(q);const list0=l=>`<div class="list">${l.map(r=>mrow(r)).join("")}</div>`;const list=l=>{const g=byKind(l);return g.length<2&&(!g[0]||g[0][0]=="f")?list0(l):g.map(([k,x])=>`<h4 class="sgh"><span class="ico s ${KH[k][1]} e">${KH[k][0]}</span><span>${KH[k][2]} · ${x.length}</span></h4>`+list0(x)).join("")};const chips=n=>`<div class="chips">${SUG.slice(0,n).map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
  const h4=(e,c,x)=>`<h4 class="sgh"><span class="ico s ${c} e">${e}</span><span>${x}</span></h4>`;
  const fix=o.fix.length?`<p class="sub" style="margin:0 4px 10px">Показую за словом «${o.fix.map(x=>esc(x[1])).join("», «")}».</p>`:"";
- const oc=ocFind(q);SRES=[...flatK(o.main),...flatK(o.also)];
+ const oc=(o.mean.length&&meanTiles(o)||ocFind(q))+meanLine(o);SRES=[...flatK(o.main),...flatK(o.also)];
  if(SRES.length){const two=o.lab&&o.main.length&&o.also.length;
   el.innerHTML=oc+`<div class="res-h"><b>Знайдено ${SRES.length} ${plL(SRES)}</b><button class="link" data-sall>Гортати як книгу ›</button></div>`+fix+
   (o.main.length?(two?h4("🎯","c-or",`Головний продукт: ${esc(o.lab)} · ${o.main.length}`):"")+list(o.main):"")+
   (o.also.length?h4("🧩","c-bl",`${o.main.length?"Також є":"Є"} у складі · ${o.also.length}`)+list(o.also):"");return}
- if(oc){SRES=ocOf(q);el.innerHTML=oc+list0(SRES);return}
+ if(oc&&!o.mean.length){SRES=ocOf(q);el.innerHTML=oc+list0(SRES);return}
  if(!o.any){el.innerHTML=`<div class="empty"><span class="e">🔍</span><b style="color:var(--ink)">Напиши продукт або страву</b></div>`+chips(6);return}
- const g=o.gone[0];const say=g?(g.abs=="x"?`Книга складена без цього продукту: ${esc(g.lab)}.`:g.abs=="d"?`Такої страви в книзі поки немає: ${esc(g.lab)}.`:`Страв із цим продуктом поки немає: ${esc(g.lab)}.`):o.part.length&&!o.unk.length?"Страв, де все це разом, поки немає.":`Нічого не знайшлось за словом «${esc(o.unk[0]||q)}».`;
+ const g=o.gone[0];const say=g?(g.msg?esc(g.msg):g.abs=="x"?`Книга складена без цього продукту: ${esc(g.lab)}.`:g.abs=="d"?`Такої страви в книзі поки немає: ${esc(g.lab)}.`:`Страв із цим продуктом поки немає: ${esc(g.lab)}.`):o.part.length&&!o.unk.length?"Страв, де все це разом, поки немає.":`Нічого не знайшлось за словом «${esc(o.unk[0]||q)}».`;
  const more=o.part.length?o.part:o.alt;SRES=[...new Set(more.flatMap(x=>flatK(x[1])))];
  el.innerHTML=`<div class="empty"><span class="e">🔍</span><b style="color:var(--ink)">${say}</b>${more.length?"":"<br>Спробуй інше слово, наприклад продукт."}</div>`+
   (more.length?more.map(([w,l])=>h4("💡","c-ye",o.part.length?`Окремо є: ${esc(w)}`:`Інші страви, які можуть підійти: ${esc(w)}`)+list(l)).join(""):chips(6))}
@@ -5810,4 +5957,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=39"></script></body></html>
+<script type="module" src="cloud.js?v=40"></script></body></html>
