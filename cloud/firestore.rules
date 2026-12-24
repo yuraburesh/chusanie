@@ -4,6 +4,8 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function me() { return request.auth.uid; }
     function signed() { return request.auth != null; }
+    // Робот щоденних сповіщень про терміни: читає холодильники й адреси пристроїв, більше нічого.
+    function robot() { return signed() && me() == 'pGr8Fb3XdcRgIQAhpXnVWj4sLPY2'; }
     function str(v, max) { return v is string && v.size() <= max; }
     function pair(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function friends(a, b) { return exists(/databases/$(db)/documents/friends/$(pair(a, b))); }
@@ -22,6 +24,21 @@ service cloud.firestore {
     // Особисте: нотатки, оцінки, історія. Бачить лише власник.
     match /private/{uid} {
       allow read, write: if signed() && me() == uid;
+    }
+
+    // Куди надсилати сповіщення: адреси власних пристроїв. Робот дописує, про що вже сказав.
+    match /push/{uid} {
+      function mine() { return signed() && me() == uid; }
+      allow get: if mine() || robot();
+      allow list: if robot();
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['subs', 'sent', 'seen'])
+        && request.resource.data.subs is map && request.resource.data.subs.size() <= 10;
+      allow update: if robot()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['subs', 'sent', 'seen'])
+        && request.resource.data.subs.diff(resource.data.subs).addedKeys().size() == 0
+        && request.resource.data.subs.diff(resource.data.subs).changedKeys().size() == 0;
+      allow delete: if mine();
     }
 
     // Холодильник і покупки однієї сімʼї.
@@ -53,7 +70,8 @@ service cloud.firestore {
           && neu().members[me()].c == old().inv.c
           && old().inv.exp > request.time;
       }
-      allow get: if signed() && (resource == null ? mineId() : me() in resource.data.members);
+      allow list: if robot();
+      allow get: if robot() || signed() && (resource == null ? mineId() : me() in resource.data.members);
       allow create: if signed() && mineId() && shape()
         && neu().owner == me() && neu().members.keys().hasOnly([me()]) && me() in neu().members;
       allow update: if signed() && shape() && neu().owner == old().owner && (

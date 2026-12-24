@@ -1,0 +1,36 @@
+name: Сповіщення про терміни
+on:
+  schedule:
+    # Близько 9:23 за Варшавою взимку (10:23 влітку). Другий запуск страхує, якщо GitHub пропустив перший.
+    - cron: "23 8 * * *"
+    - cron: "41 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write # щоб GitHub не вимкнув розклад після 60 днів без змін у репозиторії
+concurrency: expiry-push
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /index.html
+            /cloud
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: cloud/push
+      - run: node send.mjs
+        working-directory: cloud/push
+        env:
+          PUSH_ROBOT: ${{ secrets.PUSH_ROBOT }}
+      - if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/expiry-push.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,1 @@
+{"name":"chushanie-push","private":true,"type":"module","scripts":{"send":"node send.mjs","test":"node --test plan.test.mjs"},"dependencies":{"firebase":"13.5.1","web-push":"3.6.7"}}

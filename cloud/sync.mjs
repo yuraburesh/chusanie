@@ -3,11 +3,14 @@ export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const r2 = x => Math.round(x * 100) / 100;
 const byKey = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1));
 
+// Терміни продукту: a куплено, d придатний до, o відкрито (дні РРРР-ММ-ДД), w місце.
+const DAY = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, EXF = ["a", "d", "o", "w"];
+const dates = v => { const o = {}; for (const f of EXF) if (typeof v?.[f] == "string" && (f == "w" ? /^[rfz]$/ : DAY).test(v[f])) o[f] = v[f]; return o };
 // Стан книги → вигляд у базі. {} у stock означає «є, без кількості».
 export function homeOf(S, P) {
   const stock = {}, shop = {}, dl = {}, custom = {};
   for (const c of S.custom || []) custom[c.k] = norm({ k: c.k, n: c.n, g: c.g });
-  for (const k of P) { const q = S.qty?.[k]; stock[k] = q && q.n > 0 ? { n: r2(q.n), u: q.u } : {} }
+  for (const k of P) { const q = S.qty?.[k]; stock[k] = { ...(q && q.n > 0 ? { n: r2(q.n), u: q.u } : {}), ...dates(S.exp?.[k]) } }
   let o = 0;
   for (const s of S.shop || []) { if (!s.o || s.o <= o) s.o = Math.max(o + 1, s.o || Date.now()); o = s.o; shop[s.id] = norm(s) }
   for (const d of S.dl || []) dl[d.id + "_" + d.ts] = norm(d);
@@ -30,11 +33,11 @@ export function readHome(d, { ing = null, groups = null } = {}) {
     if (/^my_[a-z0-9]{1,20}$/.test(k) && typeof c?.n == "string" && (!groups || own(groups, c.g))) custom[k] = { g: c.g, k, n: c.n.slice(0, 60) };
   const known = k => own(custom, k) || !ing || (own(ing, k) && !k.startsWith("my_"));
   for (const [id, s] of Object.entries(d.shop || {})) if (s && typeof s.name == "string") shop[id] = norm({ ...s, id, k: s.k && known(s.k) ? s.k : "" });
-  for (const [id, x] of Object.entries(d.dl || {})) if (x && +x.n > 0) dl[id] = norm({ ...x, n: +x.n, ts: +x.ts || 0 });
+  for (const [id, x] of Object.entries(d.dl || {})) if (x && +x.n > 0) dl[id] = norm({ ...x, n: +x.n, ts: +x.ts || 0, nm: typeof x.nm == "string" ? x.nm.slice(0, 60) : undefined });
   for (const [k, v] of Object.entries(d.stock || {})) {
     if (!known(k) || !v) continue;
-    if (typeof v.n != "number") stock[k] = {};
-    else if (r2(v.n) > 0 && UNIT.has(v.u)) stock[k] = { n: r2(v.n), u: v.u };
+    if (typeof v.n != "number") stock[k] = dates(v);
+    else if (r2(v.n) > 0 && UNIT.has(v.u)) stock[k] = { n: r2(v.n), u: v.u, ...dates(v) };
   }
   return { stock: byKey(stock), shop: byKey(shop), dl: byKey(dl), custom: byKey(custom), left: d.left ? norm(d.left) : null, name: typeof d.name == "string" && d.name.trim() ? d.name.slice(0, 30) : null, ic: typeof d.ic == "string" && d.ic ? d.ic.slice(0, 20) : null };
 }
@@ -45,8 +48,10 @@ export function diffHome(a, b) {
     const x = a.stock[k], y = b.stock[k];
     if (x && same(x, y)) continue;
     // Різниця, а не нове число: два телефони можуть віднімати одночасно.
-    if (x && x.n > 0 && y.n > 0 && x.u == y.u) out.push([["stock", k, "n"], { inc: r2(y.n - x.n) }]);
-    else out.push([["stock", k], y]);
+    if (x && (x.n > 0) == (y.n > 0) && x.u == y.u) {
+      if (y.n > 0 && x.n !== y.n) out.push([["stock", k, "n"], { inc: r2(y.n - x.n) }]);
+      for (const f of EXF) if (x[f] !== y[f]) out.push([["stock", k, f], y[f]]);
+    } else out.push([["stock", k], y]);
   }
   for (const k in a.stock) if (!(k in b.stock)) out.push([["stock", k], undefined]);
   for (const m of ["shop", "dl", "custom"]) {

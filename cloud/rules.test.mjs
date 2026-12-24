@@ -70,4 +70,23 @@ await t("report",Y(setDoc(doc(B,"reports/syrnyky_ann_bob"),{rid:"syrnyky",uid:"a
 await t("read reports",F(getDoc(doc(B,"reports/syrnyky_ann_bob"))));
 await t("profile anon",F(getDoc(doc(N,"profiles/ann"))));
 await t("profile long name",F(setDoc(doc(A,"profiles/ann"),{name:"x".repeat(31),emo:"x"})));
+// ── сповіщення про терміни
+const RB=d((readFileSync("firestore.rules","utf8").match(/me\(\) == '(\w{28})'/)||[])[1]);const sub={e:"https://web.push.apple.com/x",p:"p",a:"a"};
+await t("push own",Y(setDoc(doc(A,"push/ann"),{subs:{x1:sub}},{merge:true})));
+await t("push own read",Y(getDoc(doc(A,"push/ann"))));
+await t("push other read",F(getDoc(doc(B,"push/ann"))));
+await t("push other write",F(setDoc(doc(B,"push/ann"),{subs:{}})));
+await t("push extra field",F(setDoc(doc(A,"push/ann"),{subs:{},z:1})));
+await t("push list user",F(getDocs(collection(A,"push"))));
+await t("homes list user",F(getDocs(collection(A,"homes"))));
+await t("robot lists push",Y(getDocs(collection(RB,"push"))));
+await t("robot lists homes",Y(getDocs(collection(RB,"homes"))));
+await t("robot marks",Y(updateDoc(doc(RB,"push/ann"),{sent:"2026-12-24",seen:{a:"b"}})));
+await t("robot adds sub",F(updateDoc(doc(RB,"push/ann"),{"subs.evil":sub})));
+await t("robot changes sub",F(updateDoc(doc(RB,"push/ann"),{"subs.x1.e":"https://evil"})));
+await t("robot drops sub",Y(updateDoc(doc(RB,"push/ann"),{"subs.x1":deleteField()})));
+await t("robot writes home",F(updateDoc(doc(RB,"homes/ann"),{"stock.eggs":{}})));
+await t("robot reads private",F(getDoc(doc(RB,"private/ann"))));
+await t("robot reads invites",F(getDocs(collection(RB,"invites"))));
+await t("push delete",Y(deleteDoc(doc(A,"push/ann"))));
 console.log(n-bad+"/"+n+" правил пройшли");await e.cleanup();process.exit(bad?1:0);
