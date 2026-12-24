@@ -42,6 +42,9 @@ function init() {
   let applying = false, unsubs = [], unFriends = null;
   let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
+  // Запити на продукти: askS = що вже в акаунті, askD = список, який бачить щотижневе завдання.
+  const ASK = "ask-product";
+  let askS = {}, askD = "";
   const revs = new Map();
 
   // ── вхід
@@ -58,6 +61,7 @@ function init() {
   });
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
+    askS = {}; askD = "";
     prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null };
   }
   function wipeLocal() {
@@ -108,7 +112,8 @@ function init() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
     const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
-    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), changed = m.changed || mine;
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
+    askS = Object.fromEntries(Object.entries(priv.ask || {}).map(([k, v]) => [k, v.ts])); askD = priv.askD || "";
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0;
     sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
@@ -134,8 +139,21 @@ function init() {
       if (f == "t") up.push(new FieldPath("mk", id, "p"), m.p || 0);
     }
     if ((S.hc?.ts || 0) > sent.hc) { up.push("hc", { v: S.hc.v, ts: S.hc.ts }); sent.hc = S.hc.ts }
+    for (const [k, v] of Object.entries(S.ask || {})) if (Math.abs(v.ts) > Math.abs(askS[k] || 0)) { up.push(new FieldPath("ask", k), { n: v.n, ts: v.ts }); askS[k] = v.ts }
     if (up.length) updateDoc(ref("private", user.uid), ...up).catch(fail);
+    pushAsk();
     pushFeed();
+  }
+  // Відкриті запити однієї людини, без імені. Лежать поруч із відгуками (dishes/ask-product/reviews/{uid}), бо правила там
+  // саме такі: один документ на людину, пише лише вона, до 600 знаків. Видалення акаунта прибирає його через rev.
+  function pushAsk() {
+    const t = CH.askList().map(([, x]) => x.n.replace(/\s+/g, " ")).slice(0, 12).join("\n");
+    if (t == askD) return;
+    askD = t;
+    const b = writeBatch(db), r = ref("dishes", ASK, "reviews", user.uid);
+    if (t) b.set(r, { name: "Запит", emo: "🙋", r: 5, t, ts: serverTimestamp() }); else b.delete(r);
+    b.update(ref("private", user.uid), "askD", t, new FieldPath("rev", ASK), t ? 1 : deleteField());
+    b.commit().catch(fail);
   }
   function pushFeed() {
     if (!priv.share) return;
@@ -424,7 +442,7 @@ function init() {
   }
 
   // ── вставки в сторінки книги
-  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML };
+  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML, ask: () => authKnown && !user ? `<button class="btn w" data-c="login">Увійти, щоб надіслати запити</button>` : "" };
   const seen = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && loadRev(x.target.dataset.id)));
   let painting = 0;
   function paint(only) {
@@ -438,6 +456,7 @@ function init() {
     if (!only && !CH.$("fSheet").hidden && sheet && !CH.$("fBody").contains(document.activeElement)) openSheet(sheet.k, sheet.a, true);
   }
   self.CHC = {
+    get signed() { return !!user },
     changed() {
       if (applying || !user) return;
       flushAll();
