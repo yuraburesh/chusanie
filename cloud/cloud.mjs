@@ -40,7 +40,7 @@ function init() {
   let user = null, authKnown = false, prof = null, priv = null, sync = null;
   const homes = new Map(), codes = new Set();
   let applying = false, unsubs = [], unFriends = null;
-  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, hl: {}, feed: null }, privT = 0;
+  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
   // Запити на продукти: askS = що вже в акаунті, askD = список, який бачить щотижневе завдання.
   const ASK = "ask-product";
@@ -62,7 +62,7 @@ function init() {
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
     askS = {}; askD = "";
-    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, hl: {}, feed: null };
+    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, feed: null };
   }
   function wipeLocal() {
     applying = true;
@@ -112,10 +112,10 @@ function init() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
     const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
-    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, nu: priv.nu, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
     askS = Object.fromEntries(Object.entries(priv.ask || {}).map(([k, v]) => [k, v.ts])); askD = priv.askD || "";
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
-    sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0;
+    sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0; sent.nu = priv.nu?.ts || 0;
     sent.hl = Object.fromEntries(Object.entries(priv.hl || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
     if (changed) { applying = true; S.notes = m.notes; CH.local(); applying = false; CH.soft() }
@@ -140,6 +140,7 @@ function init() {
       if (f == "t") up.push(new FieldPath("mk", id, "p"), m.p || 0);
     }
     if ((S.hc?.ts || 0) > sent.hc) { up.push("hc", { v: S.hc.v, ts: S.hc.ts }); sent.hc = S.hc.ts }
+    if ((S.nu?.ts || 0) > sent.nu) { up.push("nu", { v: S.nu.v, ts: S.nu.ts }); sent.nu = S.nu.ts }
     // Вигляд головного екрана: кожен список окремо.
     for (const [k, v] of Object.entries(S.hl || {})) if (v.ts > (sent.hl[k] || 0)) { up.push(new FieldPath("hl", k), v); sent.hl[k] = v.ts }
     for (const [k, v] of Object.entries(S.ask || {})) if (Math.abs(v.ts) > Math.abs(askS[k] || 0)) { up.push(new FieldPath("ask", k), { n: v.n, ts: v.ts }); askS[k] = v.ts }
