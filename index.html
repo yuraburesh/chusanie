@@ -4552,7 +4552,7 @@ function buyMatch(t){const n=norm(t);const ks=Object.keys(ING);
  const f=[...prodFind(t)];return f.length==1?f[0]:""}
 // кілька схожих продуктів («сир»): вибір у вікні, перший той, що в більшій кількості страв
 const buyPop=k=>R.reduce((n,r)=>n+r.i.some(x=>x.k==k),0);
-const buyCand=t=>{const n=norm(t);return[...prodFind(t)].filter(k=>ING[k]).sort((a,b)=>norm(ING[b][0]).startsWith(n)-norm(ING[a][0]).startsWith(n)||buyPop(b)-buyPop(a)).slice(0,15)};
+const buyCand=t=>{const n=norm(t);return[...prodFind(t)].filter(k=>ING[k]).sort((a,b)=>norm(ING[b][0]).includes(n)-norm(ING[a][0]).includes(n)||buyPop(b)-buyPop(a)).slice(0,15)};
 // не їжа: про холодильник не питаємо
 const NOFOOD=/туалетн|серветк|рушник|(^| )мило|миюч|мийн|прал(ь|е)н|порошок для|шампун|бальзам|зубн|губк|пакет(и|ів)? для|фольг|пергамент|корм |підгуз|дезодорант|батарейк|лампочк|сірник|свічк/;
 const buyFood=s=>{if(s.k&&ING[s.k])return true;const t=buyParse(s.name).t;return !NOFOOD.test(norm(t))||!!buyMatch(t)};
