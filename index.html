@@ -486,6 +486,8 @@ ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line
 .askc{margin-top:12px}.askc h3{font:800 15px/1.2 var(--f)}.askc ul{list-style:none;margin:6px 0 0;padding:0}.askc li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.askc li:first-child{border:0}
 .askc li>.e{width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:22px}.askc li>.e img,.askc li>.e svg{max-width:30px;max-height:30px}.askc .at{flex:1;min-width:0}.askc .at b{display:block;font:700 14px/1.25 var(--f);overflow-wrap:anywhere}.askc .at small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.35}
 .askc .btn.g{flex:none;padding:0 12px}.askc .bx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:20px}
+.lnka{display:block;font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnm{margin:10px 4px 0;color:#c8361a;font:600 13.5px/1.35 var(--f)}.lnm:empty{display:none}.lnm.ok{color:#0b7a48}.askc .btn.w{width:100%;height:auto;min-height:46px;padding:8px 14px;white-space:normal}
 dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
@@ -4359,6 +4361,66 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  if(t.closest("[data-ask]"))return openAsk(PQ.trim());
  const i=t.closest("[data-askin]");if(i){const id=i.dataset.askin,k=askState(S.ask[id].n).k;if(!k)return;setStock(k,null);LASTADD=k;askDrop(id);dirty=true;saveState();refresh();toast("«"+ING_N(k)+"» у холодильнику");return}
  const x=t.closest("[data-askx]");if(x){const id=x.dataset.askx;askDrop(id);saveState();refresh();toast("Запит прибрано",()=>{S.ask[id].ts=Math.abs(S.ask[id].ts)+1;saveState();refresh()})}});
+// Відповіді на посилання «Рецепт за посиланням». Ключ: адреса, як її друкує read_links.py.
+// Значення: id страви, коли вона вже в книзі, або "!причина", якщо рецепт не додано.
+// Приклад: "https://youtu.be/abc123":"l-creamy-pasta", "https://www.tiktok.com/@a/video/1":"!у відео немає рецепта"
+const LINKED={
+};
+// ── «Рецепт за посиланням»
+// S.lnk={id:{u,ts}}: адреса й час зміни, відʼємний час = прибрано. Надсилає cloud.js, розбирає регулярне завдання.
+const LNKMAX=8;
+// Перше посилання з тексту в короткому вигляді, без міток відстеження. "" = посилання немає, "?" = це не конкретне відео
+function lnkUrl(t){
+ const m=String(t||"").match(/https?:\/\/[^\s<>"'«»]+/i)||String(t||"").match(/(?:[a-z0-9-]+\.)*(?:youtube\.com|youtu\.be|tiktok\.com|instagram\.com)\/[^\s<>"'«»]+/i);if(!m)return"";
+ let u;try{u=new URL(/^http/i.test(m[0])?m[0]:"https://"+m[0])}catch(e){return""}
+ if(u.username||u.password||u.port||!/\.[a-z]{2,}$/i.test(u.hostname))return"";
+ const h=u.hostname.toLowerCase().replace(/^(www|m|music)\./,""),p=u.pathname;let x;
+ if(h=="youtu.be"||h=="youtube.com"){x=h=="youtu.be"?p.match(/^\/([\w-]{11})/):p.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)||(u.searchParams.get("v")||"").match(/^([\w-]{11})$/);return x?"https://youtu.be/"+x[1]:"?"}
+ if(h=="vm.tiktok.com"||h=="vt.tiktok.com"){x=p.match(/^\/(\w+)/);return x?`https://${h}/${x[1]}`:"?"}
+ if(h=="tiktok.com"){x=p.match(/^\/(@[\w.-]*\/(?:video|photo)\/\d+|t\/\w+)/);return x?"https://www.tiktok.com/"+x[1]:"?"}
+ if(h=="instagram.com"){x=p.match(/^\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]{5,})/);if(x&&x[2]!="audio")return`https://www.instagram.com/${x[1]=="p"?"p":"reel"}/${x[2]}`;x=p.match(/^\/share\/(?:(?:reel|p)\/)?[\w-]{5,}/);return x?"https://www.instagram.com"+x[0]:"?"}
+ for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid|igsh|si$|ref$|_)/i.test(k))u.searchParams.delete(k);
+ const r="https://"+u.host+p+(String(u.searchParams)?"?"+u.searchParams:"");return p.length<2||r.length>200?"?":r}
+const lnkList=()=>Object.entries(S.lnk||{}).filter(([,x])=>x.ts>0).sort((a,b)=>b[1].ts-a[1].ts);
+// {r} страва готова, {no} не додано, {} чекає
+function lnkState(u){const a=LINKED[u];if(a&&a[0]=="!")return{no:a.slice(1)};if(a&&BY[a])return{r:BY[a]};
+ const y=u.startsWith("https://youtu.be/")&&u.slice(17),r=y&&R.find(r=>VID[r.id]&&lnkUrl(VID[r.id].u)==u);return r?{r}:{}}
+const lnkOpen=()=>lnkList().filter(([,x])=>{const s=lnkState(x.u);return!s.r&&!s.no}).map(([,x])=>x.u);
+function lnkDrop(id){const x=S.lnk[id];x.ts=-Math.max(Date.now(),Math.abs(x.ts)+1)}
+function mergeLnk(o){let ch=false;S.lnk=S.lnk||{};for(const[id,x]of Object.entries(o||{})){if(typeof x?.u!="string"||typeof x.ts!="number"||!x.ts||Math.abs(x.ts)<=Math.abs(S.lnk[id]?.ts||0)||lnkUrl(x.u)!=x.u)continue;S.lnk[id]={u:x.u,ts:x.ts};ch=true}return ch}
+const lnkSrc=u=>/youtu/.test(u)?["▶️","YouTube"]:/tiktok/.test(u)?["🎵","TikTok"]:/instagram/.test(u)?["📸","Instagram"]:["🔗",new URL(u).hostname.replace(/^www\./,"")];
+function lnkTile(){if(!askOn())return"";const n=lnkOpen().length;
+ return`<button class="tool lkgo" data-link><span class="ico c-vi e">🔗</span><span><b>Рецепт за посиланням</b><small>${n?`Чекають на розгляд: ${n}`:"З YouTube, TikTok, Instagram чи сайту"}</small></span><span class="go">›</span></button>`}
+const lnkRows=()=>lnkList().map(([id,x])=>{const s=lnkState(x.u),[e,n]=lnkSrc(x.u);
+ return`<li><span class="e">${s.r?"✅":s.no?"🙅":e}</span><span class="at"><b>${s.r?esc(s.r.n):esc(n)}</b><small>${s.r?"Уже в книзі":s.no?"Не додано: "+esc(s.no):"Чекає на розгляд"}<a class="link lnka" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u.replace(/^https:\/\/(www\.)?/,""))}</a></small></span>${s.r?`<button class="btn g" data-lnkr="${s.r.id}">Відкрити</button>`:""}<button class="bx" data-lnkx="${esc(id)}" aria-label="Прибрати посилання">×</button></li>`}).join("");
+function openLink(text){
+ const D=$("leftDlg"),B=$("leftBody");
+ B.innerHTML=`<h2 class="t2"><span class="e">🔗</span> Рецепт за посиланням</h2><p class="sub" style="margin-top:6px">Трапилось смачне відео? Встав посилання, і рецепт зʼявиться в книзі.</p>
+ <input id="lnU" class="cin2" type="text" inputmode="url" maxlength="1500" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Посилання на рецепт" placeholder="https://…" value="${esc(lnkUrl(text).length>1?lnkUrl(text):text||"")}">
+ <div class="acts"><button class="btn p w" id="lnOk">Надіслати</button>${navigator.clipboard?.readText?'<button class="btn" id="lnP"><span class="e">📋</span>Вставити</button>':""}</div>
+ <p id="lnM" class="lnm" role="status"></p><div id="lnL"></div><p class="sub" style="margin-top:10px">Посилання видно без твого імені, тож не надсилай приватних.</p><div class="acts"><button class="btn w" id="lnNo">Закрити</button></div>`;
+ const inp=$("lnU"),close=()=>{B.onclick=null;D.close()},say=(t,ok)=>{$("lnM").textContent=t;$("lnM").classList.toggle("ok",!!ok)};
+ const draw=()=>{const l=lnkRows();$("lnL").innerHTML=l?`<div class="card askc"><h3>Надіслані</h3><ul>${l}</ul>${lnkOpen().length?slot("ask"):""}</div>`:""};draw();
+ const send=()=>{const u=lnkUrl(inp.value);if(!u){inp.focus();return say("Встав посилання на відео або сторінку з рецептом")}
+  if(u=="?")return say("Відкрий саме відео чи рецепт і скопіюй його посилання");
+  const s=lnkState(u);if(s.no)return say("Не додано: "+s.no);
+  if(s.r){close();toast("Цей рецепт уже в книзі");return openReader([s.r.id],s.r.id,"home")}
+  if(lnkList().some(([,x])=>x.u==u)){inp.value="";return say("Це посилання вже надіслано")}
+  const o=lnkOpen();if(o.length>=LNKMAX||[...o,u].join("\n").length>600)return say("Забагато посилань одразу. Зачекай, поки розберу попередні");
+  S.lnk=S.lnk||{};S.lnk["l"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)]={u,ts:Date.now()};
+  inp.value="";inp.blur();dirty=true;saveState();refresh();draw();say(self.CHC?.signed?"Посилання надіслано":"Посилання збережено. Увійди, щоб його надіслати",1)};
+ $("lnOk").onclick=send;$("lnNo").onclick=close;inp.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();send()}};
+ if($("lnP"))$("lnP").onclick=async()=>{try{const t=await navigator.clipboard.readText(),u=lnkUrl(t);if(u.length>1){inp.value=u;say("")}else say("У буфері немає посилання на рецепт")}catch(e){inp.focus();say("Встав посилання в поле вручну")}};
+ B.onclick=e=>{const t=e.target,x=t.closest("[data-lnkx]"),r=t.closest("[data-lnkr]");
+  if(x){lnkDrop(x.dataset.lnkx);dirty=true;saveState();refresh();return draw()}
+  if(r){close();return openReader([r.dataset.lnkr],r.dataset.lnkr,"home")}
+  if(t.closest("[data-c]"))close()};
+ if(!D.open)D.showModal()}
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-link]"))openLink("")});
+// Посилання з меню «Поділитися»: ?share_url=…&share_text=… (Android) або #link=… (швидка команда на iPhone)
+function lnkAddr(){let t="";const h=location.href.match(/#link=(.+)$/);if(h){t=h[1];try{t=decodeURIComponent(t)}catch(e){}}
+ else{const q=new URLSearchParams(location.search);const l=["share_url","share_text","share_title"].map(k=>q.get(k)).filter(Boolean);t=l.find(x=>lnkUrl(x).length>1)||l[0]}
+ if(!t)return;history.replaceState(null,"",location.pathname);setTimeout(()=>openLink(t.trim()),0)}
 // ── Холодильник: полиці, кількості, списання після готування, залишки страв
 if(!S.qty||typeof S.qty!="object")S.qty={};
 if(!Array.isArray(S.dl))S.dl=[];
@@ -4787,6 +4849,7 @@ const LKB=[
 ["hero","✨","c-ye","Що поїсти сьогодні","Випадкова страва дня"],
 ["oc","🍿","c-pk","Під настрій"],
 ["my","❤️","c-pk","Мої списки"],
+["link","🔗","c-vi","Рецепт за посиланням","Надіслати відео, щоб страва зʼявилась у книзі"],
 ["later","🕒","c-bl","Приготувати пізніше","Видно, коли в списку є страви"],
 ["now","🧊","c-te","Холодильник","Що можна приготувати зараз"],
 ["ct","🌍","c-bl","Країни","","На головному екрані видно перші 11, решта відкривається кнопкою «Усі»."],
@@ -4911,7 +4974,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
 function shopTick(s,on){s.done=on;if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
  if(on&&!S.shop.some(x=>!x.done))setTimeout(()=>{if(U.v=="shop"&&!S.shop.some(x=>!x.done))askBought()},450)}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
-self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
+self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,mergeLnk,lnkOpen,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
  // Замінити холодильник, покупки й залишки даними сімʼї. Наявні обʼєкти зберігаються, бо на них можуть посилатися відкриті вікна.
  setHome(id,h,meta){const x=FR().list.find(y=>y.id==id);if(!x)return;Object.assign(x,meta);
@@ -4925,7 +4988,7 @@ self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,nu:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{lnk:{},ask:{},mk:{},logx:[],hc:null,hl:null,nu:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!="checkbox"&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
@@ -5038,6 +5101,7 @@ function renderHome(){
  exp:expHome,
  oc:ocTiles,
  my:()=>{const l=lkShow("my",["f","w","t"]);return l.length?mkTiles(l):""},
+ link:lnkTile,
  later:()=>later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:"",
  now:()=>P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`,
  ct:countryTiles,
@@ -5312,6 +5376,7 @@ function renderMine(){
  ${mkTiles(["f","w","t","c"])}
  <div class="card"><label class="swr"><span><b>Показувати страви, які вже готували</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
  <div class="card"><label class="swr"><span><b>Калорії, білки, жири й вуглеводи</b><small>Скільки їх в одній порції. Видно в меню й на сторінці страви.</small></span><input type="checkbox" role="switch" data-nuv${nuOn()?" checked":""}></label></div>
+ ${lnkTile()}
  <button class="tool lkgo" data-look><span class="ico c-or e">🍜</span><span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
  <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Вони зберуться тут.</p></div>'}
  <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно готували${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страва готова» на сторінці страви, і тут буде історія.</p></div>'}
@@ -5352,11 +5417,11 @@ let tT;
 function toast(t,undo){const el=$("toast");el.innerHTML=esc(t)+(undo?'<button class="link" id="undo">Повернути</button>':"");el.classList.add("on");el.style.pointerEvents=undo?"auto":"none";if(undo)$("undo").onclick=()=>{undo();el.classList.remove("on")};clearTimeout(tT);tT=setTimeout(()=>{el.classList.remove("on");el.style.pointerEvents="none"},undo?5000:2400)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Скопійовано")}catch(e){toast("Не вдалося скопіювати")}}
 addEventListener("claude:export",e=>e.detail.setRows("#v-home",R.map(r=>({"Страва":r.n,"Розділ":r.b,"Кухня":r.c,"Час":tm(r.t),"Порцій":r.sv,"Зберігання":keep(r.f),"Теги":r.tg.map(t=>TAGS[t]).join(", "),"Продукти":r.i.map(x=>ING_N(x.k)+" "+x.q).join("; "),"Кроки":r.s.join(" "),"Моя оцінка":rate(r.id)||"","Моя нотатка":S.notes[r.id]?.n||""}))));
-function route(){const h=location.hash.slice(1);if(h.startsWith("r-")&&BY[h.slice(2)]){const id=h.slice(2);const b=BY[id].b;const ids=R.filter(r=>r.b==b).map(r=>r.id);NAV=[];openReader(ids,id,"home");NAV=[{v:"home",top:0,title:"",fixed:null,f:{kd:"f",q:"",b:"",c:"",t:"",s:"",tags:[],have:false,left:false},rl:[],ri:0,sq:""}];return true}
+function route(){lnkAddr();const h=location.hash.slice(1);if(h.startsWith("r-")&&BY[h.slice(2)]){const id=h.slice(2);const b=BY[id].b;const ids=R.filter(r=>r.b==b).map(r=>r.id);NAV=[];openReader(ids,id,"home");NAV=[{v:"home",top:0,title:"",fixed:null,f:{kd:"f",q:"",b:"",c:"",t:"",s:"",tags:[],have:false,left:false},rl:[],ri:0,sq:""}];return true}
  if(["pantry","shop","mine"].includes(h)){go(h);return true}return false}
 addEventListener("hashchange",()=>route());
 const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=38"></script></body></html>
+<script type="module" src="cloud.js?v=39"></script></body></html>

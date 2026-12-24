@@ -45,6 +45,9 @@ function init() {
   // Запити на продукти: askS = що вже в акаунті, askD = список, який бачить щотижневе завдання.
   const ASK = "ask-product";
   let askS = {}, askD = "";
+  // Посилання на рецепти: так само, документ dishes/ask-link/reviews/{uid}.
+  const LNK = "ask-link";
+  let lnkS = {}, lnkD = "";
   const revs = new Map();
 
   // ── вхід
@@ -61,7 +64,7 @@ function init() {
   });
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
-    askS = {}; askD = "";
+    askS = {}; askD = ""; lnkS = {}; lnkD = "";
     prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, feed: null };
   }
   function wipeLocal() {
@@ -112,8 +115,9 @@ function init() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
     const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
-    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, nu: priv.nu, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, nu: priv.nu, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), links = CH.mergeLnk(priv.lnk), changed = m.changed || mine || asks || links;
     askS = Object.fromEntries(Object.entries(priv.ask || {}).map(([k, v]) => [k, v.ts])); askD = priv.askD || "";
+    lnkS = Object.fromEntries(Object.entries(priv.lnk || {}).map(([k, v]) => [k, v.ts])); lnkD = priv.lnkD || "";
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0; sent.nu = priv.nu?.ts || 0;
     sent.hl = Object.fromEntries(Object.entries(priv.hl || {}).map(([k, v]) => [k, v.ts || 0]));
@@ -144,8 +148,10 @@ function init() {
     // Вигляд головного екрана: кожен список окремо.
     for (const [k, v] of Object.entries(S.hl || {})) if (v.ts > (sent.hl[k] || 0)) { up.push(new FieldPath("hl", k), v); sent.hl[k] = v.ts }
     for (const [k, v] of Object.entries(S.ask || {})) if (Math.abs(v.ts) > Math.abs(askS[k] || 0)) { up.push(new FieldPath("ask", k), { n: v.n, ts: v.ts }); askS[k] = v.ts }
+    for (const [k, v] of Object.entries(S.lnk || {})) if (Math.abs(v.ts) > Math.abs(lnkS[k] || 0)) { up.push(new FieldPath("lnk", k), { u: v.u, ts: v.ts }); lnkS[k] = v.ts }
     if (up.length) updateDoc(ref("private", user.uid), ...up).catch(fail);
     pushAsk();
+    pushLnk();
     pushFeed();
   }
   // Відкриті запити однієї людини, без імені. Лежать поруч із відгуками (dishes/ask-product/reviews/{uid}), бо правила там
@@ -157,6 +163,17 @@ function init() {
     const b = writeBatch(db), r = ref("dishes", ASK, "reviews", user.uid);
     if (t) b.set(r, { name: "Запит", emo: "🙋", r: 5, t, ts: serverTimestamp() }); else b.delete(r);
     b.update(ref("private", user.uid), "askD", t, new FieldPath("rev", ASK), t ? 1 : deleteField());
+    b.commit().catch(fail);
+  }
+  // Відкриті посилання: ті самі правила й межа 600 знаків, тож зайві чекають, поки звільниться місце.
+  function pushLnk() {
+    let t = "";
+    for (const u of CH.lnkOpen().reverse()) { const n = t ? t + "\n" + u : u; if (n.length > 600) break; t = n }
+    if (t == lnkD) return;
+    lnkD = t;
+    const b = writeBatch(db), r = ref("dishes", LNK, "reviews", user.uid);
+    if (t) b.set(r, { name: "Посилання", emo: "🔗", r: 5, t, ts: serverTimestamp() }); else b.delete(r);
+    b.update(ref("private", user.uid), "lnkD", t, new FieldPath("rev", LNK), t ? 1 : deleteField());
     b.commit().catch(fail);
   }
   function pushFeed() {
