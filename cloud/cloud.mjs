@@ -40,8 +40,11 @@ function init() {
   let user = null, authKnown = false, prof = null, priv = null, sync = null;
   const homes = new Map(), codes = new Set();
   let applying = false, unsubs = [], unFriends = null;
-  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null }, privT = 0;
+  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, fm: { on: 0, m: {}, e: {} }, rp: {}, feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
+  // Запити на продукти: askS = що вже в акаунті, askD = список, який бачить щотижневе завдання.
+  const ASK = "ask-product";
+  let askS = {}, askD = "";
   const revs = new Map();
 
   // ── вхід
@@ -52,13 +55,14 @@ function init() {
       const s = load(SK, null);
       // Інша людина на цьому телефоні не повинна отримати чужі продукти.
       if (s && s.uid != u.uid) wipeLocal();
-      watchPrivate();
+      watchPrivate(); checkPush();
     }
     paint();
   });
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
-    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, feed: null };
+    askS = {}; askD = "";
+    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, fm: { on: 0, m: {}, e: {} }, rp: {}, feed: null };
   }
   function wipeLocal() {
     applying = true;
@@ -108,9 +112,13 @@ function init() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
     const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
-    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), changed = m.changed || mine;
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, nu: priv.nu, fm: priv.fm, rp: priv.rp, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
+    askS = Object.fromEntries(Object.entries(priv.ask || {}).map(([k, v]) => [k, v.ts])); askD = priv.askD || "";
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
-    sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0;
+    sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0; sent.nu = priv.nu?.ts || 0;
+    sent.rp = Object.fromEntries(Object.entries(priv.rp || {}).map(([k, v]) => [k, v.ts || 0]));
+    sent.fm = { on: priv.fm?.on?.ts || 0, m: Object.fromEntries(Object.entries(priv.fm?.m || {}).map(([k, v]) => [k, v.ts || 0])), e: Object.fromEntries(Object.entries(priv.fm?.e || {}).map(([k, v]) => [k, { ts: v.ts || 0, d: v.d, m: v.m }])) };
+    sent.hl = Object.fromEntries(Object.entries(priv.hl || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
     if (changed) { applying = true; S.notes = m.notes; CH.local(); applying = false; CH.soft() }
     queuePrivate();
@@ -134,8 +142,35 @@ function init() {
       if (f == "t") up.push(new FieldPath("mk", id, "p"), m.p || 0);
     }
     if ((S.hc?.ts || 0) > sent.hc) { up.push("hc", { v: S.hc.v, ts: S.hc.ts }); sent.hc = S.hc.ts }
+    if ((S.nu?.ts || 0) > sent.nu) { up.push("nu", { v: S.nu.v, ts: S.nu.ts }); sent.nu = S.nu.ts }
+    // Сімʼя й калорії: кожна людина й кожен запис окремо. Записи старші за 35 днів і записи видалених людей прибираємо.
+    if (S.fm) {
+      const F = S.fm, o = sent.fm;
+      if ((F.on?.ts || 0) > o.on) { up.push(new FieldPath("fm", "on"), { ...F.on }); o.on = F.on.ts }
+      for (const [k, v] of Object.entries(F.m)) if (v.ts > (o.m[k] || 0)) { up.push(new FieldPath("fm", "m", k), { ...v }); o.m[k] = v.ts }
+      for (const [k, v] of Object.entries(F.e)) if (v.ts > (o.e[k]?.ts || 0)) { up.push(new FieldPath("fm", "e", k), { ...v }); o.e[k] = { ts: v.ts, d: v.d, m: v.m } }
+      const min = CH.calMin();
+      for (const [k, v] of Object.entries(o.e)) if (!F.e[k] && (!(v.d >= min) || F.m[v.m]?.x)) { up.push(new FieldPath("fm", "e", k), deleteField()); delete o.e[k] }
+    }
+    // Раціон: ціль і меню кожної людини окремо
+    for (const [k, v] of Object.entries(S.rp || {})) if (v.ts > (sent.rp[k] || 0)) { up.push(new FieldPath("rp", k), CH.rpOut()[k]); sent.rp[k] = v.ts }
+    // Вигляд головного екрана: кожен список окремо.
+    for (const [k, v] of Object.entries(S.hl || {})) if (v.ts > (sent.hl[k] || 0)) { up.push(new FieldPath("hl", k), v); sent.hl[k] = v.ts }
+    for (const [k, v] of Object.entries(S.ask || {})) if (Math.abs(v.ts) > Math.abs(askS[k] || 0)) { up.push(new FieldPath("ask", k), { n: v.n, ts: v.ts }); askS[k] = v.ts }
     if (up.length) updateDoc(ref("private", user.uid), ...up).catch(fail);
+    pushAsk();
     pushFeed();
+  }
+  // Відкриті запити однієї людини, без імені. Лежать поруч із відгуками (dishes/ask-product/reviews/{uid}), бо правила там
+  // саме такі: один документ на людину, пише лише вона, до 600 знаків. Видалення акаунта прибирає його через rev.
+  function pushAsk() {
+    const t = CH.askList().map(([, x]) => x.n.replace(/\s+/g, " ")).slice(0, 12).join("\n");
+    if (t == askD) return;
+    askD = t;
+    const b = writeBatch(db), r = ref("dishes", ASK, "reviews", user.uid);
+    if (t) b.set(r, { name: "Запит", emo: "🙋", r: 5, t, ts: serverTimestamp() }); else b.delete(r);
+    b.update(ref("private", user.uid), "askD", t, new FieldPath("rev", ASK), t ? 1 : deleteField());
+    b.commit().catch(fail);
   }
   function pushFeed() {
     if (!priv.share) return;
@@ -423,8 +458,51 @@ function init() {
     paint("rev");
   }
 
+  // ── сповіщення про терміни: пристрій дозволяє, а раз на день надсилає робот (cloud/push)
+  const PK = "chushanie.push", NK = "chushanie.nopush";
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  const pushable = "serviceWorker" in navigator && "PushManager" in self && "Notification" in self;
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let pushOn = !!load(PK, null);
+  const subId = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s.endpoint)))].slice(0, 8).map(x => x.toString(16).padStart(2, "0")).join("");
+  const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no({ say: "Закрий книгу, відкрий знову й повтори" }), 8000))]);
+  async function putSub(sub) {
+    const j = sub.toJSON(), id = await subId(sub);
+    await setDoc(ref("push", user.uid), { subs: { [id]: { e: j.endpoint, p: j.keys.p256dh, a: j.keys.auth } } }, { merge: true });
+    store(PK, { uid: user.uid, id }); pushOn = true;
+  }
+  // Після запуску: адреса пристрою могла змінитись, або дозвіл забрали в налаштуваннях телефона.
+  async function checkPush() {
+    const was = load(PK, null), u = user;
+    if (!was || !u || !pushable) return;
+    try {
+      const sub = await (await swReady()).pushManager.getSubscription();
+      if (user != u) return;
+      if (!sub || Notification.permission != "granted") { pushOn = false; store(PK, null); updateDoc(ref("push", u.uid), new FieldPath("subs", was.id), deleteField()).catch(() => {}); paint("push") }
+      else if (was.uid != u.uid || was.id != await subId(sub)) await putSub(sub);
+    } catch (e) {}
+  }
+  async function pushOff() {
+    const was = load(PK, null);
+    if (!was) return;
+    if (user) await updateDoc(ref("push", user.uid), new FieldPath("subs", was.id), deleteField()).catch(() => {});
+    try { await (await (await swReady()).pushManager.getSubscription())?.unsubscribe() } catch (e) {}
+    store(PK, null); pushOn = false;
+  }
+  // id = "" у «Моє» (завжди), "p" у холодильнику (лише поки вимкнено).
+  function pushHTML(id) {
+    if (!config.push || !authKnown || (id && (pushOn || load(NK, 0)))) return "";
+    const box = (t, b) => `<div class="cl-push">${ico("c-ye", "🔔")}<span><b>Нагадувати про терміни</b><small>${t}</small></span>${id ? '<button class="cl-more" data-c="pushhide" aria-label="Не показувати">×</button>' : ""}${b || ""}</div>`;
+    const what = "Телефон попередить, що скоро зіпсується, і підкаже, що приготувати.";
+    if (ios && !installed) return box("На iPhone це працює з екрана «Додому»: у Safari натисни «Поділитися», потім «На початковий екран», і відкрий книгу звідти.");
+    if (!pushable) return id ? "" : box("Цей браузер не вміє сповіщень.");
+    if (!user) return box(what + " Для цього потрібен вхід.", '<button class="btn p w" data-c="login">Увійти</button>');
+    if (Notification.permission == "denied") return box("Сповіщення заборонені. Дозволь їх у налаштуваннях телефона для «Чушаньє».");
+    return pushOn ? box("Увімкнено на цьому телефоні. Приходить зранку, коли щось псується.", '<button class="btn w" data-c="pushoff">Вимкнути</button>') : box(what, '<button class="btn p w" data-c="pushon">Увімкнути</button>');
+  }
+
   // ── вставки в сторінки книги
-  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML };
+  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML, push: pushHTML, ask: () => authKnown && !user ? `<button class="btn w" data-c="login">Увійти, щоб надіслати запити</button>` : "" };
   const seen = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && loadRev(x.target.dataset.id)));
   let painting = 0;
   function paint(only) {
@@ -438,6 +516,7 @@ function init() {
     if (!only && !CH.$("fSheet").hidden && sheet && !CH.$("fBody").contains(document.activeElement)) openSheet(sheet.k, sheet.a, true);
   }
   self.CHC = {
+    get signed() { return !!user },
     changed() {
       if (applying || !user) return;
       flushAll();
@@ -458,6 +537,15 @@ function init() {
       const n = x.name;
       forget(id); toast(own ? `«${n}» видалено` : `Ти більше не бачиш «${n}»`);
       return true;
+    },
+    // Пошук не знайшов відповіді: лише слова запиту й лічильник, без жодного сліду людини.
+    miss(q, to) {
+      if (!user) return;
+      const r = doc(db, "searchmiss", q);
+      runTransaction(db, async t => {
+        const n = (await t.get(r)).data()?.n || 0;
+        t.set(r, { n: n + 1, ts: serverTimestamp(), ...(to ? { to } : {}) }, { merge: true });
+      }).catch(() => {});
     },
     paint() { if (!painting) { painting = 1; queueMicrotask(() => { painting = 0; paint() }) } },
   };
@@ -530,6 +618,7 @@ function init() {
     account: () => `${top("c-or", "👤", "Мій акаунт", esc(user.email || ""))}
       <form data-cf="prof" class="cl-f"><input name="name" value="${esc(prof.name)}" maxlength="30" aria-label="Імʼя" required><div class="cl-emo">${EMO.map(e => `<label><input type="radio" name="emo" value="${e}"${e == prof.emo ? " checked" : ""}><span class="e">${e}</span></label>`).join("")}</div>
       <p class="sub">Імʼя і значок бачать друзі, сімʼя та всі, хто читає твої відгуки.</p><button class="btn p w">Зберегти</button></form>
+      <button class="tool lkgo" data-look>${ico("c-or", "🍜")}<span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
       <div class="acts"><button class="btn w" data-c="logout">Вийти</button><button class="btn w cl-del" data-c="delacc" data-sure="Точно видалити все?">Видалити акаунт</button></div>${done}`,
     friends: () => `${top("c-pk", "🫶", "Друзі", "")}
       <label class="cl-sw"><span><b>Показувати друзям мої страви</b><small>Що ти готуєш і як оцінюєш, починаючи з моменту ввімкнення. Нотаток і продуктів не видно.</small></span><input type="checkbox" data-cshare${priv.share ? " checked" : ""}></label>
@@ -607,6 +696,16 @@ function init() {
   // ── дії
   let deleting = false;
   const A = {
+    async pushon() {
+      // Дозвіл питаємо першим: iPhone показує вікно лише одразу після дотику.
+      if (await Notification.requestPermission() != "granted") { paint("push"); throw { say: "Без дозволу телефон не зможе нагадувати" } }
+      const reg = await swReady(), key = Uint8Array.from(atob(config.push.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+      const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      await putSub(sub); paint("push");
+      reg.showNotification("Сповіщення увімкнено", { body: "Напишу зранку, коли щось почне псуватись.", icon: "icon-192.png", tag: "exp" }).catch(() => {});
+    },
+    async pushoff() { await pushOff(); paint("push"); toast("Сповіщення вимкнено") },
+    pushhide() { store(NK, 1); paint("push"); toast("Увімкнути можна в «Моє»") },
     login: () => openSheet("login"), regform: () => openSheet("login", { reg: 1 }), account: () => openSheet("account"),
     family: () => CH.frEdit(CH.frCur), fridges: () => CH.goFridge(), friends: () => { loadFriends(); openSheet("friends") }, friend: d => openSheet("friend", { u: d.u }),
     rmenu: d => openSheet("rmenu", { id: d.id, u: d.u }),
@@ -620,6 +719,7 @@ function init() {
       flushAll(); pushPrivate();
       const ok = await Promise.race([waitForPendingWrites(db).then(() => 1), new Promise(r => setTimeout(r, 6000))]);
       if (!ok) throw { say: "Ще не все збережено. Увімкни інтернет і спробуй знову" };
+      await pushOff();
       await signOut(auth); wipeLocal(); closeSheet(); toast("Вихід виконано. Дані збережено в акаунті");
     },
     async delacc() {
@@ -634,6 +734,7 @@ function init() {
           H.un?.();
           if (H.doc?.owner == u.uid) await deleteDoc(ref("homes", H.id)); else await updateDoc(ref("homes", H.id), new FieldPath("members", u.uid), deleteField());
         }
+        await pushOff(); await deleteDoc(ref("push", u.uid));
         await deleteDoc(ref("feed", u.uid)); await deleteDoc(ref("profiles", u.uid)); await deleteDoc(ref("private", u.uid));
         await deleteUser(u);
       } finally { deleting = false }
@@ -722,6 +823,7 @@ function init() {
 
   const css = document.createElement("style");
   css.textContent = `[data-cs]:empty{display:none}
+.cl-push{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:var(--r3);background:var(--card);box-shadow:var(--sh)}.cl-push>span:not(.ico){flex:1;min-width:0}.cl-push b{display:block;font-size:15px;font-weight:800}.cl-push small{display:block;font-size:13px;line-height:1.35;color:var(--ink2)}.cl-push .btn{flex:1 0 100%}
 .cl-av{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc-l);font-size:19px}.cl-av.b{width:46px;height:46px;font-size:27px}
 .cl-avs{display:flex;flex:none}.cl-avs .cl-av{box-shadow:0 0 0 2px var(--card)}.cl-avs .cl-av+.cl-av{margin-left:-10px}
 .cl-fam,.cl-me>button,.cl-two button,.cl-l li>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
