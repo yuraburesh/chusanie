@@ -517,6 +517,19 @@ dialog.kbo{margin:10px auto auto}
 .a18{display:inline-block;padding:0 6px;border-radius:7px;background:#ffe1e6;color:#b3123a;font:800 11px/18px var(--f)}
 .kn{margin:8px 4px 0;font-size:13px;color:var(--ink2)}
 .kbar{margin-top:2px}
+/* налаштування головного екрана */
+.cats .cat.full{grid-column:1/-1;aspect-ratio:16/7}
+.cts.car2.one{grid-template-rows:auto}
+.mktiles.n1{grid-template-columns:1fr}
+.lkb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:26px;border-radius:23px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2);font:800 14px/1 var(--f)}
+.lkb svg,.lkt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lkgo{width:100%;margin-top:14px;padding:14px 16px;border-radius:var(--r3)}.lkgo .go{margin-left:auto;color:var(--mut);font-size:22px;font-weight:800}
+.lkl .trow{align-items:center;min-height:62px;padding-right:14px}.lkl .dh{align-self:stretch;width:46px}
+.lkm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 8px 10px 0;text-align:left}
+.lkm .crf{flex:none;margin:0}.lkn{min-width:0}
+.lkn b{display:block;font:700 15px/1.25 var(--f)}.lkn small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.3}.lkn small.in{color:var(--acc-d);font-weight:700}
+.trow.off .lkm{opacity:.45}
+.lkt{flex:none;display:grid;place-items:center;width:40px;height:44px;margin-right:6px;color:var(--mut)}.lkl .trow:first-child .lkt{visibility:hidden}
 .list.pl{margin:0 -4px;box-shadow:none;background:transparent}
 .card .list.pl .mr{padding-left:4px}
 </style>
@@ -533,6 +546,7 @@ dialog.kbo{margin:10px auto auto}
  <section class="view" id="v-pantry" hidden></section>
  <section class="view" id="v-shop" hidden></section>
  <section class="view" id="v-mine" hidden></section>
+ <section class="view" id="v-look" hidden></section>
  <section class="view" id="v-search" hidden>
   <div class="stop"><label class="sfield"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Страва або продукт" aria-label="Пошук страв" autocomplete="off" enterkeyhint="search"></label><button class="link" id="sCancel">Скасувати</button></div>
   <div class="wrap" style="padding-top:0" id="sres"></div>
@@ -3441,7 +3455,7 @@ async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.de
 const local=()=>{try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
 // Місце на сторінці, яке заповнює cloud.js (вхід, друзі, відгуки)
 const slot=(k,id="")=>{queueMicrotask(()=>self.CHC?.paint());return `<div data-cs="${k}"${id?` data-id="${id}"`:""}></div>`};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -3458,7 +3472,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
+ if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -4036,8 +4050,8 @@ const KT={s:["🥫","Соуси","c-ye"],d:["🥤","Напої","c-bl"],a:["🍸
 const KC={s:["b-guacamole","pizza-sauce","b-bbq-sauce"],d:["d-lemonade-strawberry","d-lemonade","d-cola"],a:["x-mojito","x-spritz","x-margarita"]};
 function openKind(k,b=""){clearF();U.kd=k;U.b=b;openList(k=="s"?"Соуси":"Напої")}
 // Три плитки під розділами страв
-function kindTiles(){const t=["d","a","s"].map(k=>[k,R.filter(r=>kindOf(r)==k)]).filter(x=>x[1].length);if(!t.length)return "";
- return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🥤</span>Напої й соуси</h2></div><div class="cats">${t.map(([k,l])=>{const c=pickPh(KC[k])||pickPh(l.map(r=>r.id));return `<button class="cat" data-kind="${k}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${KT[k][0]}</em><span>${KT[k][1]}<i>${l.length} ${plK(l.length,k)}</i></span></button>`}).join("")}</div></div>`}
+function kindTiles(){let t=["d","a","s"].map(k=>[k,R.filter(r=>kindOf(r)==k)]).filter(x=>x[1].length);t=lkPick("kind",t,x=>x[0]);if(!t.length)return "";
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🥤</span>Напої й соуси</h2></div><div class="cats">${t.map(([k,l],i)=>{const c=pickPh(KC[k])||pickPh(l.map(r=>r.id));return `<button class="cat${lkWide("kind",t.length,i)}" data-kind="${k}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${KT[k][0]}</em><span>${KT[k][1]}<i>${l.length} ${plK(l.length,k)}</i></span></button>`}).join("")}</div></div>`}
 // Рядок груп у списку напоїв і соусів
 function kindBar(){const k=U.kd;if(k=="f")return "";const n=b=>R.some(r=>r.b==b);
  return `<div class="chips row kbar">${k=="s"?"":`<button class="chip${k=="d"&&!U.b?" on":""}" data-kb="d:">Усі без алкоголю</button>${DBLOCKS.filter(n).map(b=>`<button class="chip${U.b==b?" on":""}" data-kb="d:${esc(b)}"><span class="e">${BIC[b]}</span>${esc(SHORT[b]||b)}</button>`).join("")}${n(ABLOCK)?`<button class="chip${k=="a"?" on":""}" data-kb="a:"><span class="e">🍸</span>З алкоголем 18+</button>`:""}`}<button class="chip${U.have?" on":""}" data-kh><span class="e">🧊</span>З того, що є</button></div>
@@ -4108,8 +4122,8 @@ function ctList(){const m=new Map();for(const r of R)if(visD(r)){const c=ctOf(r.
  return [...m].map(([c,n])=>({c,n})).sort((a,b)=>(b.c.fl.length==1&&b.c.k!="eu")-(a.c.fl.length==1&&a.c.k!="eu")||b.n-a.n)}
 const ctCover=c=>pickPh(c.cv)||pickPh(R.filter(r=>visD(r)&&ctOf(r.c)==c).map(r=>r.id));
 const ctTile=({c,n})=>{const p=ctCover(c);return `<button class="ct" data-ct="${esc(c.k)}"><span class="ctf">${ctFlag(c,"flb")}<em class="e">${c.em[0]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="" loading="lazy">`:`<span class="ctd e">${c.em[1]}</span>`}</span><b>${esc(c.n)}</b><small>${n} ${pl(n)}</small></button>`};
-function countryTiles(){const l=ctList();if(l.length<3)return "";
- return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🌍</span>Країни</h2><button class="link" data-cta>Усі ${l.length}</button></div><div class="cts car2">${l.slice(0,11).map(ctTile).join("")}<button class="ct all" data-cta><span class="ctf"><em class="e">🧭</em></span><b>Усі країни</b><small>і кухні</small></button></div></div>`}
+function countryTiles(){const all=ctList(),l=lkPick("ct",all,x=>x.c.k);if(all.length<3||!l.length)return "";
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🌍</span>Країни</h2><button class="link" data-cta>Усі ${all.length}</button></div><div class="cts car2${l.length<4?" one":""}">${l.slice(0,11).map(ctTile).join("")}<button class="ct all" data-cta><span class="ctf"><em class="e">🧭</em></span><b>Усі країни</b><small>і кухні</small></button></div></div>`}
 // Ряд круглих прапорців: у фільтрі та над стравами країни
 const ctRow=(sel,any)=>`<div class="ctr">${any?`<button class="cr${sel?"":" on"}" data-ctr=""><span class="crf"><span class="flc fl0 e">🌍</span></span>Усі</button>`:""}${ctList().map(({c})=>`<button class="cr${sel==c.k?" on":""}" data-ctr="${esc(c.k)}"><span class="crf">${ctFlag(c,"flc")}${c.fl.length?"":`<em class="e">${c.em[0]}</em>`}</span>${esc(c.n)}</button>`).join("")}</div>`;
 // Шапка країни над списком страв
@@ -4191,8 +4205,8 @@ function ocList(){const m=new Date().getMonth(),up=m==11||m==0?"ny":m>3&&m<9?"pi
  if(i>2)l.splice(2,0,l.splice(i,1)[0]);if(up!="ny"){const j=l.findIndex(x=>x.c.k=="ny");if(j>=0)l.push(l.splice(j,1)[0])}return l}
 const ocCover=c=>pickPh(c.cv)||pickPh(R.filter(r=>visD(r)&&ocHas(c,r)).map(r=>r.id));
 const ocTile=({c,n})=>{const p=ocCover(c);return `<button class="ct oc" data-oc="${c.k}"><span class="ctf"><span class="flb o-${c.k}"></span><em class="e">${c.em[0]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="" loading="lazy">`:`<span class="ctd e">${c.em[1]}</span>`}</span><b>${esc(c.n)}</b><small>${n} ${pl(n)}</small></button>`};
-function ocTiles(){const l=ocList();if(l.length<3)return "";
- return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-pk e">🍿</span>Під настрій</h2><button class="link" data-oca>Усі ${l.length}</button></div><div class="cts car2">${l.map(ocTile).join("")}</div></div>`}
+function ocTiles(){const all=ocList(),l=lkPick("oc",all,x=>x.c.k);if(all.length<3||!l.length)return "";
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-pk e">🍿</span>Під настрій</h2><button class="link" data-oca>Усі ${all.length}</button></div><div class="cts car2${l.length<4?" one":""}">${l.map(ocTile).join("")}</div></div>`}
 const ocRow=(sel,any)=>`<div class="ctr ocr">${any?`<button class="cr${sel?"":" on"}" data-ocr=""><span class="crf"><span class="flc fl0 e">🍽️</span></span>Будь-який</button>`:""}${ocList().map(({c})=>`<button class="cr${sel==c.k?" on":""}" data-ocr="${c.k}"><span class="crf"><span class="flc o-${c.k}"></span><em class="e">${c.em[0]}</em></span>${esc(c.n)}</button>`).join("")}</div>`;
 function ocHead(){const c=U.o&&ocBy(U.o);if(!c)return "";const p=ocCover(c);
  return `<div class="cth oc"><span class="flb o-${c.k}"></span><div class="ctt"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></div><em class="e a">${c.em[0]}</em><em class="e b">${c.em[1]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="">`:""}</div>${ocRow(U.o)}`}
@@ -4504,27 +4518,97 @@ function myBody(k,rs){const[e,,,hint]=MKL[k];
 function topSave(L){const ids=[...L.children].map(x=>x.dataset.tid);let ch=false;ids.forEach((id,i)=>{if(S.mk[id].p!=i+1){S.mk[id].p=i+1;mkPut(id,"t",true);ch=true}});
  [...L.children].forEach((x,i)=>{x.querySelector(".dh b").textContent=i+1;x.querySelector(".dh").setAttribute("aria-label",`Місце ${i+1}. Перетягни, щоб змінити`)});
  LIST=ids.map(id=>BY[id]);if(ch){dirty=true;saveState()}}
-$("v-list").addEventListener("pointerdown",e=>{const h=e.target.closest(".dh");if(!h||e.button)return;e.preventDefault();
- const row=h.parentNode,L=row.parentNode,V=$("v-list");let y=e.clientY,off=y-row.getBoundingClientRect().top,af=0;
+function dragRows(V,save){
+V.addEventListener("pointerdown",e=>{const h=e.target.closest(".dh");if(!h||e.button)return;e.preventDefault();
+ const row=h.parentNode,L=row.parentNode;let y=e.clientY,off=y-row.getBoundingClientRect().top,af=0;
  row.classList.add("drag");
  const step=()=>{row.style.transform="";let top=row.getBoundingClientRect().top;const want=y-off,mid=want+row.offsetHeight/2;
   for(let p;(p=row.previousElementSibling)&&mid<p.getBoundingClientRect().top+p.offsetHeight/2;)row.after(p);
   for(let n;(n=row.nextElementSibling)&&mid>n.getBoundingClientRect().top+n.offsetHeight/2;)row.before(n);
   top=row.getBoundingClientRect().top;row.style.transform=`translateY(${want-top}px)`};
  const loop=()=>{const b=V.getBoundingClientRect(),d=y<b.top+90?-9:y>b.bottom-70?9:0;if(d){V.scrollTop+=d;step()}af=requestAnimationFrame(loop)};af=requestAnimationFrame(loop);
- const mv=x=>{if(x.pointerId!=e.pointerId)return;y=x.clientY;step()},up=x=>{if(x.pointerId!=e.pointerId)return;cancelAnimationFrame(af);row.style.transform="";row.classList.remove("drag");for(const n of ["pointerup","pointercancel"])removeEventListener(n,up);removeEventListener("pointermove",mv);topSave(L)};
+ const mv=x=>{if(x.pointerId!=e.pointerId)return;y=x.clientY;step()},up=x=>{if(x.pointerId!=e.pointerId)return;cancelAnimationFrame(af);row.style.transform="";row.classList.remove("drag");for(const n of ["pointerup","pointercancel"])removeEventListener(n,up);removeEventListener("pointermove",mv);save(L)};
  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
-$("v-list").addEventListener("keydown",e=>{const h=e.target.closest?.(".dh");if(!h||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const row=h.parentNode,o=e.key=="ArrowUp"?row.previousElementSibling:row.nextElementSibling;if(!o)return;e.key=="ArrowUp"?row.after(o):row.before(o);topSave(row.parentNode);h.focus()});
+V.addEventListener("keydown",e=>{const h=e.target.closest?.(".dh");if(!h||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const row=h.parentNode,o=e.key=="ArrowUp"?row.previousElementSibling:row.nextElementSibling;if(!o)return;e.key=="ArrowUp"?row.after(o):row.before(o);save(row.parentNode);h.focus()});}
+dragRows($("v-list"),topSave);
 
 // Обʼєднати з іншим пристроєм або кодом даних. Для кожної позначки перемагає новіша, історія додається.
 function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof x=="number"&&isFinite(x)?x:0,okId=x=>typeof x=="string"&&/^[a-z0-9-]{1,60}$/.test(x);
- const was=JSON.stringify([S.mk,S.log,S.logx,S.hc]);const mk={...(S.mk||{})};
+ const was=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl]);lkMerge(d.hl);const mk={...(S.mk||{})};
  for(const[id,v]of Object.entries(d.mk||{})){if(!okId(id)||!v)continue;const o=mk[id]={...mk[id]};
   for(const f of ["f","w","t"])if(Math.abs(num(v[f]))>Math.abs(o[f]||0)){o[f]=num(v[f]);if(f=="t")o.p=num(v.p)}}
  const lx=[...new Set([...(S.logx||[]),...(Array.isArray(d.logx)?d.logx.filter(x=>typeof x=="string"&&x.length<90):[])])].sort(),X=new Set(lx),seen=new Set();
  const log=[...S.log,...(Array.isArray(d.log)?d.log.filter(l=>l&&okId(l.id)&&num(l.ts)>0).map(l=>({id:l.id,ts:l.ts})):[])].filter(l=>{const k=l.id+"_"+l.ts;if(X.has(k)||seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX);
  S.mk=mk;S.logx=lx;S.log=log;if(d.hc&&num(d.hc.ts)>(S.hc?.ts||0))S.hc={v:d.hc.v?1:0,ts:d.hc.ts};
- return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc])}
+ return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl])}
+// ── вигляд головного екрана: порядок блоків і плиток, що показувати
+// S.hl={список:{o:[порядок],h:[приховане],ts}}. Список "root" це блоки, решта плитки всередині блоку.
+// Порожній o = звичайний порядок. Новий блок чи плитка, яких немає в o, стають після свого звичайного сусіда.
+const LKB=[
+["moods","😋","c-or","Швидкий вибір","Тренди, ліньки, корисне та інше"],
+["hero","✨","c-ye","Що поїсти сьогодні","Випадкова страва дня"],
+["oc","🍿","c-pk","Під настрій"],
+["my","❤️","c-pk","Мої списки"],
+["later","🕒","c-bl","Приготувати пізніше","Видно, коли в списку є страви"],
+["now","🧊","c-te","Холодильник","Що можна приготувати зараз"],
+["ct","🌍","c-bl","Країни","","На головному екрані видно перші 11, решта відкривається кнопкою «Усі»."],
+["cat","📖","c-ye","Розділи"],
+["kind","🥤","c-bl","Напої й соуси"],
+["feed","🫶","c-pk","Що готують друзі","Видно, коли друзі діляться стравами"],
+["fav","❤️","c-pk","Твої улюблені","Видно, коли є хоча б 3 улюблені страви"],
+["trend","🔥","c-or","Тренди TikTok","Страви з коротких відео"],
+["tool","🧑‍🍳","c-gr","Помічники"],
+["quick","⚡","c-ye","Швидко, до 15 хвилин","Найшвидші страви"]];
+const LKT={meas:["⚖️","c-bl","Міри в грами","ложки, склянки"],temp:["🌡️","c-or","Коли готово","температура й час"],subs:["🔄","c-vi","Чим замінити","немає продукту?"]};
+const lkI=(e,c)=>`<span class="ico ${c} e">${e}</span>`;
+// Плитки всередині блоків у звичайному порядку: ключ, значок, назва
+const LKIN={
+ moods:()=>[["trend",lkI("🔥","c-or"),"Тренди TikTok"],...MOODS.map(([k,l])=>[k,lkI(MOODE[k]?.[0]||"🍽",MOODE[k]?.[1]||"c-or"),l])],
+ oc:()=>ocList().map(({c})=>[c.k,`<span class="crf"><span class="flc o-${c.k}"></span><em class="e">${c.em[0]}</em></span>`,c.n]),
+ my:()=>["f","w","t"].map(k=>[k,lkI(MKL[k][0],MKL[k][2]),MKL[k][1]]),
+ ct:()=>ctList().map(({c})=>[c.k,`<span class="crf">${ctFlag(c,"flc")}${c.fl.length?"":`<em class="e">${c.em[0]}</em>`}</span>`,c.n]),
+ cat:()=>BLOCKS.map(b=>[b,lkI(BIC[b]||"🍽","c-or"),SHORT[b]||b]),
+ kind:()=>["d","a","s"].map(k=>[k,lkI(KT[k][0],"c-bl"),KT[k][1]]),
+ tool:()=>Object.entries(LKT).map(([k,[e,c,n]])=>[k,lkI(e,c),n])};
+const lkSet=l=>S.hl?.[l]?.o.length>0||S.hl?.[l]?.h.length>0;
+function lkOrd(l,def){const has=new Set(def),r=(S.hl?.[l]?.o||[]).filter(k=>has.has(k));if(!r.length)return [...def];
+ def.forEach((k,i)=>{if(!r.includes(k))r.splice(i?r.indexOf(def[i-1])+1:0,0,k)});return r}
+const lkHid=(l,k)=>!!S.hl?.[l]?.h.includes(k);
+const lkShow=(l,def)=>lkOrd(l,def).filter(k=>!lkHid(l,k));
+// Упорядкувати готові дані плиток за ключем і прибрати приховані
+const lkPick=(l,a,key)=>{const m=new Map(a.map(x=>[key(x),x]));return lkShow(l,[...m.keys()]).map(k=>m.get(k))};
+// Ширина плитки в сітці на три колонки, щоб у рядах не було дірок
+const lkWide=(l,n,i,def)=>!lkSet(l)?(def?" wide":""):n==1?" full":n%3==2&&!i||n%3==1&&(!i||i==n-1)?" wide":"";
+function lkPut(l,v){const old=S.hl?.[l];S.hl={...S.hl,[l]:{o:old?.o||[],h:old?.h||[],...v,ts:Math.max(Date.now(),(old?.ts||0)+1)}}}
+const lkSave=()=>{dirty=true;saveState()};
+// Дані з іншого пристрою: для кожного списку перемагає новіша зміна
+function lkMerge(d){if(!d||typeof d!="object")return;const arr=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x=="string"&&x.length<60))].slice(0,200):[];
+ for(const l of ["root",...Object.keys(LKIN)]){const v=d[l];if(v&&typeof v.ts=="number"&&isFinite(v.ts)&&v.ts>(S.hl?.[l]?.ts||0))S.hl={...S.hl,[l]:{o:arr(v.o),h:arr(v.h),ts:v.ts}}}}
+
+const lkRows=l=>{const a=l=="root"?LKB.map(([k,e,c,n,d])=>[k,lkI(e,c),n,d]):LKIN[l]();return lkPick0(l,a)};
+const lkPick0=(l,a)=>{const m=new Map(a.map(x=>[x[0],x]));return lkOrd(l,[...m.keys()]).map(k=>m.get(k))};
+const lkIn=k=>{const a=LKIN[k]().map(x=>x[0]);return `Усередині: ${lkShow(k,a).length} з ${a.length}`};
+function openLook(l){closeFilter();self.CHC?.leave();push();U.lk=l;show("look");$("v-look").scrollTop=0}
+function renderLook(){const V=$("v-look");if(V.querySelector(".drag"))return;
+ const l=U.lk||"root",root=l=="root",b=LKB.find(x=>x[0]==l),rows=lkRows(l),ch=root?["root",...Object.keys(LKIN)].some(lkSet):lkSet(l);
+ V.innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>${root?"Головний екран":esc(b[3])}</h2><span class="sp"></span></div>
+ <div class="wrap" style="padding-top:4px"><p class="sub" style="margin:0 4px 12px">Тягни за смужки, щоб змінити порядок. Вимкни те, що не потрібне: ${root?"страви звідти й далі будуть у пошуку":"воно зникне лише з головного екрана"}.${b?.[5]?" "+b[5]:""}</p>
+ <div class="list tlist lkl">${rows.map(([k,ic,n,d])=>{const inn=root&&LKIN[k],on=!lkHid(l,k),t=`${ic}<span class="lkn"><b>${esc(n)}</b>${inn?`<small class="in">${lkIn(k)} ›</small>`:d?`<small>${esc(d)}</small>`:""}</span>`;
+  return `<div class="trow${on?"":" off"}" data-lk="${esc(k)}"><button class="dh" aria-label="Пересунути: ${esc(n)}"><i></i></button>${inn?`<button class="lkm" data-lin="${k}">${t}</button>`:`<div class="lkm">${t}</div>`}${rows.length>9&&!root?`<button class="lkt" data-ltop aria-label="Поставити на початок: ${esc(n)}"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 13l5-5 5 5"/></svg></button>`:""}<label class="swr"><input type="checkbox" role="switch" data-lsw aria-label="Показувати: ${esc(n)}"${on?" checked":""}></label></div>`}).join("")}</div>
+ <div class="acts"><button class="btn p w" data-lhome>Глянути, що вийшло</button>${`<button class="btn w" data-lreset${ch?"":" hidden"}>Повернути як було</button>`}</div></div>`}
+function lkOrdSave(L){const o=[...L.children].map(x=>x.dataset.lk);if(o.join("|")!=lkRows(U.lk).map(x=>x[0]).join("|")){lkPut(U.lk,{o});lkSave();$("v-look").querySelector("[data-lreset]").hidden=false}}
+dragRows($("v-look"),lkOrdSave);
+$("v-look").addEventListener("change",e=>{if(!("lsw" in e.target.dataset))return;const row=e.target.closest("[data-lk]"),k=row.dataset.lk,on=e.target.checked,h=(S.hl?.[U.lk]?.h||[]).filter(x=>x!=k);
+ row.classList.toggle("off",!on);lkPut(U.lk,{h:on?h:[...h,k]});lkSave();$("v-look").querySelector("[data-lreset]").hidden=false});
+$("v-look").addEventListener("click",e=>{const t=e.target;
+ if(t.closest("[data-back]"))return back();
+ if(t.closest("[data-lhome]"))return goHome();
+ const i=t.closest("[data-lin]");if(i)return openLook(i.dataset.lin);
+ const tp=t.closest("[data-ltop]");if(tp){const r=tp.closest(".trow"),L=r.parentNode;L.prepend(r);lkOrdSave(L);$("v-look").scrollTop=0;return}
+ if(t.closest("[data-lreset]")){const was=S.hl,ls=U.lk=="root"?["root",...Object.keys(LKIN)].filter(lkSet):[U.lk];
+  for(const l of ls)lkPut(l,{o:[],h:[]});lkSave();renderLook();
+  toast("Повернуто звичайний вигляд",()=>{for(const l of ls)lkPut(l,{o:was[l].o,h:was[l].h});lkSave();refresh()})}});
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-look]")){e.stopPropagation();openLook("root")}},true);
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
@@ -4540,7 +4624,7 @@ self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,g
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{mk:{},logx:[],hc:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{mk:{},logx:[],hc:null,hl:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
@@ -4569,27 +4653,27 @@ function renderHome(){
  const quick=RV.filter(r=>r.t<=15).sort((a,b)=>hasPh(b.id)-hasPh(a.id)||a.t-b.t);
  const moods=MOODS.filter(m=>m[0]!="left"||S.left);
  const sec=(t,rs0,act,em,cl)=>{const rs=rs0.filter(r=>hasPh(r.id));return rs.length>=3?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico ${cl} e">${em}</span>${t}</h2>${act||""}</div><div class="car">${rs.slice(0,14).map(card).join("")}</div></div>`:""};
+ const H={
+ moods:()=>{const l=lkPick("moods",[["trend","Тренди TikTok"],...moods],x=>x[0]);return l.length?`<div class="moods">${l.map(([k,t])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" ${k=="trend"?"data-trend":`data-mood="${k}"`}><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${t}</button>`).join("")}</div>`:""},
+ hero:()=>`<div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>${ctTag(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>`,
+ oc:ocTiles,
+ my:()=>{const l=lkShow("my",["f","w","t"]);return l.length?mkTiles(l):""},
+ later:()=>later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:"",
+ now:()=>P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`,
+ ct:countryTiles,
+ cat:()=>{const l=lkShow("cat",BLOCKS);return l.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-ye e">📖</span>Розділи</h2><button class="link" data-all>Усі страви</button></div>
+ <div class="cats">${l.map((b,i)=>{const c=blockCover(b);const n=RV.filter(r=>r.b==b).length;return `<button class="cat${lkWide("cat",l.length,i,b=="Основна страва")}" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>`:""},
+ kind:kindTiles,
+ feed:()=>slot("feed"),
+ fav:()=>sec("Твої улюблені",fav,"","❤️","c-pk"),
+ trend:()=>sec("Тренди TikTok",trend,`<button class="link" data-trend>Усі</button>`,"🔥","c-or"),
+ tool:()=>{const l=lkShow("tool",Object.keys(LKT));return l.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🧑‍🍳</span>Помічники</h2></div><div class="tools">${l.map((k,i)=>{const[e,c,n,d]=LKT[k];return `<button class="tool" data-tool="${k}"${l.length%2&&i==l.length-1?' style="grid-column:1/-1"':""}><span class="ico ${c} e">${e}</span><span><b>${n}</b><small>${d}</small></span></button>`}).join("")}</div></div>`:""},
+ quick:()=>sec("Швидко, до 15 хвилин",quick,`<button class="link" data-mood="quick">Усі</button>`,"⚡","c-ye")};
  $("v-home").innerHTML=`<div class="wrap">
  <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>Що сьогодні смачненького? Обирай і готуй!</p>
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
- <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
- <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>${ctTag(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
- ${ocTiles()}
- ${mkTiles(["f","w","t"])}
- ${later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:""}
- ${P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`}
- ${countryTiles()}
- <div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-ye e">📖</span>Розділи</h2><button class="link" data-all>Усі страви</button></div>
- <div class="cats">${BLOCKS.map(b=>{const c=blockCover(b);const n=RV.filter(r=>r.b==b).length;return `<button class="cat${b=="Основна страва"?" wide":""}" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>
- ${kindTiles()}
- ${slot("feed")}
- ${sec("Твої улюблені",fav,"","❤️","c-pk")}
- ${sec("Тренди TikTok",trend,`<button class="link" data-trend>Усі</button>`,"🔥","c-or")}
- <div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🧑‍🍳</span>Помічники</h2></div><div class="tools">
- <button class="tool" data-tool="meas"><span class="ico c-bl e">⚖️</span><span><b>Міри в грами</b><small>ложки, склянки</small></span></button>
- <button class="tool" data-tool="temp"><span class="ico c-or e">🌡️</span><span><b>Коли готово</b><small>температура й час</small></span></button>
- <button class="tool" data-tool="subs" style="grid-column:1/-1"><span class="ico c-vi e">🔄</span><span><b>Чим замінити</b><small>немає продукту?</small></span></button></div></div>
- ${sec("Швидко, до 15 хвилин",quick,`<button class="link" data-mood="quick">Усі</button>`,"⚡","c-ye")}
+ ${lkShow("root",LKB.map(x=>x[0])).map(k=>H[k]()).join("\n ")}
+ <button class="lkb" data-look>${IC.filt}Налаштувати цей екран</button>
  </div>`;
 }
 $("v-home").addEventListener("click",e=>{const t=e.target;
@@ -4747,9 +4831,9 @@ $("sres").addEventListener("click",e=>{const t=e.target;
  const r=t.closest("[data-r]");if(r){$("q").blur();openReader(SRES.map(r=>r.id),r.dataset.r,"search")}});
 
 // ── навігація
-const VIEWS=["home","list","read","pantry","shop","mine","search"];
-const TABOF={home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine"};
-function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],have:U.have,left:U.left},rl:RL,ri:RI,sq:$("q").value}}
+const VIEWS=["home","list","read","pantry","shop","mine","search","look"];
+const TABOF={home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine"};
+function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],have:U.have,left:U.left,lk:U.lk},rl:RL,ri:RI,sq:$("q").value}}
 let HP=0;
 function push(){NAV.push(snap());if(NAV.length>30)NAV.shift();try{history.pushState({ch:1},"");HP++}catch(e){}}
 function back(){if(!NAV.length)return goHome();if(HP>0){HP--;history.back()}else restore(NAV.pop())}
@@ -4765,9 +4849,9 @@ function show(v){U.v=v;for(const x of VIEWS)$("v-"+x).hidden=x!=v;
  $("tabbar").hidden=v=="search";
  if(v!="read"){book.innerHTML="";RENDERED=new Set();const h={pantry:"#pantry",shop:"#shop",mine:"#mine"}[v]||"";if(location.hash!=h)history.replaceState(null,"",h||location.pathname+location.search)}
  if(v=="home"&&dirty){dirty=false;renderHome()}
- if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine()}
+ if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook()}
 $("tabbar").onclick=e=>{const b=e.target.closest("[data-v]");if(b){$("toast").classList.remove("on");closeFilter();go(b.dataset.v)}};
-function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();renderShop();dirty=true}
+function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();renderShop();dirty=true}
 
 // ── залишки
 
@@ -4847,6 +4931,7 @@ function renderMine(){
  $("v-mine").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">⭐</span> Моє</h1>${slot("acc")}
  ${mkTiles(["f","w","t","c"])}
  <div class="card"><label class="swr"><span><b>Показувати страви, які вже готували</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
+ <button class="tool lkgo" data-look><span class="ico c-or e">🍜</span><span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
  <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Вони зберуться тут.</p></div>'}
  <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно готували${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страва готова» на сторінці страви, і тут буде історія.</p></div>'}
  <h3 class="grp"><span class="ico s c-bl e">📲</span>Книга з собою</h3><div class="card"><p class="sub">${DL?"Можна зберегти книгу файлом з усіма фото, оцінками й нотатками: він відкривається на телефоні навіть без інтернету.":"Свої оцінки й нотатки можна скопіювати текстом."}</p>
@@ -4857,7 +4942,7 @@ function renderMine(){
  if(DL)$("dl").onclick=saveBook;
 }
 $("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,fr:S.fr,mk:S.mk,logx:S.logx,hc:S.hc})))))}
+ if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,fr:S.fr,mk:S.mk,logx:S.logx,hc:S.hc,hl:S.hl})))))}
  if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
  });
 $("v-mine").addEventListener("change",e=>{if("hcv" in e.target.dataset)setHide(!e.target.checked)});
@@ -4893,4 +4978,4 @@ const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=31"></script></body></html>
+<script type="module" src="cloud.js?v=32"></script></body></html>
