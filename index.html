@@ -131,15 +131,17 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .moods::-webkit-scrollbar{display:none}
 .mood{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 10px;border-radius:18px;font:700 12px/1.2 var(--f);text-align:center;color:var(--ink);box-shadow:var(--sh3)}
 .mood .e{font-size:30px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
-.hero{position:relative;display:block;width:100%;border-radius:var(--r3);overflow:hidden;background:#2a241f;box-shadow:0 18px 34px -16px rgba(80,30,0,.55);aspect-ratio:16/10;text-align:left;color:#fff}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
-.hero .hc{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
-.hero .k{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:var(--grad);font:800 11px/26px var(--f);text-transform:uppercase;letter-spacing:.06em}
-.hero b{display:block;font:900 24px/1.12 var(--fd);margin:8px 0 6px;letter-spacing:-.015em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.hero small{display:flex;gap:12px;font-size:13px;font-weight:600;opacity:.95}
-.heroW{position:relative}
-.shuf{position:absolute;z-index:2;top:12px;right:12px;height:34px;padding:0 14px;border-radius:17px;background:rgba(255,255,255,.95);color:var(--ink);font:800 13px/34px var(--f);box-shadow:var(--sh)}
+.hero{display:block;width:100%;border-radius:var(--r3);overflow:hidden;background:var(--card);box-shadow:var(--sh);text-align:left}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--fill)}
+.hero .hc{display:block;padding:13px 16px 15px}
+.hero b{display:block;font:900 21px/1.18 var(--fd);letter-spacing:-.015em}
+.hero small{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13px;font-weight:600;color:var(--ink2)}
+.hero small .e{margin-right:4px}
+.tdm{display:block;margin-top:9px;font-size:13.5px;line-height:1.3;font-weight:700;color:#a86400}.tdm.ok{color:#0b7a48}
+.shuf{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--card);font:800 13px/36px var(--f);box-shadow:var(--sh)}
+.seg.tds{margin:0 0 12px}.tds button{font-size:13px;white-space:nowrap}
+.hero0{padding:24px 18px;border-radius:var(--r3);background:var(--card);box-shadow:var(--sh);text-align:center}
+.hero0>.e{font-size:40px}.hero0 b{display:block;margin-top:8px;font:800 17px/1.25 var(--fd)}.hero0 p{margin-top:5px;font-size:14px;color:var(--ink2)}.hero0 .btn{margin-top:14px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cat{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:1/1.08;background:#3a322b;color:#fff;text-align:left;box-shadow:0 10px 22px -12px rgba(80,30,0,.6)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -382,7 +384,7 @@ dialog::backdrop{background:rgba(30,15,5,.45)}
 .toast{position:fixed;left:50%;bottom:calc(124px + var(--sb));z-index:60;transform:translate(-50%,40px);visibility:hidden;opacity:0;transition:transform .25s,opacity .25s,visibility .25s;max-width:92vw;padding:12px 16px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast .link{color:#ffb4a5;margin-left:10px}
-@media (min-width:760px){.hero{aspect-ratio:auto;height:340px}.cc{width:190px}.cc .im{width:190px;height:136px}.ph{aspect-ratio:16/9}.moods{grid-auto-columns:110px}.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){.hero{display:grid;grid-template-columns:3fr 2fr;align-items:center}.hero .hc{padding:20px 24px}.hero b{font-size:25px}.cc{width:190px}.cc .im{width:190px;height:136px}.ph{aspect-ratio:16/9}.moods{grid-auto-columns:110px}.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .pnav .ar{display:none!important}
 
@@ -4545,6 +4547,32 @@ self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,g
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
 
+// ════════ «Що поїсти сьогодні»: випадкова страва з фільтром ════════
+// any: будь-яка страва; have: усе є в холодильнику; near: бракує 1–2 продуктів
+const TDM=[["any","🎲","Будь-яка"],["have","🧊","Усе є"],["near","🛒","Бракує 1–2"]],TDK="chushanie.today";
+let TD="any",tdSeen=[];
+try{const v=localStorage.getItem(TDK);if(TDM.some(m=>m[0]==v))TD=v}catch(e){}
+function tdPool(k){const rs=R.filter(r=>visD(r)&&hasPh(r.id));if(k=="any")return rs;if(!P.size)return [];
+ return rs.filter(r=>{const n=miss(r).length;return k=="have"?!n:n==1||n==2})}
+// Страви не повторюються, доки не випадуть усі з добірки
+function tdPick(pool){let l=pool.filter(r=>!tdSeen.includes(r.id));if(!l.length){tdSeen=[];l=pool.filter(r=>r.id!=HID);if(!l.length)l=pool}
+ HID=l[Math.floor(Math.random()*l.length)].id;tdSeen.push(HID)}
+function tdEmpty(){
+ if(!P.size)return `<div class="hero0"><span class="e">🧊</span><b>Холодильник ще порожній</b><p>Познач продукти, які маєш, і тут випадатимуть страви з них.</p><button class="btn p" data-v="pantry">Заповнити холодильник</button></div>`;
+ const o=TD=="have"?"near":"have",n=tdPool(o).length;
+ return `<div class="hero0"><span class="e">🤷</span><b>${TD=="have"?"Поки немає страви, на яку все є":"Немає страв, де бракує 1–2 продуктів"}</b>${n?`<button class="btn p" data-td="${o}">${o=="near"?"Показати, де бракує 1–2":"Показати, на що все є"}</button>`:`<button class="btn p" data-v="pantry">Додати продукти</button>`}</div>`}
+function todayHTML(){
+ const pool=tdPool(TD);if(pool.length&&!pool.some(r=>r.id==HID))tdPick(pool);
+ const h=pool.length?BY[HID]:null,m=h&&P.size?miss(h):null;
+ const st=!m?"":!m.length?`<span class="tdm ok">✓ Усе є в холодильнику</span>`:m.length<3?`<span class="tdm">Бракує: ${esc(m.map(k=>ING_N(k).toLowerCase()).join(", "))}</span>`:"";
+ return `<div class="sec heroW"><div class="sech"><h2 class="t2"><span class="ico c-or e">✨</span>Що поїсти сьогодні</h2>${pool.length>1?`<button class="shuf" data-shuf>↻ Інша</button>`:""}</div>
+ <div class="seg tds" role="group" aria-label="З чого вибирати">${TDM.map(([k,e,l])=>`<button class="${TD==k?"on":""}" aria-pressed="${TD==k}" data-td="${k}"><span class="e">${e}</span> ${l}</button>`).join("")}</div>
+ ${h?`<button class="hero" data-r="${h.id}"><img src="${esc(photo(h.id))}" alt=""><span class="hc"><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>${ctTag(h.c)}</span><span>🍽 ${h.sv} порц.</span></small>${st}</span></button>`:pool.length||TD!="any"?tdEmpty():""}</div>`}
+$("v-home").addEventListener("click",e=>{const s=e.target.closest("[data-shuf]"),d=e.target.closest("[data-td]");if(!s&&!d)return;
+ if(d){if(TD==d.dataset.td)return;TD=d.dataset.td;tdSeen=[];try{localStorage.setItem(TDK,TD)}catch(e){}}
+ const pool=tdPool(TD);if(pool.length)tdPick(pool);
+ const w=$("v-home").querySelector(".heroW");w.outerHTML=todayHTML();
+ $("v-home").querySelector(s?"[data-shuf]":`.tds [data-td="${TD}"]`)?.focus({preventScroll:true})});
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 const MOODS=[["lazy","Ліньки готувати"],["have","З того, що є"],["left","Із залишків"],["healthy","Корисне"],["slim","Для схуднення"],["protein","Багато білка"],["fest","Святкове"],["prep","Заготовка наперед"],["quick","До 15 хвилин"]];
@@ -4561,7 +4589,7 @@ function setMood(k){clearF();if(k=="have")U.have=true;else if(k=="left")U.left=t
 
 // ── головна
 function renderHome(){
- const RV=R.filter(visD);const pool=RV.filter(r=>hasPh(r.id));if(!HID||!BY[HID]||(!vis(BY[HID])&&pool.length)||(!hasPh(HID)&&pool.length))HID=(pool[Math.floor(Math.random()*pool.length)]||R[0]).id;const h=BY[HID];
+ const RV=R.filter(visD);
  const can=P.size?RV.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t):[];
  const later=myList("w"),liked=myList("f");
  const fav=[...liked,...Object.entries(S.notes).filter(([id,n])=>BY[id]&&n.r>=4&&!mkOn(id,"f")).sort((a,b)=>b[1].r-a[1].r).map(([id])=>BY[id])];
@@ -4573,7 +4601,7 @@ function renderHome(){
  <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>Що сьогодні смачненького? Обирай і готуй!</p>
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
  <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
- <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>${ctTag(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
+ ${todayHTML()}
  ${ocTiles()}
  ${mkTiles(["f","w","t"])}
  ${later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:""}
@@ -4593,7 +4621,7 @@ function renderHome(){
  </div>`;
 }
 $("v-home").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-shuf]")){const pool=R.filter(r=>visD(r)&&hasPh(r.id)&&r.id!=HID);if(!pool.length)return;HID=pool[Math.floor(Math.random()*pool.length)].id;return renderHome()}
+ if(t.closest("[data-shuf],[data-td]"))return;
  const r=t.closest("[data-r]");if(r){const sib=[...r.parentNode.querySelectorAll("[data-r]")].map(x=>x.dataset.r);return openReader(sib.length>1?sib:[r.dataset.r],r.dataset.r,"home")}
  if(t.closest("[data-search]"))return openSearch();
  const tl=t.closest("[data-tool]");if(tl)return openTool(tl.dataset.tool);
@@ -4893,4 +4921,4 @@ const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=31"></script></body></html>
+<script type="module" src="cloud.js?v=32"></script></body></html>
