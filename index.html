@@ -486,6 +486,15 @@ ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line
 .askc{margin-top:12px}.askc h3{font:800 15px/1.2 var(--f)}.askc ul{list-style:none;margin:6px 0 0;padding:0}.askc li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.askc li:first-child{border:0}
 .askc li>.e{width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:22px}.askc li>.e img,.askc li>.e svg{max-width:30px;max-height:30px}.askc .at{flex:1;min-width:0}.askc .at b{display:block;font:700 14px/1.25 var(--f);overflow-wrap:anywhere}.askc .at small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.35}
 .askc .btn.g{flex:none;padding:0 12px}.askc .bx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:20px}
+/* розпізнавання за фото */
+.scb{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:11px 14px;border-radius:var(--r3);background:var(--card);box-shadow:0 8px 22px -14px rgba(30,15,5,.45);text-align:left;cursor:pointer}
+.scb .ico{flex:none}.scb>span:nth-of-type(2){flex:1;min-width:0}.scb b{display:block;font:800 15px/1.25 var(--f)}.scb small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mut)}.scb .go{flex:none;font-size:22px;color:var(--mut)}
+.scm .scb{box-shadow:inset 0 0 0 1.5px var(--line)}.scm input{position:absolute;opacity:0;width:1px;height:1px}.scm .scb:has(:focus-visible){outline:3px solid var(--ok);outline-offset:2px}.scm+.sub{margin-top:12px}
+.scp{height:10px;margin:14px 0 4px;border-radius:5px;background:var(--fill);overflow:hidden}.scp i{display:block;width:0;height:100%;border-radius:5px;background:var(--grad);transition:width .3s}
+.sfr{position:relative;display:flex;gap:8px;align-items:stretch}.sfr .sfield{flex:1;min-width:0}.sfr .scq{flex:none;width:52px;border-radius:var(--r3);background:#fff;display:grid;place-items:center;font-size:23px}
+.dlg ul.buyl{grid-template-columns:minmax(0,1fr)}.dlg ul.buyl li.sc{gap:6px 8px}.dlg ul.buyl .sc .bn{flex:none}.sc .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dlg ul.buyl .sc select{order:1;flex:1 1 calc(100% - 90px);width:auto;min-width:0;font-weight:700;text-overflow:ellipsis}.sc .rt{order:2;flex:1 1 40%;min-width:0;padding-left:4px;font-size:13px;font-weight:600;color:var(--mut);overflow-wrap:anywhere}.sc .ql{order:3}.sc .bd{order:4}.dlg ul.buyl .sc .ql input{width:84px}
+.scd{margin-top:10px}
 dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
@@ -4875,23 +4884,24 @@ function buyRow(o){const own=!o.k,opt=(v,n,on)=>`<option value="${v}"${on?" sele
  return `<li data-bi="${esc(o.id)}"><label class="bn"><input type="checkbox" checked><span class="e">${own?"🛒":ie(o.k)}</span><span class="nm">${esc(own?o.t:ING_N(o.k))}</span></label>
  <span class="ql"><input type="number" inputmode="decimal" min="0" step="any" value="${o.q&&o.q.u==o.u?o.q.n:""}" placeholder="?" aria-label="Скільки: ${esc(own?o.t:ING_N(o.k))}"> <i>${o.u}</i></span>
  ${own?`<select aria-label="${o.c.length?"Що саме":"Куди поставити"}">${o.c.length?`<optgroup label="Що саме">${o.c.map((k,i)=>opt("k:"+k,ING[k][0],!i)).join("")}</optgroup><optgroup label="Інше, поставити на полицю">${shelf}</optgroup>`:shelf}</select>`:""}<label class="bd"><span>Придатний до</span><input type="date" min="2020-01-01" max="2099-12-31"></label></li>`}
-function askBought(){const dlg=$("leftDlg");if(dlg.open)return;
- const rows=toBuyIn().map(s=>{const p=buyParse(s.name),k=s.k&&ING[s.k]?s.k:buyMatch(p.t),c=k?[]:buyCand(p.t);return{id:s.id,k,c,t:p.t,q:p.q,u:buyU(k||c[0],p.q)}});if(!rows.length)return;
- $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🧊</span> Додати в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}?</h2><p class="sub" style="margin-top:6px">Зніми позначку з того, що додавати не треба. Кількість можна не вказувати.</p>
- <ul class="cookl buyl">${rows.map(buyRow).join("")}</ul>
- <div class="acts"><button class="btn p w" id="bOk">Додати</button><button class="btn" id="bLater">Пізніше</button></div>`;
+function askBought(rs,note){const dlg=$("leftDlg");if(dlg.open)return;
+ const rows=rs||toBuyIn().map(s=>{const p=buyParse(s.name),k=s.k&&ING[s.k]?s.k:buyMatch(p.t),c=k?[]:buyCand(p.t);return{id:s.id,k,c,t:p.t,q:p.q,u:buyU(k||c[0],p.q)}});if(!rows.length)return;
+ $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🧊</span> Додати в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}?</h2><p class="sub" style="margin-top:6px">${note||"Зніми позначку з того, що додавати не треба."} Кількість можна не вказувати.</p>
+ <ul class="cookl buyl">${rows.map(o=>o.sc?scRow(o):buyRow(o)).join("")}</ul>
+ <div class="acts"><button class="btn p w" id="bOk">Додати</button><button class="btn" id="bLater">${rs?"Скасувати":"Пізніше"}</button></div>`;
  const close=()=>{$("leftBody").onchange=null;dlg.close()};
  $("leftBody").onchange=e=>{const sl=e.target.closest("select");if(sl){const l=sl.closest("li"),o=rows.find(x=>x.id==l.dataset.bi);o.u=buyU(sl.value.startsWith("k:")?sl.value.slice(2):"",o.q);l.querySelector(".ql i").textContent=o.u}
   const n=$("leftBody").querySelectorAll("[data-bi] input:checked").length;$("bOk").textContent=n?"Додати":"Не додавати"};
  $("bLater").onclick=close;$("bOk").onclick=()=>{const li=[...$("leftBody").querySelectorAll("[data-bi]")];close();putBought(rows,li)};
  dlg.showModal();$("bOk").focus()}
 function putBought(rows,li){const was={shop:S.shop.map(s=>({...s})),st:[],cu:[],ex:{...S.exp}};let n=0;
- rows.forEach((o,i)=>{const s=S.shop.find(x=>x.id==o.id);if(!s||!s.done||!s.b)return; // хтось із родини вже розклав
-  if(!li[i].querySelector("input[type=checkbox]").checked){delete s.b;return}
+ rows.forEach((o,i)=>{let s=S.shop.find(x=>x.id==o.id);if(!o.sc&&(!s||!s.done||!s.b))return; // хтось із родини вже розклав
+  if(!li[i].querySelector("input[type=checkbox]").checked){if(s)delete s.b;return}
   const v=parseFloat(li[i].querySelector("input[type=number]").value.replace(",","."));let k=o.k;const sv=li[i].querySelector("select")?.value||"";if(sv.startsWith("k:"))k=sv.slice(2);
   if(!k){k=Object.keys(ING).find(x=>norm(ING[x][0])==norm(o.t));if(!k){k="my_"+Date.now().toString(36)+i.toString(36);S.custom.push({k,n:o.t.slice(0,40),g:sv.slice(2)});loadCustom();was.cu.push(k)}}
+  if(o.sc)s=S.shop.find(x=>x.k==k); // куплене за чеком зникає і зі списку покупок
   const q=qOf(k);was.st.push([k,P.has(k),q&&{...q}]);
-  if(v>0)q&&q.u==o.u?addStock(k,v):setStock(k,v,o.u);else setStock(k,null);
+  if(v>0)q&&q.u==o.u?addStock(k,v):setStock(k,v,o.u);else if(!(o.sc&&P.has(k)))setStock(k,null);
   const dt=li[i].querySelector("input[type=date]").value;if(isDay(dt)||!was.ex[k]||expK(k)?.st=="x")S.exp[k]={a:dayStr(),...(isDay(dt)?{d:dt}:{})};
   S.shop=S.shop.filter(x=>x!=s);LASTADD=k;n++});
  dirty=true;saveState();refresh();
@@ -4907,13 +4917,455 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
   toast("Не додаю в холодильник",()=>{for(const s of S.shop)if(l.includes(s.id)&&s.done)s.b=1;saveState();refresh()})}});
 function shopTick(s,on){s.done=on;if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
  if(on&&!S.shop.some(x=>!x.done))setTimeout(()=>{if(U.v=="shop"&&!S.shop.some(x=>!x.done))askBought()},450)}
+// ── чек: текст із камери → продукти книги
+// Правило = ключ продукту: варіанти через кому; у варіанті слова через + мають бути всі.
+// Слово збігається з початком слова в чеку; «=сер» лише ціле слово. Перемагає найдовший збіг.
+const RCW=`chicken:kurcz+filet,kurcz+piers,kurczak
+thigh:kurcz+udk,kurcz+udziec,kurcz+udo,kurcz+uda,udziec,udka,kurcz+udzik
+wings:skrzydel,skrzydl,kurcz+skrzyd
+drumsticks:podudzi,palki+kurcz,palka+kurcz
+chickenwhole:kurczak+caly,tuszka+kurcz,kurczak+tusz
+chickmince:mielone+kurcz,mielone+indyk,mieso+mielone+drob,mielone+indycz
+turkey:indyk,indycz,indycz+filet,indyk+filet
+smokedchicken:kurczak+wedzon,kurcz+wedzon
+mince:mielone,mieso+mielone,mielon+wol,mielon+wieprz,mielona
+pork:wieprz,karkow,schab,szynka+wieprz,poledwiczk,lopatka+wieprz,karczek,lopatka
+porkribs:zeberk,zeberka+wieprz
+beef:wolow,antrykot,rostbef,stek+wol,rozbratel,ligawa,gulasz+wol
+beefbones:kosci+wol,kosc+wol
+rabbit:krolik
+duck:kaczk,kacz,kaczka+filet
+ham:szynk,=szyn,prosciutto,baleron,poledwica+sopoc,poledwica
+sausage:parowk,frankfurt,mortadel,serdelk,parowki+berlin
+bacon:boczek,bekon,boczek+wedz
+salami:salami,pepperoni,chorizo
+whitesausage:kielb+biala,biala+surowa
+smokedsausage:kielb,kabanos,krakowska,frankfurterk,slaska,podwawelska,zywiecka,mysliwska
+salo:slonin,smalec
+salmon:losos,losos+filet,losos+swiez
+ssalmon:losos+wedz,losos+plast,losos+solon
+tuna:tunczyk,tunczyk+kawalk,tunczyk+puszk
+tunasteak:tunczyk+stek
+sprats:szprot
+caviar:kawior,ikra
+crab:surimi,paluszki+krab,krabow
+shrimp:krewet
+mussels:malz,omulk
+squid:kalmar
+cod:dorsz,mintaj,morszczuk,miruna,pstrag+bial,tilapia
+trout:pstrag
+herring:sledz,sledz+filet,sledzik
+mackerel:makrel,makrela+wedz
+mackerelf:makrela+mroz,makrela+swiez
+saury:sardynk,makrela+pomidor,filety+pomidor,sardyn
+dorado:dorad,labraks
+eel:wegorz
+fishsticks:paluszki+ryb,paluszki+mintaj,paluszki+dorsz
+eggs:=jaja,jajka,jaja+wolny,jaja+sciol,=jaj,jajk
+milk:mleko,mleko+uht,mleko+swiez,mleko+laciat,mleczko
+oatmilk:napoj+owsian,napoj+migdal,napoj+sojow,mleko+owsian,mleko+migdal,mleko+sojow,alpro,oatly
+milkpowder:mleko+proszk,mleko+odtl+proszk
+condmilk:mleko+zageszcz,mleko+skondens,mleko+slodz,mleko+gostyn
+dulce:masa+kajmak,masa+krowk,kajmak
+coconutmilk:mleko+kokos,mleczko+kokos
+cream:smietank,smietanka+30,smietanka+36
+smetana:smietan,smietana+18,smietana+12
+butter:maslo,maslo+ekstra,=mix+tluszcz
+yogurt:jogurt,jogurt+natur,jogurt+greck,skyr+natur,skyr,jog+nat,jogurt+gr
+fruityogurt:jogurt+truskaw,jogurt+owoc,jogurt+brzoskw,jogurt+wisn,jogurt+malin,jogurt+jagod,jogurt+pitny,jogobella,skyr+truskaw,skyr+wanil,skyr+pitny,skyr+jagod,skyr+malin,actimel,danonki
+homog:serek+homog,serek+wanil,danio,serek+danio
+kefir:kefir,maslank
+twarog:twarog,serek+wiejsk,ser+bialy,=twar,wiejski+serek
+ccheese:serek,philadelph,almette,serek+smiet,serek+kanap,bieluch
+mascarpone:mascarp
+ricotta:ricott
+melted:ser+topion,serek+topion,hochland+topion,topiony
+cheese:=ser,gouda,ser+gouda,ser+edam,edam,ser+podlask,ser+zolt,cheddar,ementaler,ser+plast,ser+salam,ser+mazdam,maasdam,ser+morsk,tylzyck,ser+krolew
+mozz:mozzar,ser+mozzar
+burrata:burrat
+parm:parmez,grana+padano,ser+parmez,parmigian
+feta:=feta,ser+feta,bryndz,favita,salatkowy+ser,ser+salatk
+halloumi:hallou,haloumi
+brie:=brie,camemb,ser+brie,ser+camemb
+gorgonzola:gorgonz,ser+plesn,blekitn,lazur,ser+lazur
+smokedcheese:oscyp,ser+wedz,scamorz,golka
+whipcream:bita+smietan,smietana+spray,smietanka+spray
+icecream:=lody,=lod,lody+wanil,lody+smiet,lody+czekol
+potato:ziemniak,ziemn
+batat:batat
+onion:cebul
+gonion:cebul+dymk,szczypior,szczypiorek
+leek:=por,=pory
+carrot:marchew,marchewk
+parsnip:pasternak
+beet:burak,buraki+gotow,buraczk
+radish:rzodkiew
+celeriac:seler,seler+korzen
+tomato:pomidor,pomidor+malin,pomidor+cherry,pomidor+koktajl,pomid,pomidorki
+cucumber:ogorek,ogorek+zielon,ogorki,ogorek+szklarn,ogorki+grunt
+pickles:ogorki+konserw,ogorki+kiszon,ogorki+korniszon,korniszon,ogorek+kiszon,ogorek+konserw,ogorki+malosol
+avocado:awokado,avocado
+mush:pieczark,boczniak
+cannedmush:pieczarki+maryn,grzybki+maryn,pieczarki+konserw,podgrzybek+maryn
+cabbage:kapust,kapusta+biala,kapusta+czerw,kapusta+mlod
+pekin:kapusta+pekin,pekinsk
+sauerkraut:kapusta+kisz,kapusta+kwasz
+brussels:brukselk
+broccoli:brokul
+cauliflower:kalafior
+zucchini:cukini
+eggplant:baklazan
+pumpkin:dynia,dynia+hokk
+spinach:szpinak
+lettuce:salata,=salat,rukol,roszponk,mix+salat,salata+lodow,salata+maslow,salata+rzym
+asparagus:szparag
+corn:kukurydz,kukurydza+konserw,kukurydza+zloc
+cornonthecob:kukurydza+kolb,kolby+kukurydz
+swede:brukiew
+dill:koper,koperek
+mint:mieta
+ginger:imbir
+pickledginger:imbir+maryn
+lemon:cytryn,limonk,cytryny+luz
+orange:pomaranc,mandaryn,klementyn
+grapefruit:grejpfrut,grapefruit
+banana:banan
+apple:jablk,jablka+gala,jablko
+pear:gruszk
+grapes:winogron
+kiwi:=kiwi
+mango:=mango
+peach:brzoskwin,nektaryn
+apricot:morel
+plum:sliwk
+cherries:czeresn,wisni,wisnie
+strawberries:truskawk
+berries:malin,borowk,jagod,jezyn,maliny+mroz,mieszanka+owoc
+cranberry:zurawin
+currant:porzeczk
+watermelon:arbuz
+melon:=melon
+pomegranate:=granat
+pineapple:ananas,ananas+plastr,ananas+puszk
+cannedpeach:brzoskwinie+puszk,brzoskwinie+syrop,brzoskwinie+konserw
+frozenveg:warzywa+patelni,mieszanka+warzyw,warzywa+mroz,wloszczyzn+mroz
+frozenfries:frytki,frytk
+hashbrowns:hash+brown,placki+ziemn,rosti
+nuggetsfz:nugget,nuggets+kurcz,stripsy
+frozencutlets:kotlet+panier,kotlety,sznycel
+rice:=ryz,ryz+bialy,ryz+basmat,ryz+jasmin,ryz+dlugoz,ryz+parab
+srice:ryz+sushi
+ricecakes:wafle+ryz
+ricepaper:papier+ryz
+glassnoodles:makaron+ryz,makaron+sojow,vermicel
+buckwheat:kasza+grycz,grycz
+bulgur:bulgur,kuskus,couscous,kasza+bulgur
+barley:kasza+jeczm,peczak,kasza+perl
+millet:kasza+jagl,jaglan
+semolina:kasza+mann,=manna
+cornmeal:kaszka+kukuryd,maka+kukuryd,polenta
+oats:platki+owsian,owsian
+cornflakes:platki+kukuryd,corn+flakes,cornflak
+granola:granol,musli,crunchy
+pasta:makaron,spaghet,penne,makaron+swider,makaron+spaghet,fusilli,tagliatel,lubella
+udon:udon,makaron+udon
+enoodle:makaron+jajeczn+chin,makaron+ramen,=ramen,makaron+chow
+instant:zupka+chin,vifon,indomie,zupa+blysk,knorr+nudle,kubek+zupa,nudle,samyang,buldak
+lasagna:lasagn,makaron+lasagn
+gnocchi:gnocch,kopytk
+tortellini:tortellin,raviol
+pelmeni:pielmien,gyoza,uszka
+vareniki:pierog,pierogi+rusk
+gyozawrap:ciasto+gyoza
+flour:maka,maka+pszen,maka+tort,maka+luksus
+ryeflour:maka+zytn
+almondflour:maka+migdal
+cornstarch:skrobi,maka+ziemn
+bakingpowder:proszek+pieczen,soda+oczyszcz
+yeast:drozdz
+crumbs:bulka+tarta,panierk,panko
+bread:chleb,bagiet,bulka,bulki,kajzer,chleb+zytn,ciabat,chlebek,bulk
+toast:chleb+tost,tostow
+tortilla:tortill,wrap
+pita:=pita,chlebek+pita
+buns:bulki+hambur,bulki+hot,bulka+hambur,bulka+hot,bulki+burger
+brioche:brioch,chalka,drozdzowk
+croissant:croissant,rogal
+bagel:bajgiel,bagel
+puff:ciasto+francus
+phyllo:ciasto+filo
+shortcrust:ciasto+kruche
+frozenpizza:ciasto+pizz,spod+pizz
+kataifi:kataifi,kadaif
+tartlets:tartalet
+savoiardi:biszkopt,savoiard
+biscuits:herbatnik,ciastka,petit+beurre,ciastka+masl
+oreo:=oreo,ciastka+oreo
+crackers:krakers
+wafersheets:andrut,wafle+tortow
+wafflesready:gofry,wafel,wafle
+nachos:nachos,nachosy,tortilla+chips
+popcornseeds:popcorn,kukurydza+popcorn
+passata:passat,pomidory+puszk,pomidory+krojon,przecier+pomid,pomidory+pelat,pomidory+siek,pomidory+cale
+tomatopaste:koncentrat+pomid,koncentrat
+sundried:pomidory+suszon
+olives:oliwki
+capers:kapar
+soy:sos+sojow,kikkoman
+teriyaki:teriyaki,sos+teriyaki
+oystersauce:sos+ostryg
+fishsauce:sos+rybn
+hoisin:hoisin
+bbq:sos+barbec,sos+=bbq,sos+bbq
+sweetsour:sos+slodko,slodko+kwasn
+caesarsauce:sos+cezar,sos+caesar
+tartarsauce:sos+tatar,tatarsk
+hollandaise:sos+holend
+cheesesauce:sos+serow
+mayo:majonez,=maj+winiary
+ketchup:ketchup,keczup
+mustard:musztard
+horseradish:chrzan
+wasabi:wasabi
+vinegar:=ocet,ocet+jablk,ocet+spiryt,ocet+balsam,ocet+winn,ocet+ryz
+oliveoil:=oliwa,=oliwa+oliwek,=oliwa+virgin
+sesameoil:olej+sezam
+mirin:mirin
+honey:=miod,miod+wielokw,=miod
+jam:dzem,konfitur,powidl,marmolad,dzem+truskaw,dzem+brzoskw
+nutella:nutell,krem+czekol,krem+orzech
+peanutbutter:maslo+orzech,krem+orzechow+=100,maslo+arachid
+pistachio:krem+pistacj,pasta+pistacj
+chocolate:czekolad,czekolada+mlecz,czekolada+gorzk,milka,=wedel+czekol
+cocoa:kakao
+sugarpowder:cukier+puder
+vanilla:cukier+wanil
+cinnamon:cynamon
+curry:curry,kurkum
+nutmeg:galka+muszk
+bayleaf:lisc+laur,listek+laur,liscie+laur
+oregano:oregano,bazyli,tymianek,ziola+prowan
+cloves:gozdzik
+anise:anyz
+cardamom:kardam
+coriander:kolendr
+saffron:szafran
+poppy:=mak,masa+makow
+sesame:sezam
+chia:=chia,nasiona+chia
+sunflower:slonecznik,pestki+dyni,pestki
+walnuts:orzechy+wlos,orzechy+laskow,nerkow,orzechy+nerkow,orzechy
+almonds:migdal
+peanuts:orzeszki+ziem,orzeszki,fistaszk,arachid
+raisins:rodzynk,morele+suszon,daktyl,sliwki+suszon,zurawina+suszon
+coconutflakes:wiorki+kokos
+sprinkles:posypk
+gelatin:zelatyn
+foodcolor:barwnik+spoz
+pudding:budyn,kisiel
+marshmallow:marshm,pianki
+maplesyrup:syrop+klon
+caramel:polewa+karmel,sos+karmel
+grenadine:grenadin,syrop+granat
+stock:bulion,rosol+kostk,kostka+rosol,rosol
+zur:zakwas,zurek
+nori:=nori
+coffee:=kawa,jacobs,lavazza,tchibo,kawa+ziarn,kawa+mielon,kawa+rozpuszcz,nescafe
+tea:herbat,lipton,herbata+czarn,tetley
+matcha:matcha
+juice:=sok,nektar,sok+multi,kubus,tymbark
+ojuice:sok+pomar,nektar+pomar
+applejuice:sok+jablk
+pineapplejuice:sok+ananas
+cranjuice:sok+zuraw,nektar+zuraw,napoj+zuraw
+cola:coca,=cola,pepsi,fanta,sprite,coca+cola,mirinda,=7up,oranzad,napoj+gazow
+sparkling:woda+gaz,woda+gazow,=muszynianka,cisowianka+gaz,woda+mineral+gaz
+tonic:tonic,kinley
+gingerale:ginger+ale,ginger+beer
+beer:piwo,tyskie,zubr,lech,zywiec+piwo,heineken,perla,lomza,warka,okocim,ksiazece,desperad
+wine:wino+czerw,wino
+whitewine:wino+biale
+prosecco:prosecc,wino+musuj
+vodka:wodka,soplica,zoladkow,finlandia,zubrowk,absolut
+rum:=rum
+gin:=gin
+whisky:whisky,whiskey,bourbon,jack+daniels,jameson
+tequila:tequil
+aperol:aperol
+campari:campari
+vermouth:wermut,vermouth,martini
+triplesec:cointreau,triple+sec`.split("\n").flatMap(l=>{const i=l.indexOf(":"),k=l.slice(0,i);return l.slice(i+1).split(",").map(v=>[k,v.split("+").map(s=>s[0]=="="?[s.slice(1),1]:[s,0])])});
+// не їжа й те, чого в книзі немає (щоб «чипси паприка» чи «корм з куркою» не ставали продуктами)
+const RCNO=/(?:^| )(?:reklamow|torba|torebk|siatka|kaucj|butelka zwrot|papier toal|toalet|recznik|chustecz|serwetk|podpask|wkladk|pampers|pielusz|mydl|szampon|zel pod|zel do|plyn|proszek do pr|proszek pra|kapsulk|tabletki|domestos|ludwik|fairy|worki|folia|papier do piec|papier pergam|gabk|zmywak|karma|whiskas|felix|pedigree|kitekat|zwirek|bateri|zapalk|zapalnicz|papieros|pasta do z|szczotecz|dezodor|antypers|krem do|znicz|kwiat|tulipan|swiec|doladow|gazeta|lizak|gum[ay] |chips|chipsy|lays|cheetos|papryk|czosnek|czosnk|prince polo|baton|snickers|bounty|cukierk|zelki|haribo)/;
+const rcFold=s=>String(s).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+// «SerGoudaPlast300g» → [ser gouda plast 300 g]
+const rcTok=s=>rcFold(String(s).replace(/([a-ząćęłńóśźż])([A-ZĄĆĘŁŃÓŚŹŻ])/g,"$1 $2").replace(/([A-ZĄĆĘŁŃÓŚŹŻ]{2,})([A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż])/g,"$1 $2").replace(/(\d)([^\d.,\s])/g,"$1 $2").replace(/([^\d.,\s])(\d)/g,"$1 $2")).split(/[^a-z0-9]+/).filter(Boolean);
+// відстань не більша за 1 (одна помилка розпізнавання)
+function rcNear(a,b){if(a==b)return true;const n=a.length,m=b.length;if(Math.abs(n-m)>1)return false;let i=0;while(i<n&&i<m&&a[i]==b[i])i++;
+ return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)}
+const rcLook=s=>s.replace(/0/g,"o").replace(/1/g,"l").replace(/5/g,"s").replace(/8/g,"b");
+// 0 = немає; інакше вага збігу
+function rcWord([st,ex],T,J){let b=0;for(const t of T){
+  if(ex){if(t==st)b=Math.max(b,st.length+.5);continue}
+  if(t.startsWith(st))b=Math.max(b,st.length+.5);
+  else if(t.length>=4&&st.startsWith(t)&&/[a-z]{4}/.test(t))b=Math.max(b,t.length-.5);
+  else if(st.length>=5&&(rcNear(t.slice(0,st.length),st)||rcNear(t.slice(0,st.length+1),st)||rcNear(t.slice(0,st.length-1),st)))b=Math.max(b,st.length-1.6)}
+ if(!b&&!ex&&st.length>=5&&J.includes(st))b=st.length-1;return b}
+function rcFind(name){const T0=rcTok(name),T=[...new Set([...T0,...T0.map(t=>/[a-z]/.test(t)?rcLook(t):t)])],J=T0.filter(t=>/[a-z]/.test(t)).join("");
+ if(RCNO.test(T0.join(" ")))return{k:"",no:true};
+ const m=new Map();for(const [k,ws] of RCW){let s=0;for(const w of ws){const v=rcWord(w,T,J);if(!v){s=0;break}s+=v}if(s>(m.get(k)||0))m.set(k,s)}
+ const l=[...m].sort((a,b)=>b[1]-a[1]);return{k:l[0]?.[0]||"",c:l.slice(1,5).map(x=>x[0]),no:false}}
+const rcNum=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+// розмір упаковки з назви: {g|ml|p}
+function rcSize(name){const s=rcFold(name).replace(/(\d)\s*[,.]\s*(\d)/g,"$1.$2").replace(/(\d)[il]kg/g,"$1kg").replace(/(^|\s)[il]kg/g,"$11kg").replace(/(\.\d)1(?=\s|$)/g,"$1l").replace(/(^|\s)1[1i](?=\s|$)/g,"$11l");let m;
+ if(m=s.match(/(\d+)\s*[x*]\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l)(?![a-z])/)){const v=m[1]*m[2];return /l$/.test(m[3])?{ml:m[3]=="l"?v*1e3:v}:{g:m[3]=="kg"?v*1e3:v}}
+ if(m=s.match(/(\d+(?:\.\d+)?)\s*(kg|dag|gr?|ml|cl|l)(?![a-z])/)){const v=+m[1];return{kg:{g:v*1e3},dag:{g:v*10},g:{g:v},gr:{g:v},ml:{ml:v},cl:{ml:v*10},l:{ml:v*1e3}}[m[2]]}
+ if(m=s.match(/(\d+)\s*(?:szt|pak)/))return{p:+m[1]};
+ return{}}
+const RCSKIP=/rabat|opust|upust|znizk|promocj|kaucj|oszczedz|rabal/,RCEND=/^[^a-z]*(suma|sp[rn]z?edaz|sprzed|razem|kwota|ptu\b|podatek|do zaplaty|platnosc|karta|gotowka|suma pln|podsuma)/,
+ RCHEAD=/paragon|fiskaln|nazwa|nip|sp\.? ?z|s\.a\.|ul\.|biedronka|lidl|jeronimo|kaufland|auchan|carrefour|sklep|kasa|kasjer|\d\d-\d{3}|\d{4}-\d\d-\d\d|\bnr\b|wartosc|cena/;
+// Рядок = назва + хвіст із чисел («C 2 x3,49 6,98C»). Розпізнавання часто псує хвіст, тому назву
+// шукаємо як усе до нього, а кількість беремо лише тоді, коли вона читається.
+const RCTAIL=/^(?:[A-GĆ€©6IlT|1]{1,2}[.,]?|[a-ząćęłńóśźż]|[^a-ząćęłńóśźż\d]{1,3}|[xX*<«]?[\d.,;:'"%*xX<«-]*\d[\d.,;:'"*xX<«-]*(?:[A-Ga-g€©]|zł)?[|\])._]*|kg|szt\.?|[xX])$/i;
+function rcCut(s){const w=s.split(" ");let i=w.length;while(i&&RCTAIL.test(w[i-1])&&!/^(?:\d+(?:kg|g|ml|l)|\d+[.,]\d[l]|1[lL])[.,]?$/i.test(w[i-1]))i--;let t=w.slice(i).join(" ");
+ // «Mleko 2 %» чи «T500» без ціни: хвоста немає
+ if(!/\d\s?[.,;:]?\s?\d{2}/.test(t))return{name:s,tail:""};return{name:w.slice(0,i).join(" "),tail:t}}
+function rcQty(t){let m=t.match(/(?:^|[^\d.,])(\d{1,2})\s?[.,]\s?(\d{3})(?!\d)(?=\s*(?:kg)?\s*[^\d\s]*\s*[.xX*<«]*\s*\d)/i);if(m){const kg=+(m[1]+"."+m[2]);if(kg>0&&kg<30)return{cnt:1,kg}}
+ m=t.match(/(?:^|\s)(\d{1,2})\s*(?:szt)?[.,]?\s*[xX*×<«]/)||t.match(/^(\d{1,2})\s+\d{1,3}[.,]\s?\d{2}\s+\d{1,3}[.,]\s?\d{2}/);return m&&+m[1]?{cnt:+m[1],kg:0}:null}
+// → [{name,cnt,kg}]
+function rcLines(text){let L=String(text).split("\n").map(s=>s.replace(/[|_—–~=]+/g," ").replace(/\s+/g," ").trim()).filter(s=>s.length>2);
+ const hs=L.findIndex(s=>/f[il1]skal|paragon/.test(rcFold(s)));if(hs>=0&&hs<L.length-2)L=L.slice(hs+1);
+ const out=[];let last=null; // last: назва без хвоста, чекає на кількість із наступного рядка
+ for(const s of L){const f=rcFold(s);if(out.length&&RCEND.test(f))break;
+  if(RCSKIP.test(f)){last=null;continue}
+  let{name,tail}=rcCut(s);name=name.replace(/^[^\p{L}\d]+/u,"").replace(/(\s+[A-GĆ€©68]{1,2})?[\s.,:;]*$/,"").trim();
+  const q=tail?rcQty(tail):null;
+  if(!/[a-z]{3}/.test(rcFold(name))){if(q&&last)Object.assign(last,q,{bare:0});else if(last&&tail)last.bare=0;last=null;continue}
+  if(RCHEAD.test(f)&&(hs<0||!out.length)&&!(q&&rcFind(name).k)){last=null;continue}
+  const o={name,cnt:1,kg:0,...q,bare:tail?0:1};out.push(o);last=tail?null:o}
+ return out.filter(o=>!o.bare||rcFind(o.name).k).map(({name,cnt,kg})=>({name,cnt:Math.min(cnt,99),kg}))}
+// скільки важить одна штука, коли в холодильнику рахуємо поштучно, а в чеку вага
+const RCPW={banana:150,apple:180,avocado:180,lemon:110,orange:180,pear:180,kiwi:90,mango:350,potato:120,onion:110,carrot:100,tomato:130,cucumber:180,zucchini:300,eggplant:300,beet:150,peach:140,plum:40,grapefruit:350,batat:250,eggs:60,cauliflower:900,broccoli:400,cabbage:1500,pekin:900,pumpkin:1500,watermelon:4000,melon:1200,celeriac:500,leek:200,lettuce:300,mush:20,pomegranate:300,cornonthecob:250,parsnip:120,radish:15,apricot:50,swede:500};
+// кількість у потрібних одиницях або null
+function rcAmount(k,name,cnt,kg,u){const z=rcSize(name);
+ if(kg){if(u!="шт")return Math.round(kg*1e3);return RCPW[k]?Math.max(1,Math.round(kg*1e3/RCPW[k])):null}
+ if(u=="шт"){if(z.p)return z.p*cnt;if(k=="eggs"){const m=name.match(/(?:^|\D)(6|10|12|15|18|20|30)(?!\d)/);return m?m[1]*cnt:null}
+  if(z.g)return RCPW[k]?Math.max(1,Math.round(z.g*cnt/RCPW[k])):null;return RCPW[k]?cnt:null}
+ const v=u=="мл"?z.ml??z.g:z.g??z.ml;return v?Math.round(v*cnt):null}
+// ── розпізнавання за фото: чек, продукти, страва. Усе рахується на пристрої, фото нікуди не надсилається.
+// Файли моделей лежать у ai/, вантажаться лише після першого розпізнавання й лишаються в кеші (sw.js).
+const SCAN_OK=!self.claude&&typeof Worker=="function"&&typeof createImageBitmap=="function"&&typeof WebAssembly=="object";
+const SCV="1"; // підняти, коли перебудовано ai/emb.* чи vis.js
+let SCI=0; // модель займає багато памʼяті, тому за хвилину простою ворк закривається
+let SCR=0,SCW=null,SCT=null,SCE=null; // номер запуску, ворк фото, ворк тексту, вектори
+const scCard=t=>SCAN_OK?`<button class="scb" data-scan><span class="ico c-vi e">📷</span><span><b>${t}</b><small>Чек або самі продукти, фото лишається на телефоні</small></span><span class="go">›</span></button>`:"";
+const SCM={r:["🧾","c-ye","Чек із магазину","Назви, кількість і вага одразу в холодильник"],p:["🥕","c-gr","Продукти","Розклади на столі, щоб не ховались одне за одним. Можна кілька фото"],d:["🍲","c-or","Страва","Знайду схожі рецепти в книзі"]};
+function openScan(){const d=$("leftDlg");if(d.open||!SCAN_OK)return;
+ $("leftBody").innerHTML=`<h2 class="t2"><span class="e">📷</span> Що на фото?</h2>
+ <div class="scm">${Object.entries(SCM).map(([k,[e,c,n,s]])=>`<label class="scb"><input type="file" accept="image/*" data-sc="${k}"${k=="d"?"":" multiple"}><span class="ico ${c} e">${e}</span><span><b>${n}</b><small>${s}</small></span><span class="go">›</span></label>`).join("")}</div>
+ <p class="sub">Фото лишається на телефоні й нікуди не надсилається. Уперше завантажиться 9 МБ для чека або 79 МБ для фото, потім працює й без інтернету.</p>
+ <div class="acts"><button class="btn w" data-scx>Закрити</button></div>`;d.showModal()}
+function scWait(t){$("leftBody").innerHTML=`<h2 class="t2"><span class="e">🔎</span> Розпізнаю</h2><p class="sub" id="scT" role="status">${t}</p><div class="scp"><i id="scP"></i></div><div class="acts"><button class="btn w" data-scx>Скасувати</button></div>`}
+function scProg(t,v){const a=$("scT");if(!a)return;if(a.textContent!=t)a.textContent=t;$("scP").style.width=Math.round(v*100)+"%"}
+function scFail(t){$("leftBody").innerHTML=`<h2 class="t2"><span class="e">🤔</span> Не вийшло</h2><p class="sub">${t}</p><div class="acts"><button class="btn p w" data-scan>Інше фото</button><button class="btn" data-scx>Закрити</button></div>`}
+const scBmp=f=>createImageBitmap(f,{imageOrientation:"from-image"}).catch(()=>createImageBitmap(f));
+const scCan=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const scScript=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(Error("net"))};document.head.appendChild(s)});
+
+// ── чек
+// сірий кадр із вирівняним світлом: тінь від руки не має ховати рядки
+function scPaper(b,turn=0){const k=Math.min(1,2200/Math.max(b.width,b.height)),w=Math.round(b.width*k),h=Math.round(b.height*k),t=turn%2,c=scCan(t?h:w,t?w:h),x=c.getContext("2d",{willReadFrequently:true});
+ x.translate(c.width/2,c.height/2);x.rotate(turn*Math.PI/2);x.drawImage(b,-w/2,-h/2,w,h);x.setTransform(1,0,0,1,0,0);
+ const s=scCan(Math.max(2,c.width>>5),Math.max(2,c.height>>5));s.getContext("2d").drawImage(c,0,0,s.width,s.height);const g=scCan(c.width,c.height),gx=g.getContext("2d",{willReadFrequently:true});gx.imageSmoothingQuality="high";gx.drawImage(s,0,0,c.width,c.height);
+ const a=x.getImageData(0,0,c.width,c.height),d=a.data,m=gx.getImageData(0,0,c.width,c.height).data;
+ for(let i=0;i<d.length;i+=4){const v=d[i]*.3+d[i+1]*.59+d[i+2]*.11,l=m[i]*.3+m[i+1]*.59+m[i+2]*.11;d[i]=d[i+1]=d[i+2]=Math.min(255,v/Math.max(l,30)*215)}
+ x.putImageData(a,0,0);g.width=s.width=0;return c}
+let SCL=null; // куди писати прогрес тексту
+const scTess=()=>SCT||(SCT=(async()=>{if(!self.Tesseract)await scScript("ai/tesseract.min.js");const u=p=>new URL("ai/"+p,document.baseURI).href;
+ const w=await Tesseract.createWorker("pol",1,{workerPath:u("worker.min.js"),corePath:u(""),langPath:u("").replace(/\/$/,""),gzip:false,cacheMethod:"none",workerBlobURL:false,logger:m=>SCL&&SCL(m)});
+ await w.setParameters({tessedit_pageseg_mode:"6"});return w})().catch(e=>{SCT=null;throw Error("net")}));
+async function scReceipt(fs,on){const lines=[];
+ for(let i=0;i<fs.length;i++){const b=await scBmp(fs[i]);SCL=m=>m.status=="recognizing text"?on("Читаю чек",(i+.3+.7*m.progress)/fs.length):on("Готую розпізнавання тексту",.1);
+  const w=await scTess();let best=[],sc=-1;
+  for(const t of [0,1,3]){const c=scPaper(b,t),r=await w.recognize(c,{rotateAuto:true});c.width=0;const l=rcLines(r.data.text),n=l.filter(x=>rcFind(x.name).k).length;if(n>sc){sc=n;best=l}if(n>=2)break}
+  lines.push(...best);b.close?.()}
+ SCL=null;const w=SCT;setTimeout(()=>{if(!SCL&&SCT==w&&w){SCT=null;w.then(x=>x.terminate()).catch(()=>{})}},60000);return lines}
+function scRowsR(lines){const rows=[],by=new Map();let no=0;
+ for(const l of lines){const f=rcFind(l.name);if(f.no){no++;continue}
+  if(!f.k||!ING[f.k]){rows.push({k:"",c:[],t:l.name,q:null,u:"г",off:1});continue}
+  const u=buyU(f.k,null),n=rcAmount(f.k,l.name,l.cnt,l.kg,u),o=by.get(f.k);
+  if(o){o.q=o.q&&n?{n:o.q.n+n,u}:null;o.t+=" + "+l.name;continue}
+  const r={k:f.k,c:f.c.filter(k=>ING[k]),t:l.name,q:n?{n,u}:null,u};by.set(f.k,r);rows.push(r)}
+ return{rows:[...rows.filter(r=>r.k),...rows.filter(r=>!r.k)],no}}
+
+// ── фото: кадр 224×224 → вектор
+function scPx(b,x,y,s){const c=scCan(224,224),g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";
+ // дуже велике фото зменшуємо у два кроки, щоб дрібні деталі не рябіли
+ if(s>900){const h=scCan(448,448),hx=h.getContext("2d");hx.imageSmoothingQuality="high";hx.drawImage(b,x,y,s,s,0,0,448,448);g.drawImage(h,0,0,224,224)}else g.drawImage(b,x,y,s,s,0,0,224,224);
+ const d=g.getImageData(0,0,224,224).data,f=new Float32Array(150528);for(let i=0;i<50176;i++)for(let k=0;k<3;k++)f[k*50176+i]=d[i*4+k]/127.5-1;return f}
+function scCrops(b,d,ov){const W=b.width,H=b.height,s=Math.min(W,H)/d,n=L=>L<=s*1.05?1:Math.ceil((L-s)/(s*ov))+1,nx=n(W),ny=n(H),o=[];
+ for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)o.push(scPx(b,nx>1?(W-s)*x/(nx-1):(W-s)/2,ny>1?(H-s)*y/(ny-1):(H-s)/2,s));return o}
+const scEmb=()=>SCE||(SCE=(async()=>{const g=async(u,t)=>{const r=await fetch(u+"?v="+SCV);if(!r.ok)throw 0;return r[t]()};
+ const [m,b]=await Promise.all([g("ai/emb.json","json"),g("ai/emb.bin","arrayBuffer")]),q=new Int8Array(b),N=m.n,rows=m.d.length+m.p.length;if(q.length!=N*rows)throw 0;
+ const v=[];for(let i=0;i<rows;i++){const f=Float32Array.from(q.subarray(i*N,i*N+N));let s=0;for(const x of f)s+=x*x;s=Math.sqrt(s);for(let j=0;j<N;j++)f[j]/=s;v.push(f)}
+ return{d:m.d,p:m.p,D:v.slice(0,m.d.length),P:v.slice(m.d.length)}})().catch(()=>{SCE=null;throw Error("net")}));
+const scDot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
+function scRun(px,on){return new Promise((ok,no)=>{const id=++SCR,out=[];
+ if(!SCW)SCW=new Worker("ai/vis.js?v="+SCV,{type:"module"});const w=SCW;
+ const die=e=>{w.terminate();if(SCW==w)SCW=null;no(e)};w.onerror=()=>die(Error("net"));
+ w.onmessage=({data:m})=>{if(m.load!=null)on(m.load<1?"Завантажую розпізнавання фото, це лише раз":"Роздивляюсь фото",m.load<1?m.load*.5:.5);
+  if(m.id!=id)return;if(m.err)return die(Error(/net|fetch|load/i.test(m.err)?"net":m.err));if(m.e){out[m.i]=m.e;on("Роздивляюсь фото",.5+.5*(m.i+1)/px.length)}if(m.done){ok(out);clearTimeout(SCI);SCI=setTimeout(()=>{if(SCW==w){w.terminate();SCW=null}},60000)}};
+ clearTimeout(SCI);
+ w.postMessage({id,px})})}
+// продукти: у кожному шматку фото перемагає один; схожі на нього стають варіантами в списку
+function scProducts(es,E){const best=new Map();
+ for(const e of es){const m=new Map();E.P.forEach((v,i)=>{const k=E.p[i],s=scDot(e,v);if(s>(m.get(k)??-1))m.set(k,s)});
+  const l=[...m].filter(([k])=>k=="-"||ING[k]).sort((a,b)=>b[1]-a[1]),[k,s]=l[0];if(k=="-"||s<.115)continue;
+  if(s>(best.get(k)?.s||0))best.set(k,{k,s,c:l.slice(1,6).filter(x=>x[0]!="-"&&x[1]>s-.045).map(x=>x[0]),n:l.filter(x=>x[1]>s-.03).map(x=>x[0])})}
+ const out=[];for(const o of [...best.values()].sort((a,b)=>b.s-a.s))if(!out.some(x=>x.n.includes(o.k)))out.push(o);
+ return out.slice(0,20).map(o=>({k:o.k,c:o.c,t:"",q:null,u:buyU(o.k,null),off:o.s<.125}))}
+const scDishes=(e,E)=>E.d.map((id,i)=>[id,scDot(e,E.D[i])]).filter(([id])=>BY[id]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+
+// ── результат: те саме вікно «Додати в холодильник?», але назву можна виправити
+let SCO="";
+function scRow(o){const own=!o.k,all=SCO||(SCO=Object.keys(GROUPS).map(g=>`<optgroup label="${esc(GROUPS[g])}">${Object.entries(ING).filter(([k,v])=>v[1]==g&&!k.startsWith("my_")).sort((a,b)=>a[1][0].localeCompare(b[1][0],"uk")).map(([k,v])=>`<option value="k:${k}">${esc(v[0])}</option>`).join("")}</optgroup>`).join(""));
+ const op=(k,s)=>`<option value="k:${k}"${s?" selected":""}>${esc(ING_N(k))}</option>`;
+ const sel=`<select aria-label="Що це за продукт">${own?'<option value="" selected>Обери продукт зі списку</option>':`<optgroup label="Схоже на">${op(o.k,1)}${o.c.map(k=>op(k)).join("")}</optgroup>`}${all}</select>`;
+ let h=buyRow({...o,c:[]}).replace(/<select[\s\S]*?<\/select>/,"").replace("<li ",`<li class="sc${own?" unk":""}" `).replace("</li>",()=>sel+"</li>");
+ if(o.off)h=h.replace('type="checkbox" checked',`type="checkbox"${own?" disabled":""}`);
+ return h.replace('<span class="ql">',()=>`<small class="rt">${esc(o.t)}</small><span class="ql">`)}
+$("leftBody").addEventListener("change",e=>{const sl=e.target.closest("li.sc select");if(!sl)return;const li=sl.closest("li"),k=sl.value.slice(2),cb=li.querySelector("[type=checkbox]");
+ cb.disabled=!k;cb.checked=!!k;if(!k)return;li.classList.remove("unk");li.querySelector(".nm").textContent=ING_N(k);li.querySelector(".bn .e").innerHTML=ie(k);li.querySelector("[type=number]").value=""});
+function scShow(rows,note){SCN=0;$("leftDlg").close();rows.forEach((r,i)=>{r.id="sc"+i;r.sc=1});askBought(rows,note)}
+function scDish(l){const top=l[0][1];
+ $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🍲</span> Схоже на це</h2><p class="sub">${top<.4?"Не певен, що такий рецепт є в книзі. Ось найближчі.":"Торкнись страви, щоб відкрити рецепт."}</p><div class="list scd">${l.slice(0,6).map(([id])=>mrow(BY[id],{nomk:1})).join("")}</div><div class="acts"><button class="btn w" data-scan>Інше фото</button><button class="btn" data-scx>Закрити</button></div>`;$("leftDlg").scrollTop=0}
+async function scGo(kind,fs){const run=SCN=++SCR,alive=()=>$("leftDlg").open&&SCN==run,on=(t,v)=>{if(alive())scProg(t,v)};
+ scWait("Відкриваю фото");
+ try{
+  if(kind=="r"){const L=await scReceipt(fs,on);if(!alive())return;const{rows,no}=scRowsR(L);
+   if(!rows.some(r=>r.k))return scFail("Не бачу на фото продуктів із чека. Розправ чек, сфотографуй його рівно зверху, щоб він займав майже весь кадр і не було тіні.");
+   return scShow(rows,"Перевір, чи все правильно. Якщо щось не те, торкнись назви й обери інше."+(no?` Не їжу пропущено: ${no}.`:""))}
+  const px=[];for(const f of kind=="d"?fs.slice(0,1):fs.slice(0,6)){const b=await scBmp(f);if(kind=="d"){const s=Math.min(b.width,b.height);px.push(scPx(b,(b.width-s)/2,(b.height-s)/2,s))}else px.push(...scCrops(b,1,1),...scCrops(b,2,.9));b.close?.()}
+  if(!alive())return;const[E,es]=await Promise.all([scEmb(),scRun(px,on)]);if(!alive())return;
+  if(kind=="d")return scDish(scDishes(es[0],E));
+  const rows=scProducts(es,E);if(!rows.length)return scFail("Не бачу знайомих продуктів. Сфотографуй їх ближче, при доброму світлі й не всі одразу.");
+  scShow(rows,"Перевір, чи все правильно. Якщо щось не те, торкнись назви й обери інше. Зайве просто не познач.")
+ }catch(e){if(alive())scFail(e&&e.message=="net"?"Не вдалося завантажити розпізнавання. Перевір інтернет і спробуй ще раз.":"Не вдалося обробити це фото. Спробуй інше.")}}
+let SCN=0;
+$("leftDlg").addEventListener("close",()=>{if(SCN&&SCW&&$("scP")){SCW.terminate();SCW=null}SCN=0});
+document.addEventListener("change",e=>{const i=e.target.closest?.("input[data-sc]");if(i&&i.files.length)scGo(i.dataset.sc,[...i.files])});
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("[data-scx]"))return $("leftDlg").close();
+ if(t.closest("[data-scan]")){$("leftDlg").close();return openScan()}
+ const r=t.closest(".scd [data-r]");if(r){const ids=[...r.closest(".scd").querySelectorAll("[data-r]")].map(x=>x.dataset.r);$("leftDlg").close();openReader(ids,r.dataset.r,"home")}});
 // ── таймери
 const TSIL="//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",TRNG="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//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAUAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-// TM: {end,name,nat} — nat: дзвонить «Годинник» iPhone, а не додаток. Список переживає закриття додатка.
-const TLK="chush-timers",TNK="chush-timer-native",TRING=60000,TSC="",TSN="Чушаньє таймер";
-const T_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1),T_TOP=(()=>{try{return self.top===self}catch(e){return false}})();
+// TM: {end,name,nat} — nat: дзвонить годинник телефона, а не додаток. Список переживає закриття додатка.
+const TLK="chush-timers",TNK="chush-timer-native",TRING=60000,TSITE="https://yuraburesh.github.io/chusanie/",TSN="Чушаньє таймер";
+const T_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1),T_AND=/Android/.test(navigator.userAgent),T_TOP=(()=>{try{return self.top===self}catch(e){return false}})();
 const tGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},tSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const tNat=()=>T_IOS&&T_TOP&&tGet(TNK)=="1";
+const T_CAN=(T_IOS||T_AND)&&T_TOP&&/^https?:$/.test(location.protocol),T_PH=T_IOS?"iPhone":"телефона";
+const tNat=()=>T_CAN&&tGet(TNK)=="1";
 let TM=[],tmI=0,tA=null,tU="",t0=0,tSeek=0;
 const tSave=()=>tSet(TLK,TM.length?JSON.stringify(TM):null);
 const tRinging=x=>!x.nat&&Date.now()>=x.end&&Date.now()<x.end+TRING;
@@ -4942,26 +5394,36 @@ function tick(){const now=Date.now(),n=TM.length;TM=TM.filter(x=>!(x.nat&&now>x.
  if(TM.some(tRinging)&&!document.hidden)try{navigator.vibrate?.([300,150,300])}catch(e){}
  renderTimers();if(!TM.length){clearInterval(tmI);tmI=0}}
 const tRun=()=>{if(!tmI)tmI=setInterval(tick,1000);renderTimers()};
-const tOpen=min=>{location.href="shortcuts://run-shortcut?name="+encodeURIComponent(TSN)+"&input=text&text="+min};
+// iPhone: команда в «Командах». Android: помічник chusanie-timer.apk; якщо його немає, браузер повертає на #timer-setup
+const tUrl=(min,name)=>T_IOS?"shortcuts://run-shortcut?name="+encodeURIComponent(TSN)+"&input=text&text="+min:`intent://start?min=${min}&name=${encodeURIComponent(name||"")}#Intent;scheme=chusanie-timer;package=io.github.yuraburesh.chusanie.timer;S.browser_fallback_url=${encodeURIComponent(location.href.split("#")[0]+"#timer-setup")};end`;
+const tOpen=(min,name)=>{location.href=tUrl(min,name)};
+function tMissing(){if(location.hash!="#timer-setup")return;history.replaceState(history.state,"",location.pathname+location.search);if(!T_CAN)return;
+ tSet(TNK,"0");for(const x of TM)delete x.nat;tSave();if(TM.length){tRun();tArm()}askNative();toast("Помічника на телефоні немає")}
+// раніше за навігацію книги, бо вона стирає мітку
+addEventListener("popstate",e=>{if(location.hash=="#timer-setup"){e.stopImmediatePropagation();tMissing()}});
+addEventListener("hashchange",e=>{if(e.newURL.endsWith("#timer-setup"))e.stopImmediatePropagation()});
 function startTimer(min,name){const nat=tNat();TM.push({end:Date.now()+min*60000,name,...(nat?{nat:true}:{})});tSave();tRun();
- if(nat){toast("Запускаю таймер iPhone на "+tm(min));return tOpen(min)}
- tArm();toast(`Таймер на ${tm(min)}. ${T_IOS||/Android/.test(navigator.userAgent)?"Додаток можна згорнути, але не закривай":"Не закривай цю сторінку"}`);
- if(T_IOS&&T_TOP&&!tGet(TNK)){tSet(TNK,"0");askNative()}}
-function tDrop(i){const x=TM[i];if(!x)return;TM.splice(i,1);tSave();if(x.nat){if(x.end>Date.now())toast("Сам таймер зупини в «Годиннику» iPhone")}else tArm();renderTimers()}
-// Одноразове налаштування: команда в «Командах» запускає справжній таймер iPhone
+ if(nat){toast(`Запускаю таймер ${T_PH} на `+tm(min));return tOpen(min,name)}
+ tArm();toast(`Таймер на ${tm(min)}. ${T_IOS||T_AND?"Додаток можна згорнути, але не закривай":"Не закривай цю сторінку"}`);
+ if(T_CAN&&!tGet(TNK)){tSet(TNK,"0");askNative()}}
+function tDrop(i){const x=TM[i];if(!x)return;TM.splice(i,1);tSave();if(x.nat){if(x.end>Date.now())toast("Сам таймер зупини в годиннику телефона")}else tArm();renderTimers()}
+// Одноразове налаштування на кожному телефоні. На iPhone файл відкриваємо в Safari: додаток з екрана «Додому» його не завантажить
 function askNative(){const dlg=$("leftDlg");if(dlg.open)return;
- $("leftBody").innerHTML=`<h2 class="t2">⏰ Щоб дзвенів завжди</h2><p class="sub" style="margin-top:6px">Таймер може запускати сам iPhone. Тоді він задзвенить, навіть якщо закрити додаток. Налаштувати треба один раз.</p>
- <ol class="tst"><li><span>Додай команду «${TSN}» у застосунок «Команди». Якщо вона там уже є, пропусти цей крок.</span>${TSC?`<a class="btn w" href="${TSC}" target="_blank" rel="noopener">Додати команду</a>`:""}</li>
- <li><span>Перевір її. Якщо iPhone спитає дозволу, дозволь, а потім повернись сюди.</span><button class="btn w" id="tTry">Таймер на 1 хвилину</button></li>
- <li><span>Таймер з’явився в «Годиннику»?</span><button class="btn p w" id="tOk">Так, увімкнути</button></li></ol>
+ const s=T_IOS?["Натисни кнопку, у Safari торкнися завантаженого файлу й додай команду.",`<a class="btn w" href="${(navigator.standalone?"x-safari-":"")+TSITE}timer/${encodeURIComponent(TSN)}.shortcut" target="_blank" rel="noopener">Додати команду</a>`,"Повернись сюди й перевір. Якщо iPhone спитає дозволу, дозволь."]
+  :["Установи маленький помічник. Телефон спитає, чи дозволити встановлення з браузера: дозволь.",`<a class="btn w" href="timer/chusanie-timer.apk" download>Завантажити помічник</a>`,"Повернись сюди й перевір."];
+ $("leftBody").innerHTML=`<h2 class="t2">⏰ Щоб дзвенів завжди</h2><p class="sub" style="margin-top:6px">Таймер може запускати сам ${T_IOS?"iPhone":"телефон"}. Тоді він задзвенить, навіть якщо закрити додаток. Налаштувати треба один раз.</p>
+ <ol class="tst"><li><span>${s[0]}</span>${s[1]}</li>
+ <li><span>${s[2]}</span><button class="btn w" id="tTry">Таймер на 1 хвилину</button></li>
+ <li><span>Таймер з’явився в годиннику телефона?</span><button class="btn p w" id="tOk">Так, увімкнути</button></li></ol>
  <div class="acts"><button class="btn w" id="tNo">Не зараз</button></div>`;
  const end=()=>{dlg.close();if(U.v=="mine")renderMine()};
- $("tTry").onclick=()=>tOpen(1);$("tNo").onclick=end;$("tOk").onclick=()=>{tSet(TNK,"1");end();toast("Тепер дзвонить таймер iPhone")};dlg.showModal();dlg.scrollTop=0}
-const tCard=()=>T_IOS&&T_TOP?`<div class="card"><label class="swr"><span><b>Таймер iPhone</b><small>Дзвенить, навіть якщо додаток закрито. Без нього таймер дзвенить, лише поки додаток відкритий або згорнутий.</small></span><input type="checkbox" role="switch" data-tnat${tNat()?" checked":""}></label></div>`:"";
+ $("tTry").onclick=()=>tOpen(1,"Перевірка");$("tNo").onclick=end;$("tOk").onclick=()=>{tSet(TNK,"1");end();toast("Тепер дзвонить таймер "+T_PH)};dlg.showModal();dlg.scrollTop=0}
+const tCard=()=>T_CAN?`<div class="card"><label class="swr"><span><b>Таймер ${T_PH}</b><small>Дзвенить, навіть якщо додаток закрито. Без нього таймер дзвенить, лише поки додаток відкритий або згорнутий.</small></span><input type="checkbox" role="switch" data-tnat${tNat()?" checked":""}></label></div>`:"";
 document.addEventListener("change",e=>{if(!e.target.matches?.("[data-tnat]"))return;if(e.target.checked){e.target.checked=false;askNative()}else{tSet(TNK,"0");toast("Дзвонитиме сам додаток")}});
 // Після перезапуску таймери повертаються, а звук вмикається з першого дотику
 try{TM=(JSON.parse(tGet(TLK)||"[]")||[]).filter(x=>x&&x.end>Date.now()-1800000&&x.end<Date.now()+864e5).map(x=>({end:+x.end,name:String(x.name||"Таймер"),...(x.nat?{nat:true}:{}),...(x.rung?{rung:true}:{})}))}catch(e){TM=[]}
 if(TM.length){tRun();if(TM.some(x=>!x.nat&&x.end+TRING>Date.now()))document.addEventListener("click",e=>{if(!tU&&!e.target.closest?.("[data-tx],[data-tm]"))tArm()},{once:true,capture:true})}
+tMissing();
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
@@ -5103,7 +5565,7 @@ function renderHome(){
  quick:()=>sec("Швидко, до 15 хвилин",quick,`<button class="link" data-mood="quick">Усі</button>`,"⚡","c-ye")};
  $("v-home").innerHTML=`<div class="wrap">
  <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>Що сьогодні смачненького? Обирай і готуй!</p>
- <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
+ <div class="sfr"><button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button>${SCAN_OK?'<button class="scq e" data-scan aria-label="Розпізнати за фото">📷</button>':""}</div></div>
  ${lkShow("root",LKB.map(x=>x[0])).map(k=>H[k]()).join("\n ")}
  <button class="lkb" data-look>${IC.filt}Налаштувати цей екран</button>
  </div>`;
@@ -5299,7 +5761,7 @@ function renderPantry(){
   const q=PQ.trim(),pf=q?prodFind(q):null;
   const items=Object.keys(GROUPS).map(g=>[g,Object.entries(ING).filter(([k,v])=>v[1]==g&&(!q||norm(v[0]).includes(norm(q))||pf.has(k))).sort((a,b)=>a[1][0].localeCompare(b[1][0],"uk"))]).filter(x=>x[1].length);
   const mine=[...P].filter(k=>ING[k]).sort((a,b)=>ING[a][0].localeCompare(ING[b][0],"uk"));
-  $("v-pantry").innerHTML=head+`<label class="sfield">${IC.search}<input id="pSearch" type="search" placeholder="Знайти продукт" value="${esc(PQ)}" autocomplete="off"></label>
+  $("v-pantry").innerHTML=head+scCard("Додати за чеком або фото")+`<label class="sfield" style="margin-top:12px">${IC.search}<input id="pSearch" type="search" placeholder="Знайти продукт" value="${esc(PQ)}" autocomplete="off"></label>
   <div class="acts"><button class="btn" data-basic><span class="e">✨</span>Базовий набір</button>${P.size?'<button class="btn" data-pclear><span class="e">🗑️</span>Очистити все</button>':""}</div>
   ${P.size?`<button class="summary" data-pt="ideas"><span class="e">👨‍🍳</span><span><b>${nCan?`Можна приготувати: ${nCan} ${pl(nCan)}`:"Поки нічого повністю. Глянь ідеї"}</b><small>Вдома ${P.size} ${pp(P.size)} · сіль, цукор, олія є завжди</small></span><span class="go">›</span></button>`:""}
   ${q?"":expPanel()+fridgeHTML()}
@@ -5341,7 +5803,7 @@ function renderShop(){
  if(U.v!="shop")return;
  const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.filter(visD).map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length).slice(0,10):[];
  $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Познач куплене, і я запропоную додати його в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}.</p>${frBar()}
- <form class="addf" id="addForm"><input id="addIn" placeholder="Додати продукт…" aria-label="Новий продукт" autocomplete="off"><button class="btn p"><span class="e">➕</span>Додати</button></form>
+ <form class="addf" id="addForm"><input id="addIn" placeholder="Додати продукт…" aria-label="Новий продукт" autocomplete="off"><button class="btn p"><span class="e">➕</span>Додати</button></form>${scCard("Додати за чеком або фото")}
  <div class="card" style="margin-top:4px">${S.shop.length?`<ul class="shopl">${S.shop.map(s=>`<li class="${s.done?"done":""}"><label><input type="checkbox" data-sid="${esc(s.id)}" ${s.done?"checked":""}><span class="e">${s.k?ie(s.k):"🛒"}</span>${esc(s.name)}</label><button class="x" data-del="${esc(s.id)}" aria-label="Видалити">×</button></li>`).join("")}</ul>`:'<p class="sub" style="text-align:center;padding:10px 0">Список порожній. Додай продукти з рецепта кнопкою «Додати в покупки» або вручну.</p>'}
  ${S.shop.length?`<div class="acts"><button class="btn w" data-copyshop><span class="e">📋</span>Скопіювати</button>${S.shop.some(s=>s.done&&!s.b)?'<button class="btn w" data-cleardone><span class="e">🧹</span>Прибрати</button>':""}</div>`:""}</div>
  ${buyBar()}<h3 class="grp"><span class="ico s c-ye e">💡</span>Ідеї: бракує 1–3 продуктів</h3>${ideas.length?`<div class="list">${ideas.map(([r,m])=>mrow(r,{subHTML:`<span class="need">Бракує: ${m.map(k=>esc(ING_N(k))).join(", ")}</span>`,extra:`<button class="plus" data-add="${m.join(",")}" aria-label="Додати в покупки">+</button>`})).join("")}</div>`:`<p class="sub" style="margin:0 4px">Познач, що є вдома, у холодильнику, і тут зʼявляться ідеї.</p>`}</div>`;
@@ -5412,4 +5874,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=39"></script></body></html>
+<script type="module" src="cloud.js?v=40"></script></body></html>
