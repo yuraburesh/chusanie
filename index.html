@@ -4558,34 +4558,37 @@ self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,g
 // Фільтри спільні всюди. Можна вибрати кілька: у межах групи підходить будь-який, групи поєднуються.
 // Лише «Що хочеться» (w) вимагає всього одразу: дієтичне і без мʼяса.
 const TDK="chushanie.today",tdKeys=r=>r.i.filter(x=>!x.o&&ING[x.k]).map(x=>x.k),tdCh=k=>/chick/.test(k)||["thigh","wings","drumsticks","turkey"].includes(k),tdFi=k=>ING[k][1]=="f"||["tuna","sprats","fishsticks"].includes(k);
+// Солодке: десерти, нагода «Солодке» і солодкі сніданки. На напої й соуси смак не впливає
+const TDSW=new Set("syrnyky overnight-oats pancakes nalesniki a-oats-pb a-leniwe a-smoothie-bowl c-baked-oats n-oven-syrnyky e-homog-pancakes e-chia-pudding n-apple-chips n-honey-peanuts n-candied-nuts".split(" ")),tdSw=r=>r.b=="Десерт"||TDSW.has(r.id)||ocHas(ocBy("sweet"),r);
 const TDG=[
  ["p","🧊","Продукти",[["have","🧊","Є всі продукти"],["near","🛒","Бракує 1–2"]]],
+ ["b","🍽️","Яка страва",[...[["Сніданок"],["Суп","Перші страви (супи)"],["Основна страва","Другі страви"],["Салат"],["Суші й поке"],["Стріт-фуд і перекус"],["Піца й випічка"],["Десерт"]].map(([b,l])=>[b,BIC[b],l||b,r=>r.b==b]),["snack","🥨","Снеки",r=>ocHas(ocBy("snack"),r)],["kd","🥤","Напої",r=>kindOf(r)=="d"],["ka","🍸","Коктейлі 18+",r=>kindOf(r)=="a"],["ks","🥫","Соуси",r=>kindOf(r)=="s"],...DBLOCKS.map(b=>[b,BIC[b]||"🥤",b,r=>r.b==b,1])]],
+ ["s","👅","Смак",[["salt","🧂","Солоне",r=>kindOf(r)!="f"||!tdSw(r)],["sweet","🍬","Солодке",r=>kindOf(r)!="f"||tdSw(r)]]],
  ["t","⏱️","Час",[["15","","До 15 хв",r=>r.t<=15],["30","","15–30 хв",r=>r.t>15&&r.t<=30],["60","","30–60 хв",r=>r.t>30&&r.t<=60],["61","","Понад годину",r=>r.t>60]]],
  ["w","😋","Що хочеться",[["diet","🥗","Дієтичне",r=>r.tg.includes("healthy")||r.tg.includes("slim")],["protein","💪","Багато білка"],["veg","🥦","Без мʼяса"],["lazy","😴","Ліньки готувати"],["fest","🎉","Святкове"],["prep","🍱","Заготовка наперед"]]],
- ["m","🍗","З чим",[["chicken","🍗","Курка й індичка",r=>tdKeys(r).some(tdCh)],["meat","🥩","Мʼясо й ковбаси",r=>tdKeys(r).some(k=>ING[k][1]=="m"&&!tdCh(k))],["fish","🐟","Риба й морепродукти",r=>tdKeys(r).some(tdFi)]]],
- ["b","📖","Розділ",[...BLOCKS,...DBLOCKS].map(b=>[b,BIC[b]||"🍽",b,r=>r.b==b])]];
-for(const o of TDG[2][3])o[3]=o[3]||(r=>r.tg.includes(o[0]));
-const TDQ=["t:15","w:diet","w:lazy","w:protein"]; // завжди видно в рядку, решта — коли вибрано
-const tdNone=()=>({p:[],t:[],w:[],m:[],b:[]});let TF=tdNone();
+ ["m","🍗","З чим",[["chicken","🍗","Курка й індичка",r=>tdKeys(r).some(tdCh)],["meat","🥩","Мʼясо й ковбаси",r=>tdKeys(r).some(k=>ING[k][1]=="m"&&!tdCh(k))],["fish","🐟","Риба й морепродукти",r=>tdKeys(r).some(tdFi)]]]];
+for(const o of TDG.find(g=>g[0]=="w")[3])o[3]=o[3]||(r=>r.tg.includes(o[0]));
+const TDQ=["s:salt","s:sweet","t:15","w:diet","w:lazy"]; // завжди видно в рядку, решта — коли вибрано
+const tdNone=()=>({p:[],b:[],s:[],t:[],w:[],m:[]});let TF=tdNone();
 try{const v=JSON.parse(localStorage.getItem(TDK)||"{}");
  if(typeof v.p=="string"){TF.p=v.p=="any"?[]:[v.p];TF.t=v.t?["15","30","60"].slice(0,["15","30","60"].indexOf(v.t)+1):[];TF.w=v.d?["diet"]:[]}
  else for(const [g,,,o] of TDG)if(Array.isArray(v[g]))TF[g]=o.map(x=>x[0]).filter(x=>v[g].includes(x))}catch(e){}
 // Напій, соус і рецепт чоловічого роду, страва жіночого
 const tdM=c=>c==tdL&&kindL(c.all())!="f";
-// H — головна, L — нижня панель зі списку; all дає страви, з яких вибираємо
-const tdH={cur:"",seen:[],all:()=>R.filter(r=>visD(r)&&hasPh(r.id))},tdL={cur:"",seen:[],ids:[],all(){return this.ids.map(i=>BY[i])}};
+// H — головна (напої й соуси випадають, лише якщо їх вибрати), L — нижня панель зі списку; all дає страви, з яких вибираємо
+const tdH={cur:"",seen:[],all:()=>R.filter(r=>vis(r)&&hasPh(r.id))},tdL={cur:"",seen:[],ids:[],all(){return this.ids.map(i=>BY[i])}};
 // Фільтр, який у цьому списку нічого не змінює (напр. «Супи» в супах), не показуємо і не враховуємо
-function tdHas(c){const a=c.all();return TDG.map(([g,e,n,o])=>[g,e,n,g=="p"?o:o.filter(x=>{const k=a.filter(x[3]).length;return k&&k<a.length})]).filter(g=>g[3].length)}
+function tdHas(c){const a=c.all(),f=a.some(r=>kindOf(r)=="f");return TDG.map(([g,e,n,o])=>[g,e,n,g=="p"?o:o.filter(x=>{if(x[4]&&f)return false;const k=a.filter(x[3]).length;return k&&k<a.length})]).filter(g=>g[3].length)}
 function tdPool(c,f=TF,H=tdHas(c)){const on=H.map(([g,,,o])=>[g,o.filter(x=>f[g].includes(x[0]))]).filter(x=>x[1].length);
  if(!P.size&&on.some(x=>x[0]=="p"))return [];
- return c.all().filter(r=>on.every(([g,o])=>{if(g=="p"){const n=miss(r).length;return o.some(x=>x[0]=="have"?!n:n==1||n==2)}return g=="w"?o.every(x=>x[3](r)):o.some(x=>x[3](r))}))}
+ const f1=c==tdH&&!on.some(x=>x[0]=="b");return c.all().filter(r=>(!f1||kindOf(r)=="f")&&on.every(([g,o])=>{if(g=="p"){const n=miss(r).length;return o.some(x=>x[0]=="have"?!n:n==1||n==2)}return g=="w"?o.every(x=>x[3](r)):o.some(x=>x[3](r))}))}
 const tdN=(c,H=tdHas(c))=>H.reduce((n,[g,,,o])=>n+o.filter(x=>TF[g].includes(x[0])).length,0);
 // Страви не повторюються, доки не випадуть усі з добірки
 function tdPick(c,pool){let l=pool.filter(r=>!c.seen.includes(r.id));if(!l.length){c.seen=[];l=pool.filter(r=>r.id!=c.cur);if(!l.length)l=pool}
  c.cur=l[Math.floor(Math.random()*l.length)].id;c.seen.push(c.cur)}
 function tdEmpty(c){
  const H=tdHas(c);if(TF.p.length&&!P.size)return `<div class="hero0"><span class="e">🧊</span><b>Холодильник ще порожній</b><p>Познач продукти, які маєш, і тут випадатиме щось із них.</p><button class="btn p" data-v="pantry">Заповнити холодильник</button></div>`;
- const o=[TF.p.length==1&&TF.p[0]=="have"&&["p=near","Показати, де бракує 1–2",{p:["near"]}],["t=","Показати з будь-яким часом",{t:[]}],["m=","Показати з будь-чим",{m:[]}],["b=","Показати з усіх розділів",{b:[]}],["w=","Прибрати «Що хочеться»",{w:[]}],["p=","Показати з будь-яких продуктів",{p:[]}]].find(x=>x&&tdPool(c,{...TF,...x[2]},H).length)||["all=","Скинути фільтри"];
+ const o=[TF.p.length==1&&TF.p[0]=="have"&&["p=near","Показати, де бракує 1–2",{p:["near"]}],["t=","Показати з будь-яким часом",{t:[]}],["m=","Показати з будь-чим",{m:[]}],["s=","Показати і солоне, і солодке",{s:[]}],["b=","Показати серед усіх страв",{b:[]}],["w=","Прибрати «Що хочеться»",{w:[]}],["p=","Показати з будь-яких продуктів",{p:[]}]].find(x=>x&&tdPool(c,{...TF,...x[2]},H).length)||["all=","Скинути фільтри"];
  return `<div class="hero0"><span class="e">🤷</span><b>З такими фільтрами нічого немає</b><button class="btn p" data-tf="${o[0]}">${o[1]}</button></div>`}
 const tdChip=(g,[v,e,l])=>{const on=TF[g].includes(v);return `<button class="chip${on?" on":""}" aria-pressed="${on}" data-tf="${g}:${esc(v)}">${e?`<span class="e">${e}</span>`:""}${esc(SHORT[l]||l)}</button>`};
 // Коротка назва продукту: «йогурт натуральний / грецький» → «йогурт натуральний»
@@ -4608,8 +4611,8 @@ function tdSheet(){tdS.innerHTML=`<div class="sheet" role="dialog" aria-label="�
 // Панель з усіма фільтрами: відкривається і з головної, і зі списку
 let tdC=tdH;
 const tdDraw=c=>{if(c==tdL)return tdSheet();const w=$("v-home").querySelector(".heroW");if(w)w.innerHTML=tdHome()};
-function tdFilt(){const H=tdHas(tdC),n=tdPool(tdC,TF,H).length,k=kindL(tdC.all()),em=TF.p.length&&!P.size,y=tdFS.firstChild?.scrollTop||0;
- tdFS.innerHTML=`<div class="sheet" role="dialog" aria-label="Фільтри"><div class="grab"></div><h2 class="t2 tdt">Фільтри</h2><p class="sub tdh">Можна вибрати кілька одразу</p>${H.map(([g,e,l,o])=>`<h3><span class="e">${e}</span>${l}</h3><div class="chips">${o.map(x=>tdChip(g,x)).join("")}</div>`).join("")}<div class="foot"><button class="btn" data-tf="all="${tdN(tdC,H)?"":" disabled"}>Скинути</button><button class="btn p w" data-tfc${n||em?"":" disabled"}>${n?`Вибрати з ${n} ${tdGen(n,k)}`:em?"Холодильник порожній":"Нічого не знайдено"}</button></div></div>`;tdFS.firstChild.scrollTop=y}
+function tdFilt(){const H=tdHas(tdC),l=tdPool(tdC,TF,H),n=l.length,k=kindL(l),em=TF.p.length&&!P.size,y=tdFS.firstChild?.scrollTop||0;
+ tdFS.innerHTML=`<div class="sheet" role="dialog" aria-label="Фільтри"><div class="grab"></div><h2 class="t2 tdt">Фільтри</h2><p class="sub tdh">Можна вибрати кілька одразу</p>${H.map(([g,e,t,o])=>`<h3><span class="e">${e}</span>${t}</h3><div class="chips">${o.map(x=>tdChip(g,x)).join("")}</div>`).join("")}<div class="foot"><button class="btn" data-tf="all="${tdN(tdC,H)?"":" disabled"}>Скинути</button><button class="btn p w" data-tfc${n||em?"":" disabled"}>${n?`Вибрати з ${n} ${tdGen(n,k)}`:em?"Холодильник порожній":"Нічого не знайдено"}</button></div></div>`;tdFS.firstChild.scrollTop=y}
 const tdGen=(n,k)=>({f:["страви","страв"],s:["соусу","соусів"],d:["напою","напоїв"],a:["коктейлю","коктейлів"],x:["рецепта","рецептів"]})[k][n%10==1&&n%100!=11?0:1];
 function tdClose(){tdS.hidden=tdFS.hidden=true}
 function tdSet(v){const i=v.search(/[:=]/),g=v.slice(0,i),x=v.slice(i+1);if(g=="all")TF=tdNone();else if(v[i]=="=")TF[g]=x?[x]:[];else TF[g]=TF[g].includes(x)?TF[g].filter(y=>y!=x):[...TF[g],x];
