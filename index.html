@@ -472,6 +472,9 @@ ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line
 .dlg input.cin2{display:block;width:100%;height:48px;margin-top:12px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px/1.2 var(--f);color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;outline:0;accent-color:auto}
 .dlg input.cin2:focus{border-color:#ff7a3d;box-shadow:0 0 0 3px rgba(255,122,61,.18)}
 .dlg input.cin2::placeholder{color:var(--mut);font-weight:500}
+.askc{margin-top:12px}.askc h3{font:800 15px/1.2 var(--f)}.askc ul{list-style:none;margin:6px 0 0;padding:0}.askc li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.askc li:first-child{border:0}
+.askc li>.e{width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:22px}.askc li>.e img,.askc li>.e svg{max-width:30px;max-height:30px}.askc .at{flex:1;min-width:0}.askc .at b{display:block;font:700 14px/1.25 var(--f);overflow-wrap:anywhere}.askc .at small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.35}
+.askc .btn.g{flex:none;padding:0 12px}.askc .bx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:20px}
 dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
@@ -4222,6 +4225,57 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  const d=t.closest("[data-od]");if(d){e.stopPropagation();return openReader(ocDrinks().map(r=>r.id),d.dataset.od,"list")}
  const r=t.closest("[data-ocr]");if(r){e.stopPropagation();const sh=r.closest("#fSheet"),x=r.parentNode.scrollLeft;U.o=r.dataset.ocr;
   if(sh){renderFilter();ocSee(sh,x)}else{TITLE=ocBy(U.o).n;renderList();$("v-list").scrollTop=0;ocSee($("v-list"),x)}}},true);
+// Відповіді на запити «Попросити додати продукт». Ключ: назва із запиту (будь-який регістр).
+// Значення: ключ продукту в ING, якщо його додано чи він уже був під іншою назвою, або "!причина", якщо не додаємо.
+// Приклад: "сирні палички":"cheesesticks", "корм для кота":"!у книзі лише продукти для страв"
+const ASKED={
+};
+// ── «Попросити додати продукт»
+// S.ask={id:{n,ts}}: назва й час зміни, відʼємний час = прибрано. Надсилає cloud.js, розбирає щотижневе завдання.
+const ASKMAX=12;
+const askKey=n=>norm(n).replace(/\s+/g," ").trim();
+const askList=()=>Object.entries(S.ask||{}).filter(([,x])=>x.ts>0).sort((a,b)=>a[1].ts-b[1].ts);
+function askSame(n){const w=askKey(n);return Object.keys(ING).find(k=>!k.startsWith("my_")&&askKey(ING[k][0])==w)||""}
+// {k} уже в списку, {no} не додаємо, {} чекає
+function askState(n){const a=Object.entries(ASKED).find(([w])=>askKey(w)==askKey(n))?.[1];
+ if(a&&a[0]=="!")return{no:a.slice(1)};const k=a&&ING[a]?a:askSame(n);return k?{k}:{}}
+function askDrop(id){const x=S.ask[id];x.ts=-Math.max(Date.now(),Math.abs(x.ts)+1)}
+function mergeAsk(o){let ch=false;S.ask=S.ask||{};for(const[id,x]of Object.entries(o||{})){if(typeof x?.n!="string"||!x.ts||Math.abs(x.ts)<=Math.abs(S.ask[id]?.ts||0))continue;S.ask[id]={n:x.n.slice(0,40),ts:x.ts};ch=true}return ch}
+// свій продукт, який тепер є в загальному списку, стає справжнім: з фото, стравами й тією ж кількістю
+function askUpgrade(){if(!self.CH)return;for(const c of [...S.custom||[]]){const k=c&&c.k&&askState(c.n).k;if(!k)continue;
+ if(P.has(c.k)&&!P.has(k)){const q=S.qty[c.k];P.add(k);if(q&&q.u==(UNITS(k)||"шт"))S.qty[k]=q}
+ for(const s of S.shop)if(s&&s.k==c.k)s.k=k;
+ P.delete(c.k);delete S.qty[c.k];delete ING[c.k];S.custom=S.custom.filter(x=>x!=c)}}
+// без cloud.js (версія в Claude) надсилати нікуди
+const askOn=()=>!!document.querySelector('script[src^="cloud.js"]');
+function askHTML(q){if(!askOn())return"";const l=q?[]:askList();
+ return `<button class="addmine" data-ask>🙋 ${q?`Попросити додати «${esc(q)}»`:"Попросити додати продукт"}</button>${l.length?`<div class="card askc"><h3>Твої запити</h3><ul>${l.map(([id,x])=>{const s=askState(x.n);
+  return `<li><span class="e">${s.k?ie(s.k):s.no?"🙅":"🕒"}</span><span class="at"><b>${esc(x.n)}</b><small>${s.k?"Уже є в списку"+(askKey(ING_N(s.k))!=askKey(x.n)?": "+esc(ING_N(s.k)):""):s.no?"Не додано: "+esc(s.no):"Чекає на розгляд"}</small></span>${s.k&&!P.has(s.k)?`<button class="btn g" data-askin="${esc(id)}">У холодильник</button>`:""}<button class="bx" data-askx="${esc(id)}" aria-label="Прибрати запит: ${esc(x.n)}">×</button></li>`}).join("")}</ul>${l.some(([,x])=>{const s=askState(x.n);return!s.k&&!s.no})?slot("ask"):""}</div>`:""}`}
+function openAsk(name){
+ $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🙋</span> Попросити додати продукт</h2><p class="sub" style="margin-top:6px">Він зʼявиться в списку пізніше, вже з фото і стравами. Запити переглядаються щонеділі.</p>
+ <input id="cName" class="cin2" type="text" maxlength="40" enterkeyhint="send" autocomplete="off" aria-label="Назва продукту" placeholder="Назва, наприклад «Сирні палички»" value="${esc(name)}">
+ <div id="aHint"></div>
+ <div class="acts"><button class="btn p w" id="cOk">Надіслати запит</button><button class="btn" id="cNo">Скасувати</button></div>
+ <p class="sub" style="margin-top:10px">Назву видно без твого імені, тож не пиши нічого особистого.</p>`;
+ const inp=$("cName"),close=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
+ const have=k=>{if(!P.has(k))setStock(k,null);LASTADD=k;close();PQ="";dirty=true;saveState();refresh();toast("«"+ING_N(k)+"» у холодильнику")};
+ const hint=()=>{const n=inp.value.trim(),l=n?[...prodFind(n)].filter(k=>ING[k]&&!k.startsWith("my_")).slice(0,4):[];
+  $("aHint").innerHTML=l.length?`<p class="sub" style="margin:10px 0 6px">Можливо, це вже є в списку:</p><div class="qpre cg">${l.map(k=>`<button class="chip" data-ah="${k}">${esc(ING_N(k))}</button>`).join("")}</div>`:""};
+ inp.oninput=hint;hint();
+ $("leftBody").onclick=e=>{const b=e.target.closest("[data-ah]");if(b)have(b.dataset.ah)};
+ $("cNo").onclick=close;inp.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("cOk").click()}};
+ $("cOk").onclick=()=>{const n=inp.value.replace(/\s+/g," ").trim();if(!n){inp.focus();return}
+  const s=askState(n),l=askList();if(s.k)return have(s.k);
+  if(s.no){toast("Не додано: "+s.no);return}
+  if(l.some(([,x])=>askKey(x.n)==askKey(n))){close();toast("Такий запит уже є");return}
+  if(l.length>=ASKMAX){toast("Можна мати до "+ASKMAX+" запитів. Прибери котрийсь зі старих");return}
+  S.ask=S.ask||{};S.ask["a"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)]={n,ts:Date.now()};
+  close();PQ="";dirty=true;saveState();refresh();toast(self.CHC?.signed?"Дякую! Запит надіслано":"Запит збережено. Увійди, щоб його надіслати")};
+ $("leftDlg").showModal();setTimeout(()=>inp.focus(),50)}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("[data-ask]"))return openAsk(PQ.trim());
+ const i=t.closest("[data-askin]");if(i){const id=i.dataset.askin,k=askState(S.ask[id].n).k;if(!k)return;setStock(k,null);LASTADD=k;askDrop(id);dirty=true;saveState();refresh();toast("«"+ING_N(k)+"» у холодильнику");return}
+ const x=t.closest("[data-askx]");if(x){const id=x.dataset.askx;askDrop(id);saveState();refresh();toast("Запит прибрано",()=>{S.ask[id].ts=Math.abs(S.ask[id].ts)+1;saveState();refresh()})}});
 // ── Холодильник: полиці, кількості, списання після готування, залишки страв
 if(!S.qty||typeof S.qty!="object")S.qty={};
 if(!Array.isArray(S.dl))S.dl=[];
@@ -4230,7 +4284,7 @@ if(!Array.isArray(S.custom))S.custom=[];
 function geIcon(g){try{return GE[g]?.[0]}catch(e){return null}}
 function loadCustom(){for(const c of S.custom)if(c&&c.k&&!ING[c.k]){ING[c.k]=[c.n,c.g];if(!IE[c.k])IE[c.k]=geIcon(c.g)||"🛒"}}
 // старі ключі після злиття продуктів → нові
-function normStock(){loadCustom();for(const k of Object.keys(S.qty)){const t=ING_MERGE[k];if(t){const a=S.qty[t],b=S.qty[k];if(!a)S.qty[t]=b;else if(b&&a.u==b.u)S.qty[t]={n:Math.round((a.n+b.n)*10)/10,u:a.u};delete S.qty[k]}else if(!ING[k])delete S.qty[k]}
+function normStock(){loadCustom();askUpgrade();for(const k of Object.keys(S.qty)){const t=ING_MERGE[k];if(t){const a=S.qty[t],b=S.qty[k];if(!a)S.qty[t]=b;else if(b&&a.u==b.u)S.qty[t]={n:Math.round((a.n+b.n)*10)/10,u:a.u};delete S.qty[k]}else if(!ING[k])delete S.qty[k]}
  for(const s of S.shop)if(s&&s.k&&ING_MERGE[s.k])s.k=ING_MERGE[s.k];
  for(const k of [...P])if(!ING[k])P.delete(k)}
 loadCustom();for(const k of fixKeys(S.pantry))P.add(k);normStock();
@@ -4310,12 +4364,13 @@ function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:u
  <div class="qstep"><button class="qb" data-qs="-1">−</button><output id="qV">${fmtN(v,u)}</output><button class="qb" data-qs="1">+</button></div>
  <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}</div>
  <div class="acts"><button class="btn p w" id="qOk">Зберегти</button></div>
- <div class="acts"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qAny">Є, без кількості</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button></div>':""}`;
+ <div class="acts"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qAny">Є, без кількості</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button>'+(askOn()&&!askList().some(([,x])=>askKey(x.n)==askKey(ING[k][0]))?'<button class="btn" id="qAsk">🙋 Попросити фото і страви</button>':"")+'</div>':""}`;
  const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);out.textContent=fmtN(v,u)};
  $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
  $("qOk").onclick=()=>{setStock(k,v,u);done()};
  $("qNone").onclick=()=>{setStock(k,0);addShopAsk(k);done()};
  $("qAny").onclick=()=>{setStock(k,null);done()};
+ if($("qAsk"))$("qAsk").onclick=()=>{const n=ING[k][0];$("leftDlg").close();openAsk(n)};
  if($("qDel"))$("qDel").onclick=()=>{setStock(k,0);S.custom=S.custom.filter(c=>c.k!=k);delete ING[k];done()};
  const done=()=>{$("leftBody").onclick=null;$("leftDlg").close();dirty=true;saveState();refresh()};
  $("leftDlg").showModal()}
@@ -4355,21 +4410,6 @@ function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r
   toast(gone.length?`Закінчується: ${gone.slice(0,3).map(k=>ING_N(k)).join(", ")}`:"Холодильник оновлено")};
 }
 
-// діалог «свій продукт»
-function openCustom(name){let g="b";
- $("leftBody").innerHTML=`<h2 class="t2">➕ Свій продукт</h2><p class="sub" style="margin-top:6px">Додай те, чого немає в списку. Він стане на полицю, і йому можна вказати кількість.</p>
- <input id="cName" class="cin2" type="text" maxlength="40" enterkeyhint="done" autocomplete="off" placeholder="Назва, наприклад «Сирні палички»" value="${esc(name)}">
- <div class="acts"><button class="btn p w" id="cOk">Додати в холодильник</button></div>
- <p class="sub" style="margin:10px 0 6px">Куди поставити:</p><div class="qpre cg">${Object.keys(GROUPS).map(x=>`<button class="chip${x==g?" on":""}" data-cg="${x}">${geIcon(x)||""} ${esc(GROUPS[x])}</button>`).join("")}</div>
- <div class="acts"><button class="btn" id="cNo">Скасувати</button></div>`;
- $("leftBody").onclick=e=>{const b=e.target.closest("[data-cg]");if(b){g=b.dataset.cg;$("leftBody").querySelectorAll("[data-cg]").forEach(x=>x.classList.toggle("on",x==b))}};
- const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
- $("cNo").onclick=close;$("cName").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("cOk").click()}};
- $("cOk").onclick=()=>{const n=$("cName").value.trim().replace(/\s+/g," ");if(!n){$("cName").focus();return}
-  const same=Object.keys(ING).find(k=>norm(ING[k][0])==norm(n));
-  if(same){setStock(same,P.has(same)&&qOf(same)?qOf(same).n:null);LASTADD=same;close();PQ="";dirty=true;saveState();refresh();toast("Такий продукт уже є, він тепер на полиці");return}
-  const k="my_"+Date.now().toString(36);S.custom.push({k,n,g});loadCustom();setStock(k,null);LASTADD=k;close();PQ="";dirty=true;saveState();refresh();toast("«"+n+"» тепер у холодильнику")};
- $("leftDlg").showModal();setTimeout(()=>$("cName").focus(),50)}
 
 // клавіатура на iPhone: вікно лишається над нею
 if(window.visualViewport){const vv=visualViewport;const fit=()=>{document.documentElement.style.setProperty("--vvh",vv.height+"px");const kb=vv.height<innerHeight*.8;document.querySelectorAll("dialog[open]").forEach(d=>d.classList.toggle("kbo",kb))};vv.addEventListener("resize",fit);fit()}
@@ -4533,7 +4573,7 @@ function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof
  S.mk=mk;S.logx=lx;S.log=log;if(d.hc&&num(d.hc.ts)>(S.hc?.ts||0))S.hc={v:d.hc.v?1:0,ts:d.hc.ts};
  return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc])}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
-self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
+self.CH={mergeMine,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
  // Замінити холодильник, покупки й залишки даними сімʼї. Наявні обʼєкти зберігаються, бо на них можуть посилатися відкриті вікна.
  setHome(id,h,meta){const x=FR().list.find(y=>y.id==id);if(!x)return;Object.assign(x,meta);
@@ -4547,10 +4587,11 @@ self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,g
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{mk:{},logx:[],hc:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
+askUpgrade();
 
 // ════════ випадкова страва: блок «Що поїсти сьогодні» і кнопка в кожному списку ════════
 // Фільтри спільні всюди: p — продукти (any будь-які, have усе є, near бракує 1–2), t — час, d — дієтичне
@@ -4848,7 +4889,7 @@ function renderPantry(){
   ${P.size?`<button class="summary" data-pt="ideas"><span class="e">👨‍🍳</span><span><b>${nCan?`Можна приготувати: ${nCan} ${pl(nCan)}`:"Поки нічого повністю. Глянь ідеї"}</b><small>Вдома ${P.size} ${pp(P.size)} · сіль, цукор, олія є завжди</small></span><span class="go">›</span></button>`:""}
   ${q?"":fridgeHTML()}
   <h3 class="grp"><span class="ico s c-or e">➕</span>Додати продукти<i>${Object.keys(ING).length}</i></h3>
-  <div id="pantryList">${items.map(([g,its])=>{const on=its.filter(([k])=>P.has(k)).length;const open=!!q||POPEN.has(g);return `<div class="pgrp${open?" open":""}"><button class="pgh" data-pg="${g}" aria-expanded="${open}"><span class="ico ${GE[g]?.[1]||"c-or"} e">${GE[g]?.[0]||"🛒"}</span><b>${esc(GROUPS[g])}</b><span class="cnt${on?" has":""}">${on?on+" з "+its.length:its.length}</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pgrid">${its.map(([k,v])=>`<button class="pi${P.has(k)?" on":""}" data-k="${k}" aria-pressed="${P.has(k)}"><span class="e">${ie(k)}</span><span>${esc(v[0])}</span></button>`).join("")}</div></div>`}).join("")||'<p class="empty"><span class="e">🔍</span>Такого продукту немає в списку.</p>'}</div><button class="addmine" data-mycustom>➕ ${q?`Додати «${esc(q)}» як свій продукт`:"Додати свій продукт, якого немає в списку"}</button></div>`;
+  <div id="pantryList">${items.map(([g,its])=>{const on=its.filter(([k])=>P.has(k)).length;const open=!!q||POPEN.has(g);return `<div class="pgrp${open?" open":""}"><button class="pgh" data-pg="${g}" aria-expanded="${open}"><span class="ico ${GE[g]?.[1]||"c-or"} e">${GE[g]?.[0]||"🛒"}</span><b>${esc(GROUPS[g])}</b><span class="cnt${on?" has":""}">${on?on+" з "+its.length:its.length}</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pgrid">${its.map(([k,v])=>`<button class="pi${P.has(k)?" on":""}" data-k="${k}" aria-pressed="${P.has(k)}"><span class="e">${ie(k)}</span><span>${esc(v[0])}</span></button>`).join("")}</div></div>`}).join("")||'<p class="empty"><span class="e">🔍</span>Такого продукту немає в списку.</p>'}</div>${askHTML(q)}</div>`;
   const ps=$("pSearch");ps.oninput=()=>{PQ=ps.value;clearTimeout(pT);pT=setTimeout(()=>{const pos=ps.selectionStart;renderPantry();const n=$("pSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
   return}
  let html=head;
@@ -4868,7 +4909,6 @@ $("v-pantry").addEventListener("click",e=>{const t=e.target;
  const pt=t.closest("[data-pt]");if(pt){PT=pt.dataset.pt;renderPantry();$("v-pantry").scrollTop=0;return}
  const pg=t.closest("[data-pg]");if(pg){const g=pg.dataset.pg;POPEN.has(g)?POPEN.delete(g):POPEN.add(g);const box=pg.parentNode;box.classList.toggle("open",POPEN.has(g));pg.setAttribute("aria-expanded",POPEN.has(g));return}
  const fq=t.closest("[data-fq]");if(fq)return openQty(fq.dataset.fq);
- const mc=t.closest("[data-mycustom]");if(mc)return openCustom(PQ.trim());
  const dlb=t.closest("[data-dl]");if(dlb)return openDish(dlb.dataset.dl);
  const k=t.closest("[data-k]");if(k){const key=k.dataset.k;if(P.has(key)){setStock(key,0)}else{setStock(key,null);LASTADD=key;toast("Додано в холодильник. Торкнись його там, щоб вказати кількість")}dirty=true;saveState();document.querySelectorAll(`#v-pantry .pi[data-k="${key}"]`).forEach(x=>{x.classList.toggle("on",P.has(key));x.setAttribute("aria-pressed",P.has(key))});if(k.classList.contains("hs"))k.remove();if(document.activeElement?.id!="pSearch"){const y=$("v-pantry").scrollTop;renderPantry();$("v-pantry").scrollTop=y}else{const sg=document.querySelector("#v-pantry [data-pt=have]");if(sg)sg.textContent="✅ Що є · "+P.size}return}
  const a=t.closest("[data-add]");if(a){addShop(a.dataset.add.split(","));a.disabled=true;a.textContent="✓";toast("Додано в покупки");return}
@@ -4954,4 +4994,4 @@ const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=32"></script></body></html>
+<script type="module" src="cloud.js?v=33"></script></body></html>
