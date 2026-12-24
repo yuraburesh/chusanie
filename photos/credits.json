@@ -10,11 +10,9 @@
 "src": "photos/g/overnight-oats.webp"
 },
 "pancakes": {
-"file": "File:Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
-"author": "Mae Mu",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/pancakes.webp"
 },
 "croque": {
 "file": "Z-Image-Turbo",
@@ -57,11 +55,9 @@
 "src": "photos/g/baked-pelmeni.webp"
 },
 "vareniki-onion": {
-"file": "File:Wareniki.JPG",
-"page": "https://commons.wikimedia.org/wiki/File:Wareniki.JPG",
-"author": "Brücke-Osteuropa",
-"license": "Public domain",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/vareniki-onion.webp"
 },
 "carbonara": {
 "file": "Z-Image-Turbo",
@@ -84,11 +80,9 @@
 "src": "photos/g/schabowy.webp"
 },
 "beef-stew": {
-"file": "File:Beef stew at Swiss Hotel - Sarah Stierch.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Beef_stew_at_Swiss_Hotel_-_Sarah_Stierch.jpg",
-"author": "Missvain",
-"license": "CC BY 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/beef-stew.webp"
 },
 "kyiv-cutlet": {
 "file": "Z-Image-Turbo",
@@ -121,11 +115,9 @@
 "src": "photos/g/onigiri.webp"
 },
 "sushi-bake": {
-"file": "File:Sushi bake, uncooked.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Sushi_bake,_uncooked.jpg",
-"author": "Valereee",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/sushi-bake.webp"
 },
 "chicken-noodle-soup": {
 "file": "Z-Image-Turbo",
@@ -133,11 +125,9 @@
 "src": "photos/g/chicken-noodle-soup.webp"
 },
 "salmon-soup": {
-"file": "File:Salmon soup at Löyly, Helsinki (52890138067).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Salmon_soup_at_L%C3%B6yly,_Helsinki_(52890138067).jpg",
-"author": "Marty B",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/salmon-soup.webp"
 },
 "caesar": {
 "file": "Z-Image-Turbo",
@@ -150,11 +140,9 @@
 "src": "photos/g/tomato-feta.webp"
 },
 "avo-salmon-salad": {
-"file": "File:Portugal salad (54788213790).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Portugal_salad_(54788213790).jpg",
-"author": "Dale Cruse - 10M views from San Francisco, CA, USA",
-"license": "CC BY 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/avo-salmon-salad.webp"
 },
 "shawarma": {
 "file": "Z-Image-Turbo",
@@ -197,11 +185,9 @@
 "src": "photos/g/tiramisu.webp"
 },
 "cheesecake": {
-"file": "File:New york cheesecake with strawberries.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:New_york_cheesecake_with_strawberries.jpg",
-"author": "Alcinoe at English Wikibooks",
-"license": "Public domain",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/cheesecake.webp"
 },
 "yogurt-parfait": {
 "file": "Z-Image-Turbo",
@@ -229,12 +215,9 @@
 "src": "photos/g/potato-hash.webp"
 },
 "maki-salmon": {
-"file": "tuna, oshinko & salmon maki",
-"page": "https://www.flickr.com/photos/36465870@N04/6131889815",
-"author": "snarkattack",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/maki-salmon.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/maki-salmon.webp"
 },
 "salmon-broccoli": {
 "file": "Z-Image-Turbo",
@@ -247,11 +230,9 @@
 "src": "photos/g/meatballs-tomato.webp"
 },
 "udon-soup": {
-"file": "File:20260425 Tsukimi Udon Restaurant Yoshi Hoan in Ikaruga Japan anagoria.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:20260425_Tsukimi_Udon_Restaurant_Yoshi_Hoan_in_Ikaruga_Japan_anagoria.jpg",
-"author": "anagoria",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/udon-soup.webp"
 },
 "pizza-toasts": {
 "file": "Z-Image-Turbo",
@@ -269,11 +250,9 @@
 "src": "photos/g/a-smoothie-bowl.webp"
 },
 "a-breakfast-burrito": {
-"file": "File:Chorizo breakfast burrito - 17 GRAMS 2024-02-05.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Chorizo_breakfast_burrito_-_17_GRAMS_2024-02-05.jpg",
-"author": "Andy Li",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-breakfast-burrito.webp"
 },
 "a-gratin": {
 "file": "Z-Image-Turbo",
@@ -286,11 +265,9 @@
 "src": "photos/g/a-wedges.webp"
 },
 "a-zucchini-fritters": {
-"file": "File:Greek Zucchini Fritters.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Greek_Zucchini_Fritters.jpg",
-"author": "Christin568",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-zucchini-fritters.webp"
 },
 "a-deruny-mince": {
 "file": "Z-Image-Turbo",
@@ -298,11 +275,9 @@
 "src": "photos/g/a-deruny-mince.webp"
 },
 "a-young-potato": {
-"file": "File:Salmon Steak with boiled new potatoes, asparagus, hollandaise & dill sauces (15980836317).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Salmon_Steak_with_boiled_new_potatoes,_asparagus,_hollandaise_%26_dill_sauces_(15980836317).jpg",
-"author": "CharmaineZoe's Marvelous Melange from England",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-young-potato.webp"
 },
 "a-roast-chicken": {
 "file": "Z-Image-Turbo",
@@ -315,11 +290,9 @@
 "src": "photos/g/a-ribs-bbq.webp"
 },
 "a-stroganoff": {
-"file": "File:Beef Stroganoff-02 cropped.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Beef_Stroganoff-02_cropped.jpg",
-"author": "Pittaya Sroilong  (original file) ; cropped and retouched by Off-shell",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-stroganoff.webp"
 },
 "a-yaki-udon": {
 "file": "Z-Image-Turbo",
@@ -327,11 +300,9 @@
 "src": "photos/g/a-yaki-udon.webp"
 },
 "a-fried-rice-shrimp": {
-"file": "File:Prawn fried rice shrimp bowls.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Prawn_fried_rice_shrimp_bowls.jpg",
-"author": "Jon Sullivan",
-"license": "Public domain",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-fried-rice-shrimp.webp"
 },
 "a-fried-rice-ham": {
 "file": "Z-Image-Turbo",
@@ -339,11 +310,9 @@
 "src": "photos/g/a-fried-rice-ham.webp"
 },
 "a-fish-chips": {
-"file": "File:Cod Fish and Chips - Portland Fish Market.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Cod_Fish_and_Chips_-_Portland_Fish_Market.jpg",
-"author": "Simon Tsu",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-fish-chips.webp"
 },
 "a-trout-oven": {
 "file": "Z-Image-Turbo",
@@ -356,12 +325,9 @@
 "src": "photos/g/a-baked-rolls.webp"
 },
 "a-temaki": {
-"file": "Salmon Sushi Temaki",
-"page": "https://www.flickr.com/photos/34128007@N04/53745694342",
-"author": "Thank You (24 Millions ) views",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/a-temaki.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-temaki.webp"
 },
 "a-poke-shrimp": {
 "file": "Z-Image-Turbo",
@@ -374,12 +340,9 @@
 "src": "photos/g/a-pepperoni.webp"
 },
 "a-pizza-sausage-mush": {
-"file": "Sausage Mushroom pizza",
-"page": "https://www.flickr.com/photos/19452106@N00/51692501187",
-"author": "naotoj",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/a-pizza-sausage-mush.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-pizza-sausage-mush.webp"
 },
 "b-pomidorowa": {
 "file": "Z-Image-Turbo",
@@ -402,26 +365,19 @@
 "src": "photos/g/b-shoyu-ramen.webp"
 },
 "b-kartoflanka": {
-"file": "Potato Soup",
-"page": "https://www.flickr.com/photos/64401168@N00/2238550149",
-"author": "Average Jane",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/b-kartoflanka.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-kartoflanka.webp"
 },
 "b-shuba": {
-"file": "File:Selidi pod shuboi.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Selidi_pod_shuboi.jpg",
-"author": "User:Zserghei",
-"license": "Public domain",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-shuba.webp"
 },
 "b-caprese": {
-"file": "File:Insalata Caprese 2006.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Insalata_Caprese_2006.jpg",
-"author": "Cave cattum",
-"license": "CC BY-SA 3.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-caprese.webp"
 },
 "b-cheese-tomato-salad": {
 "file": "Z-Image-Turbo",
@@ -429,12 +385,9 @@
 "src": "photos/g/b-cheese-tomato-salad.webp"
 },
 "b-crispy-chicken-burger": {
-"file": "Crispy-Chicken-Burger",
-"page": "https://www.flickr.com/photos/115225894@N07/54380260364",
-"author": "ccnull.de Bilddatenbank",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/b-crispy-chicken-burger.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-crispy-chicken-burger.webp"
 },
 "b-corn-dog": {
 "file": "Z-Image-Turbo",
@@ -467,11 +420,9 @@
 "src": "photos/g/a-chicken-alfredo.webp"
 },
 "a-cottage-pie": {
-"file": "File:Shepherds pie - The Kew Greenhouse Cafe 2025-05-14.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg",
-"author": "Andy Li",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-cottage-pie.webp"
 },
 "a-croissant-ham": {
 "file": "Z-Image-Turbo",
@@ -514,26 +465,19 @@
 "src": "photos/g/a-focaccia.webp"
 },
 "a-french-toast": {
-"file": "Stuffed French Toast (Ear Wax Cafe)",
-"page": "https://www.flickr.com/photos/97321205@N00/485750003",
-"author": "Kim Scarborough",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/a-french-toast.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-french-toast.webp"
 },
 "a-fried-pelmeni": {
-"file": "File:Пельмени жареные.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%B8_%D0%B6%D0%B0%D1%80%D0%B5%D0%BD%D1%8B%D0%B5.jpg",
-"author": "Pannet",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-fried-pelmeni.webp"
 },
 "a-futomaki": {
-"file": "File:Packaged sushi with non-raw fish.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Packaged_sushi_with_non-raw_fish.jpg",
-"author": "Maor X",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-futomaki.webp"
 },
 "a-golabki": {
 "file": "Z-Image-Turbo",
@@ -546,11 +490,9 @@
 "src": "photos/g/a-gunkan.webp"
 },
 "a-hasselback": {
-"file": "File:Hassel Back Spuds.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Hassel_Back_Spuds.jpg",
-"author": "jules",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-hasselback.webp"
 },
 "a-hot-sandwiches": {
 "file": "Z-Image-Turbo",
@@ -563,18 +505,14 @@
 "src": "photos/g/a-instant-stirfry.webp"
 },
 "a-jajecznica": {
-"file": "File:Cafe Vettro - Country Fried Steak and Gravy.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Cafe_Vettro_-_Country_Fried_Steak_and_Gravy.jpg",
-"author": "Calgary Reviews",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-jajecznica.webp"
 },
 "a-leniwe": {
-"file": "File:Pierogi leniwe with yogurt.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Pierogi_leniwe_with_yogurt.jpg",
-"author": "Dieta Trening Suplementacja",
-"license": "CC BY 3.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-leniwe.webp"
 },
 "a-nigiri": {
 "file": "Z-Image-Turbo",
@@ -592,11 +530,9 @@
 "src": "photos/g/a-pelmeni-cream-mush.webp"
 },
 "a-pierozki": {
-"file": "File:Piroshki.JPG",
-"page": "https://commons.wikimedia.org/wiki/File:Piroshki.JPG",
-"author": "Evilmonkey0013 at English Wikipedia",
-"license": "CC BY 3.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-pierozki.webp"
 },
 "a-placki-salmon": {
 "file": "Z-Image-Turbo",
@@ -609,18 +545,14 @@
 "src": "photos/g/a-poke-chicken.webp"
 },
 "a-salmon-bagel": {
-"file": "File:Bagel and salmon.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Bagel_and_salmon.jpg",
-"author": "FranHogan",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-salmon-bagel.webp"
 },
 "a-sausage-rolls": {
-"file": "File:Marmite & pork sausage roll - The Roastery 2024-04-05.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Marmite_%26_pork_sausage_roll_-_The_Roastery_2024-04-05.jpg",
-"author": "Andy Li",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-sausage-rolls.webp"
 },
 "a-schab-pieczony": {
 "file": "Z-Image-Turbo",
@@ -628,18 +560,14 @@
 "src": "photos/g/a-schab-pieczony.webp"
 },
 "a-smashed-potatoes": {
-"file": "File:Baked Smashed Potatoes.JPG",
-"page": "https://commons.wikimedia.org/wiki/File:Baked_Smashed_Potatoes.JPG",
-"author": "ParentingPatch",
-"license": "CC BY-SA 3.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-smashed-potatoes.webp"
 },
 "a-tempura-roll": {
-"file": "File:Spider Roll and Tempura Shrimp Roll fancy maki.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Spider_Roll_and_Tempura_Shrimp_Roll_fancy_maki.jpg",
-"author": "Loozrboy",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-tempura-roll.webp"
 },
 "a-turkey-meatballs": {
 "file": "Z-Image-Turbo",
@@ -647,11 +575,9 @@
 "src": "photos/g/a-turkey-meatballs.webp"
 },
 "a-udon-shrimp": {
-"file": "File:Nabeyaki udon.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Nabeyaki_udon.jpg",
-"author": "Blue Lotus from Tokyo",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-udon-shrimp.webp"
 },
 "b-american-pancakes": {
 "file": "Z-Image-Turbo",
@@ -659,11 +585,9 @@
 "src": "photos/g/b-american-pancakes.webp"
 },
 "b-baked-apples": {
-"file": "File:Hot and Sweet Baked Apples - 50495420941.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495420941.jpg",
-"author": "Alabama Extension",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-baked-apples.webp"
 },
 "b-bbq-sauce": {
 "file": "Z-Image-Turbo",
@@ -686,11 +610,9 @@
 "src": "photos/g/b-crab-avocado.webp"
 },
 "b-french-hotdog": {
-"file": "File:Hot dog (France).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Hot_dog_(France).jpg",
-"author": "Arnaud 25",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-french-hotdog.webp"
 },
 "b-german-potato": {
 "file": "Z-Image-Turbo",
@@ -708,11 +630,9 @@
 "src": "photos/g/b-jarzynowa.webp"
 },
 "b-lazy-biscuit-cake": {
-"file": "File:Biscuit Chocolate Cake Recipe An Eggless No-Bake Cake.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Biscuit_Chocolate_Cake_Recipe_An_Eggless_No-Bake_Cake.jpg",
-"author": "Sonia Goyal Jaipur",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-lazy-biscuit-cake.webp"
 },
 "b-mozz-sticks": {
 "file": "Z-Image-Turbo",
@@ -735,12 +655,9 @@
 "src": "photos/g/b-nice-cream.webp"
 },
 "b-pumpkin-cream": {
-"file": "Pumpkin cream soup",
-"page": "https://www.flickr.com/photos/85936780@N00/48146054162",
-"author": "pelican",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/b-pumpkin-cream.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-pumpkin-cream.webp"
 },
 "b-rosol": {
 "file": "Z-Image-Turbo",
@@ -748,11 +665,9 @@
 "src": "photos/g/b-rosol.webp"
 },
 "b-sausage-puff": {
-"file": "File:Saucijzenbroodje.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Saucijzenbroodje.jpg",
-"author": "Takeaway",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-sausage-puff.webp"
 },
 "b-sernik": {
 "file": "Z-Image-Turbo",
@@ -765,19 +680,14 @@
 "src": "photos/g/b-smash-burger.webp"
 },
 "b-solyanka": {
-"file": "File:Fischsolianka Schifferkrug Kuhle.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Fischsolianka_Schifferkrug_Kuhle.jpg",
-"author": "Benreis",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-solyanka.webp"
 },
 "b-sprats-layered": {
-"file": "Seven layer salad times two.",
-"page": "https://www.flickr.com/photos/63472703@N00/313037625",
-"author": "melvinrobertw",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/b-sprats-layered.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-sprats-layered.webp"
 },
 "b-strawberry-mascarpone": {
 "file": "Z-Image-Turbo",
@@ -790,11 +700,9 @@
 "src": "photos/g/b-unagi.webp"
 },
 "b-zapiekanka-salami": {
-"file": "File:Zapiekanka z bliska 20150412 141532.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Zapiekanka_z_bliska_20150412_141532.jpg",
-"author": "Artur Nowacki",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-zapiekanka-salami.webp"
 },
 "banana-pancakes": {
 "file": "Z-Image-Turbo",
@@ -807,27 +715,19 @@
 "src": "photos/g/california.webp"
 },
 "caviar-toasts": {
-"file": "File:Бутерброды с икрой.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%82%D0%B5%D1%80%D0%B1%D1%80%D0%BE%D0%B4%D1%8B_%D1%81_%D0%B8%D0%BA%D1%80%D0%BE%D0%B9.jpg",
-"author": "Дмитрий Шипуля",
-"license": "Public domain",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/caviar-toasts.webp"
 },
 "cheese-plate": {
-"file": "Ning and Hong's Cheese Platter - photo by Julia",
-"page": "https://www.flickr.com/photos/10559879@N00/3517136756",
-"author": "avlxyz",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/cheese-plate.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/cheese-plate.webp"
 },
 "cheese-soup": {
-"file": "cheese soup, with croutons",
-"page": "https://www.flickr.com/photos/75001512@N00/6931802425",
-"author": "Joelk75",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/cheese-soup.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/cheese-soup.webp"
 },
 "chicken-chops": {
 "file": "Z-Image-Turbo",
@@ -855,19 +755,14 @@
 "src": "photos/g/homemade-pelmeni.webp"
 },
 "mac-cheese": {
-"file": "File:Macaroni and cheese (2) (cropped).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(2)_(cropped).jpg",
-"author": "Sumeet Jain from San Francisco, USA",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/mac-cheese.webp"
 },
 "mash-cutlets": {
-"file": "Food & Wine Festival Traditional Kjøttkaker",
-"page": "https://www.flickr.com/photos/21837558@N00/264169966",
-"author": "meshmar2",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/mash-cutlets.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/mash-cutlets.webp"
 },
 "mimosa": {
 "file": "Z-Image-Turbo",
@@ -875,11 +770,9 @@
 "src": "photos/g/mimosa.webp"
 },
 "mivina-pro": {
-"file": "File:Maggi Goreng dengan Telur.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Maggi_Goreng_dengan_Telur.jpg",
-"author": "Dr.Francostein1975",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/mivina-pro.webp"
 },
 "pasta-tuna": {
 "file": "Z-Image-Turbo",
@@ -942,20 +835,14 @@
 "src": "photos/g/a-ebi-roll.webp"
 },
 "a-sushi-burger": {
-"file": "File:Onigirazu (Japanese rice sandwich).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Onigirazu_(Japanese_rice_sandwich).jpg",
-"author": "Kinstone",
-"license": "CC BY-SA 4.0",
-"edited": true,
-"src": "photos/n/a-sushi-burger.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-sushi-burger.webp"
 },
 "a-teriyaki-wings": {
-"file": "File:Baked wings with a soy-honey glaze (10890372824).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Baked_wings_with_a_soy-honey_glaze_(10890372824).jpg",
-"author": "jeffreyw",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/n/a-teriyaki-wings.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-teriyaki-wings.webp"
 },
 "b-grilled-cheese": {
 "file": "Z-Image-Turbo",
@@ -963,20 +850,14 @@
 "src": "photos/g/b-grilled-cheese.webp"
 },
 "b-honey-soy-wings": {
-"file": "Mmm... baked wings with a soy/honey glaze",
-"page": "https://www.flickr.com/photos/7927684@N03/10890372824",
-"author": "jeffreyw",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/b-honey-soy-wings.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-honey-soy-wings.webp"
 },
 "b-salmon-sandwich": {
-"file": "Smoke Salmon Sandwich",
-"page": "https://www.flickr.com/photos/90454079@N00/6870459500",
-"author": "Jun Seita",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/b-salmon-sandwich.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-salmon-sandwich.webp"
 },
 "b-yogurt-tartar": {
 "file": "Z-Image-Turbo",
@@ -989,12 +870,9 @@
 "src": "photos/g/batat-chicken.webp"
 },
 "c-airfryer-chips": {
-"file": "File:DFC 0306 Crisp curled slices of dried citrus peel piled in a small clear bowl showcasing their warm orange and brown hues.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:DFC_0306_Crisp_curled_slices_of_dried_citrus_peel_piled_in_a_small_clear_bowl_showcasing_their_warm_orange_and_brown_hues.jpg",
-"author": "PattayaPatrol",
-"license": "CC BY-SA 4.0",
-"edited": true,
-"src": "photos/n/c-airfryer-chips.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-airfryer-chips.webp"
 },
 "c-chicken-parm": {
 "file": "Z-Image-Turbo",
@@ -1007,12 +885,9 @@
 "src": "photos/g/c-dumpling-soup.webp"
 },
 "c-tonkatsu": {
-"file": "File:Tonkatsu Narikura (54252881048).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Tonkatsu_Narikura_(54252881048).jpg",
-"author": "Dale Cruse from San Francisco, CA, USA",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/n/c-tonkatsu.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-tonkatsu.webp"
 },
 "c-twice-baked-potato": {
 "file": "Z-Image-Turbo",
@@ -1030,12 +905,9 @@
 "src": "photos/g/jacket-potato.webp"
 },
 "kopytka": {
-"file": "File:Kopytka ze skwarkami - 14 IV 2026.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Kopytka_ze_skwarkami_-_14_IV_2026.jpg",
-"author": "Aw58",
-"license": "CC BY 4.0",
-"edited": true,
-"src": "photos/n/kopytka.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/kopytka.webp"
 },
 "pizza-home": {
 "file": "Z-Image-Turbo",
@@ -1043,12 +915,9 @@
 "src": "photos/g/pizza-home.webp"
 },
 "syrnyky": {
-"file": "File:Сирники.JPG",
-"page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D1%80%D0%BD%D0%B8%D0%BA%D0%B8.JPG",
-"author": "The original uploader was Turzh at Ukrainian Wikipedia.",
-"license": "CC BY-SA 3.0",
-"edited": true,
-"src": "photos/n/syrnyky.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/syrnyky.webp"
 },
 "omelet-ham": {
 "file": "Z-Image-Turbo",
@@ -1056,12 +925,9 @@
 "src": "photos/g/omelet-ham.webp"
 },
 "fried-potato": {
-"file": "Fried potatoes",
-"page": "https://www.flickr.com/photos/58246614@N00/2881390493",
-"author": "mdid",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/fried-potato.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/fried-potato.webp"
 },
 "bolognese": {
 "file": "Z-Image-Turbo",
@@ -1069,12 +935,9 @@
 "src": "photos/g/bolognese.webp"
 },
 "placki": {
-"file": "Polish Potato Pancakes",
-"page": "https://www.flickr.com/photos/23206546@N04/11016668073",
-"author": "Rusty Clark ~ 100K Photos",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/placki.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/placki.webp"
 },
 "poke-tuna": {
 "file": "Z-Image-Turbo",
@@ -1087,20 +950,14 @@
 "src": "photos/g/batat-soup.webp"
 },
 "zurek": {
-"file": "Żurek (polish sour rye soup)",
-"page": "https://www.flickr.com/photos/104166365@N06/12270675484",
-"author": "nvarchar",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/zurek.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/zurek.webp"
 },
 "crab-salad": {
-"file": "Kani Salad",
-"page": "https://www.flickr.com/photos/162599911@N07/45771712675",
-"author": "Matt Nicolas Trinidad",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/crab-salad.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/crab-salad.webp"
 },
 "tuna-egg-salad": {
 "file": "Z-Image-Turbo",
@@ -1133,12 +990,9 @@
 "src": "photos/g/beef-pita.webp"
 },
 "a-tuna-cakes": {
-"file": "Thai Fish Cakes - Poppy Thai",
-"page": "https://www.flickr.com/photos/10559879@N00/2205655646",
-"author": "avlxyz",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/a-tuna-cakes.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-tuna-cakes.webp"
 },
 "a-honey-soy-chicken": {
 "file": "Z-Image-Turbo",
@@ -1146,12 +1000,9 @@
 "src": "photos/g/a-honey-soy-chicken.webp"
 },
 "a-chicken-cutlets-cheese": {
-"file": "Chicken meatballs",
-"page": "https://www.flickr.com/photos/52507429@N00/4345540512",
-"author": "jakeprzespo",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/a-chicken-cutlets-cheese.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-chicken-cutlets-cheese.webp"
 },
 "b-salmon-egg-salad": {
 "file": "Z-Image-Turbo",
@@ -1159,12 +1010,9 @@
 "src": "photos/g/b-salmon-egg-salad.webp"
 },
 "b-kebab-bun": {
-"file": "Kebab (home made bread) - ND0_3626",
-"page": "https://www.flickr.com/photos/15216811@N06/8057445659",
-"author": "Nicola since 1972",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/b-kebab-bun.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-kebab-bun.webp"
 },
 "b-pita-salmon": {
 "file": "Z-Image-Turbo",
@@ -1177,20 +1025,14 @@
 "src": "photos/g/b-nachos.webp"
 },
 "b-quesadilla-ham": {
-"file": "quesadillas",
-"page": "https://www.flickr.com/photos/31474531@N00/5452560446",
-"author": "plasticrevolver",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/b-quesadilla-ham.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-quesadilla-ham.webp"
 },
 "b-lavash-crab-roll": {
-"file": "chicken wrap",
-"page": "https://www.flickr.com/photos/35034346243@N01/170634165",
-"author": "stu_spivack",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/b-lavash-crab-roll.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-lavash-crab-roll.webp"
 },
 "b-crepes-nutella": {
 "file": "Z-Image-Turbo",
@@ -1198,20 +1040,14 @@
 "src": "photos/g/b-crepes-nutella.webp"
 },
 "b-szarlotka": {
-"file": "波蘭手工蘋果派 szarlotka babuni。",
-"page": "https://www.flickr.com/photos/74226444@N08/16345200351",
-"author": "PatrickChangeinto",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/b-szarlotka.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-szarlotka.webp"
 },
 "b-mug-cake": {
-"file": "molten chocolate cake",
-"page": "https://www.flickr.com/photos/35034346243@N01/3893301906",
-"author": "stu_spivack",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/b-mug-cake.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-mug-cake.webp"
 },
 "b-honey-mustard": {
 "file": "Z-Image-Turbo",
@@ -1229,12 +1065,9 @@
 "src": "photos/g/c-souffle-pancakes.webp"
 },
 "c-swedish-meatballs": {
-"file": "Before: Ikea Swedish Meatballs, Mashed Potatoes, Gravy and Lingonberry sauce",
-"page": "https://www.flickr.com/photos/82568321@N00/4838369073",
-"author": "fortinbras",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/c-swedish-meatballs.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-swedish-meatballs.webp"
 },
 "c-orange-chicken": {
 "file": "Z-Image-Turbo",
@@ -1242,12 +1075,9 @@
 "src": "photos/g/c-orange-chicken.webp"
 },
 "c-beef-broccoli": {
-"file": "IMG_8494-Edit",
-"page": "https://www.flickr.com/photos/21846780@N03/4588618424",
-"author": "StephenVelasco",
-"license": "CC BY-NC 2.0",
-"edited": true,
-"src": "photos/f/c-beef-broccoli.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-beef-broccoli.webp"
 },
 "c-mushroom-risotto": {
 "file": "Z-Image-Turbo",
@@ -1255,12 +1085,9 @@
 "src": "photos/g/c-mushroom-risotto.webp"
 },
 "c-chicken-pot-pie": {
-"file": "Chicken Pot Pie",
-"page": "https://www.flickr.com/photos/26563887@N00/5058110299",
-"author": "joshua m. neff",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/c-chicken-pot-pie.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-chicken-pot-pie.webp"
 },
 "c-sushi-burrito": {
 "file": "Z-Image-Turbo",
@@ -1268,12 +1095,9 @@
 "src": "photos/g/c-sushi-burrito.webp"
 },
 "c-kimbap": {
-"file": "Kimbap2 [Korean sushi]",
-"page": "https://www.flickr.com/photos/61056459@N05/6380704877",
-"author": "KFoodaddict",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-kimbap.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-kimbap.webp"
 },
 "c-chirashi": {
 "file": "Z-Image-Turbo",
@@ -1281,12 +1105,9 @@
 "src": "photos/g/c-chirashi.webp"
 },
 "c-roasted-tomato-soup": {
-"file": "Mmm... grilled cheese sammich with roasted tomato soup",
-"page": "https://www.flickr.com/photos/7927684@N03/5857257367",
-"author": "jeffreyw",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-roasted-tomato-soup.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-roasted-tomato-soup.webp"
 },
 "c-french-onion-soup": {
 "file": "Z-Image-Turbo",
@@ -1294,68 +1115,44 @@
 "src": "photos/g/c-french-onion-soup.webp"
 },
 "c-cobb-salad": {
-"file": "Cobb salad",
-"page": "https://www.flickr.com/photos/58533294@N00/6750185115",
-"author": "Blue moon in her eyes",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/c-cobb-salad.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cobb-salad.webp"
 },
 "c-ramen-crunch-salad": {
-"file": "Cabbage Salad (Recipe)",
-"page": "https://www.flickr.com/photos/79759097@N00/4220198694",
-"author": "Ruthieki",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/c-ramen-crunch-salad.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-ramen-crunch-salad.webp"
 },
 "c-burrata-tomato": {
-"file": "mozzarella burrata salad",
-"page": "https://www.flickr.com/photos/35034346243@N01/2648693308",
-"author": "stu_spivack",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/c-burrata-tomato.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-burrata-tomato.webp"
 },
 "c-croffles": {
-"file": "Croffle with boba pearls - Palgong Tea, Bentleigh - croissant waffle - top",
-"page": "https://www.flickr.com/photos/10559879@N00/52251214151",
-"author": "avlxyz",
-"license": "CC BY-NC 2.0",
-"edited": true,
-"src": "photos/f/c-croffles.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-croffles.webp"
 },
 "c-detroit-pizza": {
-"file": "Detroit-style pizza",
-"page": "https://www.flickr.com/photos/7633518@N08/52839597367",
-"author": "sarahstierch",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-detroit-pizza.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-detroit-pizza.webp"
 },
 "nalesniki": {
-"file": "Panfried Savoury Crepes with beef and chicken - Borsch, Vodka and Tears AUD14",
-"page": "https://www.flickr.com/photos/10559879@N00/6689083295",
-"author": "avlxyz",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/nalesniki.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/nalesniki.webp"
 },
 "shawarma-sauce": {
-"file": "Yogurt",
-"page": "https://www.flickr.com/photos/61022450@N00/2441500",
-"author": "Mom the Barbarian",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/shawarma-sauce.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/shawarma-sauce.webp"
 },
 "a-chicken-breast": {
-"file": "Pan seared Italian chicken",
-"page": "https://www.flickr.com/photos/27271711@N04/4565037061",
-"author": "The mofoJT",
-"license": "CC BY-NC 2.0",
-"edited": true,
-"src": "photos/f/a-chicken-breast.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-chicken-breast.webp"
 },
 "a-myaso-fr": {
 "file": "Z-Image-Turbo",
@@ -1363,12 +1160,9 @@
 "src": "photos/g/a-myaso-fr.webp"
 },
 "b-pasta-tuna-salad": {
-"file": "Tuna pasta salad",
-"page": "https://www.flickr.com/photos/30265340@N00/10307800233",
-"author": "yewenyi",
-"license": "CC BY-NC 2.0",
-"edited": true,
-"src": "photos/f/b-pasta-tuna-salad.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-pasta-tuna-salad.webp"
 },
 "b-chicken-cucumber-light": {
 "file": "Z-Image-Turbo",
@@ -1386,12 +1180,9 @@
 "src": "photos/g/c-feta-egg-wrap.webp"
 },
 "c-cloud-eggs": {
-"file": "Cloud Eggs",
-"page": "https://www.flickr.com/photos/58003213@N00/40605585144",
-"author": "Key West Wedding Photography",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-cloud-eggs.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cloud-eggs.webp"
 },
 "c-gyudon": {
 "file": "Z-Image-Turbo",
@@ -1404,12 +1195,9 @@
 "src": "photos/g/c-udon-carbonara.webp"
 },
 "c-salmon-rice-bowl": {
-"file": "salmon rice bowl with salmon roe",
-"page": "https://www.flickr.com/photos/62942199@N08/11183532454",
-"author": "Takashi H",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/c-salmon-rice-bowl.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-salmon-rice-bowl.webp"
 },
 "c-onigirazu": {
 "file": "Z-Image-Turbo",
@@ -1422,44 +1210,29 @@
 "src": "photos/g/c-lasagna-soup.webp"
 },
 "c-korean-corndog": {
-"file": "Korean Corn Dog with potato.",
-"page": "https://www.flickr.com/photos/48524258@N00/54330160125",
-"author": "rjw1",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/c-korean-corndog.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-korean-corndog.webp"
 },
 "c-hash-browns": {
-"file": "Hash Browns in Coconut Oil",
-"page": "https://www.flickr.com/photos/19359283@N00/7159593410",
-"author": "cheeseslave",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-hash-browns.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-hash-browns.webp"
 },
 "c-tanghulu": {
-"file": "Wacky Harbin Bing Tanghulu",
-"page": "https://www.flickr.com/photos/30557460@N05/54389391737",
-"author": "scotted400",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-tanghulu.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-tanghulu.webp"
 },
 "c-crookie": {
-"file": "Crookie",
-"page": "https://www.flickr.com/photos/7633518@N08/54910586629",
-"author": "sarahstierch",
-"license": "CC0 1.0",
-"edited": true,
-"src": "photos/f/c-crookie.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-crookie.webp"
 },
 "c-banana-pudding": {
-"file": "Banana pudding",
-"page": "https://www.flickr.com/photos/35034346243@N01/54200701",
-"author": "stu_spivack",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/c-banana-pudding.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-banana-pudding.webp"
 },
 "olivier": {
 "file": "Z-Image-Turbo",
@@ -1467,12 +1240,9 @@
 "src": "photos/g/olivier.webp"
 },
 "a-khachapuri-imeruli": {
-"file": "Old Tbilisi, Georgian khachapuri, Georgia",
-"page": "https://commons.wikimedia.org/w/index.php?curid=116476948",
-"author": "Vyacheslav Argenberg",
-"license": "CC BY 4.0",
-"edited": true,
-"src": "photos/f/a-khachapuri-imeruli.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-khachapuri-imeruli.webp"
 },
 "b-chicken-pineapple": {
 "file": "Z-Image-Turbo",
@@ -1490,84 +1260,54 @@
 "src": "photos/g/b-pizza-dip.webp"
 },
 "c-gilgeori-toast": {
-"file": "Gilgeori toast 3",
-"page": "https://commons.wikimedia.org/w/index.php?curid=122914097",
-"author": "gildedgingerbread",
-"license": "CC BY 4.0",
-"edited": true,
-"src": "photos/f/c-gilgeori-toast.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-gilgeori-toast.webp"
 },
 "c-pancake-cereal": {
-"file": "Mini pancake cereal",
-"page": "https://commons.wikimedia.org/w/index.php?curid=144820604",
-"author": "Diary Mommy Rey",
-"license": "CC BY 3.0",
-"edited": true,
-"src": "photos/f/c-pancake-cereal.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-pancake-cereal.webp"
 },
 "c-cucumber-salad": {
-"file": "Fresh cucumber salad with herbs on a white plate, garnished with sliced cucumber and tomato in the background.",
-"page": "https://wordpress.org/photos/photo/1966a28f76/",
-"author": "Jackson Monichan",
-"license": "CC0 1.0",
-"edited": true,
-"src": "photos/f/c-cucumber-salad.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cucumber-salad.webp"
 },
 "c-smash-tacos": {
-"file": "Traditional American taco - Evan Swigart",
-"page": "https://commons.wikimedia.org/w/index.php?curid=11627028",
-"author": "Evan Swigart from Chicago, USA",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/c-smash-tacos.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-smash-tacos.webp"
 },
 "c-pizzadilla": {
-"file": "Cut-up quesadilla",
-"page": "https://commons.wikimedia.org/w/index.php?curid=1182562",
-"author": "Paul Goyette",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/c-pizzadilla.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-pizzadilla.webp"
 },
 "c-bao-buns": {
-"file": "Korean fried chicken bao buns, Wagamama Battersea Power Station, 2026-04-19",
-"page": "https://commons.wikimedia.org/w/index.php?curid=190398483",
-"author": "eebAMDG",
-"license": "CC BY-SA 4.0",
-"edited": true,
-"src": "photos/f/c-bao-buns.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-bao-buns.webp"
 },
 "c-upside-down-tarts": {
-"file": "Tomato, Ricotta, Mushroom Tart - Amici Bakery",
-"page": "https://commons.wikimedia.org/w/index.php?curid=10271623",
-"author": "Alpha",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/c-upside-down-tarts.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-upside-down-tarts.webp"
 },
 "c-dubai-strawberries": {
-"file": "Chocolate covered strawberries",
-"page": "https://commons.wikimedia.org/w/index.php?curid=7356769",
-"author": "Dvortygirl",
-"license": "CC BY-SA 3.0",
-"edited": true,
-"src": "photos/f/c-dubai-strawberries.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-dubai-strawberries.webp"
 },
 "c-cloud-bread": {
-"file": "Cloud-bread-3529136",
-"page": "https://commons.wikimedia.org/w/index.php?curid=133050314",
-"author": "bluebudgie",
-"license": "CC0 1.0",
-"edited": true,
-"src": "photos/f/c-cloud-bread.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cloud-bread.webp"
 },
 "c-cottage-icecream": {
-"file": "Chocolate syrup topping on ice cream",
-"page": "https://commons.wikimedia.org/w/index.php?curid=4493385",
-"author": "Glane23",
-"license": "CC BY-SA 3.0",
-"edited": true,
-"src": "photos/f/c-cottage-icecream.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cottage-icecream.webp"
 },
 "d-cola": {
 "file": "Z-Image-Turbo",
@@ -2543,5 +2283,130 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/g/n-karelian.webp"
+},
+"pork-chops-cheese": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/pork-chops-cheese.webp"
+},
+"potato-sausage-bake": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/potato-sausage-bake.webp"
+},
+"a-instant-cheese": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-instant-cheese.webp"
+},
+"c-cottage-flatbread": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cottage-flatbread.webp"
+},
+"c-feta-pasta": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-feta-pasta.webp"
+},
+"c-tuscan-salmon": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-tuscan-salmon.webp"
+},
+"c-chopped-italian": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-chopped-italian.webp"
+},
+"c-pasta-chips": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-pasta-chips.webp"
+},
+"c-cheese-pull-buns": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-cheese-pull-buns.webp"
+},
+"stewed-potato": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/stewed-potato.webp"
+},
+"twarozek": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/twarozek.webp"
+},
+"b-cheese-instant": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-cheese-instant.webp"
+},
+"c-baked-oats": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-baked-oats.webp"
+},
+"c-shawarma-bowl": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-shawarma-bowl.webp"
+},
+"c-tortilla-hack": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-tortilla-hack.webp"
+},
+"c-marry-me-chicken": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-marry-me-chicken.webp"
+},
+"twarog-bake": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/twarog-bake.webp"
+},
+"c-ricepaper-dumplings": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-ricepaper-dumplings.webp"
+},
+"c-potato-stacks": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-potato-stacks.webp"
+},
+"a-oats-pb": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/a-oats-pb.webp"
+},
+"c-salmon-bites": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-salmon-bites.webp"
+},
+"c-pizza-pull-apart": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-pizza-pull-apart.webp"
+},
+"b-caviar-tartlets": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-caviar-tartlets.webp"
+},
+"c-crispy-rice-salmon": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-crispy-rice-salmon.webp"
+},
+"c-pelmeni-lasagna": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/c-pelmeni-lasagna.webp"
 }
 }
