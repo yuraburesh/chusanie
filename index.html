@@ -474,6 +474,15 @@ ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line
 .dlg input.cin2{display:block;width:100%;height:48px;margin-top:12px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px/1.2 var(--f);color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;outline:0;accent-color:auto}
 .dlg input.cin2:focus{border-color:#ff7a3d;box-shadow:0 0 0 3px rgba(255,122,61,.18)}
 .dlg input.cin2::placeholder{color:var(--mut);font-weight:500}
+/* запит «Додати в холодильник?» */
+.buyb{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 6px 10px 14px;border-radius:var(--r3);background:var(--card);box-shadow:inset 0 0 0 2px #1ccf86,0 14px 30px -12px rgba(30,15,5,.4)}
+.buyb>.e{font-size:26px}.buyb .bt{flex:1;min-width:0}.buyb b{display:block;font:800 15px/1.2 var(--f)}.buyb small{display:block;margin-top:2px;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buyb .btn{flex:none;height:42px}.buyb .bx{flex:none;width:36px;height:42px;font-size:22px;color:var(--mut)}
+#v-shop .buyb{position:sticky;bottom:10px;z-index:5}
+.dlg ul.buyl li{flex-wrap:wrap}.dlg ul.buyl .bn{flex:1;min-width:0;border:0;padding:4px 0;gap:9px}.dlg ul.buyl .bn .e{flex:none;width:32px;height:32px;display:grid;place-items:center;font-size:22px}
+.dlg ul.buyl .ql i{font-style:normal;min-width:20px}.dlg ul.buyl input[type=number]{width:68px;height:38px;font-size:16px}.dlg ul.buyl select{width:100%;height:38px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:#fff;font-size:16px;color:var(--ink)}
+.dlg ul.buyl li:has(.bn input:not(:checked)) :is(.ql,select,.nm,.e){opacity:.4}
+.dlg ul.buyl .bn input{flex:none}
 .askc{margin-top:12px}.askc h3{font:800 15px/1.2 var(--f)}.askc ul{list-style:none;margin:6px 0 0;padding:0}.askc li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.askc li:first-child{border:0}
 .askc li>.e{width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:22px}.askc li>.e img,.askc li>.e svg{max-width:30px;max-height:30px}.askc .at{flex:1;min-width:0}.askc .at b{display:block;font:700 14px/1.25 var(--f);overflow-wrap:anywhere}.askc .at small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.35}
 .askc .btn.g{flex:none;padding:0 12px}.askc .bx{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:20px}
@@ -4574,6 +4583,60 @@ function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof
  const log=[...S.log,...(Array.isArray(d.log)?d.log.filter(l=>l&&okId(l.id)&&num(l.ts)>0).map(l=>({id:l.id,ts:l.ts})):[])].filter(l=>{const k=l.id+"_"+l.ts;if(X.has(k)||seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX);
  S.mk=mk;S.logx=lx;S.log=log;if(d.hc&&num(d.hc.ts)>(S.hc?.ts||0))S.hc={v:d.hc.v?1:0,ts:d.hc.ts};
  return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc])}
+// ── куплене: запит «Додати в холодильник?»
+// Позначка «куплено» ставить s.b=1 (ще не розкладено). Коли відмічено все, вікно відкривається саме.
+const toBuyIn=()=>S.shop.filter(s=>s.done&&s.b);
+// «Молоко 2 л» → назва й кількість
+function buyParse(name){const m=String(name).trim().match(/^(.*?\S)[\s,]+(\d+(?:[.,]\d+)?\s*(?:кг|г|л|мл|шт)?\.?)$/i),q=m&&parseAmt(m[2],null);return q?{t:m[1],q}:{t:String(name).trim(),q:null}}
+// продукт зі списку, який людина мала на увазі, або "" (тоді це свій продукт)
+function buyMatch(t){const n=norm(t);const ks=Object.keys(ING);
+ const same=ks.find(k=>norm(ING[k][0])==n)||ks.find(k=>norm(ING[k][0]).split(" / ").some(x=>x.replace(/\s*\([^)]*\)/g,"").trim()==n));if(same)return same;
+ const f=[...prodFind(t)];return f.length==1?f[0]:""}
+// кілька схожих продуктів («сир»): вибір у вікні, перший той, що в більшій кількості страв
+const buyPop=k=>R.reduce((n,r)=>n+r.i.some(x=>x.k==k),0);
+const buyCand=t=>{const n=norm(t);return[...prodFind(t)].filter(k=>ING[k]).sort((a,b)=>norm(ING[b][0]).includes(n)-norm(ING[a][0]).includes(n)||buyPop(b)-buyPop(a)).slice(0,15)};
+// не їжа: про холодильник не питаємо
+const NOFOOD=/туалетн|серветк|рушник|(^| )мило|миюч|мийн|прал(ь|е)н|порошок для|шампун|бальзам|зубн|губк|пакет(и|ів)? для|фольг|пергамент|корм |підгуз|дезодорант|батарейк|лампочк|сірник|свічк/;
+const buyFood=s=>{if(s.k&&ING[s.k])return true;const t=buyParse(s.name).t;return !NOFOOD.test(norm(t))||!!buyMatch(t)};
+const buyU=(k,q)=>(k&&qOf(k)?.u)||(k?UNITS(k):q?.u||"г");
+function buyBar(){const l=toBuyIn();if(!l.length)return"";
+ return `<div class="buyb" role="group" aria-label="Куплені продукти"><span class="e">🧊</span><span class="bt"><b>Додати в холодильник?</b><small>${l.map(s=>esc(s.name)).join(", ")}</small></span><button class="btn g" data-buyin>Додати${l.length>1?" · "+l.length:""}</button><button class="bx" data-buyno aria-label="Не додавати">×</button></div>`}
+// рядок вікна; поля рядка читає putBought
+function buyRow(o){const own=!o.k,opt=(v,n,on)=>`<option value="${v}"${on?" selected":""}>${esc(n)}</option>`,shelf=Object.keys(GROUPS).map(g=>opt("g:"+g,GROUPS[g],g=="b"&&!o.c.length)).join("");
+ return `<li data-bi="${esc(o.id)}"><label class="bn"><input type="checkbox" checked><span class="e">${own?"🛒":ie(o.k)}</span><span class="nm">${esc(own?o.t:ING_N(o.k))}</span></label>
+ <span class="ql"><input type="number" inputmode="decimal" min="0" step="any" value="${o.q&&o.q.u==o.u?o.q.n:""}" placeholder="?" aria-label="Скільки: ${esc(own?o.t:ING_N(o.k))}"> <i>${o.u}</i></span>
+ ${own?`<select aria-label="${o.c.length?"Що саме":"Куди поставити"}">${o.c.length?`<optgroup label="Що саме">${o.c.map((k,i)=>opt("k:"+k,ING[k][0],!i)).join("")}</optgroup><optgroup label="Інше, поставити на полицю">${shelf}</optgroup>`:shelf}</select>`:""}</li>`}
+function askBought(){const dlg=$("leftDlg");if(dlg.open)return;
+ const rows=toBuyIn().map(s=>{const p=buyParse(s.name),k=s.k&&ING[s.k]?s.k:buyMatch(p.t),c=k?[]:buyCand(p.t);return{id:s.id,k,c,t:p.t,q:p.q,u:buyU(k||c[0],p.q)}});if(!rows.length)return;
+ $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🧊</span> Додати в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}?</h2><p class="sub" style="margin-top:6px">Зніми позначку з того, що додавати не треба. Кількість можна не вказувати.</p>
+ <ul class="cookl buyl">${rows.map(buyRow).join("")}</ul>
+ <div class="acts"><button class="btn p w" id="bOk">Додати</button><button class="btn" id="bLater">Пізніше</button></div>`;
+ const close=()=>{$("leftBody").onchange=null;dlg.close()};
+ $("leftBody").onchange=e=>{const sl=e.target.closest("select");if(sl){const l=sl.closest("li"),o=rows.find(x=>x.id==l.dataset.bi);o.u=buyU(sl.value.startsWith("k:")?sl.value.slice(2):"",o.q);l.querySelector(".ql i").textContent=o.u}
+  const n=$("leftBody").querySelectorAll("[data-bi] input:checked").length;$("bOk").textContent=n?"Додати":"Не додавати"};
+ $("bLater").onclick=close;$("bOk").onclick=()=>{const li=[...$("leftBody").querySelectorAll("[data-bi]")];close();putBought(rows,li)};
+ dlg.showModal();$("bOk").focus()}
+function putBought(rows,li){const was={shop:S.shop.map(s=>({...s})),st:[],cu:[]};let n=0;
+ rows.forEach((o,i)=>{const s=S.shop.find(x=>x.id==o.id);if(!s||!s.done||!s.b)return; // хтось із родини вже розклав
+  if(!li[i].querySelector("input[type=checkbox]").checked){delete s.b;return}
+  const v=parseFloat(li[i].querySelector("input[type=number]").value.replace(",","."));let k=o.k;const sv=li[i].querySelector("select")?.value||"";if(sv.startsWith("k:"))k=sv.slice(2);
+  if(!k){k=Object.keys(ING).find(x=>norm(ING[x][0])==norm(o.t));if(!k){k="my_"+Date.now().toString(36)+i.toString(36);S.custom.push({k,n:o.t.slice(0,40),g:sv.slice(2)});loadCustom();was.cu.push(k)}}
+  const q=qOf(k);was.st.push([k,P.has(k),q&&{...q}]);
+  if(v>0)q&&q.u==o.u?addStock(k,v):setStock(k,v,o.u);else setStock(k,null);
+  S.shop=S.shop.filter(x=>x!=s);LASTADD=k;n++});
+ dirty=true;saveState();refresh();
+ if(n)toast(n>1?"Додано в холодильник: "+n:"Додано в холодильник",()=>{
+  for(const [k,had,q] of was.st.reverse())setStock(k,had?(q?q.n:null):0,q?.u);
+  S.custom=S.custom.filter(c=>!was.cu.includes(c.k));for(const k of was.cu)delete ING[k];
+  for(const s of was.shop){const x=S.shop.find(y=>y.id==s.id);x?Object.assign(x,s):S.shop.push(s)}
+  const ix=new Map(was.shop.map((s,i)=>[s.id,i]));S.shop.sort((a,b)=>(ix.get(a.id)??1e6)-(ix.get(b.id)??1e6));
+  dirty=true;saveState();refresh()})}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("[data-buyin]"))return askBought();
+ if(t.closest("[data-buyno]")){const l=toBuyIn().map(s=>s.id);for(const s of S.shop)if(l.includes(s.id))delete s.b;saveState();refresh();
+  toast("Не додаю в холодильник",()=>{for(const s of S.shop)if(l.includes(s.id)&&s.done)s.b=1;saveState();refresh()})}});
+function shopTick(s,on){s.done=on;if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
+ if(on&&!S.shop.some(x=>!x.done))setTimeout(()=>{if(U.v=="shop"&&!S.shop.some(x=>!x.done))askBought()},450)}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={mergeMine,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
@@ -4904,7 +4967,7 @@ let PT="have",PQ="";const POPEN=new Set(["m"]);
 function renderPantry(){
  const nCan=P.size?R.filter(r=>visD(r)&&!miss(r).length).length:0;
  const head=`<div class="wrap"><h1 class="t1"><span class="e">🧊</span> Холодильник</h1><p class="sub" style="margin-top:4px">Познач, що є вдома, і побачиш, що з цього приготувати.</p>
- ${frBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>`;
+ ${frBar()}${buyBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>`;
  if(PT=="have"){
   const q=PQ.trim(),pf=q?prodFind(q):null;
   const items=Object.keys(GROUPS).map(g=>[g,Object.entries(ING).filter(([k,v])=>v[1]==g&&(!q||norm(v[0]).includes(norm(q))||pf.has(k))).sort((a,b)=>a[1][0].localeCompare(b[1][0],"uk"))]).filter(x=>x[1].length);
@@ -4950,19 +5013,19 @@ function renderShop(){
  const open=S.shop.filter(s=>!s.done).length;$("shopN").hidden=!open;$("shopN").textContent=open;
  if(U.v!="shop")return;
  const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.filter(visD).map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length).slice(0,10):[];
- $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Куплене саме потрапляє в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}.</p>${frBar()}
+ $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Познач куплене, і я запропоную додати його в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}.</p>${frBar()}
  <form class="addf" id="addForm"><input id="addIn" placeholder="Додати продукт…" aria-label="Новий продукт" autocomplete="off"><button class="btn p"><span class="e">➕</span>Додати</button></form>
  <div class="card" style="margin-top:4px">${S.shop.length?`<ul class="shopl">${S.shop.map(s=>`<li class="${s.done?"done":""}"><label><input type="checkbox" data-sid="${esc(s.id)}" ${s.done?"checked":""}><span class="e">${s.k?ie(s.k):"🛒"}</span>${esc(s.name)}</label><button class="x" data-del="${esc(s.id)}" aria-label="Видалити">×</button></li>`).join("")}</ul>`:'<p class="sub" style="text-align:center;padding:10px 0">Список порожній. Додай продукти з рецепта кнопкою «Додати в покупки» або вручну.</p>'}
- ${S.shop.length?`<div class="acts"><button class="btn w" data-copyshop><span class="e">📋</span>Скопіювати</button>${S.shop.some(s=>s.done)?'<button class="btn w" data-cleardone><span class="e">🧹</span>Прибрати</button>':""}</div>`:""}</div>
- <h3 class="grp"><span class="ico s c-ye e">💡</span>Ідеї: бракує 1–3 продуктів</h3>${ideas.length?`<div class="list">${ideas.map(([r,m])=>mrow(r,{subHTML:`<span class="need">Бракує: ${m.map(k=>esc(ING_N(k))).join(", ")}</span>`,extra:`<button class="plus" data-add="${m.join(",")}" aria-label="Додати в покупки">+</button>`})).join("")}</div>`:`<p class="sub" style="margin:0 4px">Познач, що є вдома, у холодильнику, і тут зʼявляться ідеї.</p>`}</div>`;
+ ${S.shop.length?`<div class="acts"><button class="btn w" data-copyshop><span class="e">📋</span>Скопіювати</button>${S.shop.some(s=>s.done&&!s.b)?'<button class="btn w" data-cleardone><span class="e">🧹</span>Прибрати</button>':""}</div>`:""}</div>
+ ${buyBar()}<h3 class="grp"><span class="ico s c-ye e">💡</span>Ідеї: бракує 1–3 продуктів</h3>${ideas.length?`<div class="list">${ideas.map(([r,m])=>mrow(r,{subHTML:`<span class="need">Бракує: ${m.map(k=>esc(ING_N(k))).join(", ")}</span>`,extra:`<button class="plus" data-add="${m.join(",")}" aria-label="Додати в покупки">+</button>`})).join("")}</div>`:`<p class="sub" style="margin:0 4px">Познач, що є вдома, у холодильнику, і тут зʼявляться ідеї.</p>`}</div>`;
  $("addForm").onsubmit=e=>{e.preventDefault();const v=$("addIn").value.trim();if(!v)return;const k=Object.keys(ING).find(k=>ING[k][0].toLowerCase()==v.toLowerCase());S.shop.push({id:uid(),k:k||"",name:k?ING[k][0]:v,done:false});saveState();renderShop();$("addIn").focus()};
 }
-$("v-shop").addEventListener("change",e=>{const id=e.target.dataset.sid;if(!id)return;const s=S.shop.find(x=>x.id==id);if(!s)return;s.done=e.target.checked;if(s.k&&ING[s.k]){s.done?P.add(s.k):P.delete(s.k);dirty=true}saveState();renderShop()});
+$("v-shop").addEventListener("change",e=>{const id=e.target.dataset.sid;if(!id)return;const s=S.shop.find(x=>x.id==id);if(!s)return;shopTick(s,e.target.checked)});
 $("v-shop").addEventListener("click",e=>{const t=e.target;
  const d=t.closest("[data-del]");if(d){const i=S.shop.findIndex(x=>x.id==d.dataset.del);if(i>=0){const it=S.shop.splice(i,1)[0];saveState();renderShop();toast("Видалено",()=>{S.shop.splice(i,0,it);saveState();renderShop()})}return}
  const a=t.closest("[data-add]");if(a){addShop(a.dataset.add.split(","));toast("Додано в покупки");return}
  if(t.closest("[data-copyshop]")){const x=S.shop.filter(s=>!s.done).map(s=>"☐ "+s.name).join("\n");return copy(x?"Купити:\n"+x:"Усе куплено")}
- if(t.closest("[data-cleardone]")){const was=S.shop.slice();S.shop=S.shop.filter(s=>!s.done);saveState();renderShop();toast("Прибрано",()=>{S.shop=was;saveState();renderShop()});return}
+ if(t.closest("[data-cleardone]")){const was=S.shop.slice();S.shop=S.shop.filter(s=>!s.done||s.b);saveState();renderShop();toast("Прибрано",()=>{S.shop=was;saveState();renderShop()});return}
  const r=t.closest("[data-r]");if(r){const ids=[...r.closest(".list").querySelectorAll("[data-r]")].map(x=>x.dataset.r);openReader(ids,r.dataset.r,"shop")}});
 
 // ── моє
@@ -5019,4 +5082,4 @@ const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=34"></script></body></html>
+<script type="module" src="cloud.js?v=35"></script></body></html>
