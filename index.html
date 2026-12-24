@@ -560,6 +560,8 @@ dialog.kbo{margin:10px auto auto}
 .nu small{display:block;margin-top:2px;color:var(--ink2);font-size:11.5px;font-weight:600}
 .nu p{grid-column:1/-1;margin:8px 6px 0;color:var(--mut);font-size:11.5px;line-height:1.35}
 .mm>span.kc{background:var(--yel-l);color:#8a5a00}
+/* налаштування таймера iPhone */
+.tst{margin:14px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:14px}.tst li{counter-increment:t;display:grid;grid-template-columns:28px 1fr;gap:8px 10px;font-size:14.5px;line-height:1.4}.tst li:before{content:counter(t);width:28px;height:28px;border-radius:50%;background:var(--fill);font:800 14px/28px var(--f);text-align:center}.tst li>span{align-self:center}.tst .btn{grid-column:2;text-decoration:none;color:var(--ink)}.tst .btn.p{color:#fff}
 </style>
 </head>
 <body>
@@ -3608,11 +3610,6 @@ function fmtQ(q,f){if(f==1)return q;const FR={"½":.5,"¼":.25,"¾":.75,"⅓":1/
 function stepHTML(t){const m=t.match(/(?:(\d+(?:,\d+)?)\s*[–-]\s*)?(\d+(?:,\d+)?)\s*(год|хв)(?:\s*(\d+)\s*хв)?/);
  const min=m?Math.round(+m[2].replace(",",".")*(m[3]=="год"?60:1)+(m[3]=="год"&&m[4]?+m[4]:0)):0;
  return `<span>${esc(t)}</span>${min>=2&&min<=240&&!/менше|більше/.test(t)?`<button class="tmr" data-tm="${min}" aria-label="Таймер ${min} хв">⏱ ${min<60?min+" хв":tm(min)}</button>`:""}`}
-const TM=[];let tmI=0,actx=null;
-function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let k=0;k<3;k++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t0=actx.currentTime+k*.45;g.gain.setValueAtTime(.25,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.35);o.start(t0);o.stop(t0+.36)}}catch(e){}try{navigator.vibrate?.([300,150,300])}catch(e){}}
-function renderTimers(){const el=$("timers");el.hidden=!TM.length;el.innerHTML=TM.map((x,i)=>{const left=Math.max(0,Math.round((x.end-Date.now())/1000));return `<div class="tchip${left?"":" done"}"><b>${left?Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):"Готово!"}</b><span>${esc(x.name)}</span><button data-tx="${i}" aria-label="Зупинити">×</button></div>`}).join("")}
-function tick(){let ring=false;for(const x of TM){if(!x.rung&&Date.now()>=x.end){x.rung=true;ring=true;toast("Таймер: "+x.name+" — готово!")}}if(ring)beep();renderTimers();if(!TM.length){clearInterval(tmI);tmI=0}}
-function startTimer(min,name){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume?.()}catch(e){}TM.push({end:Date.now()+min*60000,name});if(!tmI)tmI=setInterval(tick,1000);renderTimers();toast("Таймер на "+tm(min)+" запущено")}
 let wl=null;
 async function cookMode(btn){try{if(wl){await wl.release();wl=null;btn.classList.remove("on");btn.textContent="💡 Екран не гасне";return}
  wl=await navigator.wakeLock.request("screen");btn.classList.add("on");btn.textContent="💡 Екран не гасне ✓";toast("Екран не згасне, поки готуєш");wl.addEventListener("release",()=>{wl=null;document.querySelectorAll("[data-wake]").forEach(b=>{b.classList.remove("on");b.textContent="💡 Екран не гасне"})})}
@@ -4910,6 +4907,61 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
   toast("Не додаю в холодильник",()=>{for(const s of S.shop)if(l.includes(s.id)&&s.done)s.b=1;saveState();refresh()})}});
 function shopTick(s,on){s.done=on;if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
  if(on&&!S.shop.some(x=>!x.done))setTimeout(()=>{if(U.v=="shop"&&!S.shop.some(x=>!x.done))askBought()},450)}
+// ── таймери
+const TSIL="//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",TRNG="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//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MoxAAAAANIAUAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+// TM: {end,name,nat} — nat: дзвонить «Годинник» iPhone, а не додаток. Список переживає закриття додатка.
+const TLK="chush-timers",TNK="chush-timer-native",TRING=60000,TSC="",TSN="Чушаньє таймер";
+const T_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1),T_TOP=(()=>{try{return self.top===self}catch(e){return false}})();
+const tGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},tSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const tNat=()=>T_IOS&&T_TOP&&tGet(TNK)=="1";
+let TM=[],tmI=0,tA=null,tU="",t0=0,tSeek=0;
+const tSave=()=>tSet(TLK,TM.length?JSON.stringify(TM):null);
+const tRinging=x=>!x.nat&&Date.now()>=x.end&&Date.now()<x.end+TRING;
+// Одна доріжка «тиша, потім дзвінок». Поки вона грає, телефон не присипляє згорнутий додаток, а звук не залежить від бічного перемикача «без звуку».
+const tB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),TFRM=.036;
+function tTrack(from){const f=tB(TSIL),ring=tB(TRNG),big=new Uint8Array(72000);for(let i=0;i<1000;i++)big.set(f,i*72);
+ const parts=[];let at=0;
+ for(const x of TM.filter(x=>!x.nat&&x.end+TRING>from).sort((a,b)=>a.end-b.end)){const s=Math.round(Math.max(0,x.end-from)/1000/TFRM),e=Math.round((x.end+TRING-from)/1000/TFRM);
+  let n=s-at;if(n>0){at=s;for(;n>=1000;n-=1000)parts.push(big);parts.push(big.subarray(0,n*72))}
+  for(;at<e;at+=50)parts.push(ring)}
+ return parts.length?new Blob(parts,{type:"audio/mpeg"}):null}
+function tQuiet(){if(tA){tA.pause();tA.removeAttribute("src");tA.load()}if(tU)URL.revokeObjectURL(tU);tU="";try{if(navigator.audioSession)navigator.audioSession.type="auto";if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState="none"}}catch(e){}}
+// Викликати лише з дотику: інакше браузер не дозволить звук
+function tArm(){const from=Date.now(),b=tTrack(from);if(!b)return tQuiet();
+ try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+ if(!tA){tA=new Audio();tA.setAttribute("playsinline","");tA.addEventListener("ended",()=>{if(!TM.some(x=>!x.nat&&x.end+TRING>Date.now()))tQuiet()})}
+ const old=tU;tU=URL.createObjectURL(b);tA.src=tU;t0=from;tA.play().catch(()=>{});if(old)URL.revokeObjectURL(old);
+ try{const m=navigator.mediaSession,x=TM.filter(x=>!x.nat&&x.end>from).sort((a,b)=>a.end-b.end)[0];if(m){if(x)m.metadata=new MediaMetadata({title:"Таймер до "+new Date(x.end).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}),artist:x.name,artwork:[{src:"icon-192.png",sizes:"192x192",type:"image/png"}]});
+  const stop=()=>{if(TM.some(tRinging)){TM=TM.filter(x=>!tRinging(x));tSave();tArm();renderTimers()}else tA.play().catch(()=>{})};for(const a of["pause","stop"])try{m.setActionHandler(a,stop)}catch(e){}}}catch(e){}}
+function renderTimers(){const el=$("timers");el.hidden=!TM.length;el.innerHTML=TM.map((x,i)=>{const left=Math.max(0,Math.round((x.end-Date.now())/1000)),h=Math.floor(left/3600),m=Math.floor(left/60)%60;return `<div class="tchip${left?"":" done"}"><b>${left?(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(left%60).padStart(2,"0"):"Готово!"}</b><span>${esc(x.name)}</span><button data-tx="${i}" aria-label="Зупинити">×</button></div>`}).join("")}
+function tick(){const now=Date.now(),n=TM.length;TM=TM.filter(x=>!(x.nat&&now>x.end+120000));let ch=n!=TM.length;
+ for(const x of TM)if(!x.rung&&now>=x.end){x.rung=true;ch=true;if(now<x.end+TRING)toast("Таймер: "+x.name+" — готово!")}
+ if(ch)tSave();
+ // дзвінок чи інший додаток міг спинити доріжку: наздоганяємо
+ if(tA&&tU&&!document.hidden){if(tA.paused&&!tA.ended)tA.play().catch(()=>{});const p=(now-t0)/1000;if(tA.readyState&&!tA.ended&&Math.abs(tA.currentTime-p)>2&&now-tSeek>8000){tSeek=now;try{tA.currentTime=p}catch(e){}}}
+ if(TM.some(tRinging)&&!document.hidden)try{navigator.vibrate?.([300,150,300])}catch(e){}
+ renderTimers();if(!TM.length){clearInterval(tmI);tmI=0}}
+const tRun=()=>{if(!tmI)tmI=setInterval(tick,1000);renderTimers()};
+const tOpen=min=>{location.href="shortcuts://run-shortcut?name="+encodeURIComponent(TSN)+"&input=text&text="+min};
+function startTimer(min,name){const nat=tNat();TM.push({end:Date.now()+min*60000,name,...(nat?{nat:true}:{})});tSave();tRun();
+ if(nat){toast("Запускаю таймер iPhone на "+tm(min));return tOpen(min)}
+ tArm();toast(`Таймер на ${tm(min)}. ${T_IOS||/Android/.test(navigator.userAgent)?"Додаток можна згорнути, але не закривай":"Не закривай цю сторінку"}`);
+ if(T_IOS&&T_TOP&&!tGet(TNK)){tSet(TNK,"0");askNative()}}
+function tDrop(i){const x=TM[i];if(!x)return;TM.splice(i,1);tSave();if(x.nat){if(x.end>Date.now())toast("Сам таймер зупини в «Годиннику» iPhone")}else tArm();renderTimers()}
+// Одноразове налаштування: команда в «Командах» запускає справжній таймер iPhone
+function askNative(){const dlg=$("leftDlg");if(dlg.open)return;
+ $("leftBody").innerHTML=`<h2 class="t2">⏰ Щоб дзвенів завжди</h2><p class="sub" style="margin-top:6px">Таймер може запускати сам iPhone. Тоді він задзвенить, навіть якщо закрити додаток. Налаштувати треба один раз.</p>
+ <ol class="tst"><li><span>Додай команду «${TSN}» у застосунок «Команди». Якщо вона там уже є, пропусти цей крок.</span>${TSC?`<a class="btn w" href="${TSC}" target="_blank" rel="noopener">Додати команду</a>`:""}</li>
+ <li><span>Перевір її. Якщо iPhone спитає дозволу, дозволь, а потім повернись сюди.</span><button class="btn w" id="tTry">Таймер на 1 хвилину</button></li>
+ <li><span>Таймер з’явився в «Годиннику»?</span><button class="btn p w" id="tOk">Так, увімкнути</button></li></ol>
+ <div class="acts"><button class="btn w" id="tNo">Не зараз</button></div>`;
+ const end=()=>{dlg.close();if(U.v=="mine")renderMine()};
+ $("tTry").onclick=()=>tOpen(1);$("tNo").onclick=end;$("tOk").onclick=()=>{tSet(TNK,"1");end();toast("Тепер дзвонить таймер iPhone")};dlg.showModal();dlg.scrollTop=0}
+const tCard=()=>T_IOS&&T_TOP?`<div class="card"><label class="swr"><span><b>Таймер iPhone</b><small>Дзвенить, навіть якщо додаток закрито. Без нього таймер дзвенить, лише поки додаток відкритий або згорнутий.</small></span><input type="checkbox" role="switch" data-tnat${tNat()?" checked":""}></label></div>`:"";
+document.addEventListener("change",e=>{if(!e.target.matches?.("[data-tnat]"))return;if(e.target.checked){e.target.checked=false;askNative()}else{tSet(TNK,"0");toast("Дзвонитиме сам додаток")}});
+// Після перезапуску таймери повертаються, а звук вмикається з першого дотику
+try{TM=(JSON.parse(tGet(TLK)||"[]")||[]).filter(x=>x&&x.end>Date.now()-1800000&&x.end<Date.now()+864e5).map(x=>({end:+x.end,name:String(x.name||"Таймер"),...(x.nat?{nat:true}:{}),...(x.rung?{rung:true}:{})}))}catch(e){TM=[]}
+if(TM.length){tRun();if(TM.some(x=>!x.nat&&x.end+TRING>Date.now()))document.addEventListener("click",e=>{if(!tU&&!e.target.closest?.("[data-tx],[data-tm]"))tArm()},{once:true,capture:true})}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
@@ -5312,6 +5364,7 @@ function renderMine(){
  ${mkTiles(["f","w","t","c"])}
  <div class="card"><label class="swr"><span><b>Показувати страви, які вже готували</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
  <div class="card"><label class="swr"><span><b>Калорії, білки, жири й вуглеводи</b><small>Скільки їх в одній порції. Видно в меню й на сторінці страви.</small></span><input type="checkbox" role="switch" data-nuv${nuOn()?" checked":""}></label></div>
+ ${tCard()}
  <button class="tool lkgo" data-look><span class="ico c-or e">🍜</span><span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
  <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Вони зберуться тут.</p></div>'}
  <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно готували${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страва готова» на сторінці страви, і тут буде історія.</p></div>'}
@@ -5347,7 +5400,7 @@ async function saveBook(){const b=$("dl");b.disabled=true;b.textContent="Зби�
  catch(e){b.textContent="Завантажити книгу";b.disabled=false;if(e&&e.code=="host_unavailable")toast("Тут не можна зберегти файл. Відкрий книгу в браузері");else if(e&&e.code!="declined")toast("Не вдалося зберегти")}}
 
 // ── загальне
-$("timers").addEventListener("click",e=>{const x=e.target.closest("[data-tx]");if(x){TM.splice(+x.dataset.tx,1);renderTimers()}});
+$("timers").addEventListener("click",e=>{const x=e.target.closest("[data-tx]");if(x)tDrop(+x.dataset.tx)});
 let tT;
 function toast(t,undo){const el=$("toast");el.innerHTML=esc(t)+(undo?'<button class="link" id="undo">Повернути</button>':"");el.classList.add("on");el.style.pointerEvents=undo?"auto":"none";if(undo)$("undo").onclick=()=>{undo();el.classList.remove("on")};clearTimeout(tT);tT=setTimeout(()=>{el.classList.remove("on");el.style.pointerEvents="none"},undo?5000:2400)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Скопійовано")}catch(e){toast("Не вдалося скопіювати")}}
@@ -5359,4 +5412,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=38"></script></body></html>
+<script type="module" src="cloud.js?v=39"></script></body></html>
