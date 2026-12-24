@@ -131,15 +131,22 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .moods::-webkit-scrollbar{display:none}
 .mood{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 10px;border-radius:18px;font:700 12px/1.2 var(--f);text-align:center;color:var(--ink);box-shadow:var(--sh3)}
 .mood .e{font-size:30px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
-.hero{position:relative;display:block;width:100%;border-radius:var(--r3);overflow:hidden;background:#2a241f;box-shadow:0 18px 34px -16px rgba(80,30,0,.55);aspect-ratio:16/10;text-align:left;color:#fff}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
-.hero .hc{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
-.hero .k{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:var(--grad);font:800 11px/26px var(--f);text-transform:uppercase;letter-spacing:.06em}
-.hero b{display:block;font:900 24px/1.12 var(--fd);margin:8px 0 6px;letter-spacing:-.015em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.hero small{display:flex;gap:12px;font-size:13px;font-weight:600;opacity:.95}
-.heroW{position:relative}
-.shuf{position:absolute;z-index:2;top:12px;right:12px;height:34px;padding:0 14px;border-radius:17px;background:rgba(255,255,255,.95);color:var(--ink);font:800 13px/34px var(--f);box-shadow:var(--sh)}
+.hero{display:block;width:100%;border-radius:var(--r3);overflow:hidden;background:var(--card);box-shadow:var(--sh);text-align:left}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--fill)}
+.hero .hc{display:block;padding:13px 16px 15px}
+.hero b{display:block;font:900 21px/1.18 var(--fd);letter-spacing:-.015em}
+.hero small{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13px;font-weight:600;color:var(--ink2)}
+.hero small .e{margin-right:4px}
+.tdm{display:block;margin-top:9px;font-size:13.5px;line-height:1.3;font-weight:700;color:#a86400}.tdm.ok{color:#0b7a48}
+.shuf{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--card);font:800 13px/36px var(--f);box-shadow:var(--sh)}
+.seg.tds{margin:0 0 12px}.tds button{font-size:13px;white-space:nowrap}
+.hero0{padding:24px 18px;border-radius:var(--r3);background:var(--card);box-shadow:var(--sh);text-align:center}
+.hero0>.e{font-size:40px}.hero0 b{display:block;margin-top:8px;font:800 17px/1.25 var(--fd)}.hero0 p{margin-top:5px;font-size:14px;color:var(--ink2)}.hero0 .btn{margin-top:14px}
+.chips.tdc{padding:0 16px 12px}.tdc .chip{height:34px;padding:0 12px;font-size:13px}
+.hero .noph{height:auto;aspect-ratio:3/2;font-size:60px}.hero .a18{align-self:center}
+.summary.tdb{margin:0 0 14px;padding:11px 16px}
+#tdSheet .tdt{margin:8px 0 14px;text-align:center}#tdSheet .foot{margin-top:16px}#tdSheet .hero img{aspect-ratio:16/10}
+@media (max-width:350px){.tds button{font-size:12px}}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cat{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:1/1.08;background:#3a322b;color:#fff;text-align:left;box-shadow:0 10px 22px -12px rgba(80,30,0,.6)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -382,7 +389,7 @@ dialog::backdrop{background:rgba(30,15,5,.45)}
 .toast{position:fixed;left:50%;bottom:calc(124px + var(--sb));z-index:60;transform:translate(-50%,40px);visibility:hidden;opacity:0;transition:transform .25s,opacity .25s,visibility .25s;max-width:92vw;padding:12px 16px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast .link{color:#ffb4a5;margin-left:10px}
-@media (min-width:760px){.hero{aspect-ratio:auto;height:340px}.cc{width:190px}.cc .im{width:190px;height:136px}.ph{aspect-ratio:16/9}.moods{grid-auto-columns:110px}.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){#v-home .hero{display:grid;grid-template-columns:3fr 2fr;align-items:center}#v-home .hero .hc{padding:20px 24px}#v-home .hero b{font-size:25px}.cc{width:190px}.cc .im{width:190px;height:136px}.ph{aspect-ratio:16/9}.moods{grid-auto-columns:110px}.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .pnav .ar{display:none!important}
 
@@ -4545,6 +4552,60 @@ self.CH={mergeMine,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,g
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
 
+// ════════ випадкова страва: блок «Що поїсти сьогодні» і кнопка в кожному списку ════════
+// Фільтри спільні всюди: p — продукти (any будь-які, have усе є, near бракує 1–2), t — час, d — дієтичне
+const TDM=[["any","🎲","Будь-яка"],["have","🧊","Усе є"],["near","🛒","Бракує 1–2"]],TDT=[["15","До 15 хв"],["30","До 30 хв"],["60","До години"]],TDK="chushanie.today";
+let TF={p:"any",t:"",d:""};
+try{const v=JSON.parse(localStorage.getItem(TDK)||"{}");if(TDM.some(m=>m[0]==v.p))TF.p=v.p;if(TDT.some(m=>m[0]==v.t))TF.t=v.t;if(v.d=="1")TF.d="1"}catch(e){}
+// Напій, соус і рецепт чоловічого роду, страва жіночого
+const tdM=c=>c==tdL&&kindL(c.all())!="f";
+const tdDiet=r=>r.tg.includes("healthy")||r.tg.includes("slim");
+// H — головна, L — нижня панель зі списку; all дає страви, з яких вибираємо
+const tdH={cur:"",seen:[],all:()=>R.filter(r=>visD(r)&&hasPh(r.id))},tdL={cur:"",seen:[],ids:[],all(){return this.ids.map(i=>BY[i])}};
+// Фільтр, який у цьому списку нічого не змінює (напр. «до 15 хв» для коктейлів), не показуємо і не враховуємо
+function tdHas(c){const a=c.all(),some=f=>{const n=a.filter(f).length;return n>0&&n<a.length};
+ return {t:TDT.filter(([v])=>some(r=>r.t<=+v)),d:some(tdDiet)}}
+function tdPool(c,f=TF){const h=tdHas(c),t=h.t.some(x=>x[0]==f.t)?+f.t:0,d=h.d&&f.d;if(f.p!="any"&&!P.size)return [];
+ return c.all().filter(r=>{if(t&&r.t>t||d&&!tdDiet(r))return false;if(f.p=="any")return true;const n=miss(r).length;return f.p=="have"?!n:n==1||n==2})}
+// Страви не повторюються, доки не випадуть усі з добірки
+function tdPick(c,pool){let l=pool.filter(r=>!c.seen.includes(r.id));if(!l.length){c.seen=[];l=pool.filter(r=>r.id!=c.cur);if(!l.length)l=pool}
+ c.cur=l[Math.floor(Math.random()*l.length)].id;c.seen.push(c.cur)}
+function tdEmpty(c){
+ if(TF.p!="any"&&!P.size)return `<div class="hero0"><span class="e">🧊</span><b>Холодильник ще порожній</b><p>Познач продукти, які маєш, і тут випадатиме щось із них.</p><button class="btn p" data-v="pantry">Заповнити холодильник</button></div>`;
+ const h=tdHas(c),o=[TF.p=="have"&&["p:near","Показати, де бракує 1–2"],h.t.some(x=>x[0]==TF.t)&&["t:","Показати з будь-яким часом"],h.d&&TF.d&&["d:","Показати не лише дієтичне"],TF.p!="any"&&["p:any","Показати з будь-яких продуктів"]].filter(Boolean)
+  .find(([k])=>{const [a,b]=k.split(":");return tdPool(c,{...TF,[a]:b}).length})||["all:","Скинути фільтри"];
+ return `<div class="hero0"><span class="e">🤷</span><b>З такими фільтрами нічого немає</b><button class="btn p" data-tf="${o[0]}">${o[1]}</button></div>`}
+function tdBody(c){
+ const h=tdHas(c),pool=tdPool(c);if(!pool.length)c.cur="";else if(!pool.some(r=>r.id==c.cur))tdPick(c,pool);
+ const r=BY[c.cur],m=r&&P.size?miss(r):null,on=(k,v)=>TF[k]==v?" on":"";
+ const st=!m?"":!m.length?`<span class="tdm ok">✓ Усе є в холодильнику</span>`:m.length<3?`<span class="tdm">Бракує: ${esc(m.map(k=>ING_N(k).toLowerCase()).join(", "))}</span>`:"";
+ const chip=(k,v,l)=>`<button class="chip${on(k,v)}" aria-pressed="${TF[k]==v}" data-tf="${k}:${TF[k]==v?"":v}">${l}</button>`;
+ const chips=(h.d?chip("d","1",`<span class="e">🥗</span>Дієтичне`):"")+h.t.map(([v,l])=>chip("t",v,l)).join("");
+ return `<div class="seg tds" role="group" aria-label="З яких продуктів">${TDM.map(([k,e,l])=>`<button class="${on("p",k).trim()}" aria-pressed="${TF.p==k}" data-tf="p:${k}"><span class="e">${e}</span> ${k=="any"&&tdM(c)?"Будь-який":l}</button>`).join("")}</div>
+ ${chips?`<div class="chips row tdc">${chips}</div>`:""}
+ ${r?`<button class="hero" data-td="${r.id}">${hasPh(r.id)?`<img src="${esc(photo(r.id))}" alt="">`:`<span class="noph e">${BIC[r.b]||"🍽"}</span>`}<span class="hc"><b>${esc(r.n)}</b><small><span>⏱ ${tm(r.t)}</span>${a18(r)}<span>${ctTag(r.c)}</span><span>🍽 ${r.sv} порц.</span></small>${st}</span></button>`:tdEmpty(c)}`}
+const tdShuf=c=>tdPool(c).length>1?`<button class="shuf" data-shuf>↻ Інша</button>`:"";
+function todayHTML(){return `<div class="sec heroW">${tdHome()}</div>`}
+function tdHome(){return `<div class="sech"><h2 class="t2"><span class="ico c-or e">✨</span>Що поїсти сьогодні</h2>${tdShuf(tdH)}</div>${tdBody(tdH)}`}
+// Кнопка над списком: будь-який розділ, країна, нагода, напої, соуси, власні списки
+function tdBtn(l){if(l.length<2)return "";const k=kindL(l);
+ return `<button class="summary tdb" data-tdo><span class="e">🎲</span><span><b>Не знаєш, що обрати?</b><small>${({f:"Випадкова страва",s:"Випадковий соус",d:"Випадковий напій",a:"Випадковий коктейль"})[k]||"Випадковий рецепт"} звідси</small></span><span class="go">›</span></button>`}
+const tdS=document.createElement("div");tdS.className="sheet-bg";tdS.id="tdSheet";tdS.hidden=true;$("fSheet").after(tdS);
+function tdSheet(){tdS.innerHTML=`<div class="sheet" role="dialog" aria-label="Випадковий вибір"><div class="grab"></div><h2 class="t2 tdt"><span class="e">🎲</span> ${esc(TITLE)}</h2>${tdBody(tdL)}<div class="foot"><button class="btn w" data-shuf${tdPool(tdL).length>1?"":" disabled"}>↻ ${tdM(tdL)?"Інший":"Інша"}</button><button class="btn p w" data-td="${tdL.cur}"${tdL.cur?"":" disabled"}>Готуємо це</button></div></div>`}
+function tdClose(){tdS.hidden=true}
+function tdClick(c,root,draw){root.addEventListener("click",e=>{const t=e.target,s=t.closest("[data-shuf]"),f=t.closest("[data-tf]"),o=t.closest("[data-td]");
+ if(o){tdClose();return openReader([o.dataset.td],o.dataset.td,c==tdH?"home":"list")}
+ if(!s&&!f)return;
+ if(f){const [k,v]=f.dataset.tf.split(":");if(k=="all")TF={p:"any",t:"",d:""};else{if(k=="p"&&TF.p==v)return;TF[k]=v}c.seen=[c.cur];try{localStorage.setItem(TDK,JSON.stringify(TF))}catch(e){}}
+ const x=root.querySelector(".tdc")?.scrollLeft||0,pool=tdPool(c);
+ if(s&&pool.length)tdPick(c,pool);
+ draw();const n=root.querySelector(".tdc");if(n)n.scrollLeft=x;
+ (s?root.querySelector("[data-shuf]"):[...root.querySelectorAll("[data-tf]")].find(b=>b.textContent==f.textContent))?.focus({preventScroll:true})})}
+tdClick(tdH,$("v-home"),()=>{$("v-home").querySelector(".heroW").innerHTML=tdHome()});
+tdClick(tdL,tdS,tdSheet);
+tdS.addEventListener("click",e=>{if(e.target==tdS)return tdClose();if(e.target.closest("[data-v]")){tdClose();go("pantry")}});
+$("v-list").addEventListener("click",e=>{if(!e.target.closest("[data-tdo]"))return;tdL.ids=LIST.map(r=>r.id);tdL.cur="";tdL.seen=[];tdSheet();tdS.hidden=false});
+addEventListener("popstate",tdClose);addEventListener("keydown",e=>{if(e.key=="Escape")tdClose()});
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 const MOODS=[["lazy","Ліньки готувати"],["have","З того, що є"],["left","Із залишків"],["healthy","Корисне"],["slim","Для схуднення"],["protein","Багато білка"],["fest","Святкове"],["prep","Заготовка наперед"],["quick","До 15 хвилин"]];
@@ -4561,7 +4622,7 @@ function setMood(k){clearF();if(k=="have")U.have=true;else if(k=="left")U.left=t
 
 // ── головна
 function renderHome(){
- const RV=R.filter(visD);const pool=RV.filter(r=>hasPh(r.id));if(!HID||!BY[HID]||(!vis(BY[HID])&&pool.length)||(!hasPh(HID)&&pool.length))HID=(pool[Math.floor(Math.random()*pool.length)]||R[0]).id;const h=BY[HID];
+ const RV=R.filter(visD);
  const can=P.size?RV.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t):[];
  const later=myList("w"),liked=myList("f");
  const fav=[...liked,...Object.entries(S.notes).filter(([id,n])=>BY[id]&&n.r>=4&&!mkOn(id,"f")).sort((a,b)=>b[1].r-a[1].r).map(([id])=>BY[id])];
@@ -4573,7 +4634,7 @@ function renderHome(){
  <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>Що сьогодні смачненького? Обирай і готуй!</p>
  <button class="sfield" data-search>${IC.search}<span>Страва або «щось з лососем»</span></button></div>
  <div class="moods"><button class="mood c-or" data-trend><span class="e">🔥</span>Тренди TikTok</button>${moods.map(([k,l])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" data-mood="${k}"><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${l}</button>`).join("")}</div>
- <div class="sec heroW"><button class="hero" data-r="${h.id}">${hasPh(h.id)?`<img src="${esc(photo(h.id))}" alt="">`:""}<div class="hc"><span class="k">✨ Що поїсти сьогодні</span><b>${esc(h.n)}</b><small><span>⏱ ${tm(h.t)}</span><span>${ctTag(h.c)}</span><span>🍽 ${h.sv} порц.</span></small></div></button><button class="shuf" data-shuf>↻ Інша</button></div>
+ ${todayHTML()}
  ${ocTiles()}
  ${mkTiles(["f","w","t"])}
  ${later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:""}
@@ -4593,7 +4654,7 @@ function renderHome(){
  </div>`;
 }
 $("v-home").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-shuf]")){const pool=R.filter(r=>visD(r)&&hasPh(r.id)&&r.id!=HID);if(!pool.length)return;HID=pool[Math.floor(Math.random()*pool.length)].id;return renderHome()}
+ if(t.closest("[data-shuf],[data-tf],[data-td]"))return;
  const r=t.closest("[data-r]");if(r){const sib=[...r.parentNode.querySelectorAll("[data-r]")].map(x=>x.dataset.r);return openReader(sib.length>1?sib:[r.dataset.r],r.dataset.r,"home")}
  if(t.closest("[data-search]"))return openSearch();
  const tl=t.closest("[data-tool]");if(tl)return openTool(tl.dataset.tool);
@@ -4619,7 +4680,7 @@ function renderList(){
  else if(byBlock)body=(kd=="d"?DBLOCKS:BLOCKS).map(b=>[b,LIST.filter(r=>r.b==b)]).filter(g=>g[1].length).map(([b,rs])=>`<h3 class="grp"><span class="ico s c-or e">${BIC[b]||"🍽"}</span>${esc(SHORT[b]||b)}<i>${rs.length}</i></h3><div class="list">${rs.map(r=>mrowX(r)).join("")}</div>`).join("");
  else body=`<div class="list">${LIST.map(r=>mrowX(r)).join("")}</div>`;
  $("v-list").innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>${esc(TITLE)}</h2>${FIXED||kd!="f"?'<span class="sp"></span>':`<button class="ib${nf?" on":""}" data-filt aria-label="Фільтр">${IC.filt}${nf?`<span class="dot">${nf}</span>`:""}</button>`}</div>
- <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}${FIXED?"":(U.o?ocHead():ctHead())+kindBar()}<div class="lhead"><span class="sub">${LIST.length} ${FIXED?plL(LIST):plK(LIST.length,kd)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}${FIXED?"":ocDr()}</div>`;
+ <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}${FIXED?"":(U.o?ocHead():ctHead())+kindBar()}${tdBtn(LIST)}<div class="lhead"><span class="sub">${LIST.length} ${FIXED?plL(LIST):plK(LIST.length,kd)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}${FIXED?"":ocDr()}</div>`;
 }
 function mrowX(r){const m=P.size?miss(r):null;
  const st=rate(r.id);return mrow(r,{metaHTML2:m&&!m.length?'<span class="okk">✓ усе є вдома</span>':undefined})}
@@ -4893,4 +4954,4 @@ const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=31"></script></body></html>
+<script type="module" src="cloud.js?v=32"></script></body></html>
