@@ -8,11 +8,9 @@
 "src": "photos/f/avo-toast.webp"
 },
 "overnight-oats": {
-"file": "File:Protein overnight oats.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg",
-"author": "Nervy8924",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/overnight-oats.webp"
 },
 "pancakes": {
 "file": "File:Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg",
@@ -38,11 +36,9 @@
 "src": "photos/n/fried-rice.webp"
 },
 "udon-chicken": {
-"file": "File:Yaki-udon.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Yaki-udon.jpg",
-"author": "Flickr.com user \"Blue Lotus\"",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/udon-chicken.webp"
 },
 "nuggets": {
 "file": "File:Impossible chicken nuggets 2.jpg",
@@ -87,11 +83,9 @@
 "edited": true
 },
 "carbonara": {
-"file": "File:Espaguetis carbonara.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg",
-"author": "Javier Somoza",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/carbonara.webp"
 },
 "lasagna": {
 "file": "File:Slice of Lasagna.jpg",
@@ -144,11 +138,9 @@
 "edited": true
 },
 "philadelphia": {
-"file": "File:Philadelphia rolls.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Philadelphia_rolls.jpg",
-"author": "JJonahJackalope",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/philadelphia.webp"
 },
 "poke-salmon": {
 "file": "File:Salmon Poke Bowl (S) with Spicy mayo sauce - Kitokito.jpg",
@@ -230,11 +222,9 @@
 "src": "photos/f/quesadilla.webp"
 },
 "burger": {
-"file": "File:Cultivated hamburger, 2013.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Cultivated_hamburger,_2013.jpg",
-"author": "Mosa Meat",
-"license": "CC BY 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/burger.webp"
 },
 "hotdog": {
 "file": "File:My hot dog at Hot Doug's.jpg",
@@ -289,11 +279,9 @@
 "src": "photos/g/pizza-sauce.webp"
 },
 "pierogi-ruskie": {
-"file": "File:Polish pierogi in a dish.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Polish_pierogi_in_a_dish.jpg",
-"author": "Piotrus",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/pierogi-ruskie.webp"
 },
 "potato-hash": {
 "file": "File:Poached eggs and Fried potatoes-Food in Annapurana Base Camp Trek-3326.jpg",
@@ -501,11 +489,9 @@
 "edited": true
 },
 "b-borscht": {
-"file": "File:Ukrainian borscht.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Ukrainian_borscht.jpg",
-"author": "Nillerdk",
-"license": "CC BY 3.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-borscht.webp"
 },
 "b-cheese-meatball-soup": {
 "file": "File:Meat ball soup.JPG",
@@ -1120,11 +1106,9 @@
 "src": "photos/f/pasta-tuna.webp"
 },
 "pizza-4cheese": {
-"file": "File:Pizza quattro formaggi at restaurant, Chalk Farm Road, London.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Pizza_quattro_formaggi_at_restaurant,_Chalk_Farm_Road,_London.jpg",
-"author": "Ewan Munro from London, UK",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/pizza-4cheese.webp"
 },
 "pizza-pita": {
 "file": "File:Pita-Bread-Pizza-2010.jpg",
@@ -1333,12 +1317,9 @@
 "src": "photos/n/syrnyky.webp"
 },
 "omelet-ham": {
-"file": "breakfast_omelette_ingredients_in_description_5a",
-"page": "https://www.flickr.com/photos/58990192@N03/5955238384",
-"author": "time_anchor",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/omelet-ham.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/omelet-ham.webp"
 },
 "fried-potato": {
 "file": "Fried potatoes",
@@ -2268,5 +2249,85 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/g/cheese-sauce.webp"
+},
+"n-beef-jerky": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-beef-jerky.webp"
+},
+"n-cheese-crackers": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-cheese-crackers.webp"
+},
+"n-cherry-puff-cake": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-cherry-puff-cake.webp"
+},
+"n-churros": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-churros.webp"
+},
+"n-eclairs": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-eclairs.webp"
+},
+"n-eskimo-cake": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-eskimo-cake.webp"
+},
+"n-macarons": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-macarons.webp"
+},
+"n-medovik": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-medovik.webp"
+},
+"n-millionaire": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-millionaire.webp"
+},
+"n-napoleon": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-napoleon.webp"
+},
+"n-onion-rings": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-onion-rings.webp"
+},
+"n-potato-chips": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-potato-chips.webp"
+},
+"n-red-velvet": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-red-velvet.webp"
+},
+"n-snickers-bars": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-snickers-bars.webp"
+},
+"n-tarta-santiago": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-tarta-santiago.webp"
+},
+"n-truffles": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-truffles.webp"
 }
 }
