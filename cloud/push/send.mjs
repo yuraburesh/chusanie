@@ -13,7 +13,7 @@ const { PUSH_ROBOT, EMULATOR } = process.env;
 let K = null;
 try { K = JSON.parse(PUSH_ROBOT) } catch (e) {}
 if (!PUSH_ROBOT) { console.log("Секрет PUSH_ROBOT ще не доданий, розсилку пропущено"); process.exit(0) }
-if (!K?.email || !K.pass || !K.priv) { console.log("Секрет PUSH_ROBOT вставлено не повністю"); process.exit(1) }
+if (!K?.email || !K.pass || !K.priv) { console.log("Секрет PUSH_ROBOT вставлено неправильно, розсилку пропущено"); process.exit(0) }
 const send = globalThis.PUSH_SEND || ((s, body, o) => webpush.sendNotification(s, body, o));
 webpush.setVapidDetails("https://yuraburesh.github.io/chusanie/", config.push, K.priv);
 const app = initializeApp(EMULATOR ? { apiKey: "x", projectId: EMULATOR } : config), auth = getAuth(app), db = getFirestore(app);
