@@ -133,6 +133,19 @@ service cloud.firestore {
       allow delete: if signed() && me() == uid;
     }
 
+    // Запити, на які пошук не знайшов відповіді. Самі слова й скільки разів, без автора: за ними пошук доповнюється.
+    match /searchmiss/{q} {
+      function w() { return request.resource.data; }
+      function okq() {
+        return signed() && q.size() >= 4 && q.size() <= 40 && q.matches('[a-zа-яіїєґ ]+')
+          && w().keys().hasOnly(['n', 'ts', 'to']) && w().n is int && w().ts == request.time
+          && (!('to' in w()) || str(w().to, 40));
+      }
+      allow read: if true;
+      allow create: if okq() && w().n == 1;
+      allow update: if okq() && w().n == resource.data.n + 1;
+    }
+
     // Скарги бачить лише власник проєкту в консолі Firebase.
     match /reports/{id} {
       allow create: if signed()

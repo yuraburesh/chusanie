@@ -535,6 +535,15 @@ function init() {
       forget(id); toast(own ? `«${n}» видалено` : `Ти більше не бачиш «${n}»`);
       return true;
     },
+    // Пошук не знайшов відповіді: лише слова запиту й лічильник, без жодного сліду людини.
+    miss(q, to) {
+      if (!user) return;
+      const r = doc(db, "searchmiss", q);
+      runTransaction(db, async t => {
+        const n = (await t.get(r)).data()?.n || 0;
+        t.set(r, { n: n + 1, ts: serverTimestamp(), ...(to ? { to } : {}) }, { merge: true });
+      }).catch(() => {});
+    },
     paint() { if (!painting) { painting = 1; queueMicrotask(() => { painting = 0; paint() }) } },
   };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFriends() });
