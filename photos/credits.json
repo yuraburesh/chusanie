@@ -1,11 +1,8 @@
 {
 "avo-toast": {
-"file": "Minted Avocado Smash at Hobba in Prahran",
-"page": "https://www.flickr.com/photos/34948727@N00/17175347482",
-"author": "ultrakml",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/avo-toast.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/avo-toast.webp"
 },
 "overnight-oats": {
 "file": "Z-Image-Turbo",
@@ -20,20 +17,14 @@
 "edited": true
 },
 "croque": {
-"file": "Croque Monsieur - Noisette",
-"page": "https://www.flickr.com/photos/10559879@N00/4074100141",
-"author": "avlxyz",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/croque.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/croque.webp"
 },
 "fried-rice": {
-"file": "File:Chicken and egg fried rice.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Chicken_and_egg_fried_rice.jpg",
-"author": "abhinaya",
-"license": "CC BY-SA 4.0",
-"edited": true,
-"src": "photos/n/fried-rice.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/fried-rice.webp"
 },
 "udon-chicken": {
 "file": "Z-Image-Turbo",
@@ -48,18 +39,14 @@
 "edited": true
 },
 "oven-fries": {
-"file": "File:French Fries.JPG",
-"page": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG",
-"author": "StockSnap",
-"license": "CC0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/oven-fries.webp"
 },
 "mundir-sprats": {
-"file": "File:Pommes de Terre Grenailles Persillées.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Pommes_de_Terre_Grenailles_Persill%C3%A9es.jpg",
-"author": "Benreis",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/mundir-sprats.webp"
 },
 "batat-fries": {
 "file": "File:Sweet Potato Fries - White Castle, New Orleans.jpg",
@@ -103,11 +90,9 @@
 "src": "photos/f/cutlets.webp"
 },
 "schabowy": {
-"file": "File:Kotlet schabowy - 2023.08.28.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Kotlet_schabowy_-_2023.08.28.jpg",
-"author": "Aw58",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/schabowy.webp"
 },
 "beef-stew": {
 "file": "File:Beef stew at Swiss Hotel - Sarah Stierch.jpg",
@@ -117,11 +102,9 @@
 "edited": true
 },
 "kyiv-cutlet": {
-"file": "File:Chicken Kiev Flickr.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Chicken_Kiev_Flickr.jpg",
-"author": "Bev Sykes from Davis, CA, USA",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/kyiv-cutlet.webp"
 },
 "zapiekanka": {
 "file": "File:Polish zapiekanka, June 2021.jpg",
@@ -131,11 +114,9 @@
 "edited": true
 },
 "wok-noodles": {
-"file": "File:Noodle stir fry with chicken, shrimp, and broccoli (18471621051).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Noodle_stir_fry_with_chicken,_shrimp,_and_broccoli_(18471621051).jpg",
-"author": "jeffreyw",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/wok-noodles.webp"
 },
 "philadelphia": {
 "file": "Z-Image-Turbo",
@@ -164,11 +145,9 @@
 "edited": true
 },
 "chicken-noodle-soup": {
-"file": "File:Chicken Noodle Soup US.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup_US.jpg",
-"author": "Nichijyou123",
-"license": "CC BY-SA 4.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/chicken-noodle-soup.webp"
 },
 "salmon-soup": {
 "file": "File:Salmon soup at Löyly, Helsinki (52890138067).jpg",
@@ -178,12 +157,9 @@
 "edited": true
 },
 "caesar": {
-"file": "Chicken Caesar Salad IMG_9383",
-"page": "https://www.flickr.com/photos/71256895@N00/8504635504",
-"author": "tomylees",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/caesar.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/caesar.webp"
 },
 "tomato-feta": {
 "file": "File:Flickr - cyclonebill - Græsk salat.jpg",
@@ -910,11 +886,9 @@
 "src": "photos/f/b-mushroom-cream.webp"
 },
 "b-mushroom-gravy": {
-"file": "File:Filet mignon with mushroom-cream sauce.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Filet_mignon_with_mushroom-cream_sauce.jpg",
-"author": "Naotake Murayama from San Francisco, CA, USA",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-mushroom-gravy.webp"
 },
 "b-nice-cream": {
 "file": "File:Vegan ice cream, banana nice cream.jpg",
@@ -1047,11 +1021,9 @@
 "edited": true
 },
 "chicken-rice-box": {
-"file": "File:Sesame chicken wth broccoli.jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Sesame_chicken_wth_broccoli.jpg",
-"author": "Paul Keller",
-"license": "CC BY 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/chicken-rice-box.webp"
 },
 "egg-muffins": {
 "file": "File:McD-Egg-McMuffin.jpg",
@@ -1061,12 +1033,9 @@
 "edited": true
 },
 "homemade-pelmeni": {
-"file": "Pelmeni",
-"page": "https://www.flickr.com/photos/63669472@N00/563156522",
-"author": "eekim",
-"license": "CC BY 2.0",
-"edited": true,
-"src": "photos/f/homemade-pelmeni.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/homemade-pelmeni.webp"
 },
 "mac-cheese": {
 "file": "File:Macaroni and cheese (2) (cropped).jpg",
@@ -1140,27 +1109,19 @@
 "edited": true
 },
 "salmon-scramble": {
-"file": "Scrambled eggs, smoked salmon, onion bagel AUD12.50 - Huff Bagelry",
-"page": "https://www.flickr.com/photos/10559879@N00/8042346054",
-"author": "avlxyz",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/salmon-scramble.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/salmon-scramble.webp"
 },
 "salmon-teriyaki": {
-"file": "File:Teriyaki Salmon Claypot Rice - Claypot King, Glen Waverley (2993613849).jpg",
-"page": "https://commons.wikimedia.org/wiki/File:Teriyaki_Salmon_Claypot_Rice_-_Claypot_King,_Glen_Waverley_(2993613849).jpg",
-"author": "Alpha from Melbourne, Australia",
-"license": "CC BY-SA 2.0",
-"edited": true
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/salmon-teriyaki.webp"
 },
 "steak-mash": {
-"file": "Beef steak, mash potato, jus - Bram Leigh Reception",
-"page": "https://www.flickr.com/photos/10559879@N00/8994877943",
-"author": "avlxyz",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/steak-mash.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/steak-mash.webp"
 },
 "sushi-mayo": {
 "file": "Z-Image-Turbo",
@@ -1330,12 +1291,9 @@
 "src": "photos/f/fried-potato.webp"
 },
 "bolognese": {
-"file": "Spaghetti Bolognese",
-"page": "https://www.flickr.com/photos/12173213@N00/11267498676",
-"author": "matsuyuki",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/bolognese.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/bolognese.webp"
 },
 "placki": {
 "file": "Polish Potato Pancakes",
@@ -1346,20 +1304,14 @@
 "src": "photos/f/placki.webp"
 },
 "poke-tuna": {
-"file": "Poke Bowl",
-"page": "https://www.flickr.com/photos/7390466@N06/7193749724",
-"author": "Mike Saechang",
-"license": "CC BY-SA 2.0",
-"edited": true,
-"src": "photos/f/poke-tuna.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/poke-tuna.webp"
 },
 "batat-soup": {
-"file": "Pumpkin Soup",
-"page": "https://www.flickr.com/photos/31174848@N00/8623109307",
-"author": "Shadowfoot",
-"license": "CC BY-NC-SA 2.0",
-"edited": true,
-"src": "photos/f/batat-soup.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/batat-soup.webp"
 },
 "zurek": {
 "file": "Żurek (polish sour rye soup)",
@@ -1838,12 +1790,9 @@
 "src": "photos/f/b-loaded-fries.webp"
 },
 "b-pizza-dip": {
-"file": "2021-03-13 15 40 15 An open small container of Tostitos Medium Nacho Cheese Dip in the Franklin Farm section of Oak Hill, Fairfax County, Virginia",
-"page": "https://commons.wikimedia.org/w/index.php?curid=101414988",
-"author": "Famartin",
-"license": "CC BY-SA 4.0",
-"edited": true,
-"src": "photos/f/b-pizza-dip.webp"
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/b-pizza-dip.webp"
 },
 "c-gilgeori-toast": {
 "file": "Gilgeori toast 3",
@@ -2329,5 +2278,220 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/g/n-truffles.webp"
+},
+"n-chicken-jerky": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-chicken-jerky.webp"
+},
+"n-choc-chip": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-choc-chip.webp"
+},
+"n-kartoshka": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-kartoshka.webp"
+},
+"n-paczki": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-paczki.webp"
+},
+"n-peaches": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-peaches.webp"
+},
+"n-popcorn": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-popcorn.webp"
+},
+"n-tortilla-chips": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-tortilla-chips.webp"
+},
+"n-brownie-cookies": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-brownie-cookies.webp"
+},
+"n-calamari": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-calamari.webp"
+},
+"n-fruit-tart": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-fruit-tart.webp"
+},
+"n-gummies": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-gummies.webp"
+},
+"n-iryska": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-iryska.webp"
+},
+"n-pb-balls": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-pb-balls.webp"
+},
+"n-zefir": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-zefir.webp"
+},
+"n-burfi": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-burfi.webp"
+},
+"n-coconut-cookies": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-coconut-cookies.webp"
+},
+"n-madeleines": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-madeleines.webp"
+},
+"n-meringue": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-meringue.webp"
+},
+"n-parm-crisps": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-parm-crisps.webp"
+},
+"n-purin": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-purin.webp"
+},
+"n-apple-chips": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-apple-chips.webp"
+},
+"n-bacon-twists": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-bacon-twists.webp"
+},
+"n-candied-nuts": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-candied-nuts.webp"
+},
+"n-carrot-cake": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-carrot-cake.webp"
+},
+"n-honey-peanuts": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-honey-peanuts.webp"
+},
+"n-rye-croutons": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-rye-croutons.webp"
+},
+"n-tres-leches": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-tres-leches.webp"
+},
+"n-apple-truffles": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-apple-truffles.webp"
+},
+"n-baklava": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-baklava.webp"
+},
+"n-gorishky": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-gorishky.webp"
+},
+"n-korvapuusti": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-korvapuusti.webp"
+},
+"n-pita-chips": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-pita-chips.webp"
+},
+"n-ptashyne": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-ptashyne.webp"
+},
+"n-raffaello": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-raffaello.webp"
+},
+"n-strudel": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-strudel.webp"
+},
+"n-apple-cocoa": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-apple-cocoa.webp"
+},
+"n-bienenstich": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-bienenstich.webp"
+},
+"n-kaiserschmarrn": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-kaiserschmarrn.webp"
+},
+"n-kurtos": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-kurtos.webp"
+},
+"n-mango-rice": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-mango-rice.webp"
+},
+"n-pretzels": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-pretzels.webp"
+},
+"n-scones": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-scones.webp"
+},
+"n-sticky-toffee": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/n-sticky-toffee.webp"
 }
 }
