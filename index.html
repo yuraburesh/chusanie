@@ -378,11 +378,6 @@ dialog::backdrop{background:rgba(30,15,5,.45)}
 .dlg ul{list-style:none;padding:0;margin:12px 0 0;max-height:46vh;overflow:auto}
 .dlg li label{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .dlg input{width:22px;height:22px;accent-color:var(--ok)}
-.credl li{padding:9px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.35}
-.credl li:first-child{border-top:0}
-.credl ul{list-style:none;margin:0;padding:0}
-.credl b{display:block;font-size:14px}
-.credl a{color:var(--acc-d);text-decoration:none;font-weight:600}
 .timers{position:fixed;left:12px;right:12px;bottom:calc(76px + var(--sb));z-index:55;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}
 .tchip{pointer-events:auto;display:flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 14px;border-radius:21px;background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:13px}
 .tchip b{font-variant-numeric:tabular-nums;font-size:15px}
@@ -495,6 +490,23 @@ ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line
 .dlg ul.buyl{grid-template-columns:minmax(0,1fr)}.dlg ul.buyl li.sc{gap:6px 8px}.dlg ul.buyl .sc .bn{flex:none}.sc .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .dlg ul.buyl .sc select{order:1;flex:1 1 calc(100% - 90px);width:auto;min-width:0;font-weight:700;text-overflow:ellipsis}.sc .rt{order:2;flex:1 1 40%;min-width:0;padding-left:4px;font-size:13px;font-weight:600;color:var(--mut);overflow-wrap:anywhere}.sc .ql{order:3}.sc .bd{order:4}.dlg ul.buyl .sc .ql input{width:84px}
 .scd{margin-top:10px}
+/* калорії за день і сімʼя */
+.calb .card{margin-top:0}.calb .calc{margin:0 -16px 10px;padding:2px 16px}.cbig{font:700 15px/1.3 var(--f);color:var(--ink2)}.cbig b{font:900 30px/1.1 var(--fd);color:var(--ink)}
+.cbar{height:12px;margin:10px 0 8px;border-radius:6px;background:var(--fill);overflow:hidden}.cbar i{display:block;height:100%;border-radius:6px;background:var(--grad)}
+.call{list-style:none;margin:10px 0 0;padding:0}.call li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);font-size:14px}.call span{flex:1;min-width:0;padding:8px 0;line-height:1.25;overflow-wrap:anywhere}.call b{white-space:nowrap}.call button{flex:none;width:40px;height:40px;font-size:20px;color:var(--ink2)}
+.calb .hidn{margin:12px 0 0}.hidn .link{font-size:13px}
+.calp{margin:0 0 12px;text-align:center}.calp .btn{width:100%;background:var(--card);box-shadow:var(--sh3)}.calp small{display:block;margin-top:6px;color:var(--ink2);font-size:13px;font-weight:600}
+.calm>button,.cfam>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.calm>button{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.cfam{padding:4px 16px}.cfam>button{padding:12px 0}.cfam>button+button{border-top:1px solid var(--line)}
+:is(.calm,.cfam)>button>span:not(.ico):not(.cav):not(.go){flex:1;min-width:0}:is(.calm,.cfam) button b{display:block;font:800 15px/1.25 var(--f);overflow-wrap:anywhere}:is(.calm,.cfam) button small{display:block;margin-top:3px;color:var(--ink2);font-size:13px;line-height:1.3;overflow-wrap:anywhere}:is(.calm,.cfam) .go{color:var(--mut);font-size:22px;font-weight:800}
+.cav{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--grad);color:#fff;font:800 13px/1 var(--f)}.cav.b{width:42px;height:42px;margin:0;font-size:18px}
+.cnt2{margin:12px 4px 0;font-size:13px;color:var(--ink2)}
+.cah{margin:14px 0 8px;font:800 14px/1.3 var(--f)}.calr .dlrow>span:first-child{display:flex;align-items:center;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.calr small{margin-left:8px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.calf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font:700 14px/1.25 var(--f)}.calf.col{flex-direction:column;align-items:stretch;gap:6px}
+.dlg .calf input,.calf select{height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f);-webkit-appearance:none;appearance:none}.dlg .calf input{width:150px;flex:none}.calf select{width:100%;padding-right:34px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a8c80' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center/18px no-repeat}
+.cseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--fill)}.cseg button{flex:1;min-height:38px;padding:4px 10px;border-radius:11px;font:700 13.5px/1.15 var(--f);color:var(--ink2)}.cseg button.on{background:#fff;color:var(--acc-d);box-shadow:var(--sh3)}
+.dlg [data-kd] .sub{margin-top:8px;font-size:13px;color:var(--ink2)}.cres{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--ok-l)}.cres b{display:block;font:800 19px/1.25 var(--fd);color:#0b6b3f}.cres small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--ink2)}
+.cwarn{margin-top:8px;font-size:13px;font-weight:700;color:#b84a00}
 dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
@@ -586,6 +598,7 @@ dialog.kbo{margin:10px auto auto}
  <section class="view" id="v-shop" hidden></section>
  <section class="view" id="v-mine" hidden></section>
  <section class="view" id="v-look" hidden></section>
+ <section class="view" id="v-cal" hidden></section>
  <section class="view" id="v-search" hidden>
   <div class="stop"><label class="sfield"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Страва або продукт" aria-label="Пошук страв" autocomplete="off" enterkeyhint="search"></label><button class="link" id="sCancel">Скасувати</button></div>
   <div class="wrap" style="padding-top:0" id="sres"></div>
@@ -3505,7 +3518,6 @@ const NUT={"omelet-ham":[535,41,38,5],"avo-toast":[815,44,56,30],"syrnyky":[575,
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 const BY=Object.fromEntries(R.map(r=>[r.id,r]));
 const LK="chushanie.v1";
 if(!self.claude&&(location.protocol=="https:"||location.hostname=="localhost")&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
@@ -3544,7 +3556,7 @@ async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.de
 const local=()=>{syncExp();expBadge();try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
 // Місце на сторінці, яке заповнює cloud.js (вхід, друзі, відгуки)
 const slot=(k,id="")=>{queueMicrotask(()=>self.CHC?.paint());return `<div data-cs="${k}"${id?` data-id="${id}"`:""}></div>`};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],exp:S.exp||{},fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null,nu:S.nu||null});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],exp:S.exp||{},fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null,nu:S.nu||null,fm:S.fm||null});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -3561,7 +3573,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl,nu:st.nu});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};S.exp=null;if(st.exp&&typeof st.exp=="object")S.exp=JSON.parse(JSON.stringify(st.exp));if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
+ if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl,nu:st.nu,fm:st.fm});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};S.exp=null;if(st.exp&&typeof st.exp=="object")S.exp=JSON.parse(JSON.stringify(st.exp));if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -3589,6 +3601,7 @@ function filtered(all){
   if(U.b&&r.b!=U.b)return false;if(U.c&&ctOf(r.c).k!=U.c)return false;if(U.o&&!ocHas(ocBy(U.o),r))return false;
   if(U.t){const t=+U.t;if(t==61?r.t<=60:r.t>t)return false}
   for(const t of U.tags)if(!r.tg.includes(t))return false;
+  if(!calFl(r))return false;
   if(U.have&&miss(r).length)return false;
   if(U.left&&!leftHits(r))return false;
   if(ISC){if(!ISC.has(r.id))return false;SC.set(r.id,ISC.get(r.id))}
@@ -3596,13 +3609,15 @@ function filtered(all){
  const s=U.s||(U.have||U.left?"m":"");
  const bi=b=>[...BLOCKS,...DBLOCKS].indexOf(b);
  if(s=="t")rs.sort((a,b)=>a.t-b.t);
+ else if(s=="k")rs.sort((a,b)=>(NUT[a.id]?.[0]??1e9)-(NUT[b.id]?.[0]??1e9));
+ else if(s=="p")rs.sort((a,b)=>(NUT[b.id]?.[1]||0)-(NUT[a.id]?.[1]||0));
  else if(s=="r")rs.sort((a,b)=>rate(b.id)-rate(a.id));
  else if(s=="m")rs.sort((a,b)=>(leftHits(b)-leftHits(a))||(miss(a).length-miss(b).length));
  else if(ISC)rs.sort((a,b)=>SC.get(b.id)-SC.get(a.id));
  else rs.sort((a,b)=>bi(a.b)-bi(b.b));
  return rs;
 }
-const nFilters=()=>(U.b?1:0)+(U.c?1:0)+(U.o?1:0)+(U.t?1:0)+(U.s?1:0)+U.tags.length+(U.have?1:0)+(U.left?1:0);
+const nFilters=()=>(U.b?1:0)+(U.c?1:0)+(U.o?1:0)+(U.t?1:0)+(U.s?1:0)+U.tags.length+calFlN()+(U.have?1:0)+(U.left?1:0);
 
 // ── порції, таймери
 const SV={};
@@ -4098,9 +4113,6 @@ function toolsHTML(which){
  <h3><span class="e">⏱️</span>Час варіння</h3><table class="ctab"><tr><td>Яйце некруто / круто</td><td>6 / 10 хв</td></tr><tr><td>Рис</td><td>12 хв + 10 настоятись</td></tr><tr><td>Гречка</td><td>15 хв</td></tr><tr><td>Спагеті</td><td>8–10 хв</td></tr><tr><td>Пельмені, вареники</td><td>5–7 хв після спливання</td></tr><tr><td>Картопля шматками</td><td>15–20 хв</td></tr><tr><td>Броколі</td><td>3–4 хв</td></tr><tr><td>Креветки</td><td>2–3 хв</td></tr></table>
  <h3><span class="e">🧊</span>Зберігання в холодильнику</h3><table class="ctab"><tr><td>Варене мʼясо, курка</td><td>3–4 дні</td></tr><tr><td>Варений рис</td><td>до 3 днів</td></tr><tr><td>Суп</td><td>3–4 дні</td></tr><tr><td>Суші, сира риба</td><td>до 1 дня</td></tr><tr><td>Варені яйця</td><td>до 7 днів</td></tr></table>
  <div class="foot"><button class="btn p w" data-tclose>Готово</button></div>`;
- if(which=="cred"){const rows=R.filter(r=>CRED[r.id]&&!CRED[r.id].ai).map(r=>[r,CRED[r.id]]);
-  return `<div class="grab"></div><h2 class="t2" style="display:flex;align-items:center;gap:10px"><span class="ico c-bl e">📷</span>Автори фото</h2><p class="sub" style="margin-top:6px">Фото з Wikimedia Commons під вільними ліцензіями. Кадри обрізано й підправлено колір.${R.some(r=>CRED[r.id]?.ai)?" Частину зображень страв, соусів і напоїв створено штучним інтелектом.":""}</p>
-  <div class="credl" style="margin-top:8px"><ul>${rows.map(([r,c])=>`<li><b>${esc(r.n)}</b>${esc(c.author||"Wikimedia Commons")} · ${esc(c.license||"")}${c.page&&/^https:\/\//.test(c.page)?` · <a href="${esc(c.page)}" target="_blank" rel="noopener">джерело</a>`:""}</li>`).join("")}</ul></div><div class="foot"><button class="btn p w" data-tclose>Закрити</button></div>`}
  return ""}
 function openTool(w){$("fBody").innerHTML=toolsHTML(w);$("fSheet").hidden=false;$("fBody").scrollTop=0;if(w=="meas")calcM()}
 function calcM(){const n=Math.max(0,Math.min(1000,parseFloat(($("mN")?.value||"0").replace(",","."))||0));const u=$("mU").value;const p=MEAS[+$("mP").value];const g=Math.round(n*p[1][u]);$("mR").textContent=`${String(n).replace(".",",")} ${{tbsp:"ст. л.",tsp:"ч. л.",cup:"скл."}[u]} = ${g>=1000?(g/1000).toLocaleString("uk-UA",{maximumFractionDigits:2})+" кг":g+" г"}`}
@@ -4153,7 +4165,7 @@ const KH={f:["🍽","c-or","Страви"],s:["🥫","c-ye","Соуси"],d:["�
 function byKind(l){const o=[];for(const r of l){const k=kindOf(r);let g=o.find(x=>x[0]==k);if(!g)o.push(g=[k,[]]);g[1].push(r)}
  const mx=Math.max(...o.map(g=>g[1].length)),w=([k,x])=>k=="f"&&x.length*3>=mx?1e4:k=="s"?x.length/10:x.length;return o.sort((x,y)=>w(y)-w(x))}
 const flatK=l=>byKind(l).flatMap(g=>g[1]);
-// Прапорці з набору flag-icons (MIT), зібрано mkflags.mjs
+// Прапорці з набору flag-icons (MIT, текст ліцензії в LICENSES.txt), зібрано mkflags.mjs
 const FLAGS={"ua":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd' stroke-width='1pt'%3E %3Cpath fill='%230057b8' d='M0 0h640v240H0z'/%3E %3Cpath fill='gold' d='M0 240h640v240H0z'/%3E %3C/g%3E %3C/svg%3E ","pl":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd'%3E %3Cpath fill='%23fff' d='M0 0h640v240H0z'/%3E %3Cpath fill='%23dc143c' d='M0 240h640v240H0z'/%3E %3C/g%3E %3C/svg%3E ","it":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd' stroke-width='1pt'%3E %3Cpath fill='%23fff' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23009246' d='M0 0h213.3v480H0z'/%3E %3Cpath fill='%23ce2b37' d='M426.7 0H640v480H426.7z'/%3E %3C/g%3E %3C/svg%3E ","jp":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cdefs%3E %3CclipPath id='jp-a'%3E %3Cpath fill-opacity='.7' d='M-88 32h640v480H-88z'/%3E %3C/clipPath%3E %3C/defs%3E %3Cg fill-rule='evenodd' stroke-width='1pt' clip-path='url(%23jp-a)' transform='translate(88 -32)'%3E %3Cpath fill='%23fff' d='M-128 32h720v480h-720z'/%3E %3Ccircle cx='523.1' cy='344.1' r='194.9' fill='%23bc002d' transform='translate(-168.4 8.6)scale(.76554)'/%3E %3C/g%3E %3C/svg%3E ","us":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23bd3d44' d='M0 0h640v480H0'/%3E %3Cpath stroke='%23fff' stroke-width='37' d='M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640'/%3E %3Cpath fill='%23192f5d' d='M0 0h364.8v258.5H0'/%3E %3Cmarker id='us-a' markerHeight='30' markerWidth='30'%3E %3Cpath fill='%23fff' d='m14 0 9 27L0 10h28L5 27z'/%3E %3C/marker%3E %3Cpath fill='none' marker-mid='url(%23us-a)' d='m0 0 16 11h61 61 61 61 60L47 37h61 61 60 61L16 63h61 61 61 61 60L47 89h61 61 60 61L16 115h61 61 61 61 60L47 141h61 61 60 61L16 166h61 61 61 61 60L47 192h61 61 60 61L16 218h61 61 61 61 60z'/%3E %3C/svg%3E ","fr":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23002654' d='M0 0h213.3v480H0z'/%3E %3Cpath fill='%23fff' d='M213.3 0h213.4v480H213.3z'/%3E %3Cpath fill='%23ce1126' d='M426.7 0H640v480H426.7z'/%3E %3C/svg%3E ","ge":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23fff' d='M0 0h640v480H0z'/%3E %3Cpath fill='red' d='M272 0h96v480h-96z'/%3E %3Cpath fill='red' d='M0 192h640v96H0z'/%3E %3Cpath fill='red' fill-rule='evenodd' d='M146.8 373.1c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1-14.8-1-14.8-1 3 14.3 4 31.2c-16.9-1-31.2-4-31.2-4s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.2c16.9 1 31.2 4 31.2 4s-1-9.8-1-14.8 1-14.8 1-14.8-14.3 3-31.1 4zm368-288c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1-14.8-1-14.8-1 3 14.3 4 31.1c-16.9-1-31.2-3.9-31.2-3.9s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.1c16.9 1 31.2 4 31.2 4s-1-10-1-14.9 1-14.8 1-14.8-14.3 3-31.2 4zm-368 0c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1-14.8-1-14.8-1 3 14.3 4 31.2c-16.9-1-31.2-4-31.2-4s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.2c16.9 1 31.2 4 31.2 4s-1-9.8-1-14.8 1-14.8 1-14.8-14.3 3-31.1 4zm368 288c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1-14.8-1-14.8-1 3 14.3 4 31.2c-16.9-1-31.2-4-31.2-4s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.2c16.9 1 31.2 4 31.2 4s-1-9.8-1-14.8 1-14.8 1-14.8-14.3 3-31.2 4z'/%3E %3C/svg%3E ","gr":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%230d5eaf' fill-rule='evenodd' d='M0 0h640v53.3H0z'/%3E %3Cpath fill='%23fff' fill-rule='evenodd' d='M0 53.3h640v53.4H0z'/%3E %3Cpath fill='%230d5eaf' fill-rule='evenodd' d='M0 106.7h640V160H0z'/%3E %3Cpath fill='%23fff' fill-rule='evenodd' d='M0 160h640v53.3H0z'/%3E %3Cpath fill='%230d5eaf' d='M0 0h266.7v266.7H0z'/%3E %3Cpath fill='%230d5eaf' fill-rule='evenodd' d='M0 213.3h640v53.4H0z'/%3E %3Cpath fill='%23fff' fill-rule='evenodd' d='M0 266.7h640V320H0z'/%3E %3Cpath fill='%230d5eaf' fill-rule='evenodd' d='M0 320h640v53.3H0z'/%3E %3Cpath fill='%23fff' fill-rule='evenodd' d='M0 373.3h640v53.4H0z'/%3E %3Cg fill='%23fff' fill-rule='evenodd' stroke-width='1.3'%3E %3Cpath d='M106.7 0H160v266.7h-53.3z'/%3E %3Cpath d='M0 106.7h266.7V160H0z'/%3E %3C/g%3E %3Cpath fill='%230d5eaf' d='M0 426.7h640V480H0z'/%3E %3C/svg%3E ","mx":"data:image/webp;base64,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","kr":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 640 480'%3E %3Cdefs%3E %3CclipPath id='kr-a'%3E %3Cpath fill-opacity='.7' d='M-95.8-.4h682.7v512H-95.8z'/%3E %3C/clipPath%3E %3C/defs%3E %3Cg fill-rule='evenodd' clip-path='url(%23kr-a)' transform='translate(89.8 .4)scale(.9375)'%3E %3Cpath fill='%23fff' d='M-95.8-.4H587v512H-95.8Z'/%3E %3Cg transform='rotate(-56.3 361.6 -101.3)scale(10.66667)'%3E %3Cg id='kr-c'%3E %3Cpath id='kr-b' fill='%23000001' d='M-6-26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z'/%3E %3Cuse xlink:href='%23kr-b' width='100%25' height='100%25' y='44'/%3E %3C/g%3E %3Cpath stroke='%23fff' d='M0 17v10'/%3E %3Cpath fill='%23cd2e3a' d='M0-12a12 12 0 0 1 0 24Z'/%3E %3Cpath fill='%230047a0' d='M0-12a12 12 0 0 0 0 24A6 6 0 0 0 0 0Z'/%3E %3Ccircle cy='-6' r='6' fill='%23cd2e3a'/%3E %3C/g%3E %3Cg transform='rotate(236.3 191.2 62.2)scale(10.66667)'%3E %3Cuse xlink:href='%23kr-c' width='100%25' height='100%25'/%3E %3Cpath stroke='%23fff' d='M0-23.5v3M0 17v3.5m0 3v3'/%3E %3C/g%3E %3C/g%3E %3C/svg%3E ","cn":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 640 480'%3E %3Cdefs%3E %3Cpath id='cn-a' fill='%23ff0' d='M-.6.8 0-1 .6.8-1-.3h2z'/%3E %3C/defs%3E %3Cpath fill='%23ee1c25' d='M0 0h640v480H0z'/%3E %3Cuse xlink:href='%23cn-a' width='30' height='20' transform='matrix(71.9991 0 0 72 120 120)'/%3E %3Cuse xlink:href='%23cn-a' width='30' height='20' transform='rotate(239 133.7 -44)scale(23.99992 23.99978)'/%3E %3Cuse xlink:href='%23cn-a' width='30' height='20' transform='rotate(-98.1 185.6 -77)scale(24 23.9997)'/%3E %3Cuse xlink:href='%23cn-a' width='30' height='20' transform='rotate(-74 255.4 -107)scale(23.99998 23.99972)'/%3E %3Cuse xlink:href='%23cn-a' width='30' height='20' transform='rotate(-51.3 344.8 -141.8)scale(23.99989 23.99982)'/%3E %3C/svg%3E ","th":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd'%3E %3Cpath fill='%23f4f5f8' d='M0 0h640v480H0z'/%3E %3Cpath fill='%232d2a4a' d='M0 162.5h640v160H0z'/%3E %3Cpath fill='%23a51931' d='M0 0h640v82.5H0zm0 400h640v80H0z'/%3E %3C/g%3E %3C/svg%3E ","gb":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23012169' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23fff' d='M0 0h80l560 420v60h-80L0 60Zm560 0h80v60L80 480H0v-60Z'/%3E %3Cpath fill='%23c8102e' d='M373.3 240 640 440v40L320 240ZM320 280 53.3 480H0l320-240ZM0 0l320 240h-53.3L0 40Zm586.7 0H640L320 240v-40Z'/%3E %3Cpath fill='%23fff' d='M240 0v480h160V0zM0 160v160h640V160z'/%3E %3Cpath fill='%23c8102e' d='M272 0v480h96V0zM0 192v96h640v-96z'/%3E %3C/svg%3E ","de":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23ffce00' d='M0 320h640v160H0z'/%3E %3Cpath fill='%23000001' d='M0 0h640v160H0z'/%3E %3Cpath fill='%23dd0000' d='M0 160h640v160H0z'/%3E %3C/svg%3E ","ch":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd' stroke-width='1pt'%3E %3Cpath fill='red' d='M0 0h640v480H0z'/%3E %3Cg fill='%23fff'%3E %3Cpath d='M170 195h300v90H170z'/%3E %3Cpath d='M275 90h90v300h-90z'/%3E %3C/g%3E %3C/g%3E %3C/svg%3E ","es":"data:image/webp;base64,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","se":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23005293' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23fecb00' d='M176 0v192H0v96h176v192h96V288h368v-96H272V0z'/%3E %3C/svg%3E ","fi":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23fff' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23002f6c' d='M0 174.5h640v131H0z'/%3E %3Cpath fill='%23002f6c' d='M175.5 0h130.9v480h-131z'/%3E %3C/svg%3E ","no":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23ba0c2f' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23fff' d='M180 0h120v480H180z'/%3E %3Cpath fill='%23fff' d='M0 180h640v120H0z'/%3E %3Cpath fill='%2300205b' d='M210 0h60v480h-60z'/%3E %3Cpath fill='%2300205b' d='M0 210h640v60H0z'/%3E %3C/svg%3E ","eu":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 640 480'%3E %3Cdefs%3E %3Cg id='eu-d'%3E %3Cg id='eu-b'%3E %3Cpath id='eu-a' d='m0-1-.3 1 .5.1z'/%3E %3Cuse xlink:href='%23eu-a' transform='scale(-1 1)'/%3E %3C/g%3E %3Cg id='eu-c'%3E %3Cuse xlink:href='%23eu-b' transform='rotate(72)'/%3E %3Cuse xlink:href='%23eu-b' transform='rotate(144)'/%3E %3C/g%3E %3Cuse xlink:href='%23eu-c' transform='scale(-1 1)'/%3E %3C/g%3E %3C/defs%3E %3Cpath fill='%23039' d='M0 0h640v480H0z'/%3E %3Cg fill='%23fc0' transform='translate(320 242.3)scale(23.7037)'%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' y='-6'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' y='6'/%3E %3Cg id='eu-e'%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' x='-6'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(-144 -2.3 -2.1)'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(144 -2.1 -2.3)'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(72 -4.7 -2)'/%3E %3Cuse xlink:href='%23eu-d' width='100%25' height='100%25' transform='rotate(72 -5 .5)'/%3E %3C/g%3E %3Cuse xlink:href='%23eu-e' width='100%25' height='100%25' transform='scale(-1 1)'/%3E %3C/g%3E %3C/svg%3E ","in":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 640 480'%3E %3Cpath fill='%23f93' d='M0 0h640v160H0z'/%3E %3Cpath fill='%23fff' d='M0 160h640v160H0z'/%3E %3Cpath fill='%23128807' d='M0 320h640v160H0z'/%3E %3Cg transform='matrix(3.2 0 0 3.2 320 240)'%3E %3Ccircle r='20' fill='%23008'/%3E %3Ccircle r='17.5' fill='%23fff'/%3E %3Ccircle r='3.5' fill='%23008'/%3E %3Cg id='in-d'%3E %3Cg id='in-c'%3E %3Cg id='in-b'%3E %3Cg id='in-a' fill='%23008'%3E %3Ccircle r='.9' transform='rotate(7.5 -8.8 133.5)'/%3E %3Cpath d='M0 17.5.6 7 0 2l-.6 5z'/%3E %3C/g%3E %3Cuse xlink:href='%23in-a' width='100%25' height='100%25' transform='rotate(15)'/%3E %3C/g%3E %3Cuse xlink:href='%23in-b' width='100%25' height='100%25' transform='rotate(30)'/%3E %3C/g%3E %3Cuse xlink:href='%23in-c' width='100%25' height='100%25' transform='rotate(60)'/%3E %3C/g%3E %3Cuse xlink:href='%23in-d' width='100%25' height='100%25' transform='rotate(120)'/%3E %3Cuse xlink:href='%23in-d' width='100%25' height='100%25' transform='rotate(-120)'/%3E %3C/g%3E %3C/svg%3E ","ie":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd' stroke-width='1pt'%3E %3Cpath fill='%23fff' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23169b62' d='M0 0h213.3v480H0z'/%3E %3Cpath fill='%23ff883e' d='M426.7 0H640v480H426.7z'/%3E %3C/g%3E %3C/svg%3E ","cu":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cdefs%3E %3CclipPath id='cu-a'%3E %3Cpath fill-opacity='.7' d='M-32 0h682.7v512H-32z'/%3E %3C/clipPath%3E %3C/defs%3E %3Cg fill-rule='evenodd' clip-path='url(%23cu-a)' transform='translate(30)scale(.94)'%3E %3Cpath fill='%23002a8f' d='M-32 0h768v512H-32z'/%3E %3Cpath fill='%23fff' d='M-32 102.4h768v102.4H-32zm0 204.8h768v102.4H-32z'/%3E %3Cpath fill='%23cb1515' d='m-32 0 440.7 255.7L-32 511z'/%3E %3Cpath fill='%23fff' d='M161.8 325.5 114.3 290l-47.2 35.8 17.6-58.1-47.2-36 58.3-.4 18.1-58 18.5 57.8 58.3.1-46.9 36.3z'/%3E %3C/g%3E %3C/svg%3E ","uz":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 640 480'%3E %3Cpath fill='%231eb53a' d='M0 320h640v160H0z'/%3E %3Cpath fill='%230099b5' d='M0 0h640v160H0z'/%3E %3Cpath fill='%23ce1126' d='M0 153.6h640v172.8H0z'/%3E %3Cpath fill='%23fff' d='M0 163.2h640v153.6H0z'/%3E %3Ccircle cx='134.4' cy='76.8' r='57.6' fill='%23fff'/%3E %3Ccircle cx='153.6' cy='76.8' r='57.6' fill='%230099b5'/%3E %3Cg fill='%23fff' transform='translate(261.1 122.9)scale(1.92)'%3E %3Cg id='uz-e'%3E %3Cg id='uz-d'%3E %3Cg id='uz-c'%3E %3Cg id='uz-b'%3E %3Cpath id='uz-a' d='M0-6-1.9-.3 1 .7'/%3E %3Cuse xlink:href='%23uz-a' width='100%25' height='100%25' transform='scale(-1 1)'/%3E %3C/g%3E %3Cuse xlink:href='%23uz-b' width='100%25' height='100%25' transform='rotate(72)'/%3E %3C/g%3E %3Cuse xlink:href='%23uz-b' width='100%25' height='100%25' transform='rotate(-72)'/%3E %3Cuse xlink:href='%23uz-c' width='100%25' height='100%25' transform='rotate(144)'/%3E %3C/g%3E %3Cuse xlink:href='%23uz-d' width='100%25' height='100%25' y='-24'/%3E %3Cuse xlink:href='%23uz-d' width='100%25' height='100%25' y='-48'/%3E %3C/g%3E %3Cuse xlink:href='%23uz-e' width='100%25' height='100%25' x='24'/%3E %3Cuse xlink:href='%23uz-e' width='100%25' height='100%25' x='48'/%3E %3Cuse xlink:href='%23uz-d' width='100%25' height='100%25' x='-48'/%3E %3Cuse xlink:href='%23uz-d' width='100%25' height='100%25' x='-24'/%3E %3Cuse xlink:href='%23uz-d' width='100%25' height='100%25' x='-24' y='-24'/%3E %3C/g%3E %3C/svg%3E ","tr":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23e30a17' d='M0 0h640v480H0z'/%3E %3Ccircle cx='256' cy='240' r='120' fill='%23fff'/%3E %3Ccircle cx='286' cy='240' r='96' fill='%23e30a17'/%3E %3Cpath fill='%23fff' d='m350 240 108.5-35.3-67 92.4V182.9l67 92.4z'/%3E %3C/svg%3E ","vn":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cdefs%3E %3CclipPath id='vn-a'%3E %3Cpath fill-opacity='.7' d='M-85.3 0h682.6v512H-85.3z'/%3E %3C/clipPath%3E %3C/defs%3E %3Cg fill-rule='evenodd' clip-path='url(%23vn-a)' transform='translate(80)scale(.9375)'%3E %3Cpath fill='%23da251d' d='M-128 0h768v512h-768z'/%3E %3Cpath fill='%23ff0' d='M349.6 381 260 314.3l-89 67.3L204 272l-89-67.7 110.1-1 34.2-109.4L294 203l110.1.1-88.5 68.4 33.9 109.6z'/%3E %3C/g%3E %3C/svg%3E ","hu":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd'%3E %3Cpath fill='%23ce2939' d='M0 0h640v160H0z'/%3E %3Cpath fill='%23fff' d='M0 160h640v160H0z'/%3E %3Cpath fill='%23477050' d='M0 320h640v160H0z'/%3E %3C/g%3E %3C/svg%3E ","at":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23fff' d='M0 160h640v160H0z'/%3E %3Cpath fill='%23c8102e' d='M0 0h640v160H0zm0 320h640v160H0z'/%3E %3C/svg%3E ","lv":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cg fill-rule='evenodd'%3E %3Cpath fill='%23981e32' d='M0 0h640v192H0z'/%3E %3Cpath fill='%23fff' d='M0 192h640v96H0z'/%3E %3Cpath fill='%23981e32' d='M0 288h640v192H0z'/%3E %3C/g%3E %3C/svg%3E ","bg":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23fff' d='M0 0h640v160H0z'/%3E %3Cpath fill='%2300966e' d='M0 160h640v160H0z'/%3E %3Cpath fill='%23d62612' d='M0 320h640v160H0z'/%3E %3C/svg%3E "};
 // ── країни: прапорець, символи й страва для кожної кухні
 // [ключ, назва, прапорці, символи, обкладинки, кухні з даних, підпис, тло без прапорця]
@@ -4460,7 +4472,7 @@ function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r
   if(q&&need&&need.u==q.u)rows.push({k:x.k,type:"q",left:Math.max(0,Math.round((q.n-need.n*f)*10)/10),u:q.u,used:need.n*f});else rows.push({k:x.k,type:"c"})}
  $("leftBody").innerHTML=`<h2 class="t2">Смачного! 😋</h2><p class="sub" style="margin-top:6px">Використані продукти списано. Виправ, якщо лишилось інакше.</p>
  <ul class="cookl">${rows.map((o,i)=>`<li>${PIC(o.k)||""}<span class="nm">${esc(ING_N(o.k))}</span>${o.type=="q"?`<span class="ql"><input type="number" inputmode="decimal" min="0" step="any" data-i="${i}" value="${o.left}"> ${o.u}</span>`:`<label class="ql"><input type="checkbox" data-i="${i}" ${P.has(o.k)?"checked":""}> ще є</label>`}</li>`).join("")}</ul>
- <div class="dlrow"><span>🍲 Скільки порцій лишилось</span><span class="qstep s"><button class="qb" data-ds="-1">−</button><output id="dlV">0</output><button class="qb" data-ds="1">+</button></span></div><div id="dlB"></div>
+ <div class="dlrow"><span>🍲 Скільки порцій лишилось</span><span class="qstep s"><button class="qb" data-ds="-1">−</button><output id="dlV">0</output><button class="qb" data-ds="1">+</button></span></div><div id="dlB"></div>${calAsk(id)}
  <div class="acts"><button class="btn p w" id="lOk">Готово</button><button class="btn" id="lNo">Скасувати</button></div>`;
  let dln=0,dlw="f";const dlD=()=>{$("dlB").innerHTML=dln?dishPl(r,dlw)+`<p class="xs" style="margin-top:8px">Нагадаю доїсти до ${dNice(dayAdd(dayStr(),dishSh(r)[dlw]))}</p>`:""};$("leftBody").onclick=e=>{const pw=e.target.closest("[data-dw]");if(pw){dlw=pw.dataset.dw;dlD()}const b=e.target.closest("[data-ds]");if(b){dln=Math.max(0,Math.min(20,dln+ +b.dataset.ds));$("dlV").textContent=dln;dlD()}};
  $("leftDlg").showModal();$("lNo").onclick=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
@@ -4469,7 +4481,7 @@ function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r
    if(o.type=="q"){const v=parseFloat(String(el.value).replace(",","."));if(v>0){setStock(o.k,v,o.u);left.push(o.k);if(isLow(o.k))gone.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}}
    else if(el.checked){if(!P.has(o.k))setStock(o.k,null);left.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}});
   if(dln>0)putDish(id,dln,dlw=="z"?{w:"z"}:{});
-  if(kindOf(r)=="f")S.left={from:id,keys:left,ts:Date.now()};logCook(id);if(mkOn(id,"w"))mkPut(id,"w",false);saveState();
+  if(kindOf(r)=="f")S.left={from:id,keys:left,ts:Date.now()};logCook(id);calLog();if(mkOn(id,"w"))mkPut(id,"w",false);saveState();
   $("leftBody").onclick=null;$("leftDlg").close();dirty=true;PT="have";go("pantry");
   toast(gone.length?`Закінчується: ${gone.slice(0,3).map(k=>ING_N(k)).join(", ")}`:"Холодильник оновлено")};
 }
@@ -4502,8 +4514,6 @@ function frDrop(id){const f=FR();if(!f.list.some(x=>x.id==id))return;
  if(f.list.length<2)f.list.push({id:frId(),name:"Дім",ic:"🏠",d:frEmpty()});
  const cur=f.cur==id;f.list=f.list.filter(x=>x.id!=id);if(cur)frLoad(f.list[0]);
  dirty=true;saveState();refresh()}
-function frImport(o){if(!o||!Array.isArray(o.list))return;for(const x of o.list){if(!x||!x.d||x.id==o.cur||typeof x.name!="string")continue;
-  const has=FR().list.find(y=>y.name.toLowerCase()==x.name.toLowerCase());if(!has)S.fr.list.push({id:frId(),name:x.name.slice(0,30),ic:frEmo(x.ic||"")||"🏠",d:{...frEmpty(),...x.d}})}}
 
 // рядок-перемикач
 function frBar(){const f=FR();return `<div class="frb" role="group" aria-label="Холодильники">${f.list.map(x=>`<button class="frc${x.id==f.cur?" on":""}" data-fr="${esc(x.id)}" aria-pressed="${x.id==f.cur}"><span class="e">${esc(x.ic||"🏠")}</span>${esc(x.name)}${x.sh?`<small>👥 ${x.sh+1}</small>`:""}${x.id==f.cur?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>':""}</button>`).join("")}<button class="frc add" data-fradd aria-label="Додати холодильник">＋${frMany()?"":" Ще холодильник"}</button></div>`}
@@ -4642,7 +4652,7 @@ function openDish(id){const d=S.dl.find(x=>x.id==id);if(!dlOk(d))return;const r=
   const w=e.target.closest("[data-dw]");if(w&&w.dataset.dw!=(x.w=="z"?"z":"f")){x.w=w.dataset.dw=="z"?"z":undefined;x.a=dayStr();x.e=undefined;draw()}
   const o=e.target.closest("[data-r]");if(o){close();openReader([o.dataset.r],o.dataset.r,"pantry")}};
  $("leftBody").onchange=e=>{if(e.target.id=="xD"){x.e=isDay(e.target.value)?e.target.value:undefined;draw()}};
- const fin=()=>{d.n=n;for(const f of["w","a","e"])if(x[f])d[f]=x[f];else delete d[f];S.dl=S.dl.filter(y=>y.n>0);close();dirty=true;saveState();refresh()};
+ const fin=()=>{const ate=d.n-n;d.n=n;for(const f of["w","a","e"])if(x[f])d[f]=x[f];else delete d[f];S.dl=S.dl.filter(y=>y.n>0);close();dirty=true;saveState();refresh();if(r&&NUT[r.id]&&ate>0&&calOn())openEat(r.id,ate)};
  $("dOk").onclick=fin;$("dAll").onclick=()=>{n=0;fin()};$("dX").onclick=close;
  $("leftDlg").showModal();$("leftDlg").scrollTop=0}
 function putDish(id,n,o={}){S.dl=S.dl.filter(x=>x.id!=id);S.dl.unshift({id,n,ts:Date.now(),...o});S.dl=S.dl.slice(0,30)}
@@ -4698,7 +4708,7 @@ function mkPut(id,f,on){S.mk=S.mk||{};const m=S.mk[id]=S.mk[id]||{};m[f]=Math.ma
 const topIds=()=>Object.keys(S.mk||{}).filter(id=>BY[id]&&mkOn(id,"t")).sort((a,b)=>(S.mk[a].p||0)-(S.mk[b].p||0)||S.mk[a].t-S.mk[b].t);
 let CKC={};
 function cooks(){if(CKC.l!==S.log||CKC.n!=S.log.length){const m=new Map();for(const x of S.log){const o=m.get(x.id);if(o){o.n++;o.ts=Math.max(o.ts,x.ts)}else m.set(x.id,{n:1,ts:x.ts})}CKC={l:S.log,n:S.log.length,m}}return CKC.m}
-const vis=r=>!S.hc?.v||!cooks().has(r.id);
+const visC=r=>!S.hc?.v||!cooks().has(r.id);
 function myList(k){
  if(k=="t")return topIds().map(id=>BY[id]);
  if(k=="c")return [...cooks()].filter(([id])=>BY[id]).sort((a,b)=>b[1].ts-a[1].ts).map(([id])=>BY[id]);
@@ -4777,13 +4787,13 @@ dragRows($("v-list"),topSave);
 
 // Обʼєднати з іншим пристроєм або кодом даних. Для кожної позначки перемагає новіша, історія додається.
 function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof x=="number"&&isFinite(x)?x:0,okId=x=>typeof x=="string"&&/^[a-z0-9-]{1,60}$/.test(x);
- const was=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu]);if(d.nu&&num(d.nu.ts)>(S.nu?.ts||0))S.nu={v:d.nu.v?1:0,ts:d.nu.ts};lkMerge(d.hl);const mk={...(S.mk||{})};
+ const was=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm]);calMerge(d.fm);if(d.nu&&num(d.nu.ts)>(S.nu?.ts||0))S.nu={v:d.nu.v?1:0,ts:d.nu.ts};lkMerge(d.hl);const mk={...(S.mk||{})};
  for(const[id,v]of Object.entries(d.mk||{})){if(!okId(id)||!v)continue;const o=mk[id]={...mk[id]};
   for(const f of ["f","w","t"])if(Math.abs(num(v[f]))>Math.abs(o[f]||0)){o[f]=num(v[f]);if(f=="t")o.p=num(v.p)}}
  const lx=[...new Set([...(S.logx||[]),...(Array.isArray(d.logx)?d.logx.filter(x=>typeof x=="string"&&x.length<90):[])])].sort(),X=new Set(lx),seen=new Set();
  const log=[...S.log,...(Array.isArray(d.log)?d.log.filter(l=>l&&okId(l.id)&&num(l.ts)>0).map(l=>({id:l.id,ts:l.ts})):[])].filter(l=>{const k=l.id+"_"+l.ts;if(X.has(k)||seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX);
  S.mk=mk;S.logx=lx;S.log=log;if(d.hc&&num(d.hc.ts)>(S.hc?.ts||0))S.hc={v:d.hc.v?1:0,ts:d.hc.ts};
- return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu])}
+ return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm])}
 // ── вигляд головного екрана: порядок блоків і плиток, що показувати
 // S.hl={список:{o:[порядок],h:[приховане],ts}}. Список "root" це блоки, решта плитки всередині блоку.
 // Порожній o = звичайний порядок. Новий блок чи плитка, яких немає в o, стають після свого звичайного сусіда.
@@ -4791,6 +4801,7 @@ const LKB=[
 ["moods","😋","c-or","Швидкий вибір","Тренди, ліньки, корисне та інше"],
 ["exp","⏳","c-or","Треба зʼїсти","Видно, коли щось у холодильнику псується"],
 ["hero","✨","c-ye","Що поїсти сьогодні","Випадкова страва дня"],
+["cal","🔥","c-or","Калорії на сьогодні","Видно, коли в «Моє» ввімкнено підрахунок"],
 ["oc","🍿","c-pk","Під настрій"],
 ["my","❤️","c-pk","Мої списки"],
 ["later","🕒","c-bl","Приготувати пізніше","Видно, коли в списку є страви"],
@@ -4861,6 +4872,173 @@ function nuHTML(r){const v=nuOf(r);if(!v)return "";
  return `<div class="nu" aria-label="Поживність на одну порцію"><div class="nut"><b>${v[0]}</b><small>ккал</small></div>${[["Білки",1,"p"],["Жири",2,"f"],["Вуглеводи",3,"c"]].map(([n,i,c])=>`<div class="nu-${c}"><b>${v[i]} г</b><small>${n}</small></div>`).join("")}<p>На 1 порцію, приблизно${r.i.some(x=>x.o)?". Без продуктів «за бажанням»":""}</p></div>`}
 const nuText=r=>{const v=nuOf(r);return v?`\nНа порцію приблизно: ${v[0]} ккал, білки ${v[1]} г, жири ${v[2]} г, вуглеводи ${v[3]} г`:""};
 function setNu(on){S.nu={v:on?1:0,ts:Math.max(Date.now(),(S.nu?.ts||0)+1)};dirty=true;saveState()}
+// ════════ норма калорій: чисті формули, без сторінки (перевіряє norm.test.mjs) ════════
+// Дорослі: формула Міффліна — Сан-Жеора × рух. Діти 1–17: таблиці ФАО/ВООЗ 2004 за віком і статтю (4.5 і 4.6), без зросту й ваги.
+const KIDN={m:[[950],[1125],[1250],[1350],[1475],[1350,1575,1800],[1450,1700,1950],[1550,1825,2100],[1675,1975,2275],[1825,2150,2475],[2000,2350,2700],[2175,2550,2925],[2350,2775,3175],[2550,3000,3450],[2700,3175,3650],[2825,3325,3825],[2900,3400,3925]],
+ f:[[850],[1050],[1150],[1250],[1325],[1225,1425,1650],[1325,1550,1775],[1450,1700,1950],[1575,1850,2125],[1700,2000,2300],[1825,2150,2475],[1925,2275,2625],[2025,2375,2725],[2075,2450,2825],[2125,2500,2875],[2125,2500,2875],[2125,2500,2875]]};
+const CACT=[1.2,1.375,1.55,1.725],CPREG={p1:70,p2:260,p3:500,b:500},CLOW={m:1500,f:1200};
+const cal50=x=>Math.round(x/50)*50;
+// m={sx стать m|f, y вік у день yd, h см, w кг, a рух, p вагітність чи годування, k своя норма}
+const calAge=(m,today)=>m.y>0?m.y+(m.yd?Math.max(0,Math.floor((Date.parse(today)-Date.parse(m.yd))/31557600000)):0):0;
+const calKid=(m,today)=>{const a=calAge(m,today);return a>0&&a<18};
+// → {k: ккал на день, щоб вага не змінювалась (своя норма m.k сюди не входить), kid, preg} або null, коли даних бракує
+function calNorm(m,today){const a=calAge(m,today);if(!a||!KIDN[m.sx])return null;
+ if(a<18){const t=KIDN[m.sx][a-1],k=t.length>1?t[Math.min(2,Math.max(0,m.a??1))]:t[0];return{k,kid:1}}
+ if(!(m.h>0&&m.w>0))return null;
+ const preg=m.sx=="f"&&CPREG[m.p]||0,k=cal50((10*m.w+6.25*m.h-5*a+(m.sx=="m"?5:-161))*(CACT[m.a]||CACT[1])+preg);return{k,preg:!!preg}}
+// ════════ калорії за день і сімʼя ════════
+// S.fm={on:{v,ts}, m:{id:людина}, e:{id:запис}}; людина={n імʼя,sx,y,yd,h,w,a,p,k,ts} або {x:1,ts}; запис={m чий,d день,id страва,n назва,k ккал,p,f,c,q порцій,ts} або {x:1,m,d,ts}.
+// S.fcur = для кого рахує цей пристрій. Зріст, вага й вік лежать лише в особистому документі private/{uid}.fm: у спільний холодильник і друзям не потрапляють.
+const CALD=35; // стільки днів зберігаються записи
+let CALV=0,CALC={},CALALL="",CALX=false,EAT=null;
+const calF=()=>S.fm||(S.fm={on:null,m:{},e:{}});
+const calMs=()=>Object.entries(S.fm?.m||{}).filter(([,m])=>!m.x).sort(([a,x],[b,y])=>(b=="me")-(a=="me")||(x.o||0)-(y.o||0));
+const calM=id=>{const m=S.fm?.m?.[id];return m&&!m.x?m:null};
+const calCur=()=>calM(S.fcur)?S.fcur:calMs()[0]?.[0]||"";
+// Норма людини: своя, інакше з раціону (rpKcal, коли такий файл є), інакше розрахована
+const calN=m=>m?m.k||typeof rpKcal=="function"&&rpKcal(calMs().find(x=>x[1]==m)?.[0])||calNorm(m,dayStr())?.k||0:0;
+const calOn=()=>!!S.fm?.on?.v&&!!calCur();
+const calTs=o=>Math.max(Date.now(),(o?.ts||0)+1);
+const calSave=()=>{CALV++;dirty=true;saveState()};
+const nf0=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g," ");
+const yr=n=>n+" "+(n%10==1&&n%100!=11?"рік":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"роки":"років");
+function calDay(id){const d=dayStr(),l=Object.entries(S.fm?.e||{}).filter(([,e])=>!e.x&&e.m==id&&e.d==d).sort((a,b)=>b[1].ts-a[1].ts),s=f=>l.reduce((n,[,e])=>n+(e[f]||0),0);
+ const n=calN(calM(id)),k=s("k");return{l,n,k,p:s("p"),f:s("f"),c:s("c"),rem:Math.round(n-k)}}
+// Залишок, за яким ховаються страви. null = не ховати: підрахунок вимкнено, натиснуто «Показати всі» або вибрано дитину
+function calLim(){const d=dayStr(),c=calCur(),key=[CALV,d,c,CALALL,S.fm?.on?.ts,calN(calM(c))].join();if(CALC.key!=key){const m=calM(c);CALC={key,v:!calOn()||CALALL==d||calKid(m,d)?null:Math.max(0,calDay(c).rem)}}return CALC.v}
+const calFit=r=>{const l=calLim();return l==null||kindOf(r)!="f"||!NUT[r.id]||NUT[r.id][0]<=l};
+const vis=r=>visC(r)&&calFit(r);
+
+// ── фільтри за калоріями й БЖВ
+const KCF=[["300","До 300 ккал",0,300],["500","300–500 ккал",300,500],["700","500–700 ккал",500,700],["701","Понад 700 ккал",700,1e9]];
+const NFF=[["p30","Білків від 30 г",v=>v[1]>=30],["f15","Жирів до 15 г",v=>v[2]<=15],["c20","Вуглеводів до 20 г",v=>v[3]<=20]];
+const kcHas=(k,r)=>{const f=KCF.find(x=>x[0]==k),v=NUT[r.id];return !!v&&(v[0]>f[2]||!f[2])&&v[0]<=f[3]},nfHas=(k,r)=>!!NUT[r.id]&&NFF.find(x=>x[0]==k)[2](NUT[r.id]);
+const calFl=r=>!nuOn()||(!U.kc||kcHas(U.kc,r))&&(U.nf||[]).every(k=>nfHas(k,r));
+const calFlN=()=>nuOn()?(U.kc?1:0)+(U.nf||[]).length:0;
+const calFlHTML=()=>nuOn()?`<h3><span class="e">🔥</span>Калорії в порції</h3><div class="chips">${[["","Будь-скільки"],...KCF].map(([v,l])=>`<button class="chip${(U.kc||"")==v?" on":""}" aria-pressed="${(U.kc||"")==v}" data-fkc="${v}">${l}</button>`).join("")}</div>
+ <h3><span class="e">⚖️</span>Білки, жири, вуглеводи</h3><div class="chips">${NFF.map(([v,l])=>`<button class="chip${(U.nf||[]).includes(v)?" on":""}" aria-pressed="${(U.nf||[]).includes(v)}" data-fnf="${v}">${l}</button>`).join("")}</div>`:"";
+$("fSheet").addEventListener("click",e=>{const a=e.target.closest("[data-fkc]"),b=e.target.closest("[data-fnf]");if(a)U.kc=a.dataset.fkc;else if(b){const k=b.dataset.fnf,l=U.nf||[];U.nf=l.includes(k)?l.filter(x=>x!=k):[...l,k]}else return;const y=$("fBody").scrollTop;renderFilter();$("fBody").scrollTop=y});
+
+// ── підказка, що частину страв сховано
+const calNote=()=>{const l=calLim();return l==null?"":`<p class="hidn">Сховано страви понад ${nf0(l)} ккал: стільки залишилось на сьогодні. <button class="link" data-calall>Показати всі</button></p>`};
+const calHero=()=>`<div class="hero0"><span class="e">🔥</span><b>${calLim()?`Залишилось ${nf0(calLim())} ккал, таких страв тут немає`:"Норму на сьогодні набрано"}</b><p>Можна глянути й решту страв.</p><button class="btn p" data-calall>Показати всі страви</button></div>`;
+
+// ── блок на головній
+const calAva=(m,c="")=>`<span class="cav${c}">${esc([...(m.n||"Я")][0].toUpperCase())}</span>`;
+function calHome(){if(!calOn())return "";const id=calCur(),m=calM(id),D=calDay(id),ms=calMs(),kid=calKid(m,dayStr()),lim=calLim(),L=CALX?D.l:D.l.slice(0,3);
+ return `<div class="sec calb"><div class="sech"><h2 class="t2"><span class="ico c-or e">🔥</span>Калорії на сьогодні</h2><button class="link" data-calfam>Норма</button></div>
+ <div class="card">${ms.length>1?`<div class="chips row calc">${ms.map(([i,x])=>`<button class="chip${i==id?" on":""}" aria-pressed="${i==id}" data-calcur="${i}">${esc(x.n)}</button>`).join("")}</div>`:""}
+ ${D.n?`<p class="cbig">${D.rem>0?`<b>${kid?"≈ ":""}${nf0(D.rem)}</b> ккал залишилось`:`<b>${nf0(D.k)}</b> ккал, норму на сьогодні набрано`}</p><div class="cbar" role="img" aria-label="Зʼїдено ${nf0(D.k)} з ${nf0(D.n)} ккал"><i style="width:${Math.min(100,Math.round(D.k/D.n*100))}%"></i></div>`:""}
+ <p class="sub">Зʼїдено ${nf0(D.k)} з ${nf0(D.n)} ккал${D.k&&D.l.every(([,e])=>e.id)?` · білки ${nf0(D.p)} г, жири ${nf0(D.f)} г, вуглеводи ${nf0(D.c)} г`:""}</p>
+ ${kid&&D.rem<=0?'<p class="sub">Норма для дитини приблизна. Якщо вона ще голодна, хай їсть.</p>':""}
+ ${L.length?`<ul class="call">${L.map(([k,e])=>`<li><span>${esc(e.n)}</span><b>${nf0(e.k)} ккал</b><button data-calx="${k}" aria-label="Видалити: ${esc(e.n)}">×</button></li>`).join("")}</ul>${D.l.length>3?`<button class="link" data-calmore>${CALX?"Згорнути":`Ще ${D.l.length-3}`}</button>`:""}`:""}
+ <div class="acts"><button class="btn w" data-caladd><span class="e">➕</span>Записати, що зʼїли</button></div>
+ ${lim!=null?calNote():CALALL==dayStr()&&!kid?`<p class="hidn">Показано всі страви. <button class="link" data-calall>Сховати понад залишок</button></p>`:""}</div></div>`}
+
+// ── сторінка страви
+function calPg(r){if(!calOn()||!NUT[r.id])return "";const id=calCur(),m=calM(id),D=calDay(id),k=NUT[r.id][0],w=calMs().length>1?` (${esc(m.n)})`:"";
+ const t=D.rem-k>=0?`Після порції залишиться ${nf0(D.rem-k)} ккал${w}`:calKid(m,dayStr())?"":D.rem>0?`Порція більша за залишок на сьогодні: ${nf0(D.rem)} ккал${w}`:`Норму на сьогодні вже набрано${w}`;
+ return `<div class="calp" data-calp="${r.id}"><button class="btn w" data-caleat="${r.id}"><span class="e">🔥</span>Записати в калорії</button>${t?`<small>${t}</small>`:""}</div>`}
+function calRe(){dirty=true;if(U.v=="read"){document.querySelectorAll("[data-calp]").forEach(x=>x.outerHTML=calPg(BY[x.dataset.calp]));return}
+ const el=$("v-"+U.v),y=el.scrollTop,x=el.querySelector(".calc")?.scrollLeft||0;refresh();el.scrollTop=y;const c=el.querySelector(".calc");if(c)c.scrollLeft=x}
+
+// ── записати порції: у вікні «Смачного!» і окремо
+function calPrune(){const f=S.fm;if(!f)return;const min=dayAdd(dayStr(),-CALD);for(const[k,e]of Object.entries(f.e))if(e.d<min||f.m[e.m]?.x)delete f.e[k]}
+function calRows(){return `<div class="calr">${calMs().map(([id,m])=>`<div class="dlrow"><span>${calAva(m)}${esc(m.n)}<small data-eqk="${id}"></small></span><span class="qstep s"><button type="button" class="qb" data-eq="${id}:-0.5" aria-label="${esc(m.n)}: менше">−</button><output data-eqv="${id}"></output><button type="button" class="qb" data-eq="${id}:0.5" aria-label="${esc(m.n)}: більше">+</button></span></div>`).join("")}</div>`}
+const calQ=q=>q%1?(q>1?Math.floor(q):"")+"½":String(q);
+function calPaint(){if(!EAT)return;const b=$("leftBody");for(const[id]of calMs()){const q=EAT.m[id]||0,v=b.querySelector(`[data-eqv="${id}"]`),k=b.querySelector(`[data-eqk="${id}"]`);if(v)v.textContent=calQ(q);if(k)k.textContent=EAT.k&&q?nf0(EAT.k*q)+" ккал":""}const ok=b.querySelector("#eOk");if(ok)ok.disabled=!Object.values(EAT.m).some(q=>q>0)}
+function calAsk(id){EAT=null;if(!calOn()||!NUT[id])return "";EAT={id,n:BY[id].n,k:NUT[id][0],m:{[calCur()]:1}};queueMicrotask(calPaint);
+ return `<p class="cah">🔥 Хто скільки порцій зʼїв</p>${calRows()}`}
+// Записати вибране в EAT. Повертає ключі нових записів
+function calLog(){const x=EAT;EAT=null;if(!x)return[];const f=calF(),v=x.id?NUT[x.id]:[x.k,0,0,0],ks=[];let ts=Date.now();
+ for(const[m,q]of Object.entries(x.m))if(q>0&&calM(m)){const k=ts.toString(36)+Math.random().toString(36).slice(2,7),r1=y=>Math.round(y*q);f.e[k]={m,d:dayStr(),id:x.id||"",n:x.n.slice(0,60),k:r1(v[0]),p:r1(v[1]),f:r1(v[2]),c:r1(v[3]),q,ts:ts++};ks.push(k)}
+ calPrune();CALV++;return ks}
+function calDrop(ks){for(const k of ks){const e=S.fm.e[k];if(e)S.fm.e[k]={x:1,m:e.m,d:e.d,ts:calTs(e)}}calSave();calRe()}
+function openEat(id,q=1){const own=!id;let sel=id||null;EAT={id,n:id?BY[id].n:"",k:id?NUT[id][0]:0,m:{[calCur()]:q}};
+ $("leftBody").innerHTML=`<h2 class="t2">🔥 ${own?"Що зʼїли?":"Хто скільки порцій зʼїв?"}</h2>${own?`<input id="eN" class="cin2" type="text" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="Страва з книги або своє" aria-label="Що зʼїли"><div id="eS" class="xsug"></div><label class="calf"><span>Ккал в одній порції</span><input id="eK" type="number" inputmode="numeric" min="1" max="5000"></label><p class="cah">Скільки порцій</p>`:`<p class="sub" style="margin:6px 0 12px">${esc(BY[id].n)}, ${NUT[id][0]} ккал у порції</p>`}
+ ${calRows()}<div class="acts"><button class="btn p w" id="eOk">Записати</button><button class="btn" id="eNo">Не записувати</button></div>`;
+ const close=()=>{$("leftDlg").close()};$("leftBody").onclick=null;
+ if(own){const N=$("eN"),K=$("eK"),sug=()=>{const nq=norm(N.value.trim());$("eS").innerHTML=nq.length>1&&!sel?R.filter(r=>NUT[r.id]&&norm(r.n).includes(nq)).sort((a,b)=>norm(a.n).indexOf(nq)-norm(b.n).indexOf(nq)||a.n.length-b.n.length).slice(0,4).map(r=>`<button type="button" data-es="${r.id}">${thumb(r)}<span>${esc(r.n)}</span></button>`).join(""):""};
+  N.oninput=()=>{if(sel){sel=null;K.value="";EAT.k=0;calPaint()}sug()};K.oninput=()=>{if(sel&&+K.value!=NUT[sel][0])sel=null;EAT.k=+K.value||0;calPaint()};
+  $("leftBody").onclick=e=>{const s=e.target.closest("[data-es]");if(!s)return;sel=s.dataset.es;N.value=BY[sel].n;K.value=EAT.k=NUT[sel][0];N.blur();sug();calPaint()};setTimeout(()=>N.focus(),50)}
+ calPaint();$("eNo").onclick=()=>{EAT=null;close()};
+ $("eOk").onclick=()=>{if(own){const n=$("eN").value.trim().replace(/\s+/g," "),k=Math.round(+$("eK").value);if(!n)return $("eN").focus();if(!(k>0&&k<=5000)){toast("Вкажи калорії від 1 до 5000");return $("eK").focus()}Object.assign(EAT,{id:sel,n,k})}
+  const ks=calLog();$("leftBody").onclick=null;close();calSave();calRe();const D=calDay(calCur());toast(D.rem>0?`Записано. Залишилось ${nf0(D.rem)} ккал`:"Записано",()=>calDrop(ks))};
+ $("leftDlg").showModal();$("leftDlg").scrollTop=0}
+
+// ── «Моє» і екран сімʼї
+const calSw=()=>`<label class="swr"><span><b>Рахувати калорії за день</b><small>Показую, скільки залишилось, і ховаю страви, які в залишок не вміщуються.</small></span><input type="checkbox" role="switch" data-calon${calOn()?" checked":""}></label>`;
+const calMine=()=>{const n=calMs().length;return `<div class="card calm">${calSw()}<button data-calfam><span class="ico c-gr e">👨‍👩‍👧</span><span><b>Сімʼя і норма калорій</b><small>${n?calMs().slice(0,3).map(([,m])=>`${esc(m.n)}: ${nf0(calN(m))}`).join(", ")+(n>3?` і ще ${n-3}`:""):"Розрахувати за віком, зростом і вагою"}</small></span><span class="go">›</span></button></div>`};
+const calSub=m=>`${yr(calAge(m,dayStr()))} · ${nf0(calN(m))} ккал на день${m.k?", своя норма":""}`;
+function openCal(){closeFilter();self.CHC?.leave();push();show("cal");$("v-cal").scrollTop=0}
+function renderCal(){const ms=calMs();
+ $("v-cal").innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>Сімʼя і калорії</h2><span class="sp"></span></div>
+ <div class="wrap" style="padding-top:4px"><div class="card" style="margin-top:4px">${calSw()}</div>
+ ${ms.length?`<div class="card cfam">${ms.map(([id,m])=>`<button data-caled="${id}">${calAva(m," b")}<span><b>${esc(m.n)}</b><small>${calSub(m)}</small></span><span class="go">›</span></button>`).join("")}</div>${ms.length>1?'<p class="sub cnt2">Для кого показувати залишок, вибери на головному екрані.</p>':""}`:`<div class="empty"><span class="e">🔥</span><b style="color:var(--ink)">Скільки калорій треба саме тобі?</b><br>Вкажи вік, зріст і вагу, і я порахую норму на день.</div>`}
+ <div class="acts"><button class="btn p w" data-caled="">${ms.length?'<span class="e">➕</span>Додати людину':"Розрахувати мою норму"}</button></div>
+ <p class="sub cnt2">🔒 Ці дані бачиш лише ти. У спільному холодильнику й у друзів їх немає.</p>
+ <p class="sub cnt2">Норма приблизна і не замінює поради лікаря. Якщо є хвороба, вагітність чи розлад харчування, норму краще визначити з лікарем.</p></div>`}
+
+const CSEG=(f,o,v)=>`<div class="cseg" data-cg="${f}" role="group">${o.map(([k,l])=>`<button type="button" data-cv="${k}" class="${String(v)==k?"on":""}" aria-pressed="${String(v)==k}">${l}</button>`).join("")}</div>`;
+const CSEL=(f,o,v)=>`<select data-cf2="${f}">${o.map(([k,l])=>`<option value="${k}"${String(v)==k?" selected":""}>${l}</option>`).join("")}</select>`;
+function calForm(id,then){const T=dayStr(),old=id?calM(id):null,first=!calMs().length;id=old?id:first?"me":"p"+uid().replace(/[^a-z0-9]/g,"").slice(0,18);
+ const d=old?{...old,y:calAge(old,T),yd:T}:{n:first?"Я":"",a:1,p:""};
+ $("leftBody").innerHTML=`<h2 class="t2">${old?esc(old.n):first?"Моя норма калорій":"Нова людина"}</h2>
+ <label class="calf"><span>Імʼя</span><input data-cn2="n" type="text" maxlength="20" autocomplete="off" value="${esc(d.n)}"></label>
+ <div class="calf"><span>Стать</span>${CSEG("sx",[["f","Жіноча"],["m","Чоловіча"]],d.sx)}</div>
+ <label class="calf"><span>Вік, повних років</span><input data-cn2="y" type="number" inputmode="numeric" min="1" max="110" value="${d.y||""}"></label>
+ <div data-ad><label class="calf"><span>Зріст, см</span><input data-cn2="h" type="number" inputmode="decimal" min="120" max="230" step="any" value="${d.h||""}"></label>
+ <label class="calf"><span>Вага, кг</span><input data-cn2="w" type="number" inputmode="decimal" min="30" max="250" step="any" value="${d.w||""}"></label>
+ <label class="calf col"><span>Скільки руху</span>${CSEL("a",[[0,"Майже немає, сидяча робота"],[1,"Трохи: прогулянки, спорт 1–3 рази на тиждень"],[2,"Помірно: спорт 3–5 разів на тиждень"],[3,"Багато: спорт майже щодня"]],d.a)}</label>
+ <label class="calf col" data-fem><span>Вагітність або годування</span>${CSEL("p",[["","Ні"],["p1","Вагітність, 1–3 місяць"],["p2","Вагітність, 4–6 місяць"],["p3","Вагітність, 7–9 місяць"],["b","Годую грудьми, до пів року"]],d.p)}</label></div>
+ <div data-kd><div class="calf col" data-kda><span>Скільки руху</span>${CSEG("a",[[0,"Мало"],[1,"Звичайно"],[2,"Багато спорту"]],Math.min(2,d.a))}</div><p class="sub">Для дітей норма залежить від віку, статі й руху, тому зріст і вага не потрібні.</p></div>
+ <div class="cres" aria-live="polite"></div>
+ <label class="calf"><span>Своя норма, ккал</span><input data-cn2="k" type="number" inputmode="numeric" min="700" max="6000" placeholder="Не змінювати" value="${d.k||""}"></label><p class="sub cwarn" hidden></p>
+ <div class="acts xacts"><button class="btn p w" id="cOk">Зберегти</button><button class="btn" id="cNo">Скасувати</button></div>${old?'<div class="acts"><button class="btn w" id="cDel">Видалити</button></div>':""}`;
+ const B=$("leftBody"),kid=()=>calKid(d,T);let t;
+ const paint=()=>{const k=kid(),c=calNorm(d,T);B.querySelector("[data-ad]").hidden=k;B.querySelector("[data-kd]").hidden=!k;B.querySelector("[data-kda]").hidden=!(d.y>=6);B.querySelector("[data-fem]").hidden=d.sx!="f"||d.y>60;
+  B.querySelector(".cres").innerHTML=c?`<b>≈ ${nf0(c.k)} ккал на день</b>${c.kid?"":"<small>Стільки треба, щоб вага не змінювалась</small>"}`:`<small>Заповни поля, і тут зʼявиться норма</small>`;
+  const W=B.querySelector(".cwarn"),w=d.k&&(k?c&&d.k<c.k*.85&&"Для цього віку це замало. Зменшувати дитині їжу варто лише за порадою лікаря.":d.k<(CLOW[d.sx]||1200)&&"Так мало варто їсти лише під наглядом лікаря.");W.hidden=!w;W.textContent=w||""};
+ B.oninput=e=>{const f=e.target.dataset.cn2;if(!f)return;d[f]=f=="n"?e.target.value:parseFloat(e.target.value.replace(",","."))||0;if(f=="y"||f=="k")d[f]=Math.floor(d[f]);clearTimeout(t);t=setTimeout(paint,f=="y"?500:120)};
+ B.onchange=e=>{const f=e.target.dataset.cf2;if(f){d[f]=f=="a"?+e.target.value:e.target.value;paint()}};
+ B.onclick=e=>{const b=e.target.closest("[data-cv]");if(!b)return;const g=b.parentNode,f=g.dataset.cg;d[f]=f=="a"?+b.dataset.cv:b.dataset.cv;g.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x==b);x.setAttribute("aria-pressed",x==b)});paint()};
+ const close=()=>{clearTimeout(t);B.oninput=B.onchange=B.onclick=null;$("leftDlg").close()};paint();
+ const bad=(f,m)=>{toast(m);B.querySelector(`[data-cn2="${f}"]`)?.focus()};
+ $("cNo").onclick=()=>{close();calRe()};
+ $("cOk").onclick=()=>{const n=d.n.trim().replace(/\s+/g," ");if(!n)return bad("n","Напиши імʼя");if(!d.sx)return bad("","Вибери стать");if(!(d.y>=1&&d.y<=110))return bad("y","Вкажи вік від 1 до 110 років. Немовляті норму каже педіатр");
+  const k=kid(),lo=k?700:1000;if(d.k&&!(d.k>=lo&&d.k<=6000))return bad("k",`Своя норма може бути від ${lo} до 6000 ккал`);
+  if(!k){for(const[f,a,b,l]of[["h",120,230,"зріст у сантиметрах"],["w",30,250,"вагу в кілограмах"]])if(d[f]?!(d[f]>=a&&d[f]<=b):!d.k)return bad(f,`Вкажи ${l}: від ${a} до ${b}`)}
+  // Зайвого про дитину не зберігаємо. Вік не змінили — лишаємо стару дату, щоб день народження не зсувався
+  const o={n,sx:d.sx,y:d.y,yd:T,a:k?Math.min(2,d.a):d.a,o:old?.o||Date.now(),ts:calTs(S.fm?.m?.[id])};if(old&&d.y==calAge(old,T)){o.y=old.y;o.yd=old.yd}
+  if(!k){if(d.h)o.h=d.h;if(d.w)o.w=d.w;if(d.sx=="f"&&d.p)o.p=d.p}if(d.k)o.k=d.k;
+  calF().m[id]=o;close();calSave();if(then)then();calRe();toast(`${n}: ${nf0(calN(o))} ккал на день`)};
+ if(old)$("cDel").onclick=()=>{const f=S.fm,was=JSON.stringify(f.e);close();f.m[id]={x:1,ts:calTs(old)};calPrune();calSave();calRe();toast("Видалено",()=>{f.m[id]={...old,ts:calTs(f.m[id])};for(const[k,e]of Object.entries(JSON.parse(was)))if(e.m==id)f.e[k]={...e,ts:calTs(e)};calSave();calRe()})};
+ $("leftDlg").showModal();$("leftDlg").scrollTop=0}
+function setCal(on){const put=()=>{calF().on={v:on?1:0,ts:calTs(S.fm.on)};if(on&&!nuOn())setNu(true);calSave()};
+ if(on&&!calMs().length){calRe();return calForm("",put)}put();calRe();document.querySelector(".view:not([hidden]) [data-calon]")?.focus({preventScroll:true})}
+
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ const q=t.closest("[data-eq]");if(q){if(!EAT)return;const[id,s]=q.dataset.eq.split(":");EAT.m[id]=Math.max(0,Math.min(10,(EAT.m[id]||0)+ +s));return calPaint()}
+ if(t.closest("[data-calfam]"))return openCal();
+ if(t.closest("#v-cal [data-back]"))return back();
+ const ed=t.closest("[data-caled]");if(ed)return calForm(ed.dataset.caled);
+ if(t.closest("[data-calall]")){CALALL=CALALL==dayStr()?"":dayStr();return calRe()}
+ const c=t.closest("[data-calcur]");if(c){S.fcur=c.dataset.calcur;CALX=false;saveState();return calRe()}
+ if(t.closest("[data-calmore]")){CALX=!CALX;return calRe()}
+ if(t.closest("[data-caladd]"))return openEat(null);
+ const p=t.closest("[data-caleat]");if(p)return openEat(p.dataset.caleat);
+ const x=t.closest("[data-calx]");if(x){const k=x.dataset.calx,e0=S.fm.e[k];calDrop([k]);toast("Прибрано",()=>{S.fm.e[k]={...e0,ts:calTs(S.fm.e[k])};calSave();calRe()})}});
+document.addEventListener("change",e=>{if("calon" in(e.target.dataset||{}))setCal(e.target.checked)});
+
+// ── дані з акаунта чи іншого пристрою: для кожної людини й запису перемагає новіша зміна
+function calMerge(d){if(!d||typeof d!="object")return;const f=calF(),num=(x,a,b)=>typeof x=="number"&&x>=a&&x<=b?x:0,str=(x,n)=>typeof x=="string"?x.slice(0,n):"",ok=k=>/^[a-z0-9]{1,24}$/.test(k),ts=v=>v&&typeof v=="object"?num(v.ts,1,1e15):0;
+ if(ts(d.on)>(f.on?.ts||0))f.on={v:d.on.v?1:0,ts:d.on.ts};
+ for(const[k,v]of Object.entries(d.m||{})){if(!ok(k)||ts(v)<=(f.m[k]?.ts||0))continue;
+  if(v.x){f.m[k]={x:1,ts:v.ts};continue}const o={n:str(v.n,20)||"Без імені",sx:v.sx=="m"?"m":"f",y:num(v.y,1,110),yd:isDay(v.yd)?v.yd:dayStr(),a:num(v.a,0,3),o:num(v.o,0,1e15),ts:v.ts};
+  for(const[p,a,b]of[["h",120,230],["w",30,250],["k",700,6000]])if(num(v[p],a,b))o[p]=v[p];if(CPREG[v.p])o.p=v.p;f.m[k]=o}
+ for(const[k,v]of Object.entries(d.e||{})){if(!ok(k)||ts(v)<=(f.e[k]?.ts||0)||!isDay(v.d)||!ok(v.m))continue;
+  f.e[k]=v.x?{x:1,m:v.m,d:v.d,ts:v.ts}:{m:v.m,d:v.d,id:BY[v.id]?v.id:"",n:str(v.n,60),k:num(v.k,0,1e5),p:num(v.p,0,1e4),f:num(v.f,0,1e4),c:num(v.c,0,1e4),q:num(v.q,0,10),ts:v.ts}}
+ calPrune();CALV++}
 // ── куплене: запит «Додати в холодильник?»
 // Позначка «куплено» ставить s.b=1 (ще не розкладено). Коли відмічено все, вікно відкривається саме.
 const toBuyIn=()=>S.shop.filter(s=>s.done&&s.b);
@@ -5425,7 +5603,7 @@ try{TM=(JSON.parse(tGet(TLK)||"[]")||[]).filter(x=>x&&x.end>Date.now()-1800000&&
 if(TM.length){tRun();if(TM.some(x=>!x.nat&&x.end+TRING>Date.now()))document.addEventListener("click",e=>{if(!tU&&!e.target.closest?.("[data-tx],[data-tm]"))tArm()},{once:true,capture:true})}
 tMissing();
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
-self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
+self.CH={mergeMine,calMin:()=>dayAdd(dayStr(),-CALD),expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
  // Замінити холодильник, покупки й залишки даними сімʼї. Наявні обʼєкти зберігаються, бо на них можуть посилатися відкриті вікна.
  setHome(id,h,meta){const x=FR().list.find(y=>y.id==id);if(!x)return;Object.assign(x,meta);
@@ -5439,7 +5617,7 @@ self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,nu:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,nu:null,fm:null,fcur:"",custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!="checkbox"&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
@@ -5455,11 +5633,13 @@ const TDG=[
  ["b","🍽️","Яка страва",[...[["Сніданок"],["Суп","Перші страви (супи)"],["Основна страва","Другі страви"],["Салат"],["Суші й поке"],["Стріт-фуд і перекус"],["Піца й випічка"],["Десерт"]].map(([b,l])=>[b,BIC[b],l||b,r=>r.b==b]),["snack","🥨","Снеки",r=>ocHas(ocBy("snack"),r)],["kd","🥤","Напої",r=>kindOf(r)=="d"],["ka","🍸","Коктейлі 18+",r=>kindOf(r)=="a"],["ks","🥫","Соуси",r=>kindOf(r)=="s"],...DBLOCKS.map(b=>[b,BIC[b]||"🥤",b,r=>r.b==b,1])]],
  ["s","👅","Смак",[["salt","🧂","Солоне",r=>kindOf(r)!="f"||!tdSw(r)],["sweet","🍬","Солодке",r=>kindOf(r)!="f"||tdSw(r)]]],
  ["t","⏱️","Час",[["15","","До 15 хв",r=>r.t<=15],["30","","15–30 хв",r=>r.t>15&&r.t<=30],["60","","30–60 хв",r=>r.t>30&&r.t<=60],["61","","Понад годину",r=>r.t>60]]],
+ ["k","🔥","Калорії в порції",KCF.map(([v,l])=>[v,"",l,r=>kcHas(v,r)])],
+ ["n","⚖️","Білки, жири, вуглеводи",NFF.map(([v,l])=>[v,"",l,r=>nfHas(v,r)])],
  ["w","😋","Що хочеться",[["diet","🥗","Дієтичне",r=>r.tg.includes("healthy")||r.tg.includes("slim")],["protein","💪","Багато білка"],["veg","🥦","Без мʼяса"],["lazy","😴","Ліньки готувати"],["fest","🎉","Святкове"],["prep","🍱","Заготовка наперед"]]],
  ["m","🍗","З чим",[["chicken","🍗","Курка й індичка",r=>tdKeys(r).some(tdCh)],["meat","🥩","Мʼясо й ковбаси",r=>tdKeys(r).some(k=>ING[k][1]=="m"&&!tdCh(k))],["fish","🐟","Риба й морепродукти",r=>tdKeys(r).some(tdFi)]]]];
 for(const o of TDG.find(g=>g[0]=="w")[3])o[3]=o[3]||(r=>r.tg.includes(o[0]));
 const TDQ=["s:salt","s:sweet","t:15","w:diet","w:lazy"]; // завжди видно в рядку, решта — коли вибрано
-const tdNone=()=>({p:[],b:[],s:[],t:[],w:[],m:[]});let TF=tdNone();
+const tdNone=()=>({p:[],b:[],s:[],t:[],k:[],n:[],w:[],m:[]});let TF=tdNone();
 try{const v=JSON.parse(localStorage.getItem(TDK)||"{}");
  if(typeof v.p=="string"){TF.p=v.p=="any"?[]:[v.p];TF.t=v.t?["15","30","60"].slice(0,["15","30","60"].indexOf(v.t)+1):[];TF.w=v.d?["diet"]:[]}
  else for(const [g,,,o] of TDG)if(Array.isArray(v[g]))TF[g]=o.map(x=>x[0]).filter(x=>v[g].includes(x))}catch(e){}
@@ -5468,17 +5648,18 @@ const tdM=c=>c==tdL&&kindL(c.all())!="f";
 // H — головна (напої й соуси випадають, лише якщо їх вибрати), L — нижня панель зі списку; all дає страви, з яких вибираємо
 const tdH={cur:"",seen:[],all:()=>R.filter(r=>vis(r)&&hasPh(r.id))},tdL={cur:"",seen:[],ids:[],all(){return this.ids.map(i=>BY[i])}};
 // Фільтр, який у цьому списку нічого не змінює (напр. «Супи» в супах), не показуємо і не враховуємо
-function tdHas(c){const a=c.all(),f=a.some(r=>kindOf(r)=="f");return TDG.map(([g,e,n,o])=>[g,e,n,g=="p"?o:o.filter(x=>{if(x[4]&&f)return false;const k=a.filter(x[3]).length;return k&&k<a.length})]).filter(g=>g[3].length)}
+function tdHas(c){const a=c.all(),f=a.some(r=>kindOf(r)=="f");return TDG.filter(g=>nuOn()||g[0]!="k"&&g[0]!="n").map(([g,e,n,o])=>[g,e,n,g=="p"?o:o.filter(x=>{if(x[4]&&f)return false;const k=a.filter(x[3]).length;return k&&k<a.length})]).filter(g=>g[3].length)}
 function tdPool(c,f=TF,H=tdHas(c)){const on=H.map(([g,,,o])=>[g,o.filter(x=>f[g].includes(x[0]))]).filter(x=>x[1].length);
  if(!P.size&&on.some(x=>x[0]=="p"))return [];
- const f1=c==tdH&&!on.some(x=>x[0]=="b");return c.all().filter(r=>(!f1||kindOf(r)=="f")&&on.every(([g,o])=>{if(g=="p"){const n=miss(r).length;return o.some(x=>x[0]=="have"?!n:n==1||n==2)}return g=="w"?o.every(x=>x[3](r)):o.some(x=>x[3](r))}))}
+ const f1=c==tdH&&!on.some(x=>x[0]=="b");return c.all().filter(r=>(!f1||kindOf(r)=="f")&&on.every(([g,o])=>{if(g=="p"){const n=miss(r).length;return o.some(x=>x[0]=="have"?!n:n==1||n==2)}return g=="w"||g=="n"?o.every(x=>x[3](r)):o.some(x=>x[3](r))}))}
 const tdN=(c,H=tdHas(c))=>H.reduce((n,[g,,,o])=>n+o.filter(x=>TF[g].includes(x[0])).length,0);
 // Страви не повторюються, доки не випадуть усі з добірки
 function tdPick(c,pool){let l=pool.filter(r=>!c.seen.includes(r.id));if(!l.length){c.seen=[];l=pool.filter(r=>r.id!=c.cur);if(!l.length)l=pool}
  c.cur=l[Math.floor(Math.random()*l.length)].id;c.seen.push(c.cur)}
 function tdEmpty(c){
+ if(c==tdH&&calLim()!=null&&!(TF.p.length&&!P.size)){CALALL=dayStr();const n=tdPool(c).length;CALALL="";if(n)return calHero()}
  const H=tdHas(c);if(TF.p.length&&!P.size)return `<div class="hero0"><span class="e">🧊</span><b>Холодильник ще порожній</b><p>Познач продукти, які маєш, і тут випадатиме щось із них.</p><button class="btn p" data-v="pantry">Заповнити холодильник</button></div>`;
- const o=[TF.p.length==1&&TF.p[0]=="have"&&["p=near","Показати, де бракує 1–2",{p:["near"]}],["t=","Показати з будь-яким часом",{t:[]}],["m=","Показати з будь-чим",{m:[]}],["s=","Показати і солоне, і солодке",{s:[]}],["b=","Показати серед усіх страв",{b:[]}],["w=","Прибрати «Що хочеться»",{w:[]}],["p=","Показати з будь-яких продуктів",{p:[]}]].find(x=>x&&tdPool(c,{...TF,...x[2]},H).length)||["all=","Скинути фільтри"];
+ const o=[TF.p.length==1&&TF.p[0]=="have"&&["p=near","Показати, де бракує 1–2",{p:["near"]}],["t=","Показати з будь-яким часом",{t:[]}],["k=","Показати з будь-якими калоріями",{k:[]}],["n=","Прибрати фільтр білків, жирів і вуглеводів",{n:[]}],["m=","Показати з будь-чим",{m:[]}],["s=","Показати і солоне, і солодке",{s:[]}],["b=","Показати серед усіх страв",{b:[]}],["w=","Прибрати «Що хочеться»",{w:[]}],["p=","Показати з будь-яких продуктів",{p:[]}]].find(x=>x&&tdPool(c,{...TF,...x[2]},H).length)||["all=","Скинути фільтри"];
  return `<div class="hero0"><span class="e">🤷</span><b>З такими фільтрами нічого немає</b><button class="btn p" data-tf="${o[0]}">${o[1]}</button></div>`}
 const tdChip=(g,[v,e,l])=>{const on=TF[g].includes(v);return `<button class="chip${on?" on":""}" aria-pressed="${on}" data-tf="${g}:${esc(v)}">${e?`<span class="e">${e}</span>`:""}${esc(SHORT[l]||l)}</button>`};
 // Коротка назва продукту: «йогурт натуральний / грецький» → «йогурт натуральний»
@@ -5533,7 +5714,7 @@ const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)
 const pickPh=ids=>ids.find(id=>BY[id]&&hasPh(id));
 function blockCover(b){return pickPh(COVER[b]||[])||pickPh(R.filter(r=>r.b==b).map(r=>r.id))}
 function moodOn(k){return k=="have"?U.have:k=="left"?U.left:k=="quick"?U.t=="15":U.tags.includes(k)}
-function clearF(){U.kd="f";U.q="";U.b="";U.c="";U.o="";U.t="";U.s="";U.tags=[];U.have=false;U.left=false}
+function clearF(){U.kd="f";U.q="";U.b="";U.c="";U.o="";U.t="";U.s="";U.tags=[];U.kc="";U.nf=[];U.have=false;U.left=false}
 function setMood(k){clearF();if(k=="have")U.have=true;else if(k=="left")U.left=true;else if(k=="quick")U.t="15";else U.tags=[k]}
 
 // ── головна
@@ -5550,6 +5731,7 @@ function renderHome(){
  moods:()=>{const l=lkPick("moods",[["trend","Тренди TikTok"],...moods],x=>x[0]);return l.length?`<div class="moods">${l.map(([k,t])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" ${k=="trend"?"data-trend":`data-mood="${k}"`}><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${t}</button>`).join("")}</div>`:""},
  hero:()=>`${todayHTML()}`,
  exp:expHome,
+ cal:calHome,
  oc:ocTiles,
  my:()=>{const l=lkShow("my",["f","w","t"]);return l.length?mkTiles(l):""},
  later:()=>later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:"",
@@ -5586,9 +5768,9 @@ $("v-home").addEventListener("click",e=>{const t=e.target;
 let FIXED=null;
 function openList(title,fixed){TITLE=title;FIXED=fixed||null;push();show("list");renderList();$("v-list").scrollTop=0}
 function renderList(){
- const my=FIXED?.my;LIST=my?myList(my):FIXED?FIXED.filter(r=>(!U.b||r.b==U.b)):filtered();const kd=FIXED?"f":U.kd,hid=!FIXED&&kd=="f"&&S.hc?.v?filtered(1).length-LIST.length:0;if(!my&&!U.s&&!U.have&&!U.left)LIST=LIST.map((r,i)=>[r,i]).sort((a,b)=>(hasPh(b[0].id)-hasPh(a[0].id))||a[1]-b[1]).map(x=>x[0]);
+ const my=FIXED?.my;LIST=my?myList(my):FIXED?FIXED.filter(r=>(!U.b||r.b==U.b)):filtered();const kd=FIXED?"f":U.kd,hidA=!FIXED&&kd=="f"?filtered(1).filter(r=>!vis(r)):[],hid=hidA.filter(r=>!visC(r)).length;if(!my&&!U.s&&!U.have&&!U.left)LIST=LIST.map((r,i)=>[r,i]).sort((a,b)=>(hasPh(b[0].id)-hasPh(a[0].id))||a[1]-b[1]).map(x=>x[0]);
  if(U.o&&!FIXED&&!U.s&&!U.have&&!U.left)LIST=ocSort(LIST);
- const nf=FIXED?0:nFilters()-(U.b&&TITLE==(SHORT[U.b]||U.b)?1:0)-(U.tags.length==1&&TITLE==TAGS[U.tags[0]]?1:0)-(U.c&&TITLE==ctBy(U.c)?.n?1:0)-(U.o&&TITLE==ocBy(U.o)?.n?1:0)-(U.have&&TITLE=="З того, що є"?1:0)-(U.t=="15"&&TITLE=="До 15 хвилин"?1:0);
+ const nf=FIXED?0:nFilters()-(U.b&&TITLE==(SHORT[U.b]||U.b)?1:0)-(U.tags.length==1&&TITLE==TAGS[U.tags[0]]?1:0)-(U.c&&TITLE==ctBy(U.c)?.n?1:0)-(U.o&&TITLE==ocBy(U.o)?.n?1:0)-(U.have&&TITLE=="З того, що є"?1:0)-(U.t=="15"&&TITLE=="До 15 хвилин"?1:0)-(U.kc&&TITLE==KCF.find(x=>x[0]==U.kc)[1]?1:0);
  const byBlock=!FIXED&&(kd=="f"||kd=="d")&&!U.b&&!U.s&&!U.have&&!U.left;
  let body;
  if(my)body=myBody(my,LIST);
@@ -5597,7 +5779,7 @@ function renderList(){
  else if(byBlock)body=(kd=="d"?DBLOCKS:BLOCKS).map(b=>[b,LIST.filter(r=>r.b==b)]).filter(g=>g[1].length).map(([b,rs])=>`<h3 class="grp"><span class="ico s c-or e">${BIC[b]||"🍽"}</span>${esc(SHORT[b]||b)}<i>${rs.length}</i></h3><div class="list">${rs.map(r=>mrowX(r)).join("")}</div>`).join("");
  else body=`<div class="list">${LIST.map(r=>mrowX(r)).join("")}</div>`;
  $("v-list").innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>${esc(TITLE)}</h2>${FIXED||kd!="f"?'<span class="sp"></span>':`<button class="ib${nf?" on":""}" data-filt aria-label="Фільтр">${IC.filt}${nf?`<span class="dot">${nf}</span>`:""}</button>`}</div>
- <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}${FIXED?"":(U.o?ocHead():ctHead())+kindBar()}${tdBtn(LIST)}<div class="lhead"><span class="sub">${LIST.length} ${FIXED?plL(LIST):plK(LIST.length,kd)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${body}${FIXED?"":ocDr()}</div>`;
+ <div class="wrap" style="padding-top:4px">${my?mkTabs(my):""}${FIXED?"":(U.o?ocHead():ctHead())+kindBar()}${tdBtn(LIST)}<div class="lhead"><span class="sub">${LIST.length} ${FIXED?plL(LIST):plK(LIST.length,kd)}${U.have?" · можна з того, що є":""}</span>${LIST.length>1?'<button class="link" data-flip>Гортати як книгу ›</button>':""}</div>${hid?`<p class="hidn">Приховано страв, які вже готували: ${hid}. <button class="link" data-hcoff>Показати</button></p>`:""}${hidA.length>hid?calNote():""}${body}${FIXED?"":ocDr()}</div>`;
 }
 function mrowX(r){const m=P.size?miss(r):null;
  const st=rate(r.id);return mrow(r,{metaHTML2:m&&!m.length?'<span class="okk">✓ усе є вдома</span>':undefined})}
@@ -5617,9 +5799,10 @@ function renderFilter(){const cnt=filtered().length;
  <h3><span class="e">📖</span>Розділ</h3><div class="chips">${[["","Усі"],...BLOCKS.map(b=>[b,SHORT[b]||b])].map(([v,l])=>`<button class="chip${U.b==v?" on":""}" data-fb="${esc(v)}">${esc(l)}</button>`).join("")}</div>
  <h3><span class="e">😋</span>Що хочеться</h3><div class="chips">${Object.entries(TAGS).map(([k,l])=>`<button class="chip${U.tags.includes(k)?" on":""}" data-ft="${k}">${l}</button>`).join("")}<button class="chip${U.have?" on":""}" data-fh>З того, що є</button>${S.left?`<button class="chip${U.left?" on":""}" data-fl>З залишків</button>`:""}</div>
  <h3><span class="e">⏱️</span>Час</h3><div class="chips">${[["","Будь-який"],["15","До 15 хв"],["30","До 30 хв"],["60","До години"],["61","Довше"]].map(([v,l])=>`<button class="chip${U.t==v?" on":""}" data-ftm="${v}">${l}</button>`).join("")}</div>
+ ${calFlHTML()}
  <h3><span class="e">🍿</span>Під настрій</h3>${ocRow(U.o,1)}
  <h3><span class="e">🌍</span>Країна</h3>${ctRow(U.c,1)}
- <h3><span class="e">↕️</span>Порядок</h3><div class="chips">${[["","За розділами"],["t","Найшвидші"],["r","Мої найкращі"],["m","З наявного"]].map(([v,l])=>`<button class="chip${U.s==v?" on":""}" data-fs="${v}">${l}</button>`).join("")}</div>
+ <h3><span class="e">↕️</span>Порядок</h3><div class="chips">${[["","За розділами"],["t","Найшвидші"],["r","Мої найкращі"],["m","З наявного"],...(nuOn()?[["k","Найменше калорій"],["p","Найбільше білків"]]:[])].map(([v,l])=>`<button class="chip${U.s==v?" on":""}" data-fs="${v}">${l}</button>`).join("")}</div>
  <div class="foot"><button class="btn" data-freset>Скинути</button><button class="btn p w" data-fgo${cnt?"":" disabled"}>${cnt?`Показати ${cnt} ${pl(cnt)}`:"Нічого не знайдено"}</button></div>`}
 $("fSheet").addEventListener("click",e=>{const t=e.target;if(t==$("fSheet")||t.closest("[data-tclose]"))return closeFilter();
  const b=t.closest("[data-fb]");if(b){U.b=b.dataset.fb;return renderFilter()}
@@ -5629,7 +5812,7 @@ $("fSheet").addEventListener("click",e=>{const t=e.target;if(t==$("fSheet")||t.c
  const tmv=t.closest("[data-ftm]");if(tmv){U.t=tmv.dataset.ftm;return renderFilter()}
  const s=t.closest("[data-fs]");if(s){U.s=s.dataset.fs;return renderFilter()}
  if(t.closest("[data-freset]")){const q=U.q;clearF();U.q=q;return renderFilter()}
- if(t.closest("[data-fgo]")){closeFilter();TITLE=U.b?(SHORT[U.b]||U.b):U.o?ocBy(U.o).n:U.c?ctBy(U.c).n:U.tags.length==1?TAGS[U.tags[0]]:U.have?"З того, що є":U.left?"Із залишків":U.t=="15"?"До 15 хвилин":"Усі страви";renderList();$("v-list").scrollTop=0;ctSee($("v-list"));ocSee($("v-list"))}});
+ if(t.closest("[data-fgo]")){closeFilter();TITLE=U.b?(SHORT[U.b]||U.b):U.o?ocBy(U.o).n:U.c?ctBy(U.c).n:U.tags.length==1?TAGS[U.tags[0]]:U.have?"З того, що є":U.left?"Із залишків":U.t=="15"?"До 15 хвилин":U.kc&&nuOn()?KCF.find(x=>x[0]==U.kc)[1]:"Усі страви";renderList();$("v-list").scrollTop=0;ctSee($("v-list"));ocSee($("v-list"))}});
 $("fSheet").addEventListener("change",e=>{if(/^m[UP]$/.test(e.target.id))calcM()});
 $("fSheet").addEventListener("input",e=>{if(e.target.id=="mN")calcM()});
 
@@ -5657,7 +5840,7 @@ function pageHTML(r,i){
  <div class="kick"><span>${BIC[r.b]||"🍽"} ${esc(r.b)}</span><span>${ctTag(r.c)}</span>${a18(r)}</div><h1>${esc(r.n)}</h1>
  ${mkBar(r.id)}
  <div class="facts"><div class="fact c-or"><span class="e">⏱️</span><b>${tm(r.t)}</b><small>час</small></div><div class="fact c-bl"><span class="e">👥</span><b>${r.sv}</b><small>${r.sv==1?"порція":r.sv<5?"порції":"порцій"}</small></div><div class="fact c-te"><span class="e">${r.f>30?"❄️":"🧊"}</span><b>${r.f>30?Math.round(r.f/30)+" міс":r.f==0?"одразу":r.f+" "+dd(r.f)}</b><small>${r.f>30?"у морозилці":r.f==0?isDrink(r)?"пити":"їсти":"зберігається"}</small></div></div>
- ${nuHTML(r)}
+ ${nuHTML(r)}${calPg(r)}
  <div class="pills">${lh?'<span class="pill left">♻️ із залишків</span>':""}${m&&!m.length?(missO(r).length?'<span class="pill ok">✓ основне є вдома</span>':'<span class="pill ok">✓ усе є вдома</span>'):m&&m.length<=2?`<span class="pill near">🛒 бракує ${m.length}</span>`:""}${r.tg.map(t=>`<span class="pill">${TAGE[t]||"🏷️"} ${TAGS[t]}</span>`).join("")}</div>
  <p class="desc"><span class="e">💬</span><span>${esc(r.d)}</span></p>
  <button class="startc" data-cookm="${r.id}"><span class="e">👨‍🍳</span>Почати готувати</button>
@@ -5726,9 +5909,9 @@ $("sres").addEventListener("click",e=>{const t=e.target;
  const r=t.closest("[data-r]");if(r){$("q").blur();openReader(SRES.map(r=>r.id),r.dataset.r,"search")}});
 
 // ── навігація
-const VIEWS=["home","list","read","pantry","shop","mine","search","look"];
-const TABOF={home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine"};
-function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],have:U.have,left:U.left,lk:U.lk},rl:RL,ri:RI,sq:$("q").value}}
+const VIEWS=["home","list","read","pantry","shop","mine","search","look","cal"];
+const TABOF={home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine",cal:"mine"};
+function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],kc:U.kc,nf:[...U.nf||[]],have:U.have,left:U.left,lk:U.lk},rl:RL,ri:RI,sq:$("q").value}}
 let HP=0;
 function push(){NAV.push(snap());if(NAV.length>30)NAV.shift();try{history.pushState({ch:1},"");HP++}catch(e){}}
 function back(){if(!NAV.length)return goHome();if(HP>0){HP--;history.back()}else restore(NAV.pop())}
@@ -5744,9 +5927,9 @@ function show(v){U.v=v;for(const x of VIEWS)$("v-"+x).hidden=x!=v;
  $("tabbar").hidden=v=="search";
  if(v!="read"){book.innerHTML="";RENDERED=new Set();const h={pantry:"#pantry",shop:"#shop",mine:"#mine"}[v]||"";if(location.hash!=h)history.replaceState(null,"",h||location.pathname+location.search)}
  if(v=="home"&&dirty){dirty=false;renderHome()}
- if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook()}
+ if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook();if(v=="cal")renderCal()}
 $("tabbar").onclick=e=>{const b=e.target.closest("[data-v]");if(b){$("toast").classList.remove("on");closeFilter();go(b.dataset.v)}};
-function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();renderShop();dirty=true}
+function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();else if(U.v=="cal")renderCal();renderShop();dirty=true}
 
 // ── залишки
 
@@ -5756,7 +5939,7 @@ let PT="have",PQ="";const POPEN=new Set(["m"]);
 function renderPantry(){
  const nCan=P.size?R.filter(r=>visD(r)&&!miss(r).length).length:0;
  const head=`<div class="wrap"><h1 class="t1"><span class="e">🧊</span> Холодильник</h1><p class="sub" style="margin-top:4px">Познач, що є вдома, і побачиш, що з цього приготувати.</p>
- ${frBar()}${buyBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>`;
+ ${frBar()}${buyBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>${PT=="ideas"?calNote():""}`;
  if(PT=="have"){
   const q=PQ.trim(),pf=q?prodFind(q):null;
   const items=Object.keys(GROUPS).map(g=>[g,Object.entries(ING).filter(([k,v])=>v[1]==g&&(!q||norm(v[0]).includes(norm(q))||pf.has(k))).sort((a,b)=>a[1][0].localeCompare(b[1][0],"uk"))]).filter(x=>x[1].length);
@@ -5818,7 +6001,6 @@ $("v-shop").addEventListener("click",e=>{const t=e.target;
  const r=t.closest("[data-r]");if(r){const ids=[...r.closest(".list").querySelectorAll("[data-r]")].map(x=>x.dataset.r);openReader(ids,r.dataset.r,"shop")}});
 
 // ── моє
-let DL=null;
 function renderMine(){
  const rated=Object.entries(S.notes).filter(([id,n])=>BY[id]&&(n.r||n.n)).sort((a,b)=>(b[1].r||0)-(a[1].r||0));
  const done=myList("c");
@@ -5826,40 +6008,16 @@ function renderMine(){
  ${mkTiles(["f","w","t","c"])}
  <div class="card"><label class="swr"><span><b>Показувати страви, які вже готували</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
  <div class="card"><label class="swr"><span><b>Калорії, білки, жири й вуглеводи</b><small>Скільки їх в одній порції. Видно в меню й на сторінці страви.</small></span><input type="checkbox" role="switch" data-nuv${nuOn()?" checked":""}></label></div>
+ ${calMine()}
  ${tCard()}
  <button class="tool lkgo" data-look><span class="ico c-or e">🍜</span><span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
  <h3 class="grp"><span class="ico s c-ye e">⭐</span>Оцінки й нотатки<i>${rated.length}</i></h3>${rated.length?`<div class="list" data-l="rated">${rated.map(([id,n])=>mrow(BY[id],{sub:n.n||BY[id].d})).join("")}</div>`:'<div class="card"><p class="sub">Постав зірки й допиши нотатку на сторінці страви. Вони зберуться тут.</p></div>'}
- <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно готували${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страва готова» на сторінці страви, і тут буде історія.</p></div>'}
- <h3 class="grp"><span class="ico s c-bl e">📲</span>Книга з собою</h3><div class="card"><p class="sub">${DL?"Можна зберегти книгу файлом з усіма фото, оцінками й нотатками: він відкривається на телефоні навіть без інтернету.":"Свої оцінки й нотатки можна скопіювати текстом."}</p>
- <div class="acts">${DL?'<button class="btn p w" id="dl">📥 Завантажити книгу</button>':""}<button class="btn w" data-copyall><span class="e">📋</span>Скопіювати нотатки</button></div>
- <div class="acts"><button class="btn w" data-exp><span class="e">📤</span>Код моїх даних</button><button class="btn w" data-imp><span class="e">📥</span>Вставити код</button></div>
- <p class="sub" style="margin-top:8px;font-size:12px">Щоб перенести продукти, покупки, оцінки й нотатки на інший телефон або в іншу версію книги: скопіюй код тут і встав його там.</p></div>
- <div class="tools" style="margin-top:14px"><button class="tool" data-tool="cred" style="grid-column:1/-1"><span class="ico c-pk e">📷</span><span><b>Автори фото</b><small>ліцензії та джерела</small></span></button></div></div>`;
- if(DL)$("dl").onclick=saveBook;
+ <h3 class="grp"><span class="ico s c-or e">🍳</span>Нещодавно готували${done.length>5?`<button class="link" style="margin-left:auto" data-my="c">Усі ${done.length}</button>`:""}</h3>${done.length?`<div class="list">${done.slice(0,5).map(r=>mrow(r)).join("")}</div>`:'<div class="card"><p class="sub">Натисни «Страва готова» на сторінці страви, і тут буде історія.</p></div>'}</div>`;
 }
-$("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,exp:S.exp,fr:S.fr,mk:S.mk,logx:S.logx,hc:S.hc,hl:S.hl,nu:S.nu})))))}
- if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
- });
 $("v-mine").addEventListener("change",e=>{if("hcv" in e.target.dataset)setHide(!e.target.checked);if("nuv" in e.target.dataset){setNu(e.target.checked);const el=$("v-mine"),y=el.scrollTop;renderMine();el.scrollTop=y;el.querySelector("[data-nuv]").focus({preventScroll:true})}});
-function importData(v){if(!v)return;try{if(!v.startsWith("CHUSH1:"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
-  if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}frImport(d.fr);const ks=fixKeys(d.pantry||[]);for(const k of ks)if(!P.has(k)){P.add(k);S.exp[k]=expPick(d.exp?.[k])}if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
-  if(d.notes)for(const[id,n]of Object.entries(d.notes))if(BY[id]&&(!S.notes[id]||(n.ts||0)>(S.notes[id].ts||0))){S.notes[id]=n;saveNote(id)}
-  mergeMine(d);
-  saveState();dirty=true;renderMine();renderShop();toast("Дані перенесено")}catch(er){toast("Код не підходить")}}
 $("v-mine").addEventListener("click",e=>{const t=e.target;
  const tl=t.closest("[data-tool]");if(tl)return openTool(tl.dataset.tool);
- if(t.closest("[data-copyall]")){const x=Object.entries(S.notes).filter(([id,n])=>BY[id]&&(n.r||n.n)).map(([id,n])=>`${BY[id].n}: ${n.r||"—"}/5${n.n?" — "+n.n:""}`).join("\n");return copy(x||"Ще немає нотаток")}
  const r=t.closest("[data-r]");if(r){const ids=[...r.closest(".list").querySelectorAll("[data-r]")].map(x=>x.dataset.r);openReader(ids,r.dataset.r,"mine")}});
-(async()=>{try{const dl=await self.claude?.use?.("downloads");if(dl){DL=dl;if(U.v=="mine")renderMine()}}catch(e){}})();
-async function saveBook(){const b=$("dl");b.disabled=true;b.textContent="Збираю фото…";
- try{const photos={...PHD};const ids=R.map(r=>r.id).filter(id=>!photos[id]&&CRED[id]);let done=0;
-  for(let k=0;k<ids.length;k+=8)await Promise.all(ids.slice(k,k+8).map(async id=>{try{const res=await fetch(photo(id));if(res.ok){const bl=await res.blob();photos[id]=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(bl)})}}catch(e){}b.textContent="Збираю фото… "+(++done)+"/"+ids.length}));
-  const data=JSON.stringify({state:{...S,pantry:[...P]},credits:CRED,photos}).replace(/</g,"\\u003c");
-  const html=SRC.replace(/<script type="application\/json" id="seed">[\s\S]*?<\/script>/,()=>`<script type="application/json" id="seed">${data}<\/script>`);
-  b.textContent="Завантажити книгу";b.disabled=false;
-  await DL.save({filename:"chushanie-kniha.html",data:new Blob([html],{type:"text/html"})});toast("Збережено. Відкрий файл у браузері телефону")}
- catch(e){b.textContent="Завантажити книгу";b.disabled=false;if(e&&e.code=="host_unavailable")toast("Тут не можна зберегти файл. Відкрий книгу в браузері");else if(e&&e.code!="declined")toast("Не вдалося зберегти")}}
 
 // ── загальне
 $("timers").addEventListener("click",e=>{const x=e.target.closest("[data-tx]");if(x)tDrop(+x.dataset.tx)});
@@ -5874,4 +6032,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=40"></script></body></html>
+<script type="module" src="cloud.js?v=42"></script></body></html>
