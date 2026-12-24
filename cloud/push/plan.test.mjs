@@ -1,0 +1,11 @@
+import test from "node:test";import a from "node:assert/strict";import {readFileSync} from "node:fs";
+import {loadBook,message,goodSub,todayIn,dueIn} from "./plan.mjs";
+const B=loadBook(readFileSync(process.env.BOOK||new URL("../../index.html",import.meta.url),"utf8")),T="2026-12-24";
+const H=(stock,dl={},custom={})=>[{id:"h",data:{stock,dl,custom}}];
+test("молоко й фарш псуються, борошно ні",()=>{const m=message(B,H({milk:{a:"2026-12-18"},mince:{a:T},flour:{a:"2026-01-01"},eggs:{},onion:{}}),{},T);a.match(m.msg.title,/^Треба зʼїсти: /);a.match(m.msg.title,/фарш/);a.match(m.msg.title,/молоко/);a.doesNotMatch(m.msg.body,/борошно/);a.match(m.msg.body,/Приготуй: /);console.log(m.msg)});
+test("про те саме не нагадуємо щодня, але в останній день і після нього кажемо",()=>{const h=H({butter:{d:"2026-12-27",a:"2026-11-10"}});const d1=message(B,h,{},T);a.ok(d1.msg);const d2=message(B,h,d1.seen,"2026-12-25");a.equal(d2.msg,null);const d3=message(B,h,d2.seen,"2026-12-27");a.ok(d3.msg);const d4=message(B,h,d3.seen,"2026-12-28");a.match(d4.msg.title,/^Термін минув/);a.equal(message(B,h,d4.seen,"2026-12-29").msg,null)});
+test("готова страва і своя страва",()=>{const m=message(B,H({},{x:{id:"b-borscht",n:2,ts:Date.UTC(2026,11,21,12)},y:{id:"x_1",nm:"Холодець",n:1,ts:Date.UTC(2026,11,22,12)}}),{},T);a.match(m.msg.title,/борщ/i);a.match(m.msg.title,/холодець/i)});
+test("свій продукт, нуль, чужі ключі й сміття",()=>{a.deepEqual(dueIn(B,{stock:{my_1:{d:T},milk:{n:0,d:T},constructor:{d:T},eggs:{d:"<b>"}},custom:{my_1:{n:"Кріп бабусин",g:"v"}}},"h",T).map(x=>x.n),["Кріп бабусин"])});
+test("порожньо = мовчимо",()=>a.equal(message(B,H({eggs:{a:T}}),{},T).msg,null));
+test("лише справжні служби сповіщень",()=>{const s=e=>goodSub({e,p:"a",a:"b"});a.ok(s("https://web.push.apple.com/x"));a.ok(s("https://fcm.googleapis.com/fcm/send/x"));a.ok(!s("https://evil.com/push.apple.com"));a.ok(!s("https://evilpush.apple.com.ru/x"));a.ok(!s("http://web.push.apple.com/x"));a.ok(!s("https://169.254.169.254/"))});
+test("день у Варшаві",()=>a.equal(todayIn("Europe/Warsaw",new Date("2026-12-24T23:30:00Z")),"2026-12-25"));

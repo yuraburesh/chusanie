@@ -575,7 +575,7 @@ dialog.kbo{margin:10px auto auto}
 </div>
 <nav class="tabbar" id="tabbar">
  <button data-v="home" class="on"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11.5M9 8.5h6"/></svg></span>Меню</button>
- <button data-v="pantry"><span class="ti"><svg viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M5.5 9.5h13M9 5.5v1.5M9 12.5v3"/></svg></span>Холодильник</button>
+ <button data-v="pantry"><span class="ti"><svg viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M5.5 9.5h13M9 5.5v1.5M9 12.5v3"/></svg></span>Холодильник<span class="n" id="expN" hidden></span></button>
  <button data-v="shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.5l2-8H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></span>Покупки<span class="n" id="shopN" hidden></span></button>
  <button data-v="mine"><span class="ti"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>Моє</button>
 </nav>
@@ -3432,6 +3432,54 @@ const ICON_SET=new Set(["almonds", "apple", "apricot", "asparagus", "avocado", "
 // Продукт без рецептів зникає сам; щойно зʼявиться рецепт, повернеться і він. Свої продукти користувача це не зачіпає.
 const ING_EMPTY=(()=>{const used=new Set(R.flatMap(r=>r.i.map(x=>x.k)));return Object.keys(ING).filter(k=>!used.has(k))})();
 for(const k of ING_EMPTY)delete ING[k];
+// ── терміни зберігання: спільний файл для книги й для щоденної розсилки сповіщень
+// Продукт: "кімната холодильник морозилка відкритий", дні; m = місяці, y = роки, - = так не зберігають.
+// Перше місце з «*» основне. Орієнтир: таблиці FoodSafety.gov і FoodKeeper (USDA), округлено в безпечний бік.
+const SHELF=(()=>{const T=`
+chicken:- *2 9m -|thigh:- *2 9m -|pork:- *3 6m -|beef:- *3 6m -|mince:- *1 3m -|sausage:- *14 2m 5|ham:- *10 2m 4|bacon:- *14 1m 7|turkey:- *2 9m -|wings:- *2 9m -|drumsticks:- *2 9m -|chickenwhole:- *2 12m -|porkribs:- *3 4m -|chickmince:- *1 3m -|salami:- *30 2m 14|whitesausage:- *3 2m 2|smokedsausage:- *14 2m 7|salo:- *30 12m -|rabbit:- *2 6m -|beefbones:- *3 6m -|duck:- *2 6m -|smokedchicken:- *7 2m 3
+salmon:- *2 3m -|ssalmon:- *14 2m 3|caviar:- *30 - 3|crab:- *7 6m 2|shrimp:- *2 6m -|cod:- *2 6m -|trout:- *2 3m -|herring:- *14 2m 3|mackerel:- *7 2m 3|mussels:- *2 3m -|squid:- *2 6m -|eel:- *7 2m 3|mackerelf:- *2 3m -|dorado:- *2 6m -|tunasteak:- *1 3m -
+tuna:*3y - - 2|sprats:*2y - - 2|saury:*3y - - 2|pickles:*1y - - 30|corn:*2y - - 3|olives:*1y - - 14|flour:*8m 1y 1y -|yeast:*1y - - 30|honey:*2y - - -|passata:*1y - 3m 5|zur:- *14 - 5|walnuts:*3m 6m 1y -|pineapple:*2y - - 4|cornstarch:*2y - - -|bakingpowder:*1y - - -|tomatopaste:*1y - 3m 7|coconutmilk:*1y - 2m 4|cannedpeach:*2y - - 5|cannedmush:*1y - - 7|peanutbutter:*9m - - 90|stock:*1y - - -|sunflower:*4m 1y 1y -|almonds:*6m 1y 1y -|raisins:*6m 1y - -|saffron:*2y - - -|poppy:*6m 1y - -|foodcolor:*2y - - -|coconutflakes:*6m - - -|peanuts:*4m 6m 1y -|chia:*2y - - -|sundried:*1y - - 14|capers:*1y - - 60
+eggs:- *28 - -|milk:- *7 - 3|cheese:- *30 6m 21|mozz:- *14 3m 3|parm:- *6m 1y 40|feta:- *30 - 7|ccheese:- *30 - 7|twarog:- *7 2m 3|smetana:- *14 - 5|cream:- *10 - 3|butter:- *60 9m 30|yogurt:- *14 - 3|mascarpone:- *21 - 3|melted:- *60 - 7|kefir:- *10 - 3|brie:- *21 - 7|gorgonzola:- *30 - 14|ricotta:- *14 - 3|smokedcheese:- *30 - 14|burrata:- *5 - 1|dulce:*1y - - 14|milkpowder:*1y - - 90|fruityogurt:- *14 - 2|homog:- *14 - 2|yeastfresh:- *14 3m 7|halloumi:- *60 - 5|whipcream:- *60 - 21|oatmilk:*6m - - 5
+potato:*30 - - -|batat:*14 - - -|onion:*30 - - 5|carrot:- *21 - -|tomato:*5 7 - -|cucumber:- *7 - -|avocado:*4 5 - 1|mush:- *5 - -|cabbage:- *30 - -|broccoli:- *5 10m -|lemon:7 *21 - 4|gonion:- *7 - -|lettuce:- *6 - 3|banana:*5 - 2m -|apple:7 *30 - 3|berries:- *3 8m -|ginger:- *21 5m -|zucchini:- *6 - -|eggplant:- *6 - -|cauliflower:- *7 10m -|spinach:- *4 10m -|beet:- *21 - -|radish:- *10 - -|pumpkin:*60 - - 4|orange:7 *21 - 3|kiwi:4 *14 - -|strawberries:- *3 8m -|pear:3 *6 - -|grapes:- *7 - -|mango:*4 6 6m 3|sauerkraut:- *30 - 10|dill:- *6 4m -|parsnip:- *14 - -|leek:- *10 - -|swede:- *21 - -|cornonthecob:- *3 8m -|pekin:- *14 - -|brussels:- *7 10m -|celeriac:- *21 - -|asparagus:- *3 - -|grapefruit:7 *21 - 3|plum:3 *5 - -|peach:3 *5 - -|apricot:3 *5 - -|cherries:- *5 8m -|watermelon:*7 10 - 3|melon:*5 7 - 3|pomegranate:7 *30 - 4|mint:- *6 4m -|cranberry:- *21 10m -|currant:- *5 10m -
+rice:*2y - - -|srice:*2y - - -|nori:*1y - - 60|pasta:*2y - - -|udon:*3m - - 2|enoodle:*1y - - -|instant:*6m - - -|bread:*4 - 3m -|toast:*7 - 3m 5|tortilla:*21 - 3m 5|pita:*5 - 3m 3|puff:- *10 6m 2|oats:*1y - - -|crumbs:*6m - - -|lasagna:*2y - - -|buns:*5 - 3m 3|savoiardi:*6m - - 30|biscuits:*4m - - 21|granola:*6m - - 60|buckwheat:*1y - - -|bulgur:*1y - - -|semolina:*8m - - -|cornflakes:*8m - - 60|ricepaper:*2y - - -|glassnoodles:*2y - - -|brioche:*5 - 3m 3|croissant:*2 - 2m -|crackers:*6m - - 21|frozenpizza:- *5 3m 2|bagel:*4 - 3m -|nachos:*3m - - 7|cornmeal:*8m 1y - -|tartlets:*4m - - 21|kataifi:- *30 6m 5|wafersheets:*6m - - 21|ryeflour:*6m 1y - -|almondflour:*4m 6m 1y -|popcornseeds:*2y - - -|barley:*1y - - -|millet:*6m - - -|gnocchi:- *30 2m 3|tortellini:- *21 2m 2|shortcrust:- *10 3m 2|ricecakes:*6m - - 21
+pelmeni:- 1 *3m -|vareniki:- 1 *3m -|icecream:- - *4m 60|frozenveg:- 3 *10m -|frozenfries:- 1 *10m -|gyozawrap:- 3 *3m -|phyllo:- 14 *3m 5|nuggetsfz:- 1 *4m -|fishsticks:- 1 *4m -|frozencutlets:- 1 *4m -|hashbrowns:- 1 *8m -
+soy:*2y - - 6m|mayo:*4m - - 60|ketchup:*1y - - 6m|teriyaki:*1y - - 60|sesame:*6m 1y - -|mustard:*1y - - 6m|oregano:*2y - - -|bayleaf:*2y - - -|vanilla:*2y - - -|cinnamon:*2y - - -|curry:*2y - - -|nutmeg:*3y - - -|bbq:*1y - - 4m|oystersauce:*1y - - 4m|sesameoil:*1y - - 6m|vinegar:*2y - - -|oliveoil:*1y - - 3m|wasabi:*1y - - 60|pickledginger:*1y - - 60|hollandaise:- *30 - 3|sweetsour:*1y - - 30|cheesesauce:*6m - - 5|fishsauce:*2y - - 1y|hoisin:*1y - - 4m|horseradish:- *4m - 30|tartarsauce:*4m - - 30|caesarsauce:*4m - - 30|mirin:*1y - - 3m|cloves:*3y - - -|anise:*3y - - -|coriander:*2y - - -|cardamom:*2y - - -
+cocoa:*2y - - -|condmilk:*1y - - 14|nutella:*9m - - 90|jam:*1y - - 30|chocolate:*8m - - -|sugarpowder:*2y - - -|gelatin:*2y - - -|pistachio:*9m - - 60|wafflesready:*2m - - 7|maplesyrup:*1y - - 6m|caramel:*1y - - 60|marshmallow:*6m - - 21|oreo:*6m - - 21|sprinkles:*2y - - -|pudding:*1y - - -
+coffee:*9m - - 30|juice:*9m - - 4|cola:*6m - - 3|tea:*2y - - -|sparkling:*1y - - 3|tonic:*9m - - 3|gingerale:*9m - - 3|ojuice:*9m - - 4|pineapplejuice:*9m - - 4|applejuice:*9m - - 4|cranjuice:*9m - - 5|grenadine:*1y - - 60|matcha:*1y - - 60
+whitewine:*2y - - 4|beer:*6m - - 1|wine:*2y - - 4|rum:*9y - - -|vodka:*9y - - -|gin:*9y - - -|tequila:*9y - - -|whisky:*9y - - -|prosecco:*2y - - 2|aperol:*3y - - 1y|campari:*3y - - 1y|vermouth:*2y - - 60|triplesec:*5y - - 1y|coffeeliq:*3y - - 1y|bitters:*5y - - -`;
+ const num=x=>x=="-"?0:Math.round(parseFloat(x)*(x.endsWith("y")?365:x.endsWith("m")?30:1)),o={};
+ for(const p of T.trim().split(/[|\n]/)){const[k,v]=p.split(":"),a=v.split(" "),m=a.findIndex(x=>x[0]=="*"),[r,f,z,op]=a.map(x=>num(x.replace("*","")));o[k]={r,f,z,o:op,m:"rfz"[m]}}
+ return o})();
+// Коротка порада там, де її легко не знати
+const SHTIP={potato:"Тримай у темному прохолодному місці, не в холодильнику й подалі від цибулі.",onion:"Тримай у сухому місці, не в холодильнику. Розрізану загорни й постав у холодильник.",batat:"Тримай у темному місці, не в холодильнику.",tomato:"Смачніші за кімнатної температури. Стиглі постав у холодильник.",banana:"У холодильнику шкірка чорніє. Перестиглі почисти й заморозь.",avocado:"Тверде тримай на столі, стигле в холодильнику.",pumpkin:"Цілий стоїть у прохолодному місці. Розрізаний тримай у холодильнику.",bread:"У холодильнику хліб черствіє швидше. Зайвий краще заморозити скибками.",toast:"Зайвий хліб краще заморозити: скибки йдуть одразу в тостер.",honey:"Якщо мед загус, це нормально, він не зіпсувався.",eggs:"Тримай у коробці на полиці, а не на дверцятах.",milk:"Тримай у глибині полиці, на дверцятах тепліше.",mince:"Фарш псується найшвидше. Якщо не готуєш завтра, заморозь.",chickmince:"Фарш псується найшвидше. Якщо не готуєш завтра, заморозь.",tuna:"Відкриту банку переклади в контейнер.",corn:"Відкриту банку переклади в контейнер.",pineapple:"Відкриту банку переклади в контейнер.",sprats:"Відкриту банку переклади в контейнер.",saury:"Відкриту банку переклади в контейнер.",avocado_:"",mush:"Тримай у паперовому пакеті, не мий заздалегідь.",dill:"Постав у склянку з водою або загорни у вологий рушник.",berries:"Мий лише перед тим, як їсти.",strawberries:"Мий лише перед тим, як їсти.",cheese:"Загорни в папір, не в плівку."};
+delete SHTIP.avocado_;
+// Продукт, якого немає в таблиці (свій): орієнтир за полицею
+const SHGR={m:{r:0,f:3,z:90,o:0,m:"f"},f:{r:0,f:2,z:90,o:0,m:"f"},d:{r:0,f:10,z:0,o:3,m:"f"},v:{r:0,f:7,z:0,o:0,m:"f"},z:{r:0,f:1,z:90,o:0,m:"z"}};
+const shOf=(k,g)=>SHELF[k]||SHGR[g]||{r:0,f:0,z:0,o:0,m:"r"};
+// Дні рахуються рядками РРРР-ММ-ДД у місцевому часі
+const dayStr=(t=new Date())=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+const dayAdd=(d,n)=>{const[y,m,x]=d.split("-").map(Number);return dayStr(new Date(y,m-1,x+n,12))};
+const dayDiff=(a,b)=>{const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+const isDay=s=>typeof s=="string"&&/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s);
+// Запас, коли вже час попередити: що довше живе продукт, то раніше
+const warnAt=t=>t<=3?1:t<=14?2:t<=60?4:7;
+// x={a: куплено, d: дата з упаковки, o: відкрито, w: місце r|f|z} → {d: крайній день, est: приблизно, left, st: x|s|ok} або null
+function expOf(k,g,x,today){if(!x)return null;const s=shOf(k,g),w=x.w||s.m;let d=null,est=false,total=0;
+ if(isDay(x.d)){d=x.d;total=isDay(x.a)?Math.max(1,dayDiff(x.a,x.d)):s[w]||14}
+ else if(isDay(x.a)&&s[w]&&(s[w]<=120||x.w=="z")){d=dayAdd(x.a,s[w]);est=true;total=s[w]}
+ if(isDay(x.o)&&s.o&&w!="z"){const e=dayAdd(x.o,s.o);if(!d||e<d){d=e;est=true;total=s.o}}
+ if(!d)return null;const left=dayDiff(today,d);return{d,est,left,st:left<0?"x":left<=warnAt(total)?"s":"ok"}}
+// Готова страва: скільки днів стоїть у холодильнику й чи можна морозити
+const dishSh=r=>{if(!r)return{f:3,z:60};const long=/Десерт|Соус|Кола|Компоти|Смузі|Кава|коктейлі/.test(r.b),f=r.f>30?3:r.f<1?1:long?r.f:Math.min(r.f,4);
+ return{f,z:/Салат|Суші|Кола|Компоти|Смузі|Кава|коктейлі/.test(r.b)?0:60}};
+function dishExp(x,r,today){const s=dishSh(r),w=x.w=="z"&&s.z?"z":"f",a=isDay(x.a)?x.a:dayStr(new Date(x.ts||Date.now()));
+ const d=isDay(x.e)?x.e:dayAdd(a,s[w]),left=dayDiff(today,d);return{d,est:!isDay(x.e),left,st:left<0?"x":left<=warnAt(isDay(x.e)?Math.max(1,dayDiff(a,d)):s[w])?"s":"ok"}}
+// Страви з продуктів, які треба використати: спершу ті, де таких більше й найменше треба докупити
+function useUp(keys,list,have,top){const ks=new Set(keys),rank=k=>top[k]??9;
+ return list.map(r=>{const all=[...new Set(r.i.map(x=>x.k))],hit=all.filter(k=>ks.has(k)),need=[...new Set(r.i.filter(x=>!x.o).map(x=>x.k))].filter(k=>!have.has(k));return{r,hit,need,u:hit.length?Math.min(...hit.map(rank)):9}})
+  .filter(x=>x.hit.length&&x.need.length<=2).sort((a,b)=>(a.need.length>0)-(b.need.length>0)||b.hit.length-a.hit.length||a.need.length-b.need.length||a.u-b.u||a.r.t-b.r.t)}
+const dayWord=n=>n%10==1&&n%100!=11?"день":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"дні":"днів";
+const leftWord=l=>l<0?"термін минув":l==0?"сьогодні останній день":l==1?"до завтра":"ще "+l+" "+dayWord(l);
 </script>
 <script>
 {
@@ -3473,10 +3521,10 @@ let db=null,col=null,ready=false,dbOff=false;
 const qd=new Map(),busy=new Set();
 function put(p,d){if(!ready)return;qd.set(p,d);pump(p)}
 async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.delete(p);busy.add(p);try{if(!dbOff)await db.doc(p).set(d)}catch(e){if(!dbOff){dbOff=true;toast("Нотатки зберігаються на цьому телефоні")}}busy.delete(p);pump(p)}
-const local=()=>{try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
+const local=()=>{syncExp();expBadge();try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
 // Місце на сторінці, яке заповнює cloud.js (вхід, друзі, відгуки)
 const slot=(k,id="")=>{queueMicrotask(()=>self.CHC?.paint());return `<div data-cs="${k}"${id?` data-id="${id}"`:""}></div>`};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],exp:S.exp||{},fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -3493,7 +3541,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
+ if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};S.exp=null;if(st.exp&&typeof st.exp=="object")S.exp=JSON.parse(JSON.stringify(st.exp));if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -4270,6 +4318,7 @@ function mergeAsk(o){let ch=false;S.ask=S.ask||{};for(const[id,x]of Object.entri
 function askUpgrade(){if(!self.CH)return;for(const c of [...S.custom||[]]){const k=c&&c.k&&askState(c.n).k;if(!k)continue;
  if(P.has(c.k)&&!P.has(k)){const q=S.qty[c.k];P.add(k);if(q&&q.u==(UNITS(k)||"шт"))S.qty[k]=q}
  for(const s of S.shop)if(s&&s.k==c.k)s.k=k;
+ if(S.exp?.[c.k]){S.exp[k]??=S.exp[c.k];delete S.exp[c.k]}
  P.delete(c.k);delete S.qty[c.k];delete ING[c.k];S.custom=S.custom.filter(x=>x!=c)}}
 // без cloud.js (версія в Claude) надсилати нікуди
 const askOn=()=>!!document.querySelector('script[src^="cloud.js"]');
@@ -4310,6 +4359,7 @@ function geIcon(g){try{return GE[g]?.[0]}catch(e){return null}}
 function loadCustom(){for(const c of S.custom)if(c&&c.k&&!ING[c.k]){ING[c.k]=[c.n,c.g];if(!IE[c.k])IE[c.k]=geIcon(c.g)||"🛒"}}
 // старі ключі після злиття продуктів → нові
 function normStock(){loadCustom();askUpgrade();for(const k of Object.keys(S.qty)){const t=ING_MERGE[k];if(t){const a=S.qty[t],b=S.qty[k];if(!a)S.qty[t]=b;else if(b&&a.u==b.u)S.qty[t]={n:Math.round((a.n+b.n)*10)/10,u:a.u};delete S.qty[k]}else if(!ING[k])delete S.qty[k]}
+ for(const k in S.exp||{}){const t=ING_MERGE[k];if(t){if(P.has(t)&&!S.exp[t]?.a&&!S.exp[t]?.d)S.exp[t]=S.exp[k];delete S.exp[k]}}
  for(const s of S.shop)if(s&&s.k&&ING_MERGE[s.k])s.k=ING_MERGE[s.k];
  for(const k of [...P])if(!ING[k])P.delete(k)}
 loadCustom();for(const k of fixKeys(S.pantry))P.add(k);normStock();
@@ -4355,81 +4405,55 @@ const shortN=k=>{let n=ING[k][0].replace(/\s*\([^)]*\)/g,"");if(n.includes(" / "
 // реальний розмір того, що на фото продукту, см (найбільший вимір)
 const SZCM={rabbit:22,mackerelf:30,whitewine:30,gyozawrap:10,wafersheets:20,chicken:18,thigh:16,pork:16,beef:18,mince:18,sausage:16,ham:16,bacon:18,salmon:20,ssalmon:18,tuna:9,sprats:14,caviar:7,crab:14,shrimp:14,eggs:12,milk:24,cheese:14,mozz:7,parm:12,feta:10,ccheese:9,twarog:13,smetana:9,cream:14,butter:11,yogurt:9,mascarpone:10,melted:11,potato:14,batat:20,onion:14,carrot:20,tomato:14,cucumber:22,pickles:16,avocado:13,mush:14,cabbage:20,broccoli:16,lemon:13,gonion:26,corn:9,olives:10,lettuce:18,banana:20,apple:15,berries:10,ginger:10,rice:20,srice:20,nori:20,pasta:24,udon:18,enoodle:12,instant:11,flour:22,bread:40,toast:24,tortilla:22,pita:18,puff:26,yeast:8,oats:12,crumbs:12,lasagna:18,buns:11,savoiardi:12,biscuits:8,granola:12,pelmeni:12,vareniki:14,soy:18,mayo:19,ketchup:19,teriyaki:18,honey:11,sesame:8,mustard:10,passata:20,oregano:9,bayleaf:8,cocoa:12,coffee:20,zur:22,walnuts:10,turkey:18,wings:16,drumsticks:16,chickenwhole:26,porkribs:26,chickmince:18,salami:22,kabanos:26,whitesausage:18,smokedsausage:20,salo:14,cod:18,trout:30,herring:25,mackerel:28,saury:11,mussels:14,squid:18,kefir:20,brie:12,gorgonzola:11,ricotta:10,smokedcheese:14,condmilk:9,icecream:14,zucchini:24,eggplant:22,cauliflower:17,spinach:14,beet:14,radish:16,pumpkin:22,cherrytom:14,orange:16,kiwi:10,strawberries:12,pear:16,grapes:18,mango:14,pineapple:10,sauerkraut:16,dill:22,buckwheat:12,bulgur:12,semolina:12,cornflakes:13,ricepaper:22,glassnoodles:16,brioche:12,croissant:16,crackers:8,cornstarch:16,bakingpowder:10,pancakemix:22,frozenveg:24,frozenfries:26,frozenpizza:12,tomatopaste:7,coconutmilk:11,cannedpeach:11,cannedmush:13,peanutbutter:12,nutella:13,jam:11,chocolate:16,vanilla:8,cinnamon:9,curry:8,nutmeg:6,stock:7,sunflower:9,almonds:9,raisins:10,bbq:19,oystersauce:18,sesameoil:15,vinegar:22,oliveoil:26,wasabi:7,pickledginger:8,hollandaise:9,sweetsour:9,cheesesauce:9,juice:24,cola:28,tea:12,sugarpowder:10,gelatin:10,eel:18,bagel:11,parsnip:22,leek:35,nachos:24,cornmeal:20,tartlets:10,burrata:9,pistachio:11,kataifi:20,duck:18,smokedchicken:18,dorado:28,tunasteak:14,fruityogurt:8,homog:8,halloumi:11,whipcream:20,oatmilk:24,cornonthecob:20,pekin:28,brussels:11,celeriac:14,asparagus:22,grapefruit:12,plum:11,peach:14,apricot:11,cherries:11,watermelon:28,melon:20,pomegranate:10,ryebread:24,barley:12,millet:12,gnocchi:16,tortellini:16,shortcrust:26,ricecakes:10,wafflesready:16,coconutflakes:10,peanuts:10,chia:8,sundried:12,capers:9,horseradish:9,tartarsauce:9,caesarsauce:19,mirin:22,maplesyrup:20,caramel:18,marshmallow:10,oreo:7,sprinkles:9,pudding:12,gummies:10,popcorn:15,wine:30,nuggetsfz:24,fishsticks:20,frozenpizzaready:28,frozencutlets:22,hashbrowns:20,frozencrepes:20};
 const SZPX=k=>{const c=SZCM[k];return c?Math.max(28,Math.min(66,Math.round(10+2.6*c))):46};
-function fiHTML(k,cls=""){const q=qOf(k);return `<button class="fi${cls}${isLow(k)?" low":""}${LASTADD==k?" drop":""}" data-fq="${k}" aria-label="${esc(ING[k][0])}${q?", "+fmtN(q.n,q.u):""}"><span class="fic" style="--s:${SZPX(k)}">${PIC(k)||`<span class="e">${IE[k]||"🛒"}</span>`}</span>${q?`<span class="fq">${fmtN(q.n,q.u)}</span>`:""}<span class="fn">${esc(shortN(k))}</span></button>`}
-const inG=g=>[...P].filter(k=>ING[k]&&ING[k][1]==g).sort((a,b)=>ING[a][0].localeCompare(ING[b][0],"uk"));
+function fiHTML(k,cls=""){const q=qOf(k);return `<button class="fi${cls}${isLow(k)?" low":""}${LASTADD==k?" drop":""}" data-fq="${k}" aria-label="${esc(ING[k][0])}${q?", "+fmtN(q.n,q.u):""}">${expTag(expK(k))}<span class="fic" style="--s:${SZPX(k)}">${PIC(k)||`<span class="e">${IE[k]||"🛒"}</span>`}</span>${q?`<span class="fq">${fmtN(q.n,q.u)}</span>`:""}<span class="fn">${esc(shortN(k))}</span></button>`}
+const inG=g=>[...P].filter(k=>ING[k]&&(plOf(k)=="z"?"z":ING[k][1]=="z"?"d":ING[k][1])==g).sort(byShelf);
 // кожен ряд продуктів стоїть на своїй скляній полиці; підпис секції лежить на передньому краї першої полиці
 function rowsHTML(ks,per,label,cls=""){if(!ks.length)return `<div class="gl${cls} empty"><div class="row"><span class="none">${label}: порожньо</span></div><i class="glass"></i></div>`;
  let h="";for(let i=0;i<ks.length;i+=per)h+=`<div class="gl${cls}"><div class="row">${ks.slice(i,i+per).map(k=>fiHTML(k)).join("")}</div><i class="glass">${i?"":`<span class="tag">${label} · ${ks.length}</span>`}</i></div>`;return h}
 function fridgeHTML(){normStock();
  const inF=[...P].filter(k=>ING[k]&&"zdmfvs".includes(ING[k][1])).length,inC=[...P].filter(k=>ING[k]&&"gbnwa".includes(ING[k][1])).length;
- const dl=S.dl.filter(d=>BY[d.id]&&d.n>0);const low=[...P].filter(isLow);
+ const dl=bySoon(S.dl.filter(dlOk));const low=[...P].filter(isLow);
  const door=inG("s");const veg=inG("v");const fz=inG("z");
- const dlRow=dl.length?`<div class="gl ready"><div class="row">${dl.map(d=>`<button class="fi dish" data-dl="${d.id}"><span class="fic">${POT}</span><span class="fq">${d.n} порц.</span><span class="fn">${esc(BY[d.id].n)}</span></button>`).join("")}</div><i class="glass"><span class="tag">🍲 Готові страви · ${dl.length}</span></i></div>`:"";
- const html=`<div class="fstats"><span>🧊 <b>${inF}</b> у холодильнику</span><span>🗄️ <b>${inC}</b> у шафці</span>${low.length?`<span class="lw">⚠️ <b>${low.length}</b> закінчується</span>`:""}</div>
+ const dlRow=dl.length?`<div class="gl ready"><div class="row">${dl.map(d=>`<button class="fi dish" data-dl="${esc(d.id)}">${expTag(dlE(d))}<span class="fic">${POT}</span><span class="fq">${d.n} порц.</span><span class="fn">${d.w=="z"?"❄️ ":""}${esc(dlN(d))}</span></button>`).join("")}</div><i class="glass"><span class="tag">🍲 Готові страви · ${dl.length}</span></i></div>`:"";
+ const html=`<div class="fstats"><span>🧊 <b>${inF}</b> у холодильнику</span><span>🗄️ <b>${inC}</b> у шафці</span>${low.length?`<span class="lw">⚠️ <b>${low.length}</b> закінчується</span>`:""}</div>${expSort()}
  <div class="frg">
   <div class="fcase">
    <div class="fzr"><div class="fzin">${fz.length?`<div class="row wrap">${fz.map(k=>fiHTML(k)).join("")}</div>`:`<span class="none">Морозилка порожня</span>`}</div><span class="ztag">❄️ Морозилка${fz.length?` · ${fz.length}`:""}</span></div>
    <div class="fsplit"></div>
    <div class="fmain"><div class="led"></div>
-    ${rowsHTML(inG("d"),4,"Молочне, сири, яйця")}${rowsHTML(inG("m"),4,"Мʼясо й ковбаси")}${rowsHTML(inG("f"),4,"Риба")}${dlRow}
+    ${rowsHTML(inG("d"),4,"Молочне, сири, яйця")}${rowsHTML(inG("m"),4,"Мʼясо й ковбаси")}${rowsHTML(inG("f"),4,"Риба")}${dlRow}<button class="radd" data-xready>＋ Поставити готову страву</button>
     <div class="crisper">${veg.length?`<div class="row wrap">${veg.map(k=>fiHTML(k)).join("")}</div>`:`<span class="none">Шухляда для овочів порожня</span>`}<span class="ctag">🥦 Овочі й фрукти${veg.length?` · ${veg.length}`:""}</span></div>
    </div>
   </div>
   <div class="fdoor2"><span class="dtag">Дверцята</span>${door.length?door.map(k=>`<div class="bin">${fiHTML(k," sm")}</div>`).join(""):`<div class="bin empty"><span class="none">Соуси</span></div>`}</div>
  </div>
  <div class="cab"><div class="cabtop">🗄️ Шафка</div><div class="cin">${rowsHTML(inG("g"),4,"Хліб, крупи, тісто")}${rowsHTML(inG("b"),4,"Бакалія й консерви")}${rowsHTML(inG("n"),4,"Солодке")}${rowsHTML(inG("w"),4,"Напої, кава, чай","")}${inG("a").length?rowsHTML(inG("a"),4,"Алкоголь",""):""}</div></div>
- <p class="fhint">Торкнись продукту, щоб вказати, скільки його є. Тоді я рахуватиму, на скільки страв вистачить, і після готування спишу використане.</p>
+ <p class="fhint">Торкнись продукту, щоб вказати, скільки його є і до якої дати. Після готування я спишу використане й попереджу, коли щось почне псуватись.</p>
  ${low.length?`<h3 class="grp"><span class="ico s c-or e">⚠️</span>Закінчується<i>${low.length}</i></h3><div class="lowl">${low.map(k=>{const q=qOf(k);return `<div class="lowi"><span class="fic">${PIC(k)||`<span class="e">${IE[k]||"🛒"}</span>`}</span><span><b>${esc(ING[k][0])}</b><small>лишилось ${fmtN(q.n,q.u)}</small></span><button class="plus" data-add="${k}" aria-label="Додати в покупки">+</button></div>`}).join("")}</div>`:""}`;
  LASTADD=null;return html}
 const POT=`<svg class="pic" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="15" ry="2.6" fill="#3a2010" opacity=".14"/><rect x="8" y="18" width="32" height="22" rx="5" fill="#e9eef2" stroke="#b9c3cb"/><rect x="8" y="24" width="32" height="8" fill="#ff8a3d" opacity=".85"/><rect x="6" y="13" width="36" height="7" rx="3" fill="#ff5a36"/><rect x="20" y="9" width="8" height="5" rx="2" fill="#e2401f"/></svg>`;
-// діалог кількості
-function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:u=="мл"?500:500);const step=u=="шт"?1:50;
- const pre=u=="шт"?[1,2,4,6,10]:u=="мл"?[250,500,1000,2000]:[100,250,500,1000];
- $("leftBody").innerHTML=`<div class="qhead">${PIC(k)||""}<div><h2 class="t2">${esc(ING[k][0])}</h2><p class="sub">Скільки є вдома?</p></div></div>
- <div class="qstep"><button class="qb" data-qs="-1">−</button><output id="qV">${fmtN(v,u)}</output><button class="qb" data-qs="1">+</button></div>
- <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}</div>
- <div class="acts"><button class="btn p w" id="qOk">Зберегти</button></div>
- <div class="acts"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qAny">Є, без кількості</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button>'+(askOn()&&!askList().some(([,x])=>askKey(x.n)==askKey(ING[k][0]))?'<button class="btn" id="qAsk">🙋 Попросити фото і страви</button>':"")+'</div>':""}`;
- const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);out.textContent=fmtN(v,u)};
- $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
- $("qOk").onclick=()=>{setStock(k,v,u);done()};
- $("qNone").onclick=()=>{setStock(k,0);addShopAsk(k);done()};
- $("qAny").onclick=()=>{setStock(k,null);done()};
- if($("qAsk"))$("qAsk").onclick=()=>{const n=ING[k][0];$("leftDlg").close();openAsk(n)};
- if($("qDel"))$("qDel").onclick=()=>{setStock(k,0);S.custom=S.custom.filter(c=>c.k!=k);delete ING[k];done()};
- const done=()=>{$("leftBody").onclick=null;$("leftDlg").close();dirty=true;saveState();refresh()};
- $("leftDlg").showModal()}
+// openQty і openDish: у exp.js
 function addShopAsk(k){if(!S.shop.some(s=>s.k==k&&!s.done)){addShop([k]);toast("Закінчилось, додано в покупки")}}
 // діалог страви із залишків
 const LEFTUSE=[[/rice|srice/,["fried-rice","rice-patties","a-fried-rice-ham","onigiri"],"Вчорашній рис ідеально підходить для смаженого рису чи котлеток."],
  [/potato/,["mash-cutlets","a-deruny-mince","potato-hash","a-croquettes"],"Картоплю можна підсмажити або зробити з неї котлетки."],
  [/pasta|udon|ramen|enoodle/,["wok-noodles","a-instant-stirfry","mac-cheese"],"Макарони чи локшину швидко підсмаж на сковороді з яйцем."],
  [/chicken|thigh|beef|pork|mince|turkey/,["shawarma","quesadilla","a-hot-sandwiches","b-kebab-bun"],"Мʼясо загорни в лаваш або зроби гарячі бутерброди."]];
-function openDish(id){const d=S.dl.find(x=>x.id==id);const r=BY[id];if(!d||!r)return;
- const keys=r.i.map(x=>x.k).join(" ");const m=LEFTUSE.find(([re])=>re.test(keys));const ideas=m?m[1].filter(i=>BY[i]&&i!=id).slice(0,3):[];
- $("leftBody").innerHTML=`<div class="qhead">${POT}<div><h2 class="t2">${esc(r.n)}</h2><p class="sub">Лишилось ${d.n} порц. · ${new Date(d.ts).toLocaleDateString("uk-UA",{day:"numeric",month:"long"})}</p></div></div>
- ${/суп|борщ|бульйон|росіл|журек/i.test(r.n)?'<p class="sub">Суп тримай у холодильнику до 3 днів. Розігрівай лише порцію, яку їстимеш, і подавай із грінками.</p>':'<p class="sub">Тримай у закритому контейнері до 2–3 днів. Розігрівай на сковороді або в духовці, так буде смачніше, ніж у мікрохвильовці.</p>'}
- ${m?`<p class="sub" style="margin-top:8px">💡 ${m[2]}</p>${ideas.length?`<div class="list">${ideas.map(i=>mrow(BY[i])).join("")}</div>`:""}`:""}
- <div class="acts"><button class="btn p w" id="dEat">😋 Порцію зʼїдено</button></div><div class="acts"><button class="btn" id="dAll">Усе зʼїдено</button><button class="btn" id="dX">Закрити</button></div>`;
- $("dEat").onclick=()=>{d.n--;fin()};$("dAll").onclick=()=>{d.n=0;fin()};$("dX").onclick=()=>$("leftDlg").close();
- $("leftBody").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{$("leftDlg").close();openReader([b.dataset.r],b.dataset.r,"pantry")});
- const fin=()=>{S.dl=S.dl.filter(x=>x.n>0);$("leftDlg").close();saveState();refresh()};
- $("leftDlg").showModal()}
 // після готування: списати продукти, записати залишки
 function askLeft(id){const r=BY[id];const sv=(typeof SV!="undefined"&&SV[id])||r.sv||1;const f=sv/(r.sv||1);
  const rows=[];const seen=new Set();for(const x of r.i){if(seen.has(x.k)||!P.has(x.k))continue;seen.add(x.k);const q=qOf(x.k);const need=q?parseAmt(x.q,q.u):null;
   if(q&&need&&need.u==q.u)rows.push({k:x.k,type:"q",left:Math.max(0,Math.round((q.n-need.n*f)*10)/10),u:q.u,used:need.n*f});else rows.push({k:x.k,type:"c"})}
  $("leftBody").innerHTML=`<h2 class="t2">Смачного! 😋</h2><p class="sub" style="margin-top:6px">Використані продукти списано. Виправ, якщо лишилось інакше.</p>
  <ul class="cookl">${rows.map((o,i)=>`<li>${PIC(o.k)||""}<span class="nm">${esc(ING_N(o.k))}</span>${o.type=="q"?`<span class="ql"><input type="number" inputmode="decimal" min="0" step="any" data-i="${i}" value="${o.left}"> ${o.u}</span>`:`<label class="ql"><input type="checkbox" data-i="${i}" ${P.has(o.k)?"checked":""}> ще є</label>`}</li>`).join("")}</ul>
- <div class="dlrow"><span>🍲 Скільки порцій лишилось</span><span class="qstep s"><button class="qb" data-ds="-1">−</button><output id="dlV">0</output><button class="qb" data-ds="1">+</button></span></div>
+ <div class="dlrow"><span>🍲 Скільки порцій лишилось</span><span class="qstep s"><button class="qb" data-ds="-1">−</button><output id="dlV">0</output><button class="qb" data-ds="1">+</button></span></div><div id="dlB"></div>
  <div class="acts"><button class="btn p w" id="lOk">Готово</button><button class="btn" id="lNo">Скасувати</button></div>`;
- let dln=0;$("leftBody").onclick=e=>{const b=e.target.closest("[data-ds]");if(b){dln=Math.max(0,Math.min(20,dln+ +b.dataset.ds));$("dlV").textContent=dln}};
+ let dln=0,dlw="f";const dlD=()=>{$("dlB").innerHTML=dln?dishPl(r,dlw)+`<p class="xs" style="margin-top:8px">Нагадаю доїсти до ${dNice(dayAdd(dayStr(),dishSh(r)[dlw]))}</p>`:""};$("leftBody").onclick=e=>{const pw=e.target.closest("[data-dw]");if(pw){dlw=pw.dataset.dw;dlD()}const b=e.target.closest("[data-ds]");if(b){dln=Math.max(0,Math.min(20,dln+ +b.dataset.ds));$("dlV").textContent=dln;dlD()}};
  $("leftDlg").showModal();$("lNo").onclick=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
  $("lOk").onclick=()=>{const left=[];const gone=[];
   $("leftBody").querySelectorAll("[data-i]").forEach(el=>{const o=rows[+el.dataset.i];
    if(o.type=="q"){const v=parseFloat(String(el.value).replace(",","."));if(v>0){setStock(o.k,v,o.u);left.push(o.k);if(isLow(o.k))gone.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}}
    else if(el.checked){if(!P.has(o.k))setStock(o.k,null);left.push(o.k)}else{setStock(o.k,0);gone.push(o.k)}});
-  if(dln>0){S.dl=S.dl.filter(x=>x.id!=id);S.dl.unshift({id,n:dln,ts:Date.now()});S.dl=S.dl.slice(0,12)}
+  if(dln>0)putDish(id,dln,dlw=="z"?{w:"z"}:{});
   if(kindOf(r)=="f")S.left={from:id,keys:left,ts:Date.now()};logCook(id);if(mkOn(id,"w"))mkPut(id,"w",false);saveState();
   $("leftBody").onclick=null;$("leftDlg").close();dirty=true;PT="have";go("pantry");
   toast(gone.length?`Закінчується: ${gone.slice(0,3).map(k=>ING_N(k)).join(", ")}`:"Холодильник оновлено")};
@@ -4444,7 +4468,7 @@ if(window.visualViewport){const vv=visualViewport;const fit=()=>{document.docume
 // Останній смайлик із рядка або "" (літери й цифри не підходять)
 const frEmo=t=>{const g=typeof Intl!="undefined"&&Intl.Segmenter?[...new Intl.Segmenter().segment(String(t))].map(x=>x.segment):[String(t).trim()];
  return g.filter(x=>x.length<=20&&/\p{Extended_Pictographic}|\p{Regional_Indicator}{2}|\u20e3/u.test(x)).pop()||""};
-const frEmpty=()=>({pantry:[],qty:{},shop:[],dl:[],left:null,custom:[]});
+const frEmpty=()=>({pantry:[],qty:{},shop:[],dl:[],left:null,custom:[],exp:{}});
 const frId=()=>"f_"+Math.random().toString(36).slice(2,8).padEnd(6,"0");
 function FR(){const f=S.fr;
  if(!f||!Array.isArray(f.list)||!f.list.length)return S.fr={cur:"main",list:[{id:"main",name:"Дім",ic:"🏠"}]};
@@ -4452,10 +4476,10 @@ function FR(){const f=S.fr;
  return f}
 const frCur=()=>{const f=FR();return f.list.find(x=>x.id==f.cur)};
 const frMany=()=>FR().list.length>1;
-function frStash(){return{pantry:[...P],qty:S.qty,shop:S.shop,dl:S.dl,left:S.left,custom:S.custom}}
-function frLoad(x){const d={...frEmpty(),...(x.d||{})};delete x.d;
+function frStash(){return{pantry:[...P],qty:S.qty,shop:S.shop,dl:S.dl,left:S.left,custom:S.custom,exp:S.exp}}
+function frLoad(x){const d={...frEmpty(),...(x.d||{})},ex=x.d?.exp;delete x.d;
  for(const c of S.custom||[])delete ING[c.k];
- Object.assign(S,{qty:d.qty,shop:d.shop,dl:d.dl,left:d.left,custom:d.custom});loadCustom();P=new Set(fixKeys(d.pantry));normStock();S.fr.cur=x.id}
+ Object.assign(S,{qty:d.qty,shop:d.shop,dl:d.dl,left:d.left,custom:d.custom});loadCustom();P=new Set(fixKeys(d.pantry));S.exp=ex||expBlank(P);normStock();S.fr.cur=x.id}
 function frSwitch(id){const f=FR();const x=f.list.find(y=>y.id==id);if(!x||id==f.cur)return;frCur().d=frStash();frLoad(x);U.left=false;dirty=true;saveState();refresh()}
 function frAdd(name,ic){const f=FR();const x={id:frId(),name,ic,d:frEmpty()};f.list.push(x);frSwitch(x.id);return x}
 // Прибрати з цього пристрою. Останній холодильник замінює новий порожній.
@@ -4500,6 +4524,152 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset||f.dataset
 .frc.on{background:var(--ink);color:#fff;box-shadow:none}.frc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.75}.frc.add{padding:0 14px;color:var(--acc-d)}
 .frh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.frf{display:flex;flex-direction:column;gap:12px;margin-top:12px}.frf>div{display:flex;gap:8px}.frf input{height:48px;min-width:0;border:0;border-radius:var(--r1);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);padding:0 14px;font-size:16px;color:var(--ink);flex:1}.frf [name=ic]{flex:none;width:56px;padding:0;text-align:center;font-size:26px}.frf .sub{margin:-4px 0 0}.frf .btn{flex:none}
 [data-cs=share] .btn.w{width:100%;margin-top:10px}.frd{color:#c2201a}`;document.head.appendChild(s)}
+// ── терміни придатності: дати на продуктах і готових стравах, «треба зʼїсти», ідеї з того, що псується
+// S.exp[k]={a: куплено, d: дата з упаковки, o: відкрито, w: місце r|f|z}. Порожній обʼєкт = дати невідомі (продукт був тут раніше).
+// Новий продукт отримує a=сьогодні в syncExp(), тож решта коду про дати не думає.
+function expPick(v){const o={};if(v)for(const f of["a","d","o"])if(isDay(v[f]))o[f]=v[f];if(v&&/^[rfz]$/.test(v.w))o.w=v.w;return o}
+function expBlank(ks,from){const o={};for(const k of ks)o[k]=expPick(from?.[k]);return o}
+function syncExp(){if(!S.exp||typeof S.exp!="object")S.exp=expBlank(P);
+ for(const k in S.exp)if(!P.has(k))delete S.exp[k];for(const k of P)if(!S.exp[k])S.exp[k]={a:dayStr()}}
+syncExp();
+const expK=k=>ING[k]?expOf(k,ING[k][1],S.exp?.[k],dayStr()):null;
+const plOf=k=>S.exp?.[k]?.w||shOf(k,ING[k]?.[1]).m;
+const dlOk=d=>d&&d.n>0&&(BY[d.id]||d.nm),dlN=d=>BY[d.id]?BY[d.id].n:d.nm,dlE=d=>dishExp(d,BY[d.id],dayStr());
+const dNice=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("uk-UA",{day:"numeric",month:"long",...(y==new Date().getFullYear()?{}:{year:"numeric"})})};
+const dLen=n=>n<=31?n+" "+dd(n):n<365?Math.round(n/30)+" міс.":Math.round(n/365)+" р.";
+const xLeft=l=>l<0?"минув":l==0?"сьогодні":l==1?"1 день":l+" "+dd(l);
+const PLN={r:["🏠","Кімната"],f:["🧊","Холодильник"],z:["❄️","Морозилка"]};
+// Порядок на полицях: за абеткою або спершу те, що зіпсується раніше (без дат у кінці)
+const byShelf=(a,b)=>(S.fsx?(expK(a)?.left??1e5)-(expK(b)?.left??1e5):0)||ING[a][0].localeCompare(ING[b][0],"uk");
+const bySoon=l=>S.fsx?[...l].sort((a,b)=>dlE(a).left-dlE(b).left):l;
+const expSort=()=>P.size+S.dl.length>1?`<div class="fsort" role="group" aria-label="Що показувати спочатку"><span>Спочатку:</span><button class="chip${S.fsx?"":" on"}" data-xs="0" aria-pressed="${!S.fsx}">А–Я</button><button class="chip${S.fsx?" on":""}" data-xs="1" aria-pressed="${!!S.fsx}">⏳ що скоро зіпсується</button></div>`:"";
+// усе, що псується: продукти й готові страви, найтерміновіші спершу
+function expList(){const a=[];for(const k of P){const e=expK(k);if(e&&e.st!="ok")a.push({k,e,n:shortN(k)})}
+ for(const d of S.dl)if(dlOk(d)){const e=dlE(d);if(e.st!="ok")a.push({dl:d.id,d,e,n:dlN(d)})}
+ return a.sort((x,y)=>x.e.left-y.e.left||x.n.localeCompare(y.n,"uk"))}
+function expIdeas(l){const ks=l.filter(x=>x.k&&x.e.st=="s").map(x=>x.k);if(!ks.length)return[];return useUp(ks,R.filter(visD),P,Object.fromEntries(ks.map((k,i)=>[k,i])))}
+const expUndated=()=>[...P].filter(k=>{if(!ING[k])return false;const x=S.exp?.[k]||{};if(x.a||x.d)return false;const s=shOf(k,ING[k][1]);return s[x.w||s.m]&&s[x.w||s.m]<=60}).sort((a,b)=>shOf(a,ING[a][1])[plOf(a)]-shOf(b,ING[b][1])[plOf(b)]);
+const expTag=e=>e&&e.st!="ok"?`<span class="fx ${e.st}">${xLeft(e.left)}</span>`:"";
+const expText=e=>e.left<0?`Термін минув ${dNice(e.d)}`:e.est?`Приблизно до ${dNice(e.d)}, ${leftWord(e.left)}`:`Придатний до ${dNice(e.d)}, ${leftWord(e.left)}`;
+// Мʼясо, рибу й готові страви після терміну за запахом не перевіриш
+const expBad=x=>x.dl||(/[mf]/.test(ING[x.k]?.[1])&&plOf(x.k)=="f")?"Краще не їсти":"Перевір, перш ніж їсти";
+const expRow=x=>`<div class="xi ${x.e.st}"><button class="xo" ${x.dl?`data-dl="${esc(x.dl)}"`:`data-fq="${x.k}"`}><span class="fic">${x.dl?POT:PIC(x.k)||`<span class="e">${IE[x.k]||"🛒"}</span>`}</span><span><b>${esc(x.n)}</b><small>${x.e.st=="x"?expBad(x):(x.e.est?"≈ ":"")+"до "+dNice(x.e.d)}</small></span><em>${xLeft(x.e.left)}</em></button>${x.e.st=="x"?`<button class="xd" data-xd="${esc(x.dl||x.k)}" aria-label="Викинуто, прибрати">🗑️</button>`:""}</div>`;
+function expPanel(){const l=expList(),bad=l.filter(x=>x.e.st=="x"),soon=l.filter(x=>x.e.st=="s"),id=expIdeas(l),un=expUndated();
+ return `${bad.length?`<h3 class="grp"><span class="ico s c-pk e">⛔</span>Термін минув<i>${bad.length}</i></h3><div class="xl">${bad.map(expRow).join("")}</div>`:""}
+ ${soon.length?`<h3 class="grp"><span class="ico s c-or e">⏳</span>Треба зʼїсти<i>${soon.length}</i></h3><div class="xl">${soon.map(expRow).join("")}</div>`:""}
+ ${id.length?`<h3 class="grp"><span class="ico s c-gr e">👨‍🍳</span>Приготуй із цього${id.length>3?'<button class="link" style="margin-left:auto" data-xall>Усі ідеї</button>':""}</h3><div class="list">${id.slice(0,3).map(expIdea).join("")}</div>`:""}
+ ${un.length?`<button class="xask" data-xask><span class="e">📅</span><span><b>Коли куплено? ${un.length} ${pp(un.length)} без дати</b><small>Вкажи, і я попереджу, коли щось почне псуватись</small></span><span class="go">›</span></button>`:""}${P.size||S.dl.length?slot("push","p"):""}`}
+const expIdea=o=>mrow(o.r,{subHTML:`<span class="need xu">Піде: ${o.hit.map(k=>esc(shortN(k))).join(", ")}</span>${o.need.length?`<span class="need"> Докупити: ${o.need.map(k=>esc(shortN(k))).join(", ")}</span>`:""}`});
+const expAll=()=>openList("Із того, що псується",expIdeas(expList()).slice(0,60).map(o=>o.r));
+// блок головного екрана
+function expHome(){const l=expList();if(!l.length)return"";const id=expIdeas(l).filter(o=>hasPh(o.r.id)).slice(0,10);
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-or e">⏳</span>Треба зʼїсти</h2><button class="link" data-xgo>Усі ${l.length}</button></div>
+ <button class="xhome" data-xgo>${l.slice(0,4).map(x=>`<span class="${x.e.st}"><span class="fic">${x.dl?POT:PIC(x.k)||`<span class="e">${IE[x.k]||"🛒"}</span>`}</span><b>${esc(x.n)}</b><small>${xLeft(x.e.left)}</small></span>`).join("")}</button>
+ ${id.length?`<p class="sub xhs">Приготуй із цього:</p><div class="car">${id.map(o=>card(o.r)).join("")}</div>`:""}</div>`}
+function expBadge(){const n=$("expN");if(!n)return;const c=expList().length;n.hidden=!c;n.textContent=c;try{navigator.clearAppBadge?.()?.catch?.(()=>{})}catch(e){}}
+// вибір місця й дат у вікні продукту
+function expForm(k,x){const g=ING[k][1],s=shOf(k,g),w=x.w||s.m,e=expOf(k,g,x,dayStr()),t=dayStr();
+ const no=p=>p=="f"?(s.o?"відкрите: "+dLen(s.o):"не потрібно"):p=="r"&&/[mfdz]/.test(g)?"не можна":"не варто",ago=[[0,"сьогодні"],[1,"вчора"],[3,"3 дні тому"],[7,"тиждень тому"]];
+ return `<h3 class="xh">Термін</h3><p class="xs ${e?e.st:""}">${e?expText(e):s[w]>120?"Зберігається довго. Постав дату з упаковки, якщо хочеш нагадування.":"Вкажи, коли куплено, або дату з упаковки."}</p>
+ <div class="xp">${["r","f","z"].map(p=>`<button type="button" class="${p==w?"on":""}" data-xw="${p}" aria-pressed="${p==w}"${s[p]||p==w?"":" disabled"}><span class="e">${PLN[p][0]}</span><b>${PLN[p][1]}</b><small>${s[p]?dLen(s[p]):p==w?"до дати":no(p)}</small></button>`).join("")}</div>
+ ${s.o&&s.f?`<p class="sub xt">Після відкриття: ${dLen(s.o)}.</p>`:""}${SHTIP[k]?`<p class="sub xt">💡 ${SHTIP[k]}</p>`:""}
+ <div class="xr xw"><span>Куплено</span><div>${ago.map(([n,l])=>`<button type="button" class="chip${x.a==dayAdd(t,-n)?" on":""}" data-xa="${n}">${l}</button>`).join("")}</div></div>
+ <label class="xr"><span>Дата з упаковки</span><input type="date" id="xD" value="${x.d||""}" min="2020-01-01" max="2099-12-31"></label>
+ ${s.o&&w!="z"?`<label class="xr"><span>Уже відкрито${x.o?`, ${dNice(x.o)}`:""}</span><input type="checkbox" role="switch" id="xO"${x.o?" checked":""}></label>`:""}`}
+function expBind(k,x,box){const draw=()=>{box.innerHTML=expForm(k,x)};draw();
+ box.onclick=e=>{const w=e.target.closest("[data-xw]"),a=e.target.closest("[data-xa]"),m=shOf(k,ING[k][1]).m;
+  // Переклали в інше місце: відлік починається спочатку, дата з упаковки вже не діє
+  if(w&&w.dataset.xw!=(x.w||m)){const p=w.dataset.xw;delete x.d;delete x.o;x.a=dayStr();if(p==m)delete x.w;else x.w=p;draw()}
+  if(a){const d=dayAdd(dayStr(),-a.dataset.xa);if(x.a==d)return;x.a=d;if(+a.dataset.xa==0){delete x.d;delete x.o}draw()}};
+ box.onchange=e=>{if(e.target.id=="xD"){if(isDay(e.target.value))x.d=e.target.value;else delete x.d;draw()}if(e.target.id=="xO"){if(e.target.checked)x.o=dayStr();else delete x.o;draw()}}}
+// діалог кількості й терміну
+function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(u=="шт"?1:500),touched=!!q;const step=u=="шт"?1:50,x=expPick(S.exp?.[k]);
+ const pre=u=="шт"?[1,2,4,6,10]:u=="мл"?[250,500,1000,2000]:[100,250,500,1000];
+ $("leftBody").innerHTML=`<div class="qhead">${PIC(k)||""}<div><h2 class="t2">${esc(ING[k][0])}</h2><p class="sub">Скільки є вдома?</p></div></div>
+ <div class="qstep"><button class="qb" data-qs="-1">−</button><output id="qV">${touched?fmtN(v,u):"є"}</output><button class="qb" data-qs="1">+</button></div>
+ <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}<button class="chip" id="qAny">Без кількості</button></div>
+ <div id="xB" class="xb"></div>
+ <div class="acts xacts"><button class="btn p w" id="qOk">Зберегти</button></div>
+ <div class="acts"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qX">Закрити</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qDel">🗑️ Видалити свій продукт</button>'+(askOn()&&!askList().some(([,x])=>askKey(x.n)==askKey(ING[k][0]))?'<button class="btn" id="qAsk">🙋 Попросити фото і страви</button>':"")+'</div>':""}`;
+ const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);touched=true;out.textContent=fmtN(v,u)};
+ $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(!touched?v:v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
+ expBind(k,x,$("xB"));
+ const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()},done=()=>{close();dirty=true;saveState();refresh()};
+ $("qOk").onclick=()=>{setStock(k,touched?v:null,u);if(P.has(k))S.exp[k]=x;done()};
+ $("qNone").onclick=()=>{setStock(k,0);addShopAsk(k);done()};
+ $("qAny").onclick=()=>{touched=false;out.textContent="є"};
+ $("qX").onclick=close;
+ if($("qAsk"))$("qAsk").onclick=()=>{const n=ING[k][0];close();openAsk(n)};
+ if($("qDel"))$("qDel").onclick=()=>{setStock(k,0);S.custom=S.custom.filter(c=>c.k!=k);delete ING[k];done()};
+ $("leftDlg").showModal();$("leftDlg").scrollTop=0}
+// дати одразу для багатьох продуктів, які вже стояли в холодильнику
+function openDates(){const ks=expUndated(),t=dayStr(),pick={};if(!ks.length)return;
+ $("leftBody").innerHTML=`<h2 class="t2">📅 Коли куплено?</h2><p class="sub" style="margin-top:6px">Приблизно теж добре. Невідомі пропусти.</p>
+ <ul class="xq">${ks.map(k=>`<li><span class="fic">${PIC(k)||""}</span><span class="nm">${esc(shortN(k))}<small>${PLN[plOf(k)][1].toLowerCase()}: ${dLen(shOf(k,ING[k][1])[plOf(k)])}</small></span><span class="xqa" role="group">${[[0,"сьогодні"],[2,"2 дні"],[7,"тиждень"]].map(([n,l])=>`<button class="chip" data-qk="${k}" data-n="${n}">${l}</button>`).join("")}</span></li>`).join("")}</ul>
+ <div class="acts xacts"><button class="btn p w" id="xOk">Зберегти</button><button class="btn" id="xNo">Скасувати</button></div>`;
+ $("leftBody").onclick=e=>{const b=e.target.closest("[data-qk]");if(!b)return;const on=!b.classList.contains("on");b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.toggle("on",on);if(on)pick[b.dataset.qk]=dayAdd(t,-b.dataset.n);else delete pick[b.dataset.qk]};
+ const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()};$("xNo").onclick=close;
+ $("xOk").onclick=()=>{for(const k in pick)if(P.has(k))S.exp[k]={...S.exp[k],a:pick[k]};close();dirty=true;saveState();refresh();toast("Дати збережено")};
+ $("leftDlg").showModal();$("leftDlg").scrollTop=0}
+// готова страва: порції, місце, термін
+const dishPl=(r,w)=>{const s=dishSh(r);return `<div class="xp">${["f","z"].filter(p=>s[p]).map(p=>`<button type="button" class="${p==w?"on":""}" data-dw="${p}" aria-pressed="${p==w}"><span class="e">${PLN[p][0]}</span><b>${PLN[p][1]}</b><small>${dLen(s[p])}</small></button>`).join("")}</div>`};
+function openDish(id){const d=S.dl.find(x=>x.id==id);if(!dlOk(d))return;const r=BY[id];
+ const keys=r?r.i.map(x=>x.k).join(" "):"";const m=LEFTUSE.find(([re])=>re.test(keys));const ideas=m?m[1].filter(i=>BY[i]&&i!=id).slice(0,3):[];
+ const x={w:d.w,a:d.a,e:d.e,ts:d.ts};let n=d.n;
+ const draw=()=>{const e=dishExp(x,r,dayStr()),w=x.w=="z"?"z":"f";$("dB").innerHTML=`<p class="xs ${e.st}">${expText(e)}</p>${dishPl(r,w)}<label class="xr"><span>Свій термін</span><input type="date" id="xD" value="${x.e||""}" min="2020-01-01" max="2099-12-31"></label>`;$("dV").textContent=n+" порц."};
+ $("leftBody").innerHTML=`<div class="qhead">${POT}<div><h2 class="t2">${esc(dlN(d))}</h2><p class="sub">Приготовано ${dNice(isDay(d.a)?d.a:dayStr(new Date(d.ts)))}</p></div></div>
+ <div class="qstep"><button class="qb" data-dn="-1" aria-label="Менше">−</button><output id="dV"></output><button class="qb" data-dn="1" aria-label="Більше">+</button></div>
+ <div id="dB" class="xb"></div><p class="sub xt">${r&&/суп|борщ|бульйон|росіл|журек/i.test(r.n)?"Розігрівай лише порцію, яку їстимеш, до кипіння.":"Тримай у закритому контейнері. Розігрівай один раз і добре."}</p>
+ ${m&&ideas.length?`<p class="sub" style="margin-top:8px">💡 ${m[2]}</p><div class="list">${ideas.map(i=>mrow(BY[i])).join("")}</div>`:""}
+ <div class="acts xacts"><button class="btn p w" id="dOk">Зберегти</button></div><div class="acts"><button class="btn" id="dAll">😋 Усе зʼїдено</button><button class="btn" id="dX">Закрити</button></div>`;draw();
+ const close=()=>{$("leftBody").onclick=$("leftBody").onchange=null;$("leftDlg").close()};
+ $("leftBody").onclick=e=>{const s=e.target.closest("[data-dn]");if(s){n=Math.max(0,Math.min(20,n+ +s.dataset.dn));draw()}
+  const w=e.target.closest("[data-dw]");if(w&&w.dataset.dw!=(x.w=="z"?"z":"f")){x.w=w.dataset.dw=="z"?"z":undefined;x.a=dayStr();x.e=undefined;draw()}
+  const o=e.target.closest("[data-r]");if(o){close();openReader([o.dataset.r],o.dataset.r,"pantry")}};
+ $("leftBody").onchange=e=>{if(e.target.id=="xD"){x.e=isDay(e.target.value)?e.target.value:undefined;draw()}};
+ const fin=()=>{d.n=n;for(const f of["w","a","e"])if(x[f])d[f]=x[f];else delete d[f];S.dl=S.dl.filter(y=>y.n>0);close();dirty=true;saveState();refresh()};
+ $("dOk").onclick=fin;$("dAll").onclick=()=>{n=0;fin()};$("dX").onclick=close;
+ $("leftDlg").showModal();$("leftDlg").scrollTop=0}
+function putDish(id,n,o={}){S.dl=S.dl.filter(x=>x.id!=id);S.dl.unshift({id,n,ts:Date.now(),...o});S.dl=S.dl.slice(0,30)}
+// поставити готову страву без кроку «Страва готова»
+function openReady(){let sel=null,n=2,w="f";
+ $("leftBody").innerHTML=`<h2 class="t2">🍲 Готова страва</h2><p class="sub" style="margin-top:6px">Що стоїть у холодильнику? Обери з книги або напиши своє.</p>
+ <input id="rN" class="cin2" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Наприклад, борщ"><div id="rS" class="xsug"></div><div id="rB" class="xb"></div>
+ <div class="dlrow"><span>Скільки порцій</span><span class="qstep s"><button class="qb" data-rn="-1">−</button><output id="rV">2</output><button class="qb" data-rn="1">+</button></span></div>
+ <div class="acts xacts"><button class="btn p w" id="rOk">Поставити</button><button class="btn" id="rNo">Скасувати</button></div>`;
+ const inp=$("rN"),r=()=>sel?BY[sel]:null;
+ const draw=()=>{if(!dishSh(r())[w])w="f";$("rB").innerHTML=dishPl(r(),w)+`<p class="xs">До ${dNice(dayAdd(dayStr(),dishSh(r())[w]))}</p>`};
+ const sug=()=>{const q=inp.value.trim();let l=[];if(q.length>1&&!sel){const nq=norm(q);l=R.filter(r=>visD(r)&&norm(r.n).includes(nq)).sort((a,b)=>norm(a.n).indexOf(nq)-norm(b.n).indexOf(nq)||a.n.length-b.n.length).slice(0,5)}$("rS").innerHTML=l.map(r=>`<button data-rs="${r.id}">${thumb(r)}<span>${esc(r.n)}</span></button>`).join("")};
+ inp.oninput=()=>{sel=null;sug();draw()};draw();
+ const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()};
+ $("leftBody").onclick=e=>{const s=e.target.closest("[data-rs]"),c=e.target.closest("[data-rn]"),p=e.target.closest("[data-dw]");if(s){sel=s.dataset.rs;inp.value=BY[sel].n;inp.blur();sug();draw()}if(c){n=Math.max(1,Math.min(20,n+ +c.dataset.rn));$("rV").textContent=n}if(p){w=p.dataset.dw;draw()}};
+ $("rNo").onclick=close;$("rOk").onclick=()=>{const t=inp.value.trim().replace(/\s+/g," ");if(!t)return inp.focus();const id=sel||R.find(r=>norm(r.n)==norm(t))?.id;
+  putDish(id||"x_"+Date.now().toString(36),n,{...(id?{}:{nm:t}),...(w=="z"?{w}:{})});close();dirty=true;saveState();refresh();toast("Стоїть у холодильнику. Нагадаю, коли треба доїсти")};
+ $("leftDlg").showModal();$("leftDlg").scrollTop=0;setTimeout(()=>inp.focus(),50)}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("[data-xgo]")){PT="have";go("pantry");$("v-pantry").scrollTop=0;return}
+ if(t.closest("[data-xall]"))return expAll();
+ if(t.closest("[data-xask]"))return openDates();
+ const so=t.closest("[data-xs]");if(so){S.fsx=+so.dataset.xs;saveState();const y=$("v-pantry").scrollTop;refresh();$("v-pantry").scrollTop=y;return}
+ if(t.closest("[data-xready]"))return openReady();
+ const x=t.closest("[data-xd]");if(x){const id=x.dataset.xd,i=S.dl.findIndex(d=>d.id==id),re=()=>{dirty=true;saveState();const y=$("v-"+U.v).scrollTop;refresh();$("v-"+U.v).scrollTop=y};
+  if(i>=0){const d=S.dl.splice(i,1)[0];re();return toast("Прибрано",()=>{S.dl.splice(i,0,d);re()})}
+  const q=S.qty[id],o=S.exp[id];setStock(id,0);re();toast("Прибрано",()=>{setStock(id,q?q.n:null,q?.u);S.exp[id]=o;re()})}});
+// Застосунок пролежав відкритим до наступного дня: дні перераховуються
+let XDAY=dayStr();document.addEventListener("visibilitychange",()=>{if(document.hidden)return;expBadge();if(XDAY!=dayStr()&&!$("leftDlg").open){XDAY=dayStr();dirty=true;const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))&&/^(home|pantry)$/.test(U.v))refresh()}});
+{const s=document.createElement("style");s.textContent=`.fsort{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink2)}.fsort .chip{height:34px;padding:0 12px;font-size:13px}.buyl .bd{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2)}.dlg ul.buyl .bd input{flex:none;width:158px;height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f)}
+.fi .fx,.xi em{font:800 10px/17px var(--f);font-style:normal;white-space:nowrap;border-radius:9px;color:#fff;background:#c2500a}.fi .fx{position:absolute;top:-6px;left:2px;z-index:2;padding:0 6px}.fi:has(.fq) .fx{top:13px}.fi .fx.x,.xi.x em{background:#b3141b}
+.xl{display:grid;gap:8px}.xi{display:flex;align-items:center;border-radius:16px;background:var(--card);box-shadow:var(--sh)}.xo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;text-align:left}.xo>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.xo b{font:700 15px/1.25 var(--f)}.xi small{color:var(--ink2);font-size:13px}.xi.x small{color:#b3141b;font-weight:700}.xi em{padding:4px 10px;font-size:13px;border-radius:13px}
+.xi .fic,.xi .fic img.pic,.xi .fic svg,.xq .fic,.xq .fic img.pic{width:40px;height:40px;object-fit:contain}.xi .fic span.pic.em,.xi .fic .e,.xq .fic span.pic.em{font-size:30px;line-height:40px}.xd{flex:none;width:44px;height:48px;font-size:20px}
+.need.xu{color:#0b7a48}.xask{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;text-align:left;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.xask .e{font-size:26px}.xask b{display:block;font:800 15px/1.25 var(--f)}.xask small{font-size:13px;color:var(--ink2)}.xask .go{margin-left:auto;font-size:22px;font-weight:800;color:var(--acc-d)}
+.xhome{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;padding:12px 8px;border-radius:var(--r3);background:var(--card);box-shadow:var(--sh)}.xhome>span{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.xhome .fic,.xhome .fic img.pic,.xhome .fic svg{width:48px;height:48px;object-fit:contain}.xhome .fic span.pic.em,.xhome .fic .e{font-size:36px;line-height:48px}.xhome b{max-width:100%;font:700 12px/1.2 var(--f);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.xhome small{font:800 12px/1.2 var(--f);color:#b84a00}.xhome .x small{color:#b3141b}.xhs{margin:14px 0 8px}
+.xb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.xh{font:800 16px/1.2 var(--f)}.xs{margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}.xs.s{color:#b84a00}.xs.x{color:#b3141b}.xt{margin-top:8px;font-size:13px}
+.xp{display:flex;gap:8px}.xp button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:14px;background:var(--fill);color:var(--ink2)}.xp .e{font-size:20px}.xp b{font:700 12.5px/1.2 var(--f)}.xp small{font:600 12.5px/1.2 var(--f)}.xp button:disabled{opacity:1;background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.xp button:disabled .e{filter:grayscale(1);opacity:.45}.xr.xw{flex-direction:column;align-items:flex-start}.xr.xw>div{justify-content:flex-start}.xp button.on{background:#fff;box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink)}
+.xr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin-top:8px;font-size:14px;font-weight:700}.xr>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.xr .chip,.xq .chip{height:34px;padding:0 10px;font-size:13px}.xr input[type=date]{height:42px;min-width:150px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f)}
+.xacts{position:sticky;bottom:0;z-index:2;padding:8px 0;background:var(--bg)}.xq{list-style:none;margin:10px 0 0;padding:0}.xq li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.xq .nm{flex:1;min-width:90px;font:700 14px/1.2 var(--f)}.xq small{display:block;font-weight:500;color:var(--ink2)}.xqa{display:flex;gap:5px}
+.xsug button{display:flex;align-items:center;gap:10px;width:100%;padding:6px 2px;text-align:left;font:700 14px/1.25 var(--f);border-bottom:1px solid var(--line)}.xsug .th{width:44px;height:44px;border-radius:10px;object-fit:cover}.radd{display:block;margin:10px auto 2px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.75);font:700 13px/1.2 var(--f);color:#2c4b5e}`;document.head.appendChild(s)}
+// Дотик до сповіщення, коли книга вже відкрита
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data?.go=="pantry"&&!$("leftDlg").open){PT="have";go("pantry");$("v-pantry").scrollTop=0}});
 // ── моє: вподобані, «приготувати пізніше», мій топ, історія приготувань
 // S.mk[id]={f,w,t,p}: f вподобано, w пізніше, t у топі; число = час зміни, відʼємне = знято. p = місце в топі.
 // S.log=[{id,ts}] приготування, S.logx=["id_ts"] видалені записи, S.hc={v,ts}: v=1 ховає вже приготоване.
@@ -4604,6 +4774,7 @@ function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof
 // Порожній o = звичайний порядок. Новий блок чи плитка, яких немає в o, стають після свого звичайного сусіда.
 const LKB=[
 ["moods","😋","c-or","Швидкий вибір","Тренди, ліньки, корисне та інше"],
+["exp","⏳","c-or","Треба зʼїсти","Видно, коли щось у холодильнику псується"],
 ["hero","✨","c-ye","Що поїсти сьогодні","Випадкова страва дня"],
 ["oc","🍿","c-pk","Під настрій"],
 ["my","❤️","c-pk","Мої списки"],
@@ -4689,7 +4860,7 @@ function buyBar(){const l=toBuyIn();if(!l.length)return"";
 function buyRow(o){const own=!o.k,opt=(v,n,on)=>`<option value="${v}"${on?" selected":""}>${esc(n)}</option>`,shelf=Object.keys(GROUPS).map(g=>opt("g:"+g,GROUPS[g],g=="b"&&!o.c.length)).join("");
  return `<li data-bi="${esc(o.id)}"><label class="bn"><input type="checkbox" checked><span class="e">${own?"🛒":ie(o.k)}</span><span class="nm">${esc(own?o.t:ING_N(o.k))}</span></label>
  <span class="ql"><input type="number" inputmode="decimal" min="0" step="any" value="${o.q&&o.q.u==o.u?o.q.n:""}" placeholder="?" aria-label="Скільки: ${esc(own?o.t:ING_N(o.k))}"> <i>${o.u}</i></span>
- ${own?`<select aria-label="${o.c.length?"Що саме":"Куди поставити"}">${o.c.length?`<optgroup label="Що саме">${o.c.map((k,i)=>opt("k:"+k,ING[k][0],!i)).join("")}</optgroup><optgroup label="Інше, поставити на полицю">${shelf}</optgroup>`:shelf}</select>`:""}</li>`}
+ ${own?`<select aria-label="${o.c.length?"Що саме":"Куди поставити"}">${o.c.length?`<optgroup label="Що саме">${o.c.map((k,i)=>opt("k:"+k,ING[k][0],!i)).join("")}</optgroup><optgroup label="Інше, поставити на полицю">${shelf}</optgroup>`:shelf}</select>`:""}<label class="bd"><span>Придатний до</span><input type="date" min="2020-01-01" max="2099-12-31"></label></li>`}
 function askBought(){const dlg=$("leftDlg");if(dlg.open)return;
  const rows=toBuyIn().map(s=>{const p=buyParse(s.name),k=s.k&&ING[s.k]?s.k:buyMatch(p.t),c=k?[]:buyCand(p.t);return{id:s.id,k,c,t:p.t,q:p.q,u:buyU(k||c[0],p.q)}});if(!rows.length)return;
  $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🧊</span> Додати в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}?</h2><p class="sub" style="margin-top:6px">Зніми позначку з того, що додавати не треба. Кількість можна не вказувати.</p>
@@ -4700,17 +4871,18 @@ function askBought(){const dlg=$("leftDlg");if(dlg.open)return;
   const n=$("leftBody").querySelectorAll("[data-bi] input:checked").length;$("bOk").textContent=n?"Додати":"Не додавати"};
  $("bLater").onclick=close;$("bOk").onclick=()=>{const li=[...$("leftBody").querySelectorAll("[data-bi]")];close();putBought(rows,li)};
  dlg.showModal();$("bOk").focus()}
-function putBought(rows,li){const was={shop:S.shop.map(s=>({...s})),st:[],cu:[]};let n=0;
+function putBought(rows,li){const was={shop:S.shop.map(s=>({...s})),st:[],cu:[],ex:{...S.exp}};let n=0;
  rows.forEach((o,i)=>{const s=S.shop.find(x=>x.id==o.id);if(!s||!s.done||!s.b)return; // хтось із родини вже розклав
   if(!li[i].querySelector("input[type=checkbox]").checked){delete s.b;return}
   const v=parseFloat(li[i].querySelector("input[type=number]").value.replace(",","."));let k=o.k;const sv=li[i].querySelector("select")?.value||"";if(sv.startsWith("k:"))k=sv.slice(2);
   if(!k){k=Object.keys(ING).find(x=>norm(ING[x][0])==norm(o.t));if(!k){k="my_"+Date.now().toString(36)+i.toString(36);S.custom.push({k,n:o.t.slice(0,40),g:sv.slice(2)});loadCustom();was.cu.push(k)}}
   const q=qOf(k);was.st.push([k,P.has(k),q&&{...q}]);
   if(v>0)q&&q.u==o.u?addStock(k,v):setStock(k,v,o.u);else setStock(k,null);
+  const dt=li[i].querySelector("input[type=date]").value;if(isDay(dt)||!was.ex[k]||expK(k)?.st=="x")S.exp[k]={a:dayStr(),...(isDay(dt)?{d:dt}:{})};
   S.shop=S.shop.filter(x=>x!=s);LASTADD=k;n++});
  dirty=true;saveState();refresh();
  if(n)toast(n>1?"Додано в холодильник: "+n:"Додано в холодильник",()=>{
-  for(const [k,had,q] of was.st.reverse())setStock(k,had?(q?q.n:null):0,q?.u);
+  for(const [k,had,q] of was.st.reverse()){setStock(k,had?(q?q.n:null):0,q?.u);if(had&&was.ex[k])S.exp[k]=was.ex[k]}
   S.custom=S.custom.filter(c=>!was.cu.includes(c.k));for(const k of was.cu)delete ING[k];
   for(const s of was.shop){const x=S.shop.find(y=>y.id==s.id);x?Object.assign(x,s):S.shop.push(s)}
   const ix=new Map(was.shop.map((s,i)=>[s.id,i]));S.shop.sort((a,b)=>(ix.get(a.id)??1e6)-(ix.get(b.id)??1e6));
@@ -4722,26 +4894,25 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
 function shopTick(s,on){s.done=on;if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
  if(on&&!S.shop.some(x=>!x.done))setTimeout(()=>{if(U.v=="shop"&&!S.shop.some(x=>!x.done))askBought()},450)}
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
-self.CH={mergeMine,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
+self.CH={mergeMine,expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
  // Замінити холодильник, покупки й залишки даними сімʼї. Наявні обʼєкти зберігаються, бо на них можуть посилатися відкриті вікна.
  setHome(id,h,meta){const x=FR().list.find(y=>y.id==id);if(!x)return;Object.assign(x,meta);
-  if(id!=S.fr.cur){const by=(a,b)=>(a.o||0)-(b.o||0);x.d={pantry:Object.keys(h.stock),qty:Object.fromEntries(Object.entries(h.stock).filter(([,v])=>v.n)),shop:Object.values(h.shop).sort(by),dl:Object.values(h.dl).sort((a,b)=>b.ts-a.ts),left:h.left,custom:Object.values(h.custom)};return}
+  if(id!=S.fr.cur){const by=(a,b)=>(a.o||0)-(b.o||0);x.d={pantry:Object.keys(h.stock),exp:expBlank(Object.keys(h.stock),h.stock),qty:Object.fromEntries(Object.entries(h.stock).filter(([,v])=>v.n)),shop:Object.values(h.shop).sort(by),dl:Object.values(h.dl).sort((a,b)=>b.ts-a.ts),left:h.left,custom:Object.values(h.custom)};return}
   const reuse=(old,key,map)=>Object.entries(map).map(([k,v])=>{const o=old.find(x=>key(x)==k);if(o){for(const f in o)if(!(f in v))delete o[f];return Object.assign(o,v)}return{...v}});
   for(const c of S.custom||[])if(!h.custom[c.k])delete ING[c.k];S.custom=Object.values(h.custom).map(c=>({...c}));for(const c of S.custom)if(ING[c.k])ING[c.k]=[c.n,c.g];loadCustom();
-  P=new Set(Object.keys(h.stock).filter(k=>ING[k]));S.qty={};for(const k of P)if(h.stock[k].n)S.qty[k]={...h.stock[k]};
+  P=new Set(Object.keys(h.stock).filter(k=>ING[k]));S.qty={};for(const k of P)if(h.stock[k].n)S.qty[k]={n:h.stock[k].n,u:h.stock[k].u};S.exp=expBlank(P,h.stock);
   S.shop=reuse(S.shop,x=>x.id,h.shop).sort((a,b)=>(a.o||0)-(b.o||0));S.dl=reuse(S.dl,x=>x.id+"_"+x.ts,h.dl).sort((a,b)=>b.ts-a.ts);S.left=h.left?{...h.left}:null},
  get frs(){return FR().list},get frCur(){return FR().cur},frSwitch,frDrop,frEdit,goFridge(){PT="have";go("pantry")},
  // Дані холодильника у вигляді [S, P], однаковому для відкритого й для решти.
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
 askUpgrade();
-
 // ════════ випадкова страва: блок «Що поїсти сьогодні» і кнопка в кожному списку ════════
 // Фільтри спільні всюди. Можна вибрати кілька: у межах групи підходить будь-який, групи поєднуються.
 // Лише «Що хочеться» (w) вимагає всього одразу: дієтичне і без мʼяса.
@@ -4819,6 +4990,7 @@ tdFS.addEventListener("click",e=>{const t=e.target,f=t.closest("[data-tf]");if(t
 tdS.addEventListener("click",e=>{if(e.target==tdS)return tdClose();if(e.target.closest("[data-v]")){tdClose();go("pantry")}});
 $("v-list").addEventListener("click",e=>{if(!e.target.closest("[data-tdo]"))return;tdL.ids=LIST.map(r=>r.id);tdL.cur="";tdL.seen=[];tdSheet();tdS.hidden=false});
 addEventListener("popstate",tdClose);addEventListener("keydown",e=>{if(e.key=="Escape")tdFS.hidden?tdClose():tdFClose()});
+
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 const MOODS=[["lazy","Ліньки готувати"],["have","З того, що є"],["left","Із залишків"],["healthy","Корисне"],["slim","Для схуднення"],["protein","Багато білка"],["fest","Святкове"],["prep","Заготовка наперед"],["quick","До 15 хвилин"]];
@@ -4846,6 +5018,7 @@ function renderHome(){
  const H={
  moods:()=>{const l=lkPick("moods",[["trend","Тренди TikTok"],...moods],x=>x[0]);return l.length?`<div class="moods">${l.map(([k,t])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" ${k=="trend"?"data-trend":`data-mood="${k}"`}><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${t}</button>`).join("")}</div>`:""},
  hero:()=>`${todayHTML()}`,
+ exp:expHome,
  oc:ocTiles,
  my:()=>{const l=lkShow("my",["f","w","t"]);return l.length?mkTiles(l):""},
  later:()=>later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:"",
@@ -5059,7 +5232,7 @@ function renderPantry(){
   $("v-pantry").innerHTML=head+`<label class="sfield">${IC.search}<input id="pSearch" type="search" placeholder="Знайти продукт" value="${esc(PQ)}" autocomplete="off"></label>
   <div class="acts"><button class="btn" data-basic><span class="e">✨</span>Базовий набір</button>${P.size?'<button class="btn" data-pclear><span class="e">🗑️</span>Очистити все</button>':""}</div>
   ${P.size?`<button class="summary" data-pt="ideas"><span class="e">👨‍🍳</span><span><b>${nCan?`Можна приготувати: ${nCan} ${pl(nCan)}`:"Поки нічого повністю. Глянь ідеї"}</b><small>Вдома ${P.size} ${pp(P.size)} · сіль, цукор, олія є завжди</small></span><span class="go">›</span></button>`:""}
-  ${q?"":fridgeHTML()}
+  ${q?"":expPanel()+fridgeHTML()}
   <h3 class="grp"><span class="ico s c-or e">➕</span>Додати продукти<i>${Object.keys(ING).length}</i></h3>
   <div id="pantryList">${items.map(([g,its])=>{const on=its.filter(([k])=>P.has(k)).length;const open=!!q||POPEN.has(g);return `<div class="pgrp${open?" open":""}"><button class="pgh" data-pg="${g}" aria-expanded="${open}"><span class="ico ${GE[g]?.[1]||"c-or"} e">${GE[g]?.[0]||"🛒"}</span><b>${esc(GROUPS[g])}</b><span class="cnt${on?" has":""}">${on?on+" з "+its.length:its.length}</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pgrid">${its.map(([k,v])=>`<button class="pi${P.has(k)?" on":""}" data-k="${k}" aria-pressed="${P.has(k)}"><span class="e">${ie(k)}</span><span>${esc(v[0])}</span></button>`).join("")}</div></div>`}).join("")||'<p class="empty"><span class="e">🔍</span>Такого продукту немає в списку.</p>'}</div>${askHTML(q)}</div>`;
   const ps=$("pSearch");ps.oninput=()=>{PQ=ps.value;clearTimeout(pT);pT=setTimeout(()=>{const pos=ps.selectionStart;renderPantry();const n=$("pSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
@@ -5082,10 +5255,10 @@ $("v-pantry").addEventListener("click",e=>{const t=e.target;
  const pg=t.closest("[data-pg]");if(pg){const g=pg.dataset.pg;POPEN.has(g)?POPEN.delete(g):POPEN.add(g);const box=pg.parentNode;box.classList.toggle("open",POPEN.has(g));pg.setAttribute("aria-expanded",POPEN.has(g));return}
  const fq=t.closest("[data-fq]");if(fq)return openQty(fq.dataset.fq);
  const dlb=t.closest("[data-dl]");if(dlb)return openDish(dlb.dataset.dl);
- const k=t.closest("[data-k]");if(k){const key=k.dataset.k;if(P.has(key)){setStock(key,0)}else{setStock(key,null);LASTADD=key;toast("Додано в холодильник. Торкнись його там, щоб вказати кількість")}dirty=true;saveState();document.querySelectorAll(`#v-pantry .pi[data-k="${key}"]`).forEach(x=>{x.classList.toggle("on",P.has(key));x.setAttribute("aria-pressed",P.has(key))});if(k.classList.contains("hs"))k.remove();if(document.activeElement?.id!="pSearch"){const y=$("v-pantry").scrollTop;renderPantry();$("v-pantry").scrollTop=y}else{const sg=document.querySelector("#v-pantry [data-pt=have]");if(sg)sg.textContent="✅ Що є · "+P.size}return}
+ const k=t.closest("[data-k]");if(k){const key=k.dataset.k;if(P.has(key)){setStock(key,0)}else{setStock(key,null);LASTADD=key;toast("Додано в холодильник. Торкнись його там, щоб вказати кількість і термін")}dirty=true;saveState();document.querySelectorAll(`#v-pantry .pi[data-k="${key}"]`).forEach(x=>{x.classList.toggle("on",P.has(key));x.setAttribute("aria-pressed",P.has(key))});if(k.classList.contains("hs"))k.remove();if(document.activeElement?.id!="pSearch"){const y=$("v-pantry").scrollTop;renderPantry();$("v-pantry").scrollTop=y}else{const sg=document.querySelector("#v-pantry [data-pt=have]");if(sg)sg.textContent="✅ Що є · "+P.size}return}
  const a=t.closest("[data-add]");if(a){addShop(a.dataset.add.split(","));a.disabled=true;a.textContent="✓";toast("Додано в покупки");return}
  if(t.closest("[data-basic]")){BASIC.forEach(k=>P.add(k));dirty=true;saveState();renderPantry();toast("Додано базовий набір");return}
- if(t.closest("[data-pclear]")){const was=[...P];P.clear();U.have=false;dirty=true;saveState();renderPantry();toast("Очищено",()=>{was.forEach(k=>P.add(k));saveState();renderPantry()});return}
+ if(t.closest("[data-pclear]")){const was=[...P],wasX={...S.exp};P.clear();U.have=false;dirty=true;saveState();renderPantry();toast("Очищено",()=>{was.forEach(k=>P.add(k));S.exp=wasX;saveState();renderPantry()});return}
  if(t.closest("[data-lclear]")){S.left=null;U.left=false;dirty=true;saveState();renderPantry();return}
  const r=t.closest("[data-r]");if(r){const ids=[...r.closest(".list").querySelectorAll("[data-r]")].map(x=>x.dataset.r);openReader(ids,r.dataset.r,"pantry")}
 });
@@ -5117,7 +5290,7 @@ let DL=null;
 function renderMine(){
  const rated=Object.entries(S.notes).filter(([id,n])=>BY[id]&&(n.r||n.n)).sort((a,b)=>(b[1].r||0)-(a[1].r||0));
  const done=myList("c");
- $("v-mine").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">⭐</span> Моє</h1>${slot("acc")}
+ $("v-mine").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">⭐</span> Моє</h1>${slot("acc")}${slot("push")}
  ${mkTiles(["f","w","t","c"])}
  <div class="card"><label class="swr"><span><b>Показувати страви, які вже готували</b><small>Вимкни, і вони зникнуть із меню та підказок. У пошуку й твоїх списках залишаться.</small></span><input type="checkbox" role="switch" data-hcv${S.hc?.v?"":" checked"}></label></div>
  <button class="tool lkgo" data-look><span class="ico c-or e">🍜</span><span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
@@ -5131,12 +5304,12 @@ function renderMine(){
  if(DL)$("dl").onclick=saveBook;
 }
 $("v-mine").addEventListener("click",e=>{const t=e.target;
- if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,fr:S.fr,mk:S.mk,logx:S.logx,hc:S.hc,hl:S.hl})))))}
+ if(t.closest("[data-exp]")){S.pantry=[...P];return copy("CHUSH1:"+btoa(unescape(encodeURIComponent(JSON.stringify({pantry:S.pantry,shop:S.shop,notes:S.notes,log:S.log,left:S.left,qty:S.qty,dl:S.dl,custom:S.custom,exp:S.exp,fr:S.fr,mk:S.mk,logx:S.logx,hc:S.hc,hl:S.hl})))))}
  if(t.closest("[data-imp]")){$("leftBody").innerHTML=`<h2 class="t2">📥 Вставити код даних</h2><p class="sub" style="margin-top:6px">Скопіюй код у старій книзі («Моє» → «Код моїх даних») і встав сюди.</p><textarea id="impT" rows="4" placeholder="CHUSH1:…"></textarea><div class="acts"><button class="btn p w" id="impOk">Перенести</button><button class="btn" id="impNo">Скасувати</button></div>`;$("leftDlg").showModal();$("impNo").onclick=()=>$("leftDlg").close();$("impOk").onclick=()=>{const v=$("impT").value.trim();$("leftDlg").close();importData(v)};return}
  });
 $("v-mine").addEventListener("change",e=>{if("hcv" in e.target.dataset)setHide(!e.target.checked)});
 function importData(v){if(!v)return;try{if(!v.startsWith("CHUSH1:"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
-  if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}frImport(d.fr);const ks=fixKeys(d.pantry||[]);ks.forEach(k=>P.add(k));if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
+  if(Array.isArray(d.custom)){for(const c of d.custom)if(c&&c.k&&!S.custom.some(x=>x.k==c.k))S.custom.push(c);loadCustom()}frImport(d.fr);const ks=fixKeys(d.pantry||[]);for(const k of ks)if(!P.has(k)){P.add(k);S.exp[k]=expPick(d.exp?.[k])}if(d.qty&&typeof d.qty=="object")for(const k in d.qty)if(ING[k]&&!S.qty[k])S.qty[k]=d.qty[k];if(Array.isArray(d.dl))for(const x of d.dl)if(!S.dl.some(y=>y.id==x.id))S.dl.push(x);if(Array.isArray(d.shop))for(const s of d.shop)if(!S.shop.some(x=>x.id==s.id))S.shop.push(s);
   if(d.notes)for(const[id,n]of Object.entries(d.notes))if(BY[id]&&(!S.notes[id]||(n.ts||0)>(S.notes[id].ts||0))){S.notes[id]=n;saveNote(id)}
   mergeMine(d);
   saveState();dirty=true;renderMine();renderShop();toast("Дані перенесено")}catch(er){toast("Код не підходить")}}
@@ -5163,8 +5336,8 @@ addEventListener("claude:export",e=>e.detail.setRows("#v-home",R.map(r=>({"Ст�
 function route(){const h=location.hash.slice(1);if(h.startsWith("r-")&&BY[h.slice(2)]){const id=h.slice(2);const b=BY[id].b;const ids=R.filter(r=>r.b==b).map(r=>r.id);NAV=[];openReader(ids,id,"home");NAV=[{v:"home",top:0,title:"",fixed:null,f:{kd:"f",q:"",b:"",c:"",t:"",s:"",tags:[],have:false,left:false},rl:[],ri:0,sq:""}];return true}
  if(["pantry","shop","mine"].includes(h)){go(h);return true}return false}
 addEventListener("hashchange",()=>route());
-const start=()=>{clearF();renderHome();renderShop();if(!route())show("home")};
+const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=36"></script></body></html>
+<script type="module" src="cloud.js?v=37"></script></body></html>

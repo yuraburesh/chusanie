@@ -55,7 +55,7 @@ function init() {
       const s = load(SK, null);
       // Інша людина на цьому телефоні не повинна отримати чужі продукти.
       if (s && s.uid != u.uid) wipeLocal();
-      watchPrivate();
+      watchPrivate(); checkPush();
     }
     paint();
   });
@@ -444,8 +444,51 @@ function init() {
     paint("rev");
   }
 
+  // ── сповіщення про терміни: пристрій дозволяє, а раз на день надсилає робот (cloud/push)
+  const PK = "chushanie.push", NK = "chushanie.nopush";
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  const pushable = "serviceWorker" in navigator && "PushManager" in self && "Notification" in self;
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let pushOn = !!load(PK, null);
+  const subId = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s.endpoint)))].slice(0, 8).map(x => x.toString(16).padStart(2, "0")).join("");
+  const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no({ say: "Закрий книгу, відкрий знову й повтори" }), 8000))]);
+  async function putSub(sub) {
+    const j = sub.toJSON(), id = await subId(sub);
+    await setDoc(ref("push", user.uid), { subs: { [id]: { e: j.endpoint, p: j.keys.p256dh, a: j.keys.auth } } }, { merge: true });
+    store(PK, { uid: user.uid, id }); pushOn = true;
+  }
+  // Після запуску: адреса пристрою могла змінитись, або дозвіл забрали в налаштуваннях телефона.
+  async function checkPush() {
+    const was = load(PK, null), u = user;
+    if (!was || !u || !pushable) return;
+    try {
+      const sub = await (await swReady()).pushManager.getSubscription();
+      if (user != u) return;
+      if (!sub || Notification.permission != "granted") { pushOn = false; store(PK, null); updateDoc(ref("push", u.uid), new FieldPath("subs", was.id), deleteField()).catch(() => {}); paint("push") }
+      else if (was.uid != u.uid || was.id != await subId(sub)) await putSub(sub);
+    } catch (e) {}
+  }
+  async function pushOff() {
+    const was = load(PK, null);
+    if (!was) return;
+    if (user) await updateDoc(ref("push", user.uid), new FieldPath("subs", was.id), deleteField()).catch(() => {});
+    try { await (await (await swReady()).pushManager.getSubscription())?.unsubscribe() } catch (e) {}
+    store(PK, null); pushOn = false;
+  }
+  // id = "" у «Моє» (завжди), "p" у холодильнику (лише поки вимкнено).
+  function pushHTML(id) {
+    if (!config.push || !authKnown || (id && (pushOn || load(NK, 0)))) return "";
+    const box = (t, b) => `<div class="cl-push">${ico("c-ye", "🔔")}<span><b>Нагадувати про терміни</b><small>${t}</small></span>${id ? '<button class="cl-more" data-c="pushhide" aria-label="Не показувати">×</button>' : ""}${b || ""}</div>`;
+    const what = "Телефон попередить, що скоро зіпсується, і підкаже, що приготувати.";
+    if (ios && !installed) return box("На iPhone це працює з екрана «Додому»: у Safari натисни «Поділитися», потім «На початковий екран», і відкрий книгу звідти.");
+    if (!pushable) return id ? "" : box("Цей браузер не вміє сповіщень.");
+    if (!user) return box(what + " Для цього потрібен вхід.", '<button class="btn p w" data-c="login">Увійти</button>');
+    if (Notification.permission == "denied") return box("Сповіщення заборонені. Дозволь їх у налаштуваннях телефона для «Чушаньє».");
+    return pushOn ? box("Увімкнено на цьому телефоні. Приходить зранку, коли щось псується.", '<button class="btn w" data-c="pushoff">Вимкнути</button>') : box(what, '<button class="btn p w" data-c="pushon">Увімкнути</button>');
+  }
+
   // ── вставки в сторінки книги
-  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML, ask: () => authKnown && !user ? `<button class="btn w" data-c="login">Увійти, щоб надіслати запити</button>` : "" };
+  const E = { rev: revHTML, acc: accHTML, fam: famHTML, feed: feedHTML, share: shareHTML, code: codeHTML, push: pushHTML, ask: () => authKnown && !user ? `<button class="btn w" data-c="login">Увійти, щоб надіслати запити</button>` : "" };
   const seen = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && loadRev(x.target.dataset.id)));
   let painting = 0;
   function paint(only) {
@@ -630,6 +673,16 @@ function init() {
   // ── дії
   let deleting = false;
   const A = {
+    async pushon() {
+      // Дозвіл питаємо першим: iPhone показує вікно лише одразу після дотику.
+      if (await Notification.requestPermission() != "granted") { paint("push"); throw { say: "Без дозволу телефон не зможе нагадувати" } }
+      const reg = await swReady(), key = Uint8Array.from(atob(config.push.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+      const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      await putSub(sub); paint("push");
+      reg.showNotification("Сповіщення увімкнено", { body: "Напишу зранку, коли щось почне псуватись.", icon: "icon-192.png", tag: "exp" }).catch(() => {});
+    },
+    async pushoff() { await pushOff(); paint("push"); toast("Сповіщення вимкнено") },
+    pushhide() { store(NK, 1); paint("push"); toast("Увімкнути можна в «Моє»") },
     login: () => openSheet("login"), regform: () => openSheet("login", { reg: 1 }), account: () => openSheet("account"),
     family: () => CH.frEdit(CH.frCur), fridges: () => CH.goFridge(), friends: () => { loadFriends(); openSheet("friends") }, friend: d => openSheet("friend", { u: d.u }),
     rmenu: d => openSheet("rmenu", { id: d.id, u: d.u }),
@@ -643,6 +696,7 @@ function init() {
       flushAll(); pushPrivate();
       const ok = await Promise.race([waitForPendingWrites(db).then(() => 1), new Promise(r => setTimeout(r, 6000))]);
       if (!ok) throw { say: "Ще не все збережено. Увімкни інтернет і спробуй знову" };
+      await pushOff();
       await signOut(auth); wipeLocal(); closeSheet(); toast("Вихід виконано. Дані збережено в акаунті");
     },
     async delacc() {
@@ -657,6 +711,7 @@ function init() {
           H.un?.();
           if (H.doc?.owner == u.uid) await deleteDoc(ref("homes", H.id)); else await updateDoc(ref("homes", H.id), new FieldPath("members", u.uid), deleteField());
         }
+        await pushOff(); await deleteDoc(ref("push", u.uid));
         await deleteDoc(ref("feed", u.uid)); await deleteDoc(ref("profiles", u.uid)); await deleteDoc(ref("private", u.uid));
         await deleteUser(u);
       } finally { deleting = false }
@@ -745,6 +800,7 @@ function init() {
 
   const css = document.createElement("style");
   css.textContent = `[data-cs]:empty{display:none}
+.cl-push{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:var(--r3);background:var(--card);box-shadow:var(--sh)}.cl-push>span:not(.ico){flex:1;min-width:0}.cl-push b{display:block;font-size:15px;font-weight:800}.cl-push small{display:block;font-size:13px;line-height:1.35;color:var(--ink2)}.cl-push .btn{flex:1 0 100%}
 .cl-av{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc-l);font-size:19px}.cl-av.b{width:46px;height:46px;font-size:27px}
 .cl-avs{display:flex;flex:none}.cl-avs .cl-av{box-shadow:0 0 0 2px var(--card)}.cl-avs .cl-av+.cl-av{margin-left:-10px}
 .cl-fam,.cl-me>button,.cl-two button,.cl-l li>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left}

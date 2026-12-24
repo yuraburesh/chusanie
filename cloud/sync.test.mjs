@@ -18,3 +18,8 @@ test("підставлені дані відкидаються",()=>{const h=rea
 test("обʼєднані продукти переїжджають на новий ключ",()=>a.deepEqual(migrate({stock:{sweetsoy:{n:5,u:"мл"},b:{}}},{sweetsoy:"soy"}),[[["stock","soy"],{n:5,u:"мл"}],[["stock","sweetsoy"],undefined]]));
 
 test("назву пишемо лише коли вона змінилась",()=>{const e=readHome({name:"Дім",ic:"🏠"});a.deepEqual(diffHome(e,{...e,name:"Дача"}),[[["name"],"Дача"]]);a.deepEqual(diffHome(readHome({}),{...e}),[[["name"],"Дім"],[["ic"],"🏠"]]);a.deepEqual(diffHome(e,{...e}),[])});
+
+test("терміни: туди й назад, окремі зміни, сміття",()=>{const s=S({qty:{milk:{n:500,u:"мл"}},exp:{milk:{a:"2026-12-20",d:"2026-12-28"},eggs:{a:"2026-12-24"}}}),P=new Set(["milk","eggs"]);const h=homeOf(s,P);a.deepEqual(h.stock,{eggs:{a:"2026-12-24"},milk:{n:500,u:"мл",a:"2026-12-20",d:"2026-12-28"}});a.deepEqual(diffHome(readHome(JSON.parse(JSON.stringify(h))),h),[]);
+const y=homeOf({...s,qty:{milk:{n:300,u:"мл"}},exp:{milk:{a:"2026-12-20",o:"2026-12-24"},eggs:{}}},P);a.deepEqual(diffHome(h,y),[[["stock","eggs","a"],undefined],[["stock","milk","n"],{inc:-200}],[["stock","milk","d"],undefined],[["stock","milk","o"],"2026-12-24"]]);
+a.deepEqual(readHome({stock:{eggs:{a:"<b>",d:"2026-99-01",w:"q",o:5}},dl:{x:{id:"x_1",nm:{a:1},n:1,ts:1}}}).stock,{eggs:{}})});
+test("стара версія бачить лише кількість",()=>{const x={...E(),stock:{a:{n:2,u:"г",d:"2026-12-28"}}},y={...E(),stock:{a:{}}};a.deepEqual(diffHome(x,y),[[["stock","a"],{}]])});
