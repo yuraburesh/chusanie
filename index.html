@@ -5723,7 +5723,7 @@ function rcAmount(k,name,cnt,kg,u){const z=rcSize(name);
 // ── розпізнавання за фото: чек, продукти, страва. Усе рахується на пристрої, фото нікуди не надсилається.
 // Файли моделей лежать у ai/, вантажаться лише після першого розпізнавання й лишаються в кеші (sw.js).
 const SCAN_OK=!self.claude&&typeof Worker=="function"&&typeof createImageBitmap=="function"&&typeof WebAssembly=="object";
-const SCV="1"; // підняти, коли перебудовано ai/emb.* чи vis.js
+const SCV="2"; // підняти, коли перебудовано ai/emb.* чи vis.js
 let SCI=0; // модель займає багато памʼяті, тому за хвилину простою ворк закривається
 let SCR=0,SCW=null,SCT=null,SCE=null; // номер запуску, ворк фото, ворк тексту, вектори
 const scCard=t=>SCAN_OK?`<button class="scb" data-scan><span class="ico c-vi e">📷</span><span><b>${t}</b><small>Чек або самі продукти, фото лишається на телефоні</small></span><span class="go">›</span></button>`:"";
@@ -5774,9 +5774,9 @@ function scPx(b,x,y,s){const c=scCan(224,224),g=c.getContext("2d",{willReadFrequ
 function scCrops(b,d,ov){const W=b.width,H=b.height,s=Math.min(W,H)/d,n=L=>L<=s*1.05?1:Math.ceil((L-s)/(s*ov))+1,nx=n(W),ny=n(H),o=[];
  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)o.push(scPx(b,nx>1?(W-s)*x/(nx-1):(W-s)/2,ny>1?(H-s)*y/(ny-1):(H-s)/2,s));return o}
 const scEmb=()=>SCE||(SCE=(async()=>{const g=async(u,t)=>{const r=await fetch(u+"?v="+SCV);if(!r.ok)throw 0;return r[t]()};
- const [m,b]=await Promise.all([g("ai/emb.json","json"),g("ai/emb.bin","arrayBuffer")]),q=new Int8Array(b),N=m.n,rows=m.d.length+m.p.length;if(q.length!=N*rows)throw 0;
+ const [m,b]=await Promise.all([g("ai/emb.json","json"),g("ai/emb.bin","arrayBuffer")]),q=new Int8Array(b),N=m.n,rows=m.d.length+m.p.length+m.g.length;if(q.length!=N*rows)throw 0;
  const v=[];for(let i=0;i<rows;i++){const f=Float32Array.from(q.subarray(i*N,i*N+N));let s=0;for(const x of f)s+=x*x;s=Math.sqrt(s);for(let j=0;j<N;j++)f[j]/=s;v.push(f)}
- return{d:m.d,p:m.p,D:v.slice(0,m.d.length),P:v.slice(m.d.length)}})().catch(()=>{SCE=null;throw Error("net")}));
+ return{d:m.d,p:m.p,D:v.slice(0,m.d.length),P:v.slice(m.d.length,m.d.length+m.p.length),g:m.g,G:v.slice(m.d.length+m.p.length)}})().catch(()=>{SCE=null;throw Error("net")}));
 const scDot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
 function scRun(px,on){return new Promise((ok,no)=>{const id=++SCR,out=[];
  if(!SCW)SCW=new Worker("ai/vis.js?v="+SCV,{type:"module"});const w=SCW;
@@ -5792,7 +5792,11 @@ function scProducts(es,E){const best=new Map();
   if(s>(best.get(k)?.s||0))best.set(k,{k,s,c:l.slice(1,6).filter(x=>x[0]!="-"&&x[1]>s-.045).map(x=>x[0]),n:l.filter(x=>x[1]>s-.03).map(x=>x[0])})}
  const out=[];for(const o of [...best.values()].sort((a,b)=>b.s-a.s))if(!out.some(x=>x.n.includes(o.k)))out.push(o);
  return out.slice(0,20).map(o=>({k:o.k,c:o.c,t:"",q:null,u:buyU(o.k,null),off:o.s<.125}))}
-const scDishes=(e,E)=>E.d.map((id,i)=>[id,scDot(e,E.D[i])]).filter(([id])=>BY[id]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+// Спершу чи це взагалі їжа: найближчий опис має бути з їжі («тарілка супу»), а не з решти («ліжко», «стіна»),
+// і хоч одна страва має бути достатньо схожа. Інакше порожньо: краще чесне «не бачу», ніж вигадана страва.
+function scDishes(e,E){let f=-1,no=-1;E.G.forEach((v,i)=>{const s=scDot(e,v);E.g[i]?f=Math.max(f,s):no=Math.max(no,s)});
+ const l=E.d.map((id,i)=>[id,scDot(e,E.D[i])]).filter(([id])=>BY[id]).sort((a,b)=>b[1]-a[1]);
+ return f<=no||l[0][1]<.34?[]:l.slice(0,6).filter(x=>x[1]>l[0][1]-.08)}
 
 // ── результат: те саме вікно «Додати в холодильник?», але назву можна виправити
 let SCO="";
@@ -5806,7 +5810,7 @@ $("leftBody").addEventListener("change",e=>{const sl=e.target.closest("li.sc sel
  cb.disabled=!k;cb.checked=!!k;if(!k)return;li.classList.remove("unk");li.querySelector(".nm").textContent=ING_N(k);li.querySelector(".bn .e").innerHTML=ie(k);li.querySelector("[type=number]").value=""});
 function scShow(rows,note){SCN=0;$("leftDlg").close();rows.forEach((r,i)=>{r.id="sc"+i;r.sc=1});askBought(rows,note)}
 function scDish(l){const top=l[0][1];
- $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🍲</span> Схоже на це</h2><p class="sub">${top<.4?"Не певен, що такий рецепт є в книзі. Ось найближчі.":"Торкнись страви, щоб відкрити рецепт."}</p><div class="list scd">${l.slice(0,6).map(([id])=>mrow(BY[id],{nomk:1})).join("")}</div><div class="acts"><button class="btn w" data-scan>Інше фото</button><button class="btn" data-scx>Закрити</button></div>`;$("leftDlg").scrollTop=0}
+ $("leftBody").innerHTML=`<h2 class="t2"><span class="e">🍲</span> Схоже на це</h2><p class="sub">${top<.4?"Не певен, що такий рецепт є в книзі. Ось найближчі.":"Торкнись страви, щоб відкрити рецепт."}</p><div class="list scd">${l.map(([id])=>mrow(BY[id],{nomk:1})).join("")}</div><div class="acts"><button class="btn w" data-scan>Інше фото</button><button class="btn" data-scx>Закрити</button></div>`;$("leftDlg").scrollTop=0}
 async function scGo(kind,fs){const run=SCN=++SCR,alive=()=>$("leftDlg").open&&SCN==run,on=(t,v)=>{if(alive())scProg(t,v)};
  scWait("Відкриваю фото");
  try{
@@ -5815,7 +5819,7 @@ async function scGo(kind,fs){const run=SCN=++SCR,alive=()=>$("leftDlg").open&&SC
    return scShow(rows,"Перевір, чи все правильно. Якщо щось не те, торкнись назви й обери інше."+(no?` Не їжу пропущено: ${no}.`:""))}
   const px=[];for(const f of kind=="d"?fs.slice(0,1):fs.slice(0,6)){const b=await scBmp(f);if(kind=="d"){const s=Math.min(b.width,b.height);px.push(scPx(b,(b.width-s)/2,(b.height-s)/2,s))}else px.push(...scCrops(b,1,1),...scCrops(b,2,.9));b.close?.()}
   if(!alive())return;const[E,es]=await Promise.all([scEmb(),scRun(px,on)]);if(!alive())return;
-  if(kind=="d")return scDish(scDishes(es[0],E));
+  if(kind=="d"){const l=scDishes(es[0],E);return l.length?scDish(l):scFail("Не бачу на цьому фото страви. Сфотографуй її ближче, щоб тарілка була посередині кадру.")}
   const rows=scProducts(es,E);if(!rows.length)return scFail("Не бачу знайомих продуктів. Сфотографуй їх ближче, при доброму світлі й не всі одразу.");
   scShow(rows,"Перевір, чи все правильно. Якщо щось не те, торкнись назви й обери інше. Зайве просто не познач.")
  }catch(e){if(alive())scFail(e&&e.message=="net"?"Не вдалося завантажити розпізнавання. Перевір інтернет і спробуй ще раз.":"Не вдалося обробити це фото. Спробуй інше.")}}
@@ -6570,4 +6574,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=45"></script></body></html>
+<script type="module" src="cloud.js?v=46"></script></body></html>
