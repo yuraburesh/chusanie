@@ -2638,5 +2638,45 @@
 "file": "Z-Image-Turbo",
 "ai": true,
 "src": "photos/g/e-yogurt-bark.webp"
+},
+"w-cordon-bleu": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-cordon-bleu.webp"
+},
+"w-creme-brulee": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-creme-brulee.webp"
+},
+"w-crunchwrap": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-crunchwrap.webp"
+},
+"w-egg-drop-sandwich": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-egg-drop-sandwich.webp"
+},
+"w-potato-bacon-soup": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-potato-bacon-soup.webp"
+},
+"w-salmon-cream-pasta": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-salmon-cream-pasta.webp"
+},
+"w-schnitzel": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-schnitzel.webp"
+},
+"w-tuna-steak": {
+"file": "Z-Image-Turbo",
+"ai": true,
+"src": "photos/g/w-tuna-steak.webp"
 }
 }
