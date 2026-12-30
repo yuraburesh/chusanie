@@ -539,6 +539,17 @@ ul.cookl input[type=number]{width:70px;height:32px;border:1.5px solid var(--line
 .rpr0{margin:14px 2px 0;color:var(--ink2);font-weight:600}.rpr{margin-top:14px;padding:13px 16px;border-radius:var(--r2);background:var(--ok-l)}.rpr b{display:block;font:800 19px/1.2 var(--fd);color:#0b7a48}.rpr small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:var(--ink2)}
 .rpbad{margin-top:14px;padding:13px 14px;border-radius:var(--r2);background:var(--warn-l)}.rpbad p{font-size:14px;line-height:1.4}.rpbad .acts{margin-top:10px}.rpbad .btn{background:var(--card)}
 .rpsw{margin-top:16px;padding:12px 14px;border-radius:var(--r2);background:var(--card);box-shadow:var(--sh)}
+.kit li small{display:block;font-size:13.5px;line-height:1.4;color:var(--ink2);font-weight:500;margin-top:2px}
+.kit li small i{font-style:normal;font-weight:800}
+.kit li.kno small{color:var(--acc-d);font-weight:700}
+.kit details{border-top:1px dashed var(--line);margin-top:2px}
+.kit summary{padding:10px 0;font-size:14px;font-weight:700;cursor:pointer}
+.kit .klnk{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:800;color:inherit;text-decoration:underline;text-align:left;cursor:pointer}
+button.pill.kp{appearance:none;border:0;cursor:pointer}
+.pill.kp.kno{background:var(--acc-l);color:var(--acc-d)}
+/* режим готування: плитка країн має той самий клас .ct, через неї текст кроку був білим на білому */
+.cook .cs .ct{display:block;background:none;box-shadow:none;padding:0;border-radius:0;text-align:inherit}
+.cook .cing img.pic{display:inline-block;vertical-align:-6px}
 dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
@@ -4227,7 +4238,7 @@ function closeCook(){$("cook").hidden=true;CK=null}
 function renderCook(){const r=BY[CK.id];const n=r.s.length;const i=CK.i;const sv=SV[r.id]||r.sv;
  $("cook").innerHTML=`<div class="ctop"><button class="ib" data-cx aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>${esc(r.n)}</b><span style="font:800 14px var(--f);opacity:.8">${i<n?`${i+1} / ${n}`:"✓"}</span></div>
  <div class="bar"><i style="width:${Math.round(Math.min(i+1,n)/n*100)}%"></i></div>
- <div class="cs">${i==0?`<div class="cing"><b>🛒 Підготуй (${sv} порц.):</b><br>${r.i.map(x=>`${ie(x.k)} ${esc(ING_N(x.k))} — ${esc(fmtQ(x.q,sv/r.sv))}`).join("<br>")}</div>`:""}
+ <div class="cs">${i==0?`<div class="cing"><b>🛒 Підготуй (${sv} порц.):</b><br>${r.i.map(x=>`${ie(x.k)} ${esc(ING_N(x.k))} — ${esc(fmtQ(x.q,sv/r.sv))}`).join("<br>")}</div>${kitCook(r)}`:""}
  ${i<n?`<span class="cn">${i+1}</span><div class="ct">${stepHTML(r.s[i])}</div>`:`<div style="text-align:center"><div class="e" style="font-size:72px">🎉</div><div class="ct" style="margin-top:10px">Готово! Смачного!</div></div>`}</div>
  <div class="cnav"><button data-cp${i==0?" disabled":""}>‹ Назад</button>${i<n?`<button class="p" data-cn>${i==n-1?"Готово ✓":"Далі ›"}</button>`:`<button class="p" data-cdone>${doneT(r)}</button>`}</div>`}
 $("cook").addEventListener("click",e=>{const t=e.target;if(!CK)return;
@@ -5947,6 +5958,183 @@ document.addEventListener("change",e=>{if(!e.target.matches?.("[data-tnat]"))ret
 try{TM=(JSON.parse(tGet(TLK)||"[]")||[]).filter(x=>x&&x.end>Date.now()-1800000&&x.end<Date.now()+864e5).map(x=>({end:+x.end,name:String(x.name||"Таймер"),...(x.nat?{nat:true}:{}),...(x.rung?{rung:true}:{})}))}catch(e){TM=[]}
 if(TM.length){tRun();if(TM.some(x=>!x.nat&&x.end+TRING>Date.now()))document.addEventListener("click",e=>{if(!tU&&!e.target.closest?.("[data-tx],[data-tm]"))tArm()},{once:true,capture:true})}
 tMissing();
+// ════════ приладдя: що потрібно для страви і чим це замінити ════════
+// KT_: ключ → [смайлик, назва, звичайна заміна, 1 = техніка, про яку варто знати наперед].
+// KX: точні заміни для страв, ключ:текст. Текст з «!» = чесної заміни немає. «~a» в кінці = ще підходить аерогриль. «@id» = посилання на страву.
+// 0 = приладдя не показувати (у кроках уже є вибір). Чого немає в KX, книга знаходить за словами в кроках (KA).
+const KAF="Аерогриль теж підійде: температура на 20 °C нижча, готовність перевір на кілька хвилин раніше.";
+const KNO="На плиті чесної заміни немає.",KMC="! Без духовки спечеться хіба в мультиварці з режимом «Випічка», доки паличка не вийде сухою.";
+const KT_={
+ waffle:["🧇","Вафельниця","",1],oven:["🔥","Духовка","Аерогриль, якщо страва в нього влазить: температура на 20 °C нижча, готовність перевір раніше.",1],af:["🌀","Аерогриль","",1],grill:["♨️","Гриль або мангал","",1],
+ blender:["🌪️","Блендер","Дрібна тертка або виделка, буде з дрібними шматочками.",1],mixer:["🥣","Міксер","Вінчик, але збивати доведеться вдвічі-втричі довше.",1],micro:["📡","Мікрохвильовка","Водяна баня: миска над каструлею з ледь киплячою водою.",1],
+ steam:["♨️","Пароварка","Друшляк над каструлею з окропом під кришкою. Вода не має торкатися їжі.",1],grinder:["🥩","Мʼясорубка","Готовий фарш.",1],
+ gpan:["🍳","Сковорода-гриль","Звичайна важка сковорода, добре розігріта. Не буде лише смужок."],espresso:["☕","Кавоварка для еспресо","Гейзерна кавоварка або турка. Найпростіше: 2 ч. л. розчинної кави на 40 мл окропу."],
+ froth:["🥛","Міні-міксер для піни","Банка з кришкою: налий до половини й струшуй 30 с."],shaker:["🍸","Шейкер","Банка, що щільно закривається."],
+ thermo:["🌡️","Кухонний термометр","Кинь в олію шматочок хліба: він має одразу зашипіти й приблизно за хвилину стати золотистим."],
+ cake:["🎂","Форма для випікання","Інша форма схожої площі або глибока сковорода без пластикової ручки."],dish:["🥘","Форма для запікання","Глибока сковорода без пластикової ручки."],
+ cold:["🍱","Форма","Контейнер або миска, застелені плівкою."],muffin:["🧁","Форма для кексів","Жаростійкі чашки, заповнені на дві третини."],cups:["🍮","Керамічні формочки","Жаростійкі чашки."],
+ bag:["🎂","Кондитерський мішок","Щільний пакет зі зрізаним кутиком."],mat:["🍣","Бамбуковий килимок","Складений рушник, обгорнутий плівкою."],stick:["🍢","Шпажки","Смаж шматочки просто на сковороді, без шпажок."],
+ mandolin:["🔪","Слайсер","Гострий ніж або овочечистка."],sleeve:["🛍️","Рукав для запікання","Фольга, щільно загорнута, або форма з кришкою."],pelm:["🥟","Пельменниця","Виріж кружечки склянкою і зліпи пельмені руками."],
+ kazan:["🍲","Казан","Каструля з товстим дном і кришкою."],string:["🧵","Кухонна нитка","Сколи рулет деревʼяними шпажками."],
+ masher:["🥔","Товкачка","Виделка."],muddler:["🥄","Мадлер (товкачик)","Ручка деревʼяної ложки."],toaster:["🍞","Тостер","Суха сковорода, по 1–2 хв з кожного боку."],
+ pin:["🪵","Качалка","Рівна скляна пляшка, присипана борошном."],hammer:["🔨","Молоток для мʼяса","Качалка або дно невеликої важкої каструлі, бити через плівку."],
+ sieve:["🥄","Сито","Марля або дрібний друшляк."],filter:["📄","Паперовий фільтр","Марля, складена в кілька шарів."],paper:["📜","Папір для випікання","Деко, змащене маслом і присипане борошном."],
+ scale:["⚖️","Кухонні ваги","Склянка й ложки: грами переведе кнопка «Міри» внизу сторінки."]};
+const KMINOR=new Set(["masher","muddler","toaster","pin","hammer","sieve","filter","paper","scale","string"]);
+const WH="Вінчик і суха чиста миска: білки до піків збиваються руками 8–12 хв.",CR="Вінчик: холодні вершки в холодній мисці збиваються руками 5–7 хв.",BT="Вінчик: масло має бути зовсім мʼяким, збивай удвічі довше.",EG="Вінчик: яйця із цукром збивай руками 10–12 хв, доки маса не посвітлішає й не загусне.",
+ SOUP="Товкачка: розімни овочі просто в каструлі й протри крізь сито. Суп буде трохи зернистіший.",PIZ="Сковорода з кришкою: спечи тонкий корж 2–3 хв, переверни, виклади начинку, накрий і тримай на малому вогні 5–7 хв, доки сир не розплавиться.",
+ LID="Глибока сковорода з кришкою: виклади все так само й тримай на найменшому вогні ",FRI="Сковорода: смаж частинами в 1 см олії, доки не стане золотистою.~a",PAN="Сковорода: смаж ",BRD="Сковорода під кришкою: 5–7 хв на малому вогні, доки сир не розплавиться.~a",
+ PUF="Сковорода під кришкою: 6–8 хв з кожного боку на малому вогні. Тісто буде менш листкове.~a",BAKE="!~a",ICE="Банка з кришкою: струшуй соки й алкоголь із льодом 20 с. Крижаної крихти не буде.",STK="Каструля з товстим дном: ",
+ SM="Виделка й вінчик: фрукти розімни, ягоди спершу розморозь. Буде густіше й зі шматочками.",SHK="Банка з кришкою: дай морозиву підтанути й струшуй із молоком 1 хв.",SIL="! Без паперу чи силіконового килимка все прилипне до дека.";
+const KX={
+"c-croffles":{waffle:"Дві важкі сковороди: рулетик лежить між ними, як у пресі. Як саме, написано в кроці 4. Клітинок не буде."},
+syrnyky:{oven:"Не обовʼязкова. Сирники дійдуть і на сковороді: накрий кришкою на 3–4 хв на малому вогні."},
+croque:{oven:"Сковорода під кришкою: склади сендвіч і смаж по 3–4 хв з кожного боку на малому вогні, соус полий зверху.~a"},
+"egg-muffins":{oven:"Сковорода під кришкою: 8–10 хв на малому вогні. Вийде один товстий омлет.",muffin:"Одна невелика форма: печи, доки центр не стане пружним."},
+"salmon-potato":{oven:"Сковорода: картоплю смаж під кришкою близько 20 хв, рибу окремо по 3–4 хв з кожного боку, наприкінці полий вершками й прогрій 2 хв."},
+"pork-chops-cheese":{oven:"Сковорода: обсмаж мʼясо по 2–3 хв з кожного боку, виклади цибулю, помідор і сир, накрий і тримай на малому вогні 8–10 хв.~a"},
+"oven-fries":{oven:FRI},"batat-fries":{oven:FRI},"beef-pita":{oven:"Потрібна лише для фрі. "+FRI},"b-kebab-bun":{oven:"Потрібна лише для фрі. "+FRI},shawarma:{oven:"Потрібна лише для фрі. "+FRI},
+"b-loaded-fries":{oven:"Сковорода: посмаж фрі в олії, посип сиром і накрий на 2 хв.~a"},
+"jacket-potato":{oven:"Мікрохвильовка: дві наколоті картоплини 6–8 хв, чотири 13–15 хв, посередині переверни. Шкірка буде мʼяка.~a"},
+"c-twice-baked-potato":{oven:"Мікрохвильовка: дві наколоті картоплини 6–8 хв, чотири 13–15 хв, а з начинкою ще 2–3 хв. Шкірка буде мʼяка.~a"},
+"batat-chicken":{oven:"Сковорода: обсмаж курку 6–8 хв і вийми, батат із цибулею туши під кришкою 12–15 хв, тоді зʼєднай і прогрій.~a"},
+"baked-pelmeni":{oven:LID+"15–20 хв, сир додай на останні 3 хв. Скоринки не буде.",dish:0},
+"mac-cheese":{oven:"Не запікай: змішай гарячі макарони з усім сиром і одразу подавай. Не буде лише скоринки.",dish:0},
+lasagna:{oven:LID+"30–35 хв. Сухі листи спершу відвари. Скоринки не буде. Або зроби @c-lasagna-soup",dish:1},
+"c-pelmeni-lasagna":{oven:LID+"25–30 хв, доки фарш у пельменях не перестане бути рожевим."},
+cutlets:{oven:"Сковорода: після обсмажування зменш вогонь, накрий і тримай 8–10 хв, раз переверни. Скоринка буде мʼякша.~a",grinder:0},
+"kyiv-cutlet":{oven:"Сковорода: після олії накрий котлети й тримай на малому вогні 8–10 хв, раз переверни. Розріж одну: фарш не має бути рожевим.~a"},
+"w-cordon-bleu":{oven:"Сковорода: після обсмажування накрий і тримай на малому вогні 8–10 хв, доки сік не стане прозорим.~a"},
+zapiekanka:{oven:BRD},hotdog:{oven:BRD},"b-zapiekanka-salami":{oven:BRD},"pizza-toasts":{oven:BRD},"a-hot-sandwiches":{oven:BRD},"pizza-pita":{oven:BRD},
+"b-french-hotdog":{oven:"Суха сковорода під кришкою: 3–4 хв, повертаючи.~a"},"caviar-toasts":{oven:"Не обовʼязкова. Тостер або суха сковорода."},
+"sushi-bake":{oven:"Сковорода: лосось посмаж по 3–4 хв з кожного боку, решту склади й подай незапеченою. Шапка не підрумʼяниться.",af:0},
+"a-baked-rolls":{oven:"!~a",mat:1},"a-dragon-roll":{oven:"Сковорода під кришкою: прогрій вугра 3–4 хв.~a"},
+caesar:{oven:"Суха сковорода: підсмаж грінки 6–8 хв, часто перемішуй.~a"},"crab-salad":{oven:"Суха сковорода: підсуши рис і кукурудзу окремо, часто перемішуй. Хрумтітимуть слабше.~a"},
+"puff-ham":{oven:PUF},"a-sausage-rolls":{oven:PUF},"b-sausage-puff":{oven:PUF},"c-upside-down-tarts":{oven:BAKE},"n-bacon-twists":{oven:BAKE},"c-crookie":{oven:BAKE},
+"pizza-home":{oven:PIZ},"pizza-4cheese":{oven:PIZ},"a-pepperoni":{oven:PIZ},"a-pizza-sausage-mush":{oven:PIZ+" Тісто поділи на коржі за розміром сковороди."},
+"c-detroit-pizza":{oven:"! Хрустка сирна скоринка по боках утворюється лише в духовці. На сковороді зроби @a-pepperoni"},
+khachapuri:{oven:"Сковорода під кришкою: 12–15 хв на малому вогні, жовток поклади на останні 2 хв. Верх лишиться блідим. Або зроби @a-khachapuri-imeruli"},
+"n-khachapuri-megruli":{oven:"Сковорода під кришкою: по 5–6 хв з кожного боку на малому вогні, сир зверху додай на останні 2 хв."},
+cheesecake:{oven:"! Без духовки зроби @e-oreo-cheesecake",mixer:"Вінчик: сир кімнатної температури легко розмішати й руками.",cake:1},"twarog-bake":{oven:KMC+" Або зроби @syrnyky",blender:"Сито й вінчик: протри сир двічі, тоді вимішай з рештою."},
+"b-sernik":{oven:KMC,mixer:EG},"b-szarlotka":{oven:KMC},"b-brownies":{oven:KMC+" Або зроби @b-mug-cake",mixer:"Вінчик: тут досить розмішати до гладкого, піна не потрібна."},
+"potato-sausage-bake":{oven:LID+"35–40 хв, доки картопля не стане мʼякою, сир додай на останні 5 хв."},"a-gratin":{oven:LID+"20–25 хв. Скоринки не буде.",mandolin:1},
+"a-myaso-fr":{oven:LID+"35–40 хв, долий 50 мл води. Скоринки не буде."},"a-cottage-pie":{oven:"Глибока сковорода з кришкою: усе вже готове, тож прогрій 10 хв на малому вогні, доки сир не розплавиться."},
+"n-lezhen":{oven:"Глибока сковорода з кришкою: 15 хв на малому вогні. Яйця в пюре мають схопитися.",grinder:1},"n-musaka":{oven:LID+"30–40 хв, доки картопля не стане мʼякою, тоді додай заливку й тримай ще 10 хв."},
+"n-julienne":{oven:"Сковорода: посип сиром, накрий і тримай на малому вогні 4–5 хв."},"e-gnocchi-sorrentina":{oven:"Сковорода: посип сиром, накрий і тримай на малому вогні 4–5 хв."},
+"e-cauliflower-cheese":{oven:"Каструля і сковорода: відвари суцвіття 5–6 хв, залий соусом, посип сиром і прогрій під кришкою 5 хв."},
+"n-chicken-omelet-bake":{oven:"Глибока сковорода з кришкою: курку спершу обсмаж 6–8 хв, залий яйцями й тримай на малому вогні 12–15 хв, доки не схопляться."},
+"e-frittata-veg":{oven:"Та сама сковорода: накрий і тримай на найменшому вогні 8–10 хв, доки середина не схопиться."},
+"salmon-broccoli":{oven:"Сковорода: броколі з 3 ст. л. води під кришкою 5 хв, лосось окремо по 3–4 хв з кожного боку.~a"},"a-trout-oven":{oven:"Плита: картоплю відвари, спаржу смаж 4–5 хв, форель по 3–4 хв з кожного боку.~a"},
+"e-maple-salmon":{oven:PAN+"по 3–4 хв з кожного боку, глазур влий наприкінці, бо вона швидко горить.~a"},"n-mackerel-mustard":{oven:PAN+"по 4–5 хв з кожного боку під кришкою.~a"},"a-tuna-cakes":{oven:PAN+"по 3–4 хв з кожного боку на 2 ст. л. олії.~a"},
+"a-hasselback":{oven:"Сковорода: обсмаж варену картоплю на малому вогні під кришкою 15–20 хв, бекон підсмаж окремо, сир додай на останні 3 хв.~a"},"a-smashed-potatoes":{oven:PAN+"по 5–6 хв з кожного боку, пармезан додай наприкінці.~a"},
+"a-wedges":{oven:PAN+"відварені часточки 12–15 хв, перевертай.~a"},"a-deruny-mince":{oven:"Та сама сковорода: влий воду до дерунів, накрий і туши на малому вогні 12–15 хв.",dish:0},
+"a-roast-chicken":{oven:STK+"розріж курку на частини, обсмаж, додай овочі й склянку води, туши під кришкою 45–50 хв. Шкірка не хрумтітиме."},"a-schab-pieczony":{oven:STK+"після обсмажування влий склянку води й туши під кришкою 50–60 хв, доки сік із проколу не стане прозорим."},
+"a-teriyaki-wings":{oven:"Сковорода: обсмаж крильця по 5 хв з кожного боку, накрий на 10–12 хв, тоді влий соус і увари його до глянцю.~a"},"b-honey-soy-wings":{oven:"Сковорода: обсмаж крильця по 5 хв з кожного боку, накрий на 10–12 хв, маринад влий наприкінці й кипʼяти 3 хв.~a"},
+"a-drumsticks-honey":{oven:"Глибока сковорода: обсмаж гомілки, додай картоплю й 100 мл води, туши під кришкою 30–35 хв, доки сік біля кістки не стане прозорим.~a"},
+"a-ribs-bbq":{oven:STK+"туши реберця зі склянкою води під кришкою 1,5 год, тоді обсмаж у соусі на сковороді 5 хв.",thermo:"Перевір кістку: коли реберця готові, вона легко рухається."},"n-ribs-apple":{oven:STK+"туши реберця з маринадом і склянкою води під кришкою 1,5 год, тоді обсмаж на сковороді 5 хв."},
+"a-turkey-meatballs":{oven:"Сковорода: обсмаж фрикадельки 6–8 хв, влий 50 мл води й накрий ще на 6 хв.~a",grinder:0},"a-chicken-cutlets-cheese":{oven:0,dish:0},"a-croissant-ham":{oven:0},"e-caesar-wrap":{oven:0},"b-chicken-cucumber-light":{oven:0},
+"a-calzone":{oven:"Сковорода під кришкою: по 7–8 хв з кожного боку на малому вогні.~a"},"a-focaccia":{oven:"Сковорода під кришкою: 12–15 хв на малому вогні, переверни ще на 3–4 хв. Помідори й оливки поклади після перевертання."},
+"a-pierozki":{oven:PAN+"по 3–4 хв з кожного боку в 1 см олії. Вийдуть смажені пиріжки.~a"},"a-drozdzowka":{oven:BAKE},"n-pide":{oven:"Сковорода під кришкою: 8–10 хв на малому вогні, доки мʼясо не пропечеться."},
+"c-cheese-pull-buns":{oven:"Сковорода під кришкою: 10–12 хв на найменшому вогні, переверни й тримай ще 4–5 хв.~a"},"c-pizza-pull-apart":{oven:"!~a",cake:1},
+"b-pomidorowa":{oven:"Каструля: туши нарізані помідори з олією 20–25 хв. Смак буде легший.",blender:0},"c-roasted-tomato-soup":{oven:"Каструля: туши нарізані овочі з олією 20–25 хв. Смак буде легший.",blender:SOUP},"b-pumpkin-cream":{oven:"Каструля: вари гарбуз кубиками в бульйоні близько 15 хв, до мʼякості.",blender:SOUP},
+"b-baked-apples":{oven:"Мікрохвильовка: по 1–2 яблука, накрий і готуй 4–5 хв, до мʼякості.~a",dish:1},
+"c-cottage-flatbread":{oven:"Антипригарна сковорода: спечи масу частинами, як млинці, по 3–4 хв з кожного боку на малому вогні.",blender:"Сито й вінчик: протри сир і збий з яйцями.",paper:SIL},
+"c-baked-oats":{oven:"Мікрохвильовка: 2–3 хв на повній потужності, верх буде мʼякий.~a",blender:"Виделка: розімни банан і змішай з рештою. Буде каша, а не гладкий кекс.",af:0,cups:1,dish:0},
+"c-cloud-eggs":{oven:"Сковорода під кришкою: 3–4 хв на малому вогні, потім поклади жовтки й накрий ще на 2–3 хв.~a",mixer:WH},
+"c-feta-pasta":{oven:"Сковорода: туши чері з олією 10 хв, додай фету й прогрій, доки не стане мʼякою.",dish:0},
+"c-salmon-bites":{af:"Сковорода: смаж кубики по 1–2 хв з кожного боку. Або духовка: 200 °C, 10–12 хв."},"c-pasta-chips":{af:"Духовка: 200 °C, 15–20 хв, раз чи двічі перемішай."},
+"c-airfryer-chips":{af:"Духовка: 180 °C, один шар, 15–20 хв, пильнуй краї. Або на плиті: @n-potato-chips",mandolin:"Гострий ніж або овочечистка."},
+"c-orange-chicken":{af:0},"c-hash-browns":{af:0},"c-chicken-parm":{oven:"Та сама сковорода: полий соусом, поклади сир і накрий на 4–5 хв.~a"},"c-shawarma-bowl":{oven:PAN+"стегна по 6–7 хв з кожного боку, доки сік не стане прозорим.~a"},
+"c-chicken-pot-pie":{oven:"Сковорода: начинку подай як рагу, а тісто наріж квадратами й спечи окремо під кришкою по 6–8 хв з кожного боку."},
+"c-french-onion-soup":{oven:"Суха сковорода: підсуши грінки, посип сиром, накрий на 2–3 хв і поклади в суп.",cups:["🍲","Жаростійкі миски","Звичайні миски, якщо грінки із сиром робиш на сковороді."]},
+"c-potato-stacks":{oven:BAKE,muffin:"Невелика форма: постав стопки щільно одна до одної.",mandolin:"Гострий ніж або овочечистка."},"c-cloud-bread":{oven:BAKE,mixer:WH},"c-salmon-rice-bowl":{oven:0,micro:"Сковорода: прогрій рис із ложкою води під кришкою 3–4 хв."},
+"n-rabbit-smetana":{oven:"Та сама каструля на плиті: туши під кришкою на найменшому вогні 1,5–2 год, доки мʼясо не відходитиме від кістки.",dish:0},"n-carnitas":{oven:"Та сама каструля на плиті: 2,5–3 год на найменшому вогні, тоді підрумʼянь мʼясо на сковороді."},
+"n-duck-grapes":{oven:STK+"розріж качку на частини, обсмаж, додай картоплю, виноград і склянку води, туши під кришкою близько 1,5 год."},"n-buzhenyna":{oven:STK+"обсмаж шматок з усіх боків, влий склянку води й туши під кришкою близько 1,5 год, доки сік не стане прозорим.",string:0,thermo:0},
+"n-vinegret":{oven:"Каструля: звари овочі в шкірці. Буряки 50–60 хв, картоплю й моркву 20–25 хв."},"n-katsudon":{oven:PAN+"відбивну по 3–4 хв з кожного боку в 1 см олії.~a"},
+"n-char-siu":{oven:"Глибока сковорода: обсмаж мʼясо, влий маринад і 100 мл води, туши під кришкою 25–30 хв, тоді увари з медом до глянцю.~a"},"n-pho":{oven:"Суха сковорода: підсмаж цибулю й імбир 8–10 хв до темних плям."},
+"n-souvlaki":{oven:"Потрібна лише для піти. Прогрій її на сухій сковороді.",gpan:1,stick:1},"n-cevapi":{oven:"Суха сковорода під кришкою: коржі печи по 3–4 хв з кожного боку.",grill:0},"tuna-sandwich":{grill:0},"n-bun-cha":{grill:0},"n-galbi":{grill:0,blender:"Дрібна тертка."},"e-oscypek-cranberry":{grill:0},
+"n-yakitori":{oven:"Сковорода: смаж шпажки по 4–5 хв з кожного боку, соус влий наприкінці.~a",stick:1,grill:0},"n-sis-tavuk":{gpan:1,grill:0,stick:1},"e-elote":{gpan:1},
+"n-drumsticks":{grill:"Духовка: 200 °C, 40–45 хв, соусом змасти за 10 хв до кінця.",oven:0,thermo:"Проколи мʼясо біля кістки: сік має бути прозорий, без рожевого."},
+"n-shashlik":{grill:"Духовка: 220 °C, 25–30 хв. Або важка сковорода: смаж частинами 12–15 хв. Без диму смак буде інший.",stick:["🍢","Шампури","У духовці чи на сковороді вони не потрібні."]},
+"n-oven-syrnyky":{oven:PAN+"по 3–4 хв з кожного боку на малому вогні.~a"},
+"n-eskimo-cake":{oven:KMC,mixer:EG,cake:1},"n-tarta-santiago":{oven:KMC,blender:"Готовий мелений мигдаль із магазину.",mixer:EG,cake:1},"n-tres-leches":{oven:KMC,mixer:WH,cake:1},"n-red-velvet":{oven:KMC,mixer:CR,cake:1},"n-carrot-cake":{oven:KMC,mixer:BT,cake:1},"n-ptashyne":{oven:KMC,mixer:BT,cake:1},
+"n-apple-cocoa":{oven:KMC,blender:"Дрібна тертка.",cake:1},"e-apricot-cake":{oven:KMC,mixer:BT,cake:1},"e-peach-yogurt-cake":{oven:KMC,mixer:EG,cake:1},"n-bienenstich":{oven:"!",mixer:CR,thermo:"Крапля сиропу між двома ложками має тягнутися тонкою ниткою."},
+"n-medovik":{oven:0},"n-cherry-puff-cake":{oven:BAKE,mixer:CR},"n-napoleon":{oven:"Суха сковорода: тонкі коржі печи по 1–2 хв з кожного боку на малому вогні.",mixer:BT},
+"n-empanada-tuna":{oven:"!"},"n-strudel":{oven:"!"},"n-cornish-pasty":{oven:"!"},"n-toad-in-hole":{oven:"! Тісто підіймається лише від розжареної в духовці олії.",dish:["🥘","Металева форма","Чавунна сковорода без пластикової ручки."]},
+"n-kurtos":{oven:"!",cake:0},"n-korvapuusti":{oven:BAKE},"n-karelian":{oven:BAKE},"n-piragi":{oven:BAKE},"n-pretzels":{oven:BAKE},"n-cheese-crackers":{oven:BAKE},
+"n-scones":{oven:"Суха сковорода під кришкою: зроби скони тоншими, 1,5 см, і печи по 6–8 хв з кожного боку на малому вогні.~a"},
+"n-sticky-toffee":{oven:"Каструля: накрий формочки фольгою й готуй на парі 35–40 хв, доки паличка не вийде сухою.",cups:1,mixer:BT},
+"n-millionaire":{oven:"!",mixer:BT,cake:1},"n-eclairs":{oven:"! Заварне тісто підіймається лише в духовці.",bag:1},
+"n-macarons":{oven:"!",mixer:"! Вінчиком збити масу до потрібної міцності майже неможливо.",bag:1,thermo:"Крапля сиропу в холодній воді має збиратися в мʼяку кульку.",paper:SIL,sieve:"Дрібний друшляк."},
+"n-meringue":{oven:"!",mixer:"! Тут 10–15 хв безперервного збивання, вінчиком до таких піків майже не дійти.",bag:"Щільний пакет зі зрізаним кутиком або ложка. Не буде лише візерунка.",paper:SIL},
+"n-zefir":{mixer:"! Сироп треба вливати в білки, не зупиняючи збивання, вінчиком цього не зробити.",bag:1,oven:0},"n-madeleines":{oven:BAKE,muffin:["🐚","Форма для мадленів","Форма для маленьких кексів. Не буде лише візерунка-мушлі."],mixer:EG},
+"n-coconut-cookies":{oven:BAKE,mixer:WH},"n-choc-chip":{oven:BAKE,mixer:BT},"n-brownie-cookies":{oven:BAKE},"n-gorishky":{oven:BAKE},"n-peaches":{oven:BAKE,mixer:BT},"n-baklava":{oven:BAKE},
+"n-fruit-tart":{oven:"Готова випечена основа для тарту з магазину. Самому її на плиті не спекти.",cake:1},
+"n-purin":{oven:"Сковорода з кришкою: накрий формочки фольгою, постав на рушник, налий 2 см гарячої води, тримай 15 хв на малому вогні й 10 хв без вогню.",cups:1},
+"w-creme-brulee":{oven:"Сковорода з кришкою: накрий формочки фольгою, постав на рушник, налий 2 см гарячої води, тримай 15–20 хв на малому вогні, доки краї не застигнуть. Цукор розтопи окремо й полий крем тонким шаром.",cups:1,sieve:1},
+"n-beef-jerky":{oven:"!",thermo:"! Без нього не перевірити, чи мʼясо всередині прогрілося до безпечної температури."},"n-chicken-jerky":{oven:"!",thermo:"! Без нього не перевірити, чи курка всередині прогрілася до безпечної температури."},
+"n-pita-chips":{oven:"Суха сковорода: по 2–3 хв з кожного боку на малому вогні.~a"},"n-parm-crisps":{oven:"Антипригарна сковорода: гірки сиру по 2–3 хв на середньому вогні, до золотистого.",paper:SIL},"n-apple-chips":{oven:"! Сушити треба кілька годин при 93 °C. Підійде хіба сушарка для фруктів."},
+"n-honey-peanuts":{oven:"Сковорода: підсмаж арахіс 8–10 хв, влий глазур і помішуй ще 3–5 хв."},"n-candied-nuts":{oven:"Сковорода: розтопи 1 ст. л. масла, всип горіхи із цукром і корицею й помішуй близько 5 хв, доки цукор не розтане. Білок не потрібен."},
+"n-rye-croutons":{oven:"Сковорода: смаж 8–10 хв на середньому вогні, часто перемішуй.~a"},
+"e-hashbrown-breakfast":{oven:PAN+"за інструкцією на пачці, зазвичай по 4–5 хв з кожного боку.~a"},"e-fishburger":{oven:PAN+"рибні палички за інструкцією на пачці.~a"},"e-nuggets-sweetsour":{oven:PAN+"нагетси за інструкцією на пачці.~a"},
+"e-cornflake-chicken":{oven:PAN+"по 4–5 хв з кожного боку на 3 ст. л. олії, вогонь менший за середній.~a"},"e-brussels-bacon":{oven:PAN+"12–15 хв, спершу зрізом донизу, мед додай наприкінці.~a"},
+"e-peach-galette":{oven:BAKE},"e-currant-crumble":{oven:"Сковорода: начинку туши 10 хв, крихту підсмаж окремо 6–8 хв, помішуючи, і посип зверху.~a",dish:1},"e-brioche-pudding":{oven:"Сковорода: вмочи скибки в крем і смаж, як грінки, по 3 хв з кожного боку.",dish:1},
+"e-funfetti":{oven:BAKE+" Або зроби @b-mug-cake",muffin:1},"e-lemon-poppy":{oven:BAKE,muffin:1,mixer:BT},"e-cracker-toffee":{oven:"! Без запікання карамель лишиться липкою."},
+"e-yogurt-bark":{oven:0},"sushi-mayo":{oven:0},
+nuggets:{blender:"Ніж: посічи філе дуже дрібно. Або візьми готовий курячий фарш."},"batat-soup":{blender:SOUP},"e-cauliflower-soup":{blender:SOUP},quesadilla:{mixer:0},"b-broccoli-cream":{blender:0},
+"a-leniwe":{blender:"Виделка: розімни ягоди й змішай з йогуртом."},"a-eggs-benedict":{blender:"Вінчик: постав миску над каструлею з теплою водою й вливай масло по краплі, не зупиняючись."},
+"a-smoothie-bowl":{blender:"! Заморожені ягоди з льодом руками не збити."},"b-nice-cream":{blender:"! Без нього заморожений банан не стане кремом."},"c-cottage-icecream":{blender:"Сито й вінчик: протри сир двічі, банан розімни. Буде менш гладким."},
+"d-lemonade-strawberry":{blender:"Виделка: розімни ягоди із цукром і протри крізь сито."},"d-lemonade-cucumber":{blender:"Дрібна тертка: натри огірок і відіжми сік."},
+"d-sm-strawberry":{blender:SM},"d-sm-berry":{blender:SM},"d-sm-choco":{blender:SM},"d-sm-green":{blender:"! Шпинат руками до гладкого не розтерти."},"d-lassi":{blender:"Виделка й сито: манго розімни й протри, решту розмішай вінчиком."},
+"d-milkshake":{blender:SHK},"d-milkshake-choco":{blender:SHK},"d-milkshake-straw":{blender:SHK+" Полуницю розімни виделкою."},"d-npina":{blender:"Банка з кришкою: замість шматочків ананаса візьми більше соку й струшуй з льодом 20 с. Крижаної крихти не буде."},"x-pina":{blender:ICE},"x-strawdaiquiri":{blender:ICE+" Полуницю розморозь і розімни."},
+"n-lahmacun":{blender:"Дрібна тертка."},"n-iskender":{blender:"Дрібна тертка."},"n-milk-jelly":{blender:"Сито й вінчик: протри сир двічі.",cups:["🍮","Формочки","Чашки або контейнер: желе можна нарізати кубиками."]},
+"d-cappuccino":{froth:1,mixer:0,espresso:1,sieve:0},"d-raf":{froth:1,mixer:0,espresso:1},"d-matcha":{froth:["🍵","Бамбуковий вінчик","Банка з кришкою: налий воду з матчею й струшуй 30 с."],mixer:0},"d-latte":{espresso:1,sieve:0},"d-iced-latte":{espresso:1},"d-espresso-tonic":{espresso:1},"d-bumble":{espresso:1},"x-espmartini":{espresso:1},
+"d-coldbrew":{filter:1},"d-dalgona":{mixer:"Вінчик: збивай 8–10 хв. Працює лише з розчинною кавою."},"d-frappe":{shaker:0},
+"n-burfi":{mixer:"Деревʼяна ложка: вимішуй 4–5 хв.",cold:1},"n-pb-balls":{mixer:"Деревʼяна ложка: розітри зовсім мʼяке масло з пастою.",micro:1},"n-raffaello":{micro:1},"n-snickers-bars":{micro:1,cold:1},"b-mug-cake":{micro:"Духовка: жаростійка чашка, 180 °C, 12–15 хв."},
+tiramisu:{mixer:WH,cold:1},"c-souffle-pancakes":{mixer:WH},"n-kaiserschmarrn":{mixer:WH},"b-strawberry-mascarpone":{mixer:CR},"c-banana-pudding":{mixer:CR},"e-oreo-cheesecake":{mixer:CR,cold:["🍱","Розʼємна форма","Глибока миска, застелена плівкою: потім переверни на тарілку."]},"x-irish":{mixer:0},
+"b-shuba":{cold:1},"c-crispy-rice-salmon":{cold:1},"n-mosaic-sushi":{cold:1},"n-iryska":{cold:1},"n-banana-oat-cake":{cold:1},
+"n-gummies":{cups:["🐻","Силіконові формочки","Контейнер, змащений краплею олії: потім наріж кубиками."]},"homemade-pelmeni":{pelm:1},"n-plov":{kazan:1},"b-shoyu-ramen":{string:1},
+"n-churros":{bag:["🎂","Кондитерський мішок із насадкою-зіркою","! Пакет зі зрізаним кутиком тут небезпечний: гладкі чурос можуть лускати в гарячій олії."],paper:0},"n-potato-chips":{mandolin:1},
+"c-bao-buns":{steam:1},"n-germknodel":{steam:1},"n-mango-rice":{steam:1},
+"c-korean-corndog":{stick:["🍢","Шпажки","Палички для їжі. Зовсім без палички корн-дог не обмокнути в тісто."]},"b-corn-dog":{stick:["🍢","Палички","Палички для їжі. Зовсім без палички корн-дог не обмокнути в тісто."]},"c-tanghulu":{stick:["🍢","Шпажки","Зубочистки, по одній ягоді."],thermo:"Крапля сиропу в холодній воді має ставати твердою й ламатися, як скло."},
+"teriyaki-sauce":{sieve:0},"b-gravy":{sieve:0},"shawarma-sauce":{sieve:0},"b-lazy-biscuit-cake":{cold:1,sieve:0},"n-tamagoyaki":{mat:0},"c-sushi-burrito":{mat:0},"n-gyoza":{steam:0}};
+// Що знаходити за словами в кроках, коли в KX про це нічого немає
+const KA=[["waffle",/вафельниц/],["oven",/духовк|духовц|під (сильно розігрітим )?грилем|(печи|запечи|запікай|випікай|суши|печи близько)[^.]*\d{2,3} °c/],["af",/аерогрил/],["grill",/мангал|розігрій гриль|на грилі/],["blender",/блендер|комбайн/],["mixer",/міксер|до (стійких|міцних|мʼяких)[^.]* піків/],["steam",/готуй на пар[іу]|пароварк/],["micro",/мікрохвильовці[^.]*(хв|с )/,/грій 30 с|водян|або 30 с|або звари/],
+ ["gpan",/сковород\S*-гриль/],["shaker",/шейкер/],["bag",/кондитерськ/,/щільний пакет/],["mat",/килимок|килимк/],["stick",/шпажк|шампур/,/перевір деревʼяною|шпажкою зроби/],["sleeve",/рукав/],["mandolin",/мандолін|слайсер/],["kazan",/(?<![а-яіїєґʼ])казан/],
+ ["thermo",/олі[^.]*1[5-9]\d °c|олію[^.]*200 °c/],["masher",/товкачк/],["muddler",/товкачик/],["toaster",/тостер/,/тостер[^.]* або на сухій/],["pin",/розкачай|качалк/],["hammer",/(?<![а-яіїєґʼ])відбий/,/відбий фарш/],["sieve",/сито|ситеч|процідь/]];
+const KDISH=/(у|в|змасти|невелику|змащену|невеликій) форм[уі](?![а-яіїєґ])|форму (для|змасти|застели|\d)|керамічну форму/;
+const kLnk=t=>t.replace(/@([a-z0-9-]+)/g,(m,id)=>BY[id]&&!(typeof R_HIDDEN!="undefined"&&[...R_HIDDEN].includes(id))?`<button class="klnk" data-klnk="${id}">«${esc(BY[id].n)}»</button>`:BY[id]?`«${esc(BY[id].n)}»`:"");
+// [{k,e,n,t,no,big}]: приладдя страви, важливе спершу
+function kitOf(r){const s=r.s.join(" ").replace(/<[^>]+>/g,"").toLowerCase(),X=KX[r.id]||{},out={};
+ for(const [k,re,not] of KA)if(!(k in X)&&re.test(s)&&!(not&&not.test(s)))out[k]=1;
+ for(const k in X)if(X[k])out[k]=X[k];
+ const hot=out.oven;if(hot&&!("dish" in X)&&!out.cake&&!out.muffin&&!out.cups&&!out.cold&&KDISH.test(s))out[r.b=="Десерт"||r.b=="Піца й випічка"?"cake":"dish"]=1;
+ if(hot&&!("paper" in X)&&/пергамент|папером|на папері|на папір/.test(s))out.paper=1;
+ if(r.i.some(x=>x.k=="flour"&&+((/(\d+) г/.exec(x.q)||[])[1]||0)>=150))out.scale=1;
+ return Object.keys(KT_).filter(k=>out[k]).map(k=>{const v=out[k],b=KT_[k];let [e,n,t]=Array.isArray(v)?v:[b[0],b[1],v===1?b[2]:v];
+  const no=t[0]=="!",a=t.includes("~a");t=t.replace(/^!\s*/,"").replace("~a","").trim();
+  if(no)t=t.startsWith("Без ")||t.startsWith("!")?t:(k=="oven"?KNO:"Чесної заміни немає.")+(t?" "+t:"");
+  if(a){const i=t.indexOf(" Або зроби @"),x=" "+(no?"Вийде лише в аерогрилі: температура на 20 °C нижча, готовність перевір раніше.":KAF);t=i<0?t+x:t.slice(0,i)+x+t.slice(i)}
+  if(/@[a-z0-9-]+$/.test(t))t+=".";if(k=="paper"&&v===1&&r.b!="Десерт"&&r.b!="Піца й випічка")t="Деко, добре змащене олією.";
+  return{k,e,n,t:t.trim(),no:no&&!a,big:!!b[3]&&!/^(Не обовʼязкова|Потрібна лише)/.test(t)}})}
+// Просте, що є майже в кожного
+function kitBase(r){const s=r.s.join(" ").replace(/<[^>]+>/g,"").toLowerCase(),o=[];const h=(re,n)=>re.test(s)&&o.push(n);
+ h(/сковор|смаж/,"сковорода");h(/каструл|відвари|звари|вари |сотейник|ковшик|окроп/,"каструля");h(/під кришк|кришкою|накрий і (вари|туши|готуй|тримай)/,"кришка");
+ if(s.split(/(?<=[.!?:]) /).some(x=>/тертк|(?<![а-яіїєґʼ])(натри|тертий|тертим|терту|натертий)(?![а-яіїєґʼ])/.test(x)&&!(/натри/.test(x)&&/сіл|солі|олією|маслом|коріандр/.test(x)&&!/тертк/.test(x))))o.push("терка");
+ h(/друшляк|відкинь/,"друшляк");h(/вінчик/,"вінчик");return o}
+const KNAME={oven:"духовки",blender:"блендера",mixer:"міксера",af:"аерогриля",micro:"мікрохвильовки",waffle:"вафельниці",grill:"гриля",steam:"пароварки",grinder:"мʼясорубки"};
+function kitPills(r){return kitOf(r).filter(x=>x.big).map(x=>`<button class="pill kp${x.no?" kno":""}" data-kitgo>${x.e} ${x.no?`без ${KNAME[x.k]} не вийде`:`потрібно: ${esc(x.n.toLowerCase())}`}</button>`).join("")}
+const kitLi=x=>`<li class="${x.no?"kno":""}"><span class="e">${x.e}</span><span><b>${esc(x.n)}</b><small>${x.no?"":"<i>Немає?</i> "}${kLnk(esc(x.t))}</small></span></li>`;
+function kitHTML(r){const l=kitOf(r),b=kitBase(r),A=l.filter(x=>!KMINOR.has(x.k)),B=l.filter(x=>KMINOR.has(x.k));if(!l.length&&!b.length)return "";
+ return `<div class="card tint-bl tips kit"><div class="ch"><span class="ico c-bl e">🍳</span><h3>Приладдя</h3></div>${A.length?`<ul>${A.map(kitLi).join("")}</ul>`:""}
+ ${B.length?`<details${A.length?"":" open"}><summary>${A.length?"Ще ":""}${B.map((x,i)=>esc(i||A.length?x.n.toLowerCase():x.n)).join(", ")}</summary><ul>${B.map(kitLi).join("")}</ul></details>`:""}
+ ${b.length?`<div class="fn">${l.length?"І звичайне: ":"Досить звичайного: "}${b.join(", ")}</div>`:""}</div>`}
+const kitText=r=>{const l=kitOf(r),b=kitBase(r);if(!l.length&&!b.length)return "";return `\n\nПриладдя:\n${[...l.map(x=>`• ${x.n}. ${x.no?"":"Немає? "}${x.t.replace(/@([a-z0-9-]+)/g,(m,id)=>BY[id]?`«${BY[id].n}»`:"")}`),...(b.length?["• "+b.join(", ")]:[])].join("\n")}`};
+// Перед першим кроком готування
+const kitCook=r=>{const l=[...kitOf(r).filter(x=>!KMINOR.has(x.k)||x.k=="pin").map(x=>x.n.toLowerCase()),...kitBase(r)];return l.length?`<div class="cing"><b>🍳 Приладдя:</b><br>${esc(l.join(", "))}</div>`:""};
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ const l=t.closest("[data-klnk]");if(l){e.stopPropagation();return openReader([l.dataset.klnk],l.dataset.klnk,"read")}
+ const g=t.closest("[data-kitgo]");if(g){e.stopPropagation();g.closest(".pg")?.querySelector(".kit")?.scrollIntoView({behavior:"smooth",block:"center"})}},true);
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={mergeMine,rpOut:()=>rpOut(),calMin:()=>dayAdd(dayStr(),-CALD),expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
@@ -6431,11 +6619,12 @@ function pageHTML(r,i){
  ${mkBar(r.id)}
  <div class="facts"><div class="fact c-or"><span class="e">⏱️</span><b>${tm(r.t)}</b><small>час</small></div><div class="fact c-bl"><span class="e">👥</span><b>${r.sv}</b><small>${r.sv==1?"порція":r.sv<5?"порції":"порцій"}</small></div><div class="fact c-te"><span class="e">${r.f>30?"❄️":"🧊"}</span><b>${r.f>30?Math.round(r.f/30)+" міс":r.f==0?"одразу":r.f+" "+dd(r.f)}</b><small>${r.f>30?"у морозилці":r.f==0?isDrink(r)?"пити":"їсти":"зберігається"}</small></div></div>
  ${nuHTML(r)}${calPg(r)}
- <div class="pills">${lh?'<span class="pill left">♻️ із залишків</span>':""}${m&&!m.length?(missO(r).length?'<span class="pill ok">✓ основне є вдома</span>':'<span class="pill ok">✓ усе є вдома</span>'):m&&m.length<=2?`<span class="pill near">🛒 бракує ${m.length}</span>`:""}${r.tg.map(t=>`<span class="pill">${TAGE[t]||"🏷️"} ${TAGS[t]}</span>`).join("")}</div>
+ <div class="pills">${lh?'<span class="pill left">♻️ із залишків</span>':""}${m&&!m.length?(missO(r).length?'<span class="pill ok">✓ основне є вдома</span>':'<span class="pill ok">✓ усе є вдома</span>'):m&&m.length<=2?`<span class="pill near">🛒 бракує ${m.length}</span>`:""}${kitPills(r)}${r.tg.map(t=>`<span class="pill">${TAGE[t]||"🏷️"} ${TAGS[t]}</span>`).join("")}</div>
  <p class="desc"><span class="e">💬</span><span>${esc(r.d)}</span></p>
  <button class="startc" data-cookm="${r.id}"><span class="e">👨‍🍳</span>Почати готувати</button>
  ${histRow(r.id)}
  ${v?`<a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="vp">▶</span><span><b>Короткий відеорецепт</b><small>${esc(v.t)}</small></span></a>`:""}
+ ${kitHTML(r)}
  <div class="card tint-gr"><div class="ch"><span class="ico c-gr e">🛒</span><h3>Продукти</h3><span class="svc" data-svid="${r.id}"><button data-svd="-1" aria-label="Менше порцій">−</button><b>${sv} порц.</b><button data-svd="1" aria-label="Більше порцій">+</button></span></div>
  <ul class="ing">${r.i.map(x=>`<li class="${x.o?"opt":""}${m?(hasP(x.k)?" has":x.o?" misso":" miss"):""}"><span class="ie e">${ie(x.k)}</span><span class="nm">${esc(ING_N(x.k))}${eqNote(x.k)}</span><i data-q="${esc(x.q)}">${esc(fmtQ(x.q,sv/r.sv))}</i></li>`).join("")}</ul>
  <div class="fn">${isDrink(r)?"💧 вода, лід і цукор указані лише в кроках":"🧂 сіль, цукор і олія не вказані"}${m&&(m.length||missO(r).length)?" · червоним те, чого немає вдома":""}</div>
@@ -6465,7 +6654,7 @@ book.addEventListener("click",e=>{const t=e.target;
  const cp=t.closest("[data-copy]");if(cp)copy(recipeText(BY[cp.dataset.copy]));
 });
 book.addEventListener("input",e=>{const id=e.target.dataset.note;if(!id)return;const n=S.notes[id]||{r:0,n:""};n.n=e.target.value;n.ts=Date.now();S.notes[id]=n;saveNote(id);dirty=true});
-function recipeText(r){const n=S.notes[r.id];return `${r.n}\n${tm(r.t)} · ${r.sv} порц.${nuText(r)}\n\nПродукти:\n${r.i.map(x=>"• "+ING_N(x.k)+" — "+x.q+(x.o?" (за бажанням)":"")).join("\n")}\n\nЯк готувати:\n${r.s.map((s,i)=>i+1+". "+s).join("\n")}${r.nb?"\n\n"+r.nb:""}${n&&(n.r||n.n)?"\n\nМоя оцінка: "+(n.r||"—")+"/5"+(n.n?"\nНотатка: "+n.n:""):""}`}
+function recipeText(r){const n=S.notes[r.id];return `${r.n}\n${tm(r.t)} · ${r.sv} порц.${nuText(r)}\n\nПродукти:\n${r.i.map(x=>"• "+ING_N(x.k)+" — "+x.q+(x.o?" (за бажанням)":"")).join("\n")}${kitText(r)}\n\nЯк готувати:\n${r.s.map((s,i)=>i+1+". "+s).join("\n")}${r.nb?"\n\n"+r.nb:""}${n&&(n.r||n.n)?"\n\nМоя оцінка: "+(n.r||"—")+"/5"+(n.n?"\nНотатка: "+n.n:""):""}`}
 $("rBack").onclick=()=>back();$("rHome").onclick=()=>goHome();
 document.addEventListener("keydown",e=>{if(U.v!="read"||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")||$("leftDlg").open)return;if(e.key=="ArrowRight")flipTo(RI+1);if(e.key=="ArrowLeft")flipTo(RI-1)});
 let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(U.v=="read"){book.style.scrollSnapType="none";book.scrollLeft=RI*book.clientWidth;book.style.scrollSnapType=""}},120)});
@@ -6625,4 +6814,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=49"></script></body></html>
+<script type="module" src="cloud.js?v=50"></script></body></html>
