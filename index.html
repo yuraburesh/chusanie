@@ -550,6 +550,12 @@ button.pill.kp{appearance:none;border:0;cursor:pointer}
 /* режим готування: плитка країн має той самий клас .ct, через неї текст кроку був білим на білому */
 .cook .cs .ct{display:block;background:none;box-shadow:none;padding:0;border-radius:0;text-align:inherit}
 .cook .cing img.pic{display:inline-block;vertical-align:-6px}
+.vgs{margin:12px 0 2px}.vgs>small{display:block;margin:0 0 6px 2px;color:var(--mut);font-size:12.5px;font-weight:700}
+.vgr{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -16px;padding:3px 16px 8px;scrollbar-width:none}.vgr::-webkit-scrollbar{display:none}
+.vgb{flex:none;width:106px;padding:0 0 7px;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);text-align:center;display:flex;flex-direction:column}
+.vgb img,.vgb .noph{display:block;width:106px;height:70px;object-fit:cover}.vgb span{padding:6px 4px 0;font:700 12px/1.2 var(--f);color:var(--ink2)}
+.vgb.on{box-shadow:0 0 0 2.5px var(--acc)}.vgb.on span{color:var(--acc-d)}
+.mm>span.vgc{background:var(--vio-l);color:var(--vio)}
 dialog[open]{max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog.kbo{margin:10px auto auto}
 .cg .chip.on{background:var(--grad);color:#fff}
@@ -3649,7 +3655,7 @@ document.addEventListener("error",e=>{const t=e.target;if(t.tagName!="IMG"||t.da
 const BIC={"Сніданок":"🍳","Основна страва":"🍖","Суші й поке":"🍣","Суп":"🍲","Салат":"🥗","Стріт-фуд і перекус":"🌯","Піца й випічка":"🍕","Десерт":"🍰","Соус":"🥫","Кола й лимонади":"🥤","Компоти, морси, узвар":"🍒","Смузі й шейки":"🍓","Кава, чай, какао":"☕","Безалкогольні коктейлі":"🍹","Алкогольні коктейлі":"🍸"};
 const hasPh=id=>!!(CRED[id]||PHD[id]);
 const thumb=r=>hasPh(r.id)?`<img class="th" src="${esc(photo(r.id))}" alt="" loading="lazy" decoding="async">`:`<span class="th th0" aria-hidden="true">${BIC[r.b]||"🍽"}</span>`;
-function mrow(r,o={}){return `<div class="mrow${o.cls?" "+o.cls:""}"><button class="mr" data-r="${r.id}">${thumb(r)}<span class="mb"><b>${esc(r.n)}</b><span class="md">${o.subHTML??esc(o.sub??r.d)}</span><span class="mm"><span>⏱ ${tm(r.t)}</span>${nuTag(r,"kc")}${a18(r)}${o.metaHTML2||`<span class="cu">${o.meta!=null?esc(o.meta):ctTag(r.c)}</span>`}${VID[r.id]?'<span class="v">▶ відео</span>':""}${rate(r.id)?`<span class="rt">★ ${rate(r.id)}</span>`:""}${ckChip(r.id)}</span></span></button>${o.extra||""}${o.nomk?"":mkCol(r.id)}</div>`}
+function mrow(r,o={}){return `<div class="mrow${o.cls?" "+o.cls:""}"><button class="mr" data-r="${r.id}">${thumb(r)}<span class="mb"><b>${esc(r.n)}</b><span class="md">${o.subHTML??esc(o.sub??r.d)}</span><span class="mm"><span>⏱ ${tm(r.t)}</span>${nuTag(r,"kc")}${a18(r)}${o.metaHTML2||""}${r.vg?vgChip(r):o.metaHTML2?"":`<span class="cu">${o.meta!=null?esc(o.meta):ctTag(r.c)}</span>`}${VID[r.id]&&!r.vg?'<span class="v">▶ відео</span>':""}${rate(r.id)?`<span class="rt">★ ${rate(r.id)}</span>`:""}${ckChip(r.id)}</span></span></button>${o.extra||""}${o.nomk?"":mkCol(r.id)}</div>`}
 
 // ── розумний пошук
 const norm=x=>String(x||"").toLowerCase().replace(/[ʼ'’`]/g,"").replace(/ё/g,"е").replace(/ы/g,"и").replace(/э/g,"е");
@@ -4260,7 +4266,7 @@ const KT={s:["🥫","Соуси","c-ye"],d:["🥤","Напої","c-bl"],a:["🍸
 const KC={s:["b-guacamole","pizza-sauce","b-bbq-sauce"],d:["d-lemonade-strawberry","d-lemonade","d-cola"],a:["x-mojito","x-spritz","x-margarita"]};
 function openKind(k,b=""){clearF();U.kd=k;U.b=b;openList(k=="s"?"Соуси":"Напої")}
 // Три плитки під розділами страв
-function kindTiles(){let t=["d","a","s"].map(k=>[k,R.filter(r=>kindOf(r)==k)]).filter(x=>x[1].length);t=lkPick("kind",t,x=>x[0]);if(!t.length)return "";
+function kindTiles(){let t=["d","a","s"].map(k=>[k,vgUp(R.filter(r=>kindOf(r)==k))]).filter(x=>x[1].length);t=lkPick("kind",t,x=>x[0]);if(!t.length)return "";
  return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🥤</span>Напої й соуси</h2></div><div class="cats">${t.map(([k,l],i)=>{const c=pickPh(KC[k])||pickPh(l.map(r=>r.id));return `<button class="cat${lkWide("kind",t.length,i)}" data-kind="${k}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${KT[k][0]}</em><span>${KT[k][1]}<i>${l.length} ${plK(l.length,k)}</i></span></button>`}).join("")}</div></div>`}
 // Рядок груп у списку напоїв і соусів
 function kindBar(){const k=U.kd;if(k=="f")return "";const n=b=>R.some(r=>r.b==b);
@@ -4328,7 +4334,7 @@ const ctFlag=(c,cls)=>c.fl.length==1?`<img class="${cls}" src="${FLAGS[c.fl[0]]}
 // Прапорець (або символ) із назвою кухні для рядків і сторінки рецепта
 const ctTag=c=>{const x=ctOf(c);return (x.fl.length==1?ctFlag(x,"flm"):`<span class="e">${x.em[0]}</span>`)+esc(c)};
 // Країни, для яких є страви: спершу країни з прапорцем, далі решта, усередині за кількістю
-function ctList(){const m=new Map();for(const r of R)if(visD(r)){const c=ctOf(r.c);m.set(c,(m.get(c)||0)+1)}
+function ctList(){const m=new Map(),sn=new Set();for(const r of R)if(visD(r)){const c=ctOf(r.c),g=VGB[r.id],k=g&&c.k+"|"+g.n;if(g&&sn.has(k))continue;sn.add(k);m.set(c,(m.get(c)||0)+1)}
  return [...m].map(([c,n])=>({c,n})).sort((a,b)=>(b.c.fl.length==1&&b.c.k!="eu")-(a.c.fl.length==1&&a.c.k!="eu")||b.n-a.n)}
 const ctCover=c=>pickPh(c.cv)||pickPh(R.filter(r=>visD(r)&&ctOf(r.c)==c).map(r=>r.id));
 const ctTile=({c,n})=>{const p=ctCover(c);return `<button class="ct" data-ct="${esc(c.k)}"><span class="ctf">${ctFlag(c,"flb")}<em class="e">${c.em[0]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="" loading="lazy">`:`<span class="ctd e">${c.em[1]}</span>`}</span><b>${esc(c.n)}</b><small>${n} ${pl(n)}</small></button>`};
@@ -4411,7 +4417,7 @@ function ocG(k,r){if(r.id in OCGX)return OCGX[r.id];const n=r.n.toLowerCase(),h=
  return h(/чипс|чіпс|крекер|начос|сухарик|попкорн|бретцел|соломк|хлібц|горіш|насінн/)?0:h(/джерк|вʼялен|кабанос|ковбас|сосис|крильц|курк|бекон|нагетс|мʼяс|свин|ялович|індич/)&&!h(/фрі|картоп/)?2:h(/картоп|фрі|батат/)?1:3}
 // Нагоди, де вже є бодай три страви. Перед святами святкова стоїть третьою, влітку пікнік
 function ocList(){const m=new Date().getMonth(),up=m==11||m==0?"ny":m>3&&m<9?"picnic":"";
- const l=OCS.map(c=>({c,n:R.filter(r=>visD(r)&&ocHas(c,r)).length})).filter(x=>x.n>2),i=l.findIndex(x=>x.c.k==up);
+ const l=OCS.map(c=>({c,n:vgUp(R.filter(r=>visD(r)&&ocHas(c,r))).length})).filter(x=>x.n>2),i=l.findIndex(x=>x.c.k==up);
  if(i>2)l.splice(2,0,l.splice(i,1)[0]);if(up!="ny"){const j=l.findIndex(x=>x.c.k=="ny");if(j>=0)l.push(l.splice(j,1)[0])}return l}
 const ocCover=c=>pickPh(c.cv)||pickPh(R.filter(r=>visD(r)&&ocHas(c,r)).map(r=>r.id));
 const ocTile=({c,n})=>{const p=ocCover(c);return `<button class="ct oc" data-oc="${c.k}"><span class="ctf"><span class="flb o-${c.k}"></span><em class="e">${c.em[0]}</em>${p?`<img class="ctd" src="${esc(photo(p))}" alt="" loading="lazy">`:`<span class="ctd e">${c.em[1]}</span>`}</span><b>${esc(c.n)}</b><small>${n} ${pl(n)}</small></button>`};
@@ -4922,7 +4928,7 @@ const expSort=()=>P.size+S.dl.length>1?`<div class="fsort" role="group" aria-lab
 function expList(){const a=[];for(const k of P){const e=expK(k);if(e&&e.st!="ok")a.push({k,e,n:shortN(k)})}
  for(const d of S.dl)if(dlOk(d)){const e=dlE(d);if(e.st!="ok")a.push({dl:d.id,d,e,n:dlN(d)})}
  return a.sort((x,y)=>x.e.left-y.e.left||x.n.localeCompare(y.n,"uk"))}
-function expIdeas(l){const ks=l.filter(x=>x.k&&x.e.st=="s").map(x=>x.k);if(!ks.length)return[];return useUp(ks,R.filter(visD),P,Object.fromEntries(ks.map((k,i)=>[k,i])))}
+function expIdeas(l){const ks=l.filter(x=>x.k&&x.e.st=="s").map(x=>x.k);if(!ks.length)return[];return vgOne(useUp(ks,R.filter(visD),P,Object.fromEntries(ks.map((k,i)=>[k,i]))),o=>o.r)}
 const expUndated=()=>[...P].filter(k=>{if(!ING[k])return false;const x=S.exp?.[k]||{};if(x.a||x.d)return false;const s=shOf(k,ING[k][1]);return s[x.w||s.m]&&s[x.w||s.m]<=60}).sort((a,b)=>shOf(a,ING[a][1])[plOf(a)]-shOf(b,ING[b][1])[plOf(b)]);
 const expTag=e=>e&&e.st!="ok"?`<span class="fx ${e.st}">${xLeft(e.left)}</span>`:"";
 const expText=e=>e.left<0?`Термін минув ${dNice(e.d)}`:e.est?`Приблизно до ${dNice(e.d)}, ${leftWord(e.left)}`:`Придатний до ${dNice(e.d)}, ${leftWord(e.left)}`;
@@ -6135,6 +6141,131 @@ const kitCook=r=>{const l=[...kitOf(r).filter(x=>!KMINOR.has(x.k)||x.k=="pin").m
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  const l=t.closest("[data-klnk]");if(l){e.stopPropagation();return openReader([l.dataset.klnk],l.dataset.klnk,"read")}
  const g=t.closest("[data-kitgo]");if(g){e.stopPropagation();g.closest(".pg")?.querySelector(".kit")?.scrollIntoView({behavior:"smooth",block:"center"})}},true);
+// ════════ варіації: схожі страви показуються в списках однією карткою, а на сторінці перемикаються ════════
+// Рецепти не видаляються: у кожної варіації свій id, тож лайки, оцінки, історія, раціон і відгуки лишаються на місці.
+// [назва спільної картки, "id підпис|id підпис|…"]. Перша варіація головна: її фото й час видно в списку.
+const VGD=[
+["Сирники","syrnyky класичні|n-oven-syrnyky у духовці"],
+["Оладки й панкейки","pancakes на молоці|b-american-pancakes американські|banana-pancakes бананові|e-homog-pancakes із сирка|c-souffle-pancakes японські суфле|c-pancake-cereal міні, як пластівці"],
+["Вівсянка","overnight-oats лінива в банці|a-oats-pb з бананом і арахісовою пастою|c-baked-oats запечена з шоколадом"],
+["Тортилья з яйцями","a-egg-wrap із шинкою й сиром|c-feta-egg-wrap з фетою й авокадо"],
+["Гарячі бутерброди із сиром","a-hot-sandwiches з ковбасою|croque крок-месьє|b-grilled-cheese лише сир|pizza-toasts піца-тости"],
+["Сендвіч з яйцем","c-tamago-sando японський|c-gilgeori-toast корейський з капустою|w-egg-drop-sandwich корейський у бріоші"],
+["Тост або сендвіч з лососем","avo-toast тост з авокадо і яйцем|a-salmon-bagel бейгл|b-salmon-sandwich з яйцем і огірком|b-pita-salmon у піті|e-ricecake-salmon на рисових хлібцях"],
+["Пельмені","homemade-pelmeni домашні|baked-pelmeni запечені під сиром|a-fried-pelmeni смажені з яйцем|a-pelmeni-cream-mush у грибному соусі"],
+["Вареники","pierogi-ruskie домашні з картоплею і сиром|vareniki-onion готові із засмажкою"],
+["Лазанья","lasagna класична|c-pelmeni-lasagna лінива з пельменів"],
+["Смажений рис","fried-rice з куркою|a-fried-rice-shrimp з креветками|a-fried-rice-ham із шинкою й ананасом"],
+["Удон","udon-chicken з куркою теріякі|udon-beef з яловичиною і грибами|a-udon-shrimp з креветками у вершках|a-yaki-udon зі свининою і капустою|c-udon-carbonara карбонара з беконом"],
+["Мівіна","mivina-pro з ковбасою і сиром|a-instant-cheese із сиром і яйцем|b-cheese-instant суп із сосискою|a-instant-stirfry смажена з овочами"],
+["Лосось у глазурі з рисом","salmon-teriyaki теріякі|c-salmon-bites кубики в аерогрилі|e-maple-salmon кленова глазур"],
+["Червона риба з овочами в духовці","salmon-potato лосось з картоплею|salmon-broccoli лосось з броколі|a-trout-oven форель зі спаржею"],
+["Відбивна в паніровці","schabowy по-польськи|chicken-chops куряча|w-schnitzel шніцель із салатом|n-jagerschnitzel з грибним соусом|c-tonkatsu японська тонкацу"],
+["Свинина, запечена під сиром","pork-chops-cheese відбивні|a-myaso-fr по-французьки з картоплею"],
+["Донбурі: рис із мʼясом і яйцем","n-oyakodon з куркою|n-katsudon з відбивною|c-gyudon з яловичиною"],
+["Нагетси","nuggets домашні|e-cornflake-chicken у кукурудзяних пластівцях|e-nuggets-sweetsour у кисло-солодкому соусі"],
+["Курячі котлети","kyiv-cutlet по-київськи|cutlets із сиром усередині|a-chicken-cutlets-cheese січеники із сиром|n-cabbage-patties з капустою"],
+["Котлети з фаршу","mash-cutlets з пюре|n-frikadeller данські|n-hambagu японські в соусі|n-kofte турецькі з помідорами"],
+["Тефтелі й фрикадельки","meatballs-tomato у томатному соусі|c-swedish-meatballs шведські з пюре|n-klopse німецькі з каперсами|a-turkey-meatballs з індички з рисом"],
+["Картопля фрі й часточки","oven-fries фрі в духовці|a-wedges часточки із сирним соусом|batat-fries з батату|b-loaded-fries із сиром і беконом"],
+["Печена картопля","jacket-potato із сиром і сметаною|c-twice-baked-potato човники з беконом|a-hasselback гармошка|a-smashed-potatoes розчавлена|c-potato-stacks стопки"],
+["Смажена картопля","fried-potato з грибами й цибулею|potato-hash з яйцями і ковбасою"],
+["Варена картопля","a-young-potato молода з кропом|mundir-sprats у мундирах зі шпротами"],
+["Тушкована картопля з мʼясом","stewed-potato зі свининою|beef-stew з яловичиною в томаті|n-nikujaga по-японськи"],
+["Деруни","placki зі сметаною|a-deruny-mince з мʼясом|a-placki-salmon з лососем|a-rosti рьості з яйцем|c-hash-browns хешбрауни"],
+["Картопляна запіканка","potato-sausage-bake з ковбасою|a-cottage-pie з фаршем|n-musaka мусака|a-gratin гратен із сиром"],
+["Картопляні чипси","n-potato-chips класичні|c-airfryer-chips в аерогрилі"],
+["Чипси з коржа","n-tortilla-chips з тортильї|n-pita-chips з піти з пармезаном"],
+["Джерки","n-beef-jerky яловичі|n-chicken-jerky курячі"],
+["Паста у вершковому соусі","a-chicken-alfredo альфредо з куркою|w-salmon-cream-pasta з лососем|e-sundried-pasta з куркою і вʼяленими томатами|c-marry-me-chicken з куркою «Одружися зі мною»"],
+["Макарони із сиром","mac-cheese мак-енд-чіз|n-alplermagronen по-альпійськи з беконом"],
+["Курячі крильця","a-teriyaki-wings теріякі|b-honey-soy-wings медово-соєві|n-honey-butter-chicken медово-вершкові|e-cola-wings у колі"],
+["Курячі гомілки","a-drumsticks-honey з картоплею|n-drumsticks барбекю на грилі"],
+["Свинячі реберця","a-ribs-bbq барбекю|n-ribs-apple в яблучному маринаді"],
+["Курка в солодкій глазурі","a-honey-soy-chicken медово-соєва|chicken-rice-box з броколі в боксах|c-orange-chicken апельсинова|n-lemon-chicken лимонна"],
+["Кролик у білому соусі","n-rabbit-smetana у сметані|n-rabbit-capers у вершках із каперсами"],
+["Цвітна капуста","e-cauliflower-crumbs з маслом і сухарями|e-cauliflower-cheese під сиром"],
+["Гречка","e-buckwheat-mush з грибами|e-buckwheat-merchant по-купецьки зі свининою"],
+["Запечена свинина шматком","a-schab-pieczony з медом і гірчицею|n-buzhenyna буженина|n-char-siu чар сіу"],
+["Шашлик","n-shashlik зі свинини|n-souvlaki грецький з курки|n-sis-tavuk турецький з курки|n-yakitori японський якіторі"],
+["Піца","pizza-home з салямі й грибами|a-pepperoni пепероні|pizza-4cheese чотири сири|a-pizza-sausage-mush з ковбасками|c-detroit-pizza Детройт|pizza-pita швидка на піті|c-pizzadilla на тортильї"],
+["Хачапурі","khachapuri по-аджарськи|a-khachapuri-imeruli по-імеретинськи|n-khachapuri-megruli по-мегрельськи"],
+["Турецька піца з фаршем","n-pide піде|n-lahmacun лахмаджун"],
+["Сосиски в листковому тісті","a-sausage-rolls великі з кетчупом|b-sausage-puff міні"],
+["Корн-доги","b-corn-dog американські|c-korean-corndog корейські з моцарелою"],
+["Печені пиріжки","a-pierozki з картоплею|n-piragi з беконом"],
+["Запечений багет (zapiekanka)","zapiekanka з грибами|b-zapiekanka-salami із салямі"],
+["Шаурма й кебаб","shawarma в тортильї|b-kebab-bun у булці з фрі|beef-pita з яловичиною в піті|c-shawarma-bowl боул з рисом"],
+["Кесадилья","quesadilla з куркою|b-quesadilla-ham із шинкою|c-tortilla-hack з куркою й авокадо"],
+["Бургер","burger з яловичини|b-smash-burger смеш-бургер|b-crispy-chicken-burger з хрусткою куркою|e-fishburger рибний|c-smash-tacos смеш-тако"],
+["Хот-дог у багеті","hotdog запечений під сиром|b-french-hotdog французький"],
+["Закуска з ікрою","caviar-toasts бутерброди|b-caviar-tartlets тарталетки"],
+["Горіхи в карамелі","n-honey-peanuts арахіс у меді|n-candied-nuts волоські з корицею"],
+["Кукурудза із сиром","n-corn-cheese по-корейськи|e-elote в качанах"],
+["Роли","philadelphia Філадельфія|california Каліфорнія|maki-salmon макі з лососем|a-futomaki футомакі|a-dragon-roll Дракон з вугрем|a-ebi-roll з креветкою та ікрою|a-tempura-roll темпура|a-baked-rolls запечені"],
+["Поке й рисові миски","poke-salmon з лососем|poke-tuna з тунцем|a-poke-shrimp з креветками|a-poke-chicken з куркою|c-salmon-rice-bowl за Емілі Маріко|c-chirashi чірасі з ікрою"],
+["Онігірі","onigiri з тунцем|c-onigirazu онігіразу з яйцем"],
+["Нігірі й гункани","a-nigiri нігірі з лососем|a-gunkan гункани з ікрою"],
+["Рамен","ramen з куркою|b-shoyu-ramen зі свининою"],
+["Курячий суп з локшиною","chicken-noodle-soup домашній|b-rosol польський росіл"],
+["Сирний суп","cheese-soup з куркою|b-cheese-meatball-soup з фрикадельками|b-broccoli-cream із броколі"],
+["Томатний суп","b-pomidorowa польський з рисом|c-roasted-tomato-soup із сирною грінкою"],
+["Овочевий крем-суп","b-pumpkin-cream гарбузовий|batat-soup з батату|b-mushroom-cream з печериць|e-cauliflower-soup із цвітної капусти"],
+["Картопляний суп","b-kartoflanka з кабаносами|w-potato-bacon-soup з беконом і сиром"],
+["Цезар","caesar салат з куркою|e-caesar-wrap рол у тортильї"],
+["Олівʼє","olivier з ковбасою|b-jarzynowa польський овочевий"],
+["Крабовий салат","crab-salad з рисом і кукурудзою|b-crab-avocado з авокадо"],
+["Салат з лососем","avo-salmon-salad з авокадо|b-salmon-egg-salad з яйцем і крем-сиром"],
+["Салат з тунцем","tuna-egg-salad з яйцем і огірком|b-pasta-tuna-salad з макаронами"],
+["Салат з куркою","b-chicken-pineapple з ананасом|b-chicken-cucumber-light легкий з огірком|e-smoked-chicken-salad з копченою куркою"],
+["Мімоза","mimosa із сайрою|b-sprats-layered зі шпротами"],
+["Помідори з мʼяким сиром","b-caprese капрезе з моцарелою|c-burrata-tomato з буратою"],
+["Чізкейк","cheesecake класичний|b-sernik польський сирник|e-oreo-cheesecake з Oreo без випікання"],
+["Тонкі млинці","b-crepes-nutella з Нутелою і бананом|nalesniki із сиром"],
+["Печиво із шоколадом","n-choc-chip американське|n-brownie-cookies брауні"],
+["Кекси","e-funfetti ванільні з посипкою|e-lemon-poppy лимонні з маком|b-mug-cake шоколадний у чашці"],
+["Яблучний пиріг","b-szarlotka насипний|n-apple-cocoa шоколадний без борошна"],
+["Пиріг із фруктами","e-apricot-cake з абрикосами|e-peach-yogurt-cake з персиками"],
+["Домашнє морозиво","b-nice-cream бананове|c-cottage-icecream із сиру й шоколаду|e-yogurt-bark заморожений йогурт"],
+["Торт без випікання","b-lazy-biscuit-cake з печива і сметани|n-banana-oat-cake бананово-вівсяний"],
+["Цукерки-трюфелі","n-truffles шоколадні|n-apple-truffles яблучні"],
+["Пончики","n-paczki з джемом|n-mekitsi болгарські на йогурті"],
+["Соус тартар","tartar класичний|b-yogurt-tartar легкий на йогурті"],
+["Солодкий соєвий соус","teriyaki-sauce теріякі|b-unagi унагі для ролів"],
+["Підлива","b-mushroom-gravy грибна|b-gravy мʼясна"],
+["Лимонад","d-lemonade класичний|d-lemonade-strawberry полуничний|d-lemonade-orange апельсиновий (фанта)|d-lemonade-ginger імбирний|d-lemonade-cucumber огірковий"],
+["Компот","d-kompot-apple яблучний|d-kompot-berry з ягід|d-kompot-strawberry полуничний"],
+["Морс","d-mors з журавлини|d-mors-currant зі смородини"],
+["Смузі","d-sm-strawberry полуниця й банан|d-sm-berry ягідний|d-sm-choco шоколадно-банановий|d-sm-green зелений зі шпинатом"],
+["Мілкшейк","d-milkshake ванільний|d-milkshake-choco шоколадний|d-milkshake-straw полуничний"],
+["Лате","d-latte гаряче|d-iced-latte з льодом"],
+["Какао й гарячий шоколад","d-cocoa какао з маршмелоу|d-hotchoc гарячий шоколад"],
+["Дайкірі","x-daiquiri класичний|x-strawdaiquiri полуничний"]];
+// VGB: id страви → її група {n назва, m [[id, підпис]…]}. Прихованих страв і груп з однієї страви тут немає
+const VGB={};for(const [n,l] of VGD){const m=l.split("|").map(x=>{const i=x.indexOf(" ");return [x.slice(0,i),x.slice(i+1)]}).filter(x=>BY[x[0]]);if(m.length>1){const g={n,m};for(const [id] of m)VGB[id]=g}}
+const vgW=n=>n+" "+(n%10==1&&n%100!=11?"варіант":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"варіанти":"варіантів");
+// Список страв → по одній картці на групу, на місці тієї варіації, яка її представляє. Якщо підійшла лише одна варіація, лишається вона сама під своєю назвою.
+// first: картку представляє перша за порядком (коли список відсортовано), інакше головна. first=2 (пошук): головна, але на місці першої знайденої
+function vgUp(l,first){const by=new Map();for(const r of l){const g=VGB[r.id];if(g){const a=by.get(g);a?a.push(r):by.set(g,[r])}}
+ const out=[];for(const r of l){const g=VGB[r.id],a=g&&by.get(g);if(!a||a.length<2){out.push(r);continue}
+  const c=first==1?r:g.m.map(x=>a.find(y=>y.id==x[0])).find(Boolean);if((first?a[0]:c)!=r)continue;const v=g.m.filter(x=>a.some(y=>y.id==x[0]));
+  out.push(Object.assign(Object.create(c),{n:g.n,d:v.map(x=>x[1]).join(" · ").replace(/^./,x=>x.toUpperCase()),vg:v.map(x=>x[0])}))}
+ return out}
+const vgIds=l=>l.flatMap(r=>r.vg||[r.id]);
+// Залишити в підказках одну варіацію з групи, найкращу за порядком: у них важлива саме нестача продуктів
+const vgOne=(l,f=x=>x)=>{const s=new Set();return l.filter(x=>{const g=VGB[f(x).id];return !g||!s.has(g)&&s.add(g)})};
+// Пошук: у «також є у складі» її не повторюємо.
+// Якщо слова запиту є в назві лише однієї варіації («філадельфія», «удон з креветками»), показуємо саме її
+function vgFind(o,q){const w=parseS(meanIn(q)).raw,nm={has:r=>w.length>0&&w.every(s=>nmS(r).includes(" "+s+" "))},hit=l=>{const m=new Map();for(const r of l){const g=VGB[r.id];if(g&&nm.has(r))m.set(g,(m.get(g)||0)+1)}return l.filter(r=>{const g=VGB[r.id];return !g||m.get(g)!=1||nm.has(r)})};
+ const s=new Set(o.main.map(r=>VGB[r.id]).filter(Boolean));o.also=vgUp(hit(o.also.filter(r=>!s.has(VGB[r.id]))),2);o.main=vgUp(hit(o.main),2);for(const k of ["part","alt"])o[k]=o[k].map(x=>[x[0],vgUp(x[1],2),...x.slice(2)]);return o}
+const vgChip=r=>r.vg?`<span class="vgc">${vgW(r.vg.length)}</span>`:"";
+const vgHTML=r=>{const g=VGB[r.id];return g?`<div class="vgs"><small>${esc(g.n)}: ${vgW(g.m.length)}</small><div class="vgr">${g.m.map(([id,t])=>`<button class="vgb${id==r.id?" on":""}" data-vg="${id}" aria-pressed="${id==r.id}">${imgOf(id)}<span>${esc(t[0].toUpperCase()+t.slice(1))}</span></button>`).join("")}</div></div>`:""};
+const vgSee=el=>{const b=el?.querySelector(".vgb.on"),x=b?.parentNode;if(x)x.scrollLeft=b.offsetLeft-x.offsetLeft-(x.clientWidth-b.offsetWidth)/2};
+// Перемкнути варіацію: та сама сторінка книги, інший рецепт
+function vgGo(id){const el=book.children[RI];if(!el||!BY[id]||RL[RI]==id)return;const x=el.querySelector(".vgr")?.scrollLeft||0,y=el.scrollTop;
+ RL[RI]=id;el.id="p-"+id;RENDERED.delete(RI);fill();el.scrollTop=y;const n=el.querySelector(".vgr");if(n)n.scrollLeft=x;el.querySelector(".vgb.on")?.focus({preventScroll:true});
+ for(const i of [RI-1,RI+1])if(RL[i]&&RENDERED.has(i))book.children[i].innerHTML=pageHTML(BY[RL[i]],i)}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-vg]");if(b){e.stopPropagation();vgGo(b.dataset.vg)}},true);
 // ── міст до хмари (cloud.js): лише у версії-сайті, в інших місцях нічого не робить
 self.CH={mergeMine,rpOut:()=>rpOut(),calMin:()=>dayAdd(dayStr(),-CALD),expPick,expList,day:dayStr,mergeAsk,askList,$,esc,toast,copy,local,BY,ING,alias:ING_MERGE,groups:GROUPS,get S(){return S},get P(){return P},
  img:id=>imgOf(id),open:(ids,id)=>openReader(ids,id,U.v),
@@ -6188,7 +6319,7 @@ function tdPool(c,f=TF,H=tdHas(c)){const on=H.map(([g,,,o])=>[g,o.filter(x=>f[g]
 const tdN=(c,H=tdHas(c))=>H.reduce((n,[g,,,o])=>n+o.filter(x=>TF[g].includes(x[0])).length,0);
 // Страви не повторюються, доки не випадуть усі з добірки
 function tdPick(c,pool){let l=pool.filter(r=>!c.seen.includes(r.id));if(!l.length){c.seen=[];l=pool.filter(r=>r.id!=c.cur);if(!l.length)l=pool}
- c.cur=l[Math.floor(Math.random()*l.length)].id;c.seen.push(c.cur)}
+ const u=vgUp(l),g=u[Math.floor(Math.random()*u.length)],v=g.vg||[g.id];c.cur=v[Math.floor(Math.random()*v.length)];c.seen.push(...VGB[c.cur]?VGB[c.cur].m.map(x=>x[0]):[c.cur])}
 function tdEmpty(c){
  if(c==tdH&&calLim()!=null&&!(TF.p.length&&!P.size)){CALALL=dayStr();const n=tdPool(c).length;CALALL="";if(n)return calHero()}
  const H=tdHas(c);if(TF.p.length&&!P.size)return `<div class="hero0"><span class="e">🧊</span><b>Холодильник ще порожній</b><p>Познач продукти, які маєш, і тут випадатиме щось із них.</p><button class="btn p" data-v="pantry">Заповнити холодильник</button></div>`;
@@ -6215,7 +6346,7 @@ function tdSheet(){tdS.innerHTML=`<div class="sheet" role="dialog" aria-label="�
 // Панель з усіма фільтрами: відкривається і з головної, і зі списку
 let tdC=tdH;
 const tdDraw=c=>{if(c==tdL)return tdSheet();const w=$("v-home").querySelector(".heroW");if(w)w.innerHTML=tdHome()};
-function tdFilt(){const H=tdHas(tdC),l=tdPool(tdC,TF,H),n=l.length,k=kindL(l),em=TF.p.length&&!P.size,y=tdFS.firstChild?.scrollTop||0;
+function tdFilt(){const H=tdHas(tdC),l=vgUp(tdPool(tdC,TF,H)),n=l.length,k=kindL(l),em=TF.p.length&&!P.size,y=tdFS.firstChild?.scrollTop||0;
  tdFS.innerHTML=`<div class="sheet" role="dialog" aria-label="Фільтри"><div class="grab"></div><h2 class="t2 tdt">Фільтри</h2><p class="sub tdh">Можна вибрати кілька одразу</p>${H.map(([g,e,t,o])=>`<h3><span class="e">${e}</span>${t}</h3><div class="chips">${o.map(x=>tdChip(g,x)).join("")}</div>`).join("")}<div class="foot"><button class="btn" data-tf="all="${tdN(tdC,H)?"":" disabled"}>Скинути</button><button class="btn p w" data-tfc${n||em?"":" disabled"}>${n?`Вибрати з ${n} ${tdGen(n,k)}`:em?"Холодильник порожній":"Нічого не знайдено"}</button></div></div>`;tdFS.firstChild.scrollTop=y}
 const tdGen=(n,k)=>({f:["страви","страв"],s:["соусу","соусів"],d:["напою","напоїв"],a:["коктейлю","коктейлів"],x:["рецепта","рецептів"]})[k][n%10==1&&n%100!=11?0:1];
 function tdClose(){tdS.hidden=tdFS.hidden=true}
@@ -6233,7 +6364,7 @@ tdClick(tdH,$("v-home"));tdClick(tdL,tdS);
 const tdFClose=()=>{if(tdFS.hidden)return;tdFS.hidden=true;tdDraw(tdC)};
 tdFS.addEventListener("click",e=>{const t=e.target,f=t.closest("[data-tf]");if(t==tdFS||t.closest("[data-tfc]"))return tdFClose();if(f){tdSet(f.dataset.tf);tdFilt();tdRe(tdFS,f)}});
 tdS.addEventListener("click",e=>{if(e.target==tdS)return tdClose();if(e.target.closest("[data-v]")){tdClose();go("pantry")}});
-$("v-list").addEventListener("click",e=>{if(!e.target.closest("[data-tdo]"))return;tdL.ids=LIST.map(r=>r.id);tdL.cur="";tdL.seen=[];tdSheet();tdS.hidden=false});
+$("v-list").addEventListener("click",e=>{if(!e.target.closest("[data-tdo]"))return;tdL.ids=vgIds(LIST);tdL.cur="";tdL.seen=[];tdSheet();tdS.hidden=false});
 addEventListener("popstate",tdClose);addEventListener("keydown",e=>{if(e.key=="Escape")tdFS.hidden?tdClose():tdFClose()});
 // ════════ раціон: розрахунок (без інтерфейсу, перевіряє plan.test.mjs) ════════
 // Межі: до 1 кг на тиждень (NHS), не менше 1200 ккал жінкам і 1500 чоловікам (AHA/ACC/TOS), набір +500 ккал (NHS), ІМТ 18,5–25 (ВООЗ).
@@ -6487,7 +6618,7 @@ const COVER={"Сніданок":["syrnyky","avo-toast","a-eggs-benedict"],"Ос�
 const SHORT={"Стріт-фуд і перекус":"Стріт-фуд","Основна страва":"Основні страви","Піца й випічка":"Піца й випічка","Суші й поке":"Суші й поке","Сніданок":"Сніданки","Суп":"Супи","Салат":"Салати","Десерт":"Десерти","Соус":"Соуси","Компоти, морси, узвар":"Компоти й морси","Безалкогольні коктейлі":"Безалкогольні"};
 let LIST=[],TITLE="Усі страви",RL=[],RI=0,NAV=[],dirty=false,HID="";
 const imgOf=(id,cls)=>hasPh(id)?`<img src="${esc(photo(id))}" alt="" loading="lazy" decoding="async"${cls?` class="${cls}"`:""}>`:`<div class="noph">${BIC[BY[id]?.b]||"🍽"}</div>`;
-const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>⏱ ${tm(r.t)}${nuOf(r)?` · ${nuTag(r)}`:""}${a18(r)?" · "+a18(r):""}${rate(r.id)?` · <span style="color:#ffae00">★ ${rate(r.id)}</span>`:""}${cooks().has(r.id)?` · <span style="color:#0b7a48">✓ ${cooks().get(r.id).n}×</span>`:""}</small></button>`;
+const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>${r.vg?vgW(r.vg.length)+" · ":""}⏱ ${tm(r.t)}${nuOf(r)?` · ${nuTag(r)}`:""}${a18(r)?" · "+a18(r):""}${rate(r.id)?` · <span style="color:#ffae00">★ ${rate(r.id)}</span>`:""}${cooks().has(r.id)?` · <span style="color:#0b7a48">✓ ${cooks().get(r.id).n}×</span>`:""}</small></button>`;
 const pickPh=ids=>ids.find(id=>BY[id]&&hasPh(id));
 function blockCover(b){return pickPh(COVER[b]||[])||pickPh(R.filter(r=>r.b==b).map(r=>r.id))}
 function moodOn(k){return k=="have"?U.have:k=="left"?U.left:k=="quick"?U.t=="15":U.tags.includes(k)}
@@ -6497,11 +6628,11 @@ function setMood(k){clearF();if(k=="have")U.have=true;else if(k=="left")U.left=t
 // ── головна
 function renderHome(){
  const RV=R.filter(visD);
- const can=P.size?RV.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t):[];
+ const can=P.size?vgUp(RV.filter(r=>!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t),1):[];
  const later=myList("w"),liked=myList("f");
  const fav=[...liked,...Object.entries(S.notes).filter(([id,n])=>BY[id]&&n.r>=4&&!mkOn(id,"f")).sort((a,b)=>b[1].r-a[1].r).map(([id])=>BY[id])];
- const trend=RV.filter(r=>r.id.startsWith("c-")).sort((a,b)=>hasPh(b.id)-hasPh(a.id));
- const quick=RV.filter(r=>r.t<=15).sort((a,b)=>hasPh(b.id)-hasPh(a.id)||a.t-b.t);
+ const trend=vgUp(RV.filter(r=>r.id.startsWith("c-")).sort((a,b)=>hasPh(b.id)-hasPh(a.id)));
+ const quick=vgUp(RV.filter(r=>r.t<=15).sort((a,b)=>hasPh(b.id)-hasPh(a.id)||a.t-b.t),1);
  const moods=MOODS.filter(m=>m[0]!="left"||S.left);
  const sec=(t,rs0,act,em,cl)=>{const rs=rs0.filter(r=>hasPh(r.id));return rs.length>=3?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico ${cl} e">${em}</span>${t}</h2>${act||""}</div><div class="car">${rs.slice(0,14).map(card).join("")}</div></div>`:""};
  const H={
@@ -6516,7 +6647,7 @@ function renderHome(){
  now:()=>P.size?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-te e">🧊</span>Можна зараз${frMany()?" · "+esc(frCur().name):""}</h2><button class="link" data-mood="have">Усі ${can.length}</button></div>${can.length?`<div class="car">${can.slice(0,14).map(card).join("")}</div>`:`<p class="sub">Поки нічого повністю. <button class="link" data-v="pantry">Глянь, чого бракує</button></p>`}</div>`:`<button class="summary" data-v="pantry"><span class="e">🧊</span><span><b>Що є в холодильнику?</b><small>Познач продукти, і я підкажу, що приготувати</small></span><span class="go">›</span></button>`,
  ct:countryTiles,
  cat:()=>{const l=lkShow("cat",BLOCKS);return l.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-ye e">📖</span>Розділи</h2><button class="link" data-all>Усі страви</button></div>
- <div class="cats">${l.map((b,i)=>{const c=blockCover(b);const n=RV.filter(r=>r.b==b).length;return `<button class="cat${lkWide("cat",l.length,i,b=="Основна страва")}" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>`:""},
+ <div class="cats">${l.map((b,i)=>{const c=blockCover(b);const n=vgUp(RV.filter(r=>r.b==b)).length;return `<button class="cat${lkWide("cat",l.length,i,b=="Основна страва")}" data-block="${esc(b)}">${c?`<img src="${esc(photo(c))}" alt="" loading="lazy">`:""}<em class="ce e">${BIC[b]||"🍽"}</em><span>${esc(SHORT[b]||b)}<i>${n} ${pl(n)}</i></span></button>`}).join("")}</div></div>`:""},
  kind:kindTiles,
  feed:()=>slot("feed"),
  fav:()=>sec("Твої улюблені",fav,"","❤️","c-pk"),
@@ -6548,6 +6679,7 @@ function openList(title,fixed){TITLE=title;FIXED=fixed||null;push();show("list")
 function renderList(){
  const my=FIXED?.my;LIST=my?myList(my):FIXED?FIXED.filter(r=>(!U.b||r.b==U.b)):filtered();const kd=FIXED?"f":U.kd,hidA=!FIXED&&kd=="f"?filtered(1).filter(r=>!vis(r)):[],hid=hidA.filter(r=>!visC(r)).length;if(!my&&!U.s&&!U.have&&!U.left)LIST=LIST.map((r,i)=>[r,i]).sort((a,b)=>(hasPh(b[0].id)-hasPh(a[0].id))||a[1]-b[1]).map(x=>x[0]);
  if(U.o&&!FIXED&&!U.s&&!U.have&&!U.left)LIST=ocSort(LIST);
+ if(!my)LIST=vgUp(LIST,U.s||U.have||U.left);
  const nf=FIXED?0:nFilters()-(U.b&&TITLE==(SHORT[U.b]||U.b)?1:0)-(U.tags.length==1&&TITLE==TAGS[U.tags[0]]?1:0)-(U.c&&TITLE==ctBy(U.c)?.n?1:0)-(U.o&&TITLE==ocBy(U.o)?.n?1:0)-(U.have&&TITLE=="З того, що є"?1:0)-(U.t=="15"&&TITLE=="До 15 хвилин"?1:0)-(U.kc&&TITLE==KCF.find(x=>x[0]==U.kc)[1]?1:0);
  const byBlock=!FIXED&&(kd=="f"||kd=="d")&&!U.b&&!U.s&&!U.have&&!U.left;
  let body;
@@ -6572,7 +6704,7 @@ $("v-list").addEventListener("click",e=>{const t=e.target;
 // ── фільтр (нижня панель)
 function openFilter(){renderFilter();$("fSheet").hidden=false;ctSee($("fSheet"));ocSee($("fSheet"))}
 function closeFilter(){$("fSheet").hidden=true}
-function renderFilter(){const cnt=filtered().length;
+function renderFilter(){const cnt=vgUp(filtered()).length;
  $("fBody").innerHTML=`<div class="grab"></div><h2 class="t2" style="text-align:center">Фільтр</h2>
  <h3><span class="e">📖</span>Розділ</h3><div class="chips">${[["","Усі"],...BLOCKS.map(b=>[b,SHORT[b]||b])].map(([v,l])=>`<button class="chip${U.b==v?" on":""}" data-fb="${esc(v)}">${esc(l)}</button>`).join("")}</div>
  <h3><span class="e">😋</span>Що хочеться</h3><div class="chips">${Object.entries(TAGS).map(([k,l])=>`<button class="chip${U.tags.includes(k)?" on":""}" data-ft="${k}">${l}</button>`).join("")}<button class="chip${U.have?" on":""}" data-fh>З того, що є</button>${S.left?`<button class="chip${U.left?" on":""}" data-fl>З залишків</button>`:""}</div>
@@ -6602,7 +6734,7 @@ function buildBook(){RENDERED=new Set();book.innerHTML=RL.map((id,i)=>`<div clas
  book.style.scrollSnapType="none";book.scrollLeft=RI*book.clientWidth;requestAnimationFrame(()=>{book.scrollLeft=RI*book.clientWidth;book.style.scrollSnapType="";fill()})}
 function fill(){const keep=new Set([RI-1,RI,RI+1].filter(i=>i>=0&&i<RL.length));
  for(const i of RENDERED)if(!keep.has(i)&&Math.abs(i-RI)>2){const el=book.children[i];if(el){el.innerHTML="";}RENDERED.delete(i)}
- for(const i of keep)if(!RENDERED.has(i)){book.children[i].innerHTML=pageHTML(BY[RL[i]],i);RENDERED.add(i)}
+ for(const i of keep)if(!RENDERED.has(i)){book.children[i].innerHTML=pageHTML(BY[RL[i]],i);RENDERED.add(i);vgSee(book.children[i])}
  $("cnt").textContent=(RI+1)+" з "+RL.length;document.querySelector(".rtop").classList.toggle("solid",(book.children[RI]?.scrollTop||0)>200);U.cur=RL[RI];
  const h="#r-"+RL[RI];if(location.hash!=h)history.replaceState(null,"",h)}
 book.addEventListener("scroll",e=>{if(e.target.classList?.contains("pg"))document.querySelector(".rtop").classList.toggle("solid",e.target.scrollTop>200)},{capture:true,passive:true});
@@ -6616,6 +6748,7 @@ function pageHTML(r,i){
  const nb=(x,j,cls,lab)=>x?`<button class="${cls}" data-flip="${j}">${hasPh(x.id)?`<img src="${esc(photo(x.id))}" alt="" loading="lazy">`:`<span class="pe e">${BIC[x.b]||"🍽"}</span>`}<span><small>${lab}</small><b>${esc(x.n)}</b></span><span class="ar">${cls?"›":"‹"}</span></button>`:"";
  return `${phHTML(r)}<div class="pc"><div class="in">
  <div class="kick"><span>${BIC[r.b]||"🍽"} ${esc(r.b)}</span><span>${ctTag(r.c)}</span>${a18(r)}</div><h1>${esc(r.n)}</h1>
+ ${vgHTML(r)}
  ${mkBar(r.id)}
  <div class="facts"><div class="fact c-or"><span class="e">⏱️</span><b>${tm(r.t)}</b><small>час</small></div><div class="fact c-bl"><span class="e">👥</span><b>${r.sv}</b><small>${r.sv==1?"порція":r.sv<5?"порції":"порцій"}</small></div><div class="fact c-te"><span class="e">${r.f>30?"❄️":"🧊"}</span><b>${r.f>30?Math.round(r.f/30)+" міс":r.f==0?"одразу":r.f+" "+dd(r.f)}</b><small>${r.f>30?"у морозилці":r.f==0?isDrink(r)?"пити":"їсти":"зберігається"}</small></div></div>
  ${nuHTML(r)}${calPg(r)}
@@ -6665,7 +6798,7 @@ let SRES=[];
 function openSearch(q){push();show("search");if(q!=null)$("q").value=q;renderSres();setTimeout(()=>$("q").focus(),60)}
 function renderSres(){const el=$("sres");const q=$("q").value.trim();SRES=[];
  if(!q){el.innerHTML=`<p class="sub" style="margin:4px 4px 14px">Пиши назву, продукт або просто опиши, чого хочеться: «малокалорійне на вечерю», «до футболу», «до 400 ккал із куркою». Напиши «щось з лососем» або «з яйцем і сиром», і першими будуть страви, де цей продукт головний. Помилки не страшні.</p><div class="chips">${SUG.map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;return}
- const was=SL[slK(q)],o=searchAll(was||q);const list0=l=>`<div class="list">${l.map(r=>mrow(r)).join("")}</div>`;const list=l=>{const g=byKind(l);return g.length<2&&(!g[0]||g[0][0]=="f")?list0(l):g.map(([k,x])=>`<h4 class="sgh"><span class="ico s ${KH[k][1]} e">${KH[k][0]}</span><span>${KH[k][2]} · ${x.length}</span></h4>`+list0(x)).join("")};const chips=n=>`<div class="chips">${SUG.slice(0,n).map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
+ const was=SL[slK(q)],o=vgFind(searchAll(was||q),was||q);const list0=l=>`<div class="list">${l.map(r=>mrow(r)).join("")}</div>`;const list=l=>{const g=byKind(l);return g.length<2&&(!g[0]||g[0][0]=="f")?list0(l):g.map(([k,x])=>`<h4 class="sgh"><span class="ico s ${KH[k][1]} e">${KH[k][0]}</span><span>${KH[k][2]} · ${x.length}</span></h4>`+list0(x)).join("")};const chips=n=>`<div class="chips">${SUG.slice(0,n).map(w=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
  const h4=(e,c,x)=>`<h4 class="sgh"><span class="ico s ${c} e">${e}</span><span>${x}</span></h4>`;
  const fix=o.fix.length?`<p class="sub" style="margin:0 4px 10px">Показую за словом «${o.fix.map(x=>esc(x[1])).join("», «")}».</p>`+meanChips(meanNearest(o.fix.map(x=>x[0]),4).map(x=>x[0]).filter(x=>norm(x)!=norm(o.fix[0][1])).slice(0,3)):"";
  const oc=(o.mean.length&&meanTiles(o)||ocFind(q))+(was?`<p class="sub" style="margin:0 4px 10px">Показую за твоїм вибором: «${esc(was)}». <button class="link" data-slx>Скинути</button></p>`:"")+meanLine(o);SRES=[...flatK(o.main),...flatK(o.also)];
@@ -6673,10 +6806,10 @@ function renderSres(){const el=$("sres");const q=$("q").value.trim();SRES=[];
   el.innerHTML=oc+`<div class="res-h"><b>Знайдено ${SRES.length} ${plL(SRES)}</b><button class="link" data-sall>Гортати як книгу ›</button></div>`+fix+
   (o.main.length?(two?h4("🎯","c-or",`Головний продукт: ${esc(o.lab)} · ${o.main.length}`):"")+list(o.main):"")+
   (o.also.length?h4("🧩","c-bl",`${o.main.length?"Також є":"Є"} у складі · ${o.also.length}`)+list(o.also):"");return}
- if(ocFind(q)&&!o.mean.length&&ocOf(q).length){SRES=ocOf(q);el.innerHTML=oc+list0(SRES);return}
+ if(ocFind(q)&&!o.mean.length&&ocOf(q).length){SRES=vgUp(ocOf(q));el.innerHTML=oc+list0(SRES);return}
  if(!o.any){el.innerHTML=`<div class="empty"><span class="e">🔍</span><b style="color:var(--ink)">Напиши продукт або страву</b></div>`+chips(6);return}
  const g=o.gone[0];const say=g?(g.msg?esc(g.msg):g.abs=="x"?`Книга складена без цього продукту: ${esc(g.lab)}.`:g.abs=="d"?`Такої страви в книзі поки немає: ${esc(g.lab)}.`:`Страв із цим продуктом поки немає: ${esc(g.lab)}.`):o.part.length&&!o.unk.length?"Страв, де все це разом, поки немає.":`Точної відповіді на «${esc(o.unk[0]||q)}» немає.`;
- const more=o.part.length?o.part:o.alt,hp=more.length?null:meanHelp(q,o);if(!g||g.abs!="v")meanMiss(q);SRES=[...new Set((hp?hp.groups:more).flatMap(x=>flatK(x[1])))];
+ const more=o.part.length?o.part:o.alt,hp=more.length?null:meanHelp(q,o);if(hp)hp.groups=hp.groups.map(x=>[x[0],vgUp(x[1],1)]);if(!g||g.abs!="v")meanMiss(q);SRES=[...new Set((hp?hp.groups:more).flatMap(x=>flatK(x[1])))];
  el.innerHTML=`<div class="empty"><span class="e">🔍</span><b style="color:var(--ink)">${say}</b></div>`+(hp?meanChips(hp.sug):"")+
   (more.length?more.map(([w,l])=>h4("💡","c-ye",o.part.length?`Окремо є: ${esc(w)}`:`Інші страви, які можуть підійти: ${esc(w)}`)+list(l)).join(""):hp.groups.map(([w,l])=>h4("💡","c-ye",esc(w))+list(l)).join(""))}
 let qT;$("q").addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(renderSres,160)});
@@ -6717,7 +6850,7 @@ function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();
 const BASIC=["eggs","milk","butter","cheese","potato","onion","carrot","rice","pasta","flour","soy","mayo","ketchup","bread","tomato","cucumber"];
 let PT="have",PQ="";const POPEN=new Set(["m"]);
 function renderPantry(){
- const nCan=P.size?R.filter(r=>visD(r)&&!miss(r).length).length:0;
+ const nCan=P.size?vgUp(R.filter(r=>visD(r)&&!miss(r).length)).length:0;
  const head=`<div class="wrap"><h1 class="t1"><span class="e">🧊</span> Холодильник</h1><p class="sub" style="margin-top:4px">Познач, що є вдома, і побачиш, що з цього приготувати.</p>
  ${frBar()}${buyBar()}${slot("fam")}<div class="seg"><button class="${PT=="have"?"on":""}" data-pt="have">✅ Що є · ${P.size}</button><button class="${PT=="ideas"?"on":""}" data-pt="ideas">👨‍🍳 Ідеї · ${nCan}</button></div>${PT=="ideas"?calNote():""}`;
  if(PT=="have"){
@@ -6733,12 +6866,12 @@ function renderPantry(){
   const ps=$("pSearch");ps.oninput=()=>{PQ=ps.value;clearTimeout(pT);pT=setTimeout(()=>{const pos=ps.selectionStart;renderPantry();const n=$("pSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
   return}
  let html=head;
- if(S.left&&BY[S.left.from]){const ideas=R.filter(r=>visD(r)&&leftHits(r)).map(r=>[r,miss(r)]).filter(([,m])=>m.length<=2).sort((a,b)=>leftHits(b[0])-leftHits(a[0])||a[1].length-b[1].length).slice(0,8);
+ if(S.left&&BY[S.left.from]){const ideas=vgOne(R.filter(r=>visD(r)&&leftHits(r)).map(r=>[r,miss(r)]).filter(([,m])=>m.length<=2).sort((a,b)=>leftHits(b[0])-leftHits(a[0])||a[1].length-b[1].length),x=>x[0]).slice(0,8);
   html+=`<h3 class="grp"><span class="ico s c-gr e">♻️</span>Із залишків після «${esc(BY[S.left.from].n)}»</h3><p class="sub" style="margin:-4px 4px 8px">Залишилось: ${S.left.keys.map(k=>esc(ING_N(k))).join(", ")||"нічого"}. <button class="link" data-lclear>Прибрати</button></p>
   ${ideas.length?`<div class="list">${ideas.map(([r,m])=>mrow(r,{subHTML:`<span class="need">${m.length?"Докупити: "+m.map(k=>esc(ING_N(k))).join(", "):"Усе є вдома"}</span>`})).join("")}</div>`:'<p class="sub">Ідей не знайшлось.</p>'}`}
  if(!P.size)html+=`<div class="empty"><span class="e">🧊</span>Спершу познач продукти у вкладці «Що є».</div>`;
- else{const dr=R.filter(r=>isDrink(r)&&!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t);const can=R.filter(r=>visD(r)&&!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t);
-  const near=R.filter(visD).map(r=>[r,miss(r)]).filter(([,m])=>m.length&&m.length<=2).sort((a,b)=>a[1].length-b[1].length).slice(0,30);
+ else{const dr=vgUp(R.filter(r=>isDrink(r)&&!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t),1);const can=vgUp(R.filter(r=>visD(r)&&!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t),1);
+  const near=vgOne(R.filter(visD).map(r=>[r,miss(r)]).filter(([,m])=>m.length&&m.length<=2).sort((a,b)=>a[1].length-b[1].length),x=>x[0]).slice(0,30);
   html+=`<h3 class="grp"><span class="ico s c-te e">👨‍🍳</span>Можна готувати зараз<i>${can.length}</i></h3>${can.length?`<div class="list">${can.map(r=>{const mo=missO(r);return mrow(r,{subHTML:mo.length?`<span class="need o">Можна й без: ${mo.map(k=>esc(ING_N(k))).join(", ")}</span>`:undefined,extra:(()=>{const tm=times(r);return (tm!=null&&tm<99?`<span class="tms">×${tm}</span>`:"")+(rate(r.id)?`<span class="stars">★ ${rate(r.id)}</span>`:"")})()})}).join("")}</div>`:'<p class="sub" style="margin:0 4px">Поки нічого повністю. Глянь нижче, чого бракує.</p>'}
   <h3 class="grp"><span class="ico s c-or e">🛒</span>Докупити 1–2 продукти</h3>${near.length?`<div class="list">${near.map(([r,m])=>mrow(r,{subHTML:`<span class="need">Бракує: ${m.map(k=>esc(ING_N(k))).join(", ")}</span>`,extra:`<button class="plus" data-add="${m.join(",")}" aria-label="Додати в покупки">+</button>`})).join("")}</div>`:'<p class="sub" style="margin:0 4px">Немає страв, де бракує лише 1–2 продуктів.</p>'}
   ${dr.length?`<h3 class="grp"><span class="ico s c-bl e">🥤</span>Напої з того, що є<i>${dr.length}</i></h3><div class="list">${dr.map(r=>mrow(r)).join("")}</div>`:""}`}
@@ -6764,7 +6897,7 @@ function addShop(keys){for(const k of keys){if(!S.shop.some(s=>s.k==k&&!s.done))
 function renderShop(){
  const open=S.shop.filter(s=>!s.done).length;$("shopN").hidden=!open;$("shopN").textContent=open;
  if(U.v!="shop")return;
- const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.filter(visD).map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length).slice(0,10):[];
+ const onL=new Set(S.shop.filter(x=>!x.done).map(x=>x.k));const ideas=P.size?R.filter(visD).map(r=>[r,miss(r).filter(k=>!onL.has(k))]).filter(([,m])=>m.length&&m.length<=3).sort((a,b)=>(rate(b[0].id)-rate(a[0].id))||a[1].length-b[1].length):[];ideas.splice(0,1e9,...vgOne(ideas,x=>x[0]).slice(0,10));
  $("v-shop").innerHTML=`<div class="wrap"><h1 class="t1"><span class="e">🛒</span> Покупки</h1><p class="sub" style="margin-top:4px">Познач куплене, і я запропоную додати його в холодильник${frMany()?" «"+esc(frCur().name)+"»":""}.</p>${frBar()}
  <form class="addf" id="addForm"><input id="addIn" placeholder="Додати продукт…" aria-label="Новий продукт" autocomplete="off"><button class="btn p"><span class="e">➕</span>Додати</button></form>${scCard("Додати за чеком або фото")}
  <div class="card" style="margin-top:4px">${S.shop.length?`<ul class="shopl">${S.shop.map(s=>`<li class="${s.done?"done":""}"><label><input type="checkbox" data-sid="${esc(s.id)}" ${s.done?"checked":""}><span class="e">${s.k?ie(s.k):"🛒"}</span>${esc(s.name)}</label><button class="x" data-del="${esc(s.id)}" aria-label="Видалити">×</button></li>`).join("")}</ul>`:'<p class="sub" style="text-align:center;padding:10px 0">Список порожній. Додай продукти з рецепта кнопкою «Додати в покупки» або вручну.</p>'}
@@ -6807,11 +6940,11 @@ let tT;
 function toast(t,undo){const el=$("toast");el.innerHTML=esc(t)+(undo?'<button class="link" id="undo">Повернути</button>':"");el.classList.add("on");el.style.pointerEvents=undo?"auto":"none";if(undo)$("undo").onclick=()=>{undo();el.classList.remove("on")};clearTimeout(tT);tT=setTimeout(()=>{el.classList.remove("on");el.style.pointerEvents="none"},undo?5000:2400)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Скопійовано")}catch(e){toast("Не вдалося скопіювати")}}
 addEventListener("claude:export",e=>e.detail.setRows("#v-home",R.map(r=>({"Страва":r.n,"Розділ":r.b,"Кухня":r.c,"Час":tm(r.t),"Порцій":r.sv,"Зберігання":keep(r.f),"Теги":r.tg.map(t=>TAGS[t]).join(", "),"Продукти":r.i.map(x=>ING_N(x.k)+" "+x.q).join("; "),"Кроки":r.s.join(" "),"Моя оцінка":rate(r.id)||"","Моя нотатка":S.notes[r.id]?.n||""}))));
-function route(){const h=location.hash.slice(1);if(h.startsWith("r-")&&BY[h.slice(2)]){const id=h.slice(2);const b=BY[id].b;const ids=R.filter(r=>r.b==b).map(r=>r.id);NAV=[];openReader(ids,id,"home");NAV=[{v:"home",top:0,title:"",fixed:null,f:{kd:"f",q:"",b:"",c:"",t:"",s:"",tags:[],have:false,left:false},rl:[],ri:0,sq:""}];return true}
+function route(){const h=location.hash.slice(1);if(h.startsWith("r-")&&BY[h.slice(2)]){const id=h.slice(2);const b=BY[id].b;const ids=vgUp(R.filter(r=>r.b==b)).map(r=>VGB[id]&&VGB[r.id]==VGB[id]?id:r.id);NAV=[];openReader(ids,id,"home");NAV=[{v:"home",top:0,title:"",fixed:null,f:{kd:"f",q:"",b:"",c:"",t:"",s:"",tags:[],have:false,left:false},rl:[],ri:0,sq:""}];return true}
  if(["pantry","shop","mine"].includes(h)){go(h);return true}return false}
 addEventListener("hashchange",()=>route());
 const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show("home")};
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=50"></script></body></html>
+<script type="module" src="cloud.js?v=51"></script></body></html>
