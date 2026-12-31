@@ -674,6 +674,15 @@ html.rot.rr{--rot:90deg;--st:env(safe-area-inset-right,0px)}
 /* hidden по одній осі Chromium рахує в осях екрана, а не книги, і прокрутка глохне */
 .rot .view,.rot .pg,.rot .book{overflow:auto}
 .rot .pg{overscroll-behavior:auto}
+/*cards*/
+.cc{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:164px}.cc .im{flex:none;width:100%;height:116px}
+.cc b{flex:none;-webkit-line-clamp:3;margin:9px 9px 0}
+.cc small{flex:none;align-items:baseline;justify-content:space-between;gap:0 4px;flex-wrap:wrap;white-space:nowrap;line-height:17px;margin:auto 9px 0;padding-top:4px}.cc small .kc{color:var(--mut);font-size:11.5px}
+.ccv{position:absolute;left:7px;right:7px;bottom:7px;display:flex;flex-wrap:wrap;gap:4px}
+.ccv span{height:21px;padding:0 7px;border-radius:7px;background:rgba(255,255,255,.94);color:var(--vio);font:700 11.5px/21px var(--f);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.ccv .str{color:#8a5a00}.ccv .dn{color:#0b7a48}.ccv .a18{background:#ffe1e6;color:#b3123a}
+@media (min-width:760px) and (min-height:500px){.cc{width:190px}.cc .im{height:136px}}
+/*/cards*/
 /*pills*/
 .pills{--c:3;--g:6px;display:flex;flex-wrap:wrap;gap:var(--g);margin:12px 0}.pills:empty{display:none}
 .pill{flex:1 0 calc((100% - (var(--c) - 1)*var(--g))/var(--c) - .1px);min-width:0;height:auto;min-height:58px;flex-direction:column;justify-content:flex-start;gap:3px;padding:8px 3px;border-radius:14px;font:700 11.5px/1.2 var(--f);text-align:center}
@@ -6968,7 +6977,7 @@ const RPSW={"b":"🍳",l:"🍲",x:"🥗",d:"🍽️",s:"🍎"};
 function rpHome(){const m=rpCur(),v=m&&rpOf(m.id);
  if(!m||!v?.g||!rpLive(v.p))return `<button class="tool lkgo rph" data-rp><span class="ico c-gr e">🥗</span><span><b>Мій раціон</b><small>${v?.p?"Скласти меню на новий тиждень":"Меню на день і тиждень під твою вагу й ціль"}</small></span><span class="go">›</span></button>`;
  const i=rpIdx(v.p),d=v.p.days[i];
- return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🥗</span>Раціон на сьогодні${rpAll().length>1?" · "+esc(m.n):""}</h2><button class="link" data-rp>${rpK(rpSum(d,id=>NUT[id])[0])} ккал ›</button></div><div class="car">${d.map(x=>{const r=BY[x.id];return `<button class="cc" data-rpo="${i}:${x.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>${RPS[x.s]} · ${rpKc(x)} ккал</small></button>`}).join("")}</div></div>`}
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🥗</span>Раціон на сьогодні${rpAll().length>1?" · "+esc(m.n):""}</h2><button class="link" data-rp>${rpK(rpSum(d,id=>NUT[id])[0])} ккал ›</button></div><div class="car">${d.map(x=>{const r=BY[x.id];return `<button class="cc" data-rpo="${i}:${x.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small><span>${RPS[x.s]}</span><span class="kc">${rpKc(x)} ккал</span></small></button>`}).join("")}</div></div>`}
 const rpMine=()=>`<button class="tool lkgo" data-rp><span class="ico c-gr e">🥗</span><span><b>Мій раціон</b><small>Меню на день і тиждень під твою вагу й ціль</small></span><span class="go">›</span></button>`;
 
 // ── екран
@@ -7094,7 +7103,9 @@ const COVER={"Сніданок":["syrnyky","avo-toast","a-eggs-benedict"],"Ос�
 const SHORT={"Стріт-фуд і перекус":"Стріт-фуд","Основна страва":"Основні страви","Піца й випічка":"Піца й випічка","Суші й поке":"Суші й поке","Сніданок":"Сніданки","Суп":"Супи","Салат":"Салати","Десерт":"Десерти","Соус":"Соуси","Компоти, морси, узвар":"Компоти й морси","Безалкогольні коктейлі":"Безалкогольні"};
 let LIST=[],TITLE="Усі страви",RL=[],RI=0,NAV=[],dirty=false,HID="";
 const imgOf=(id,cls)=>hasPh(id)?`<img src="${esc(photo(id))}" alt="" loading="lazy" decoding="async"${cls?` class="${cls}"`:""}>`:`<div class="noph">${BIC[BY[id]?.b]||"🍽"}</div>`;
-const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>${r.vg?vgW(r.vg.length)+" · ":""}⏱ ${tm(r.t)}${nuOf(r)?` · ${nuTag(r)}`:""}${a18(r)?" · "+a18(r):""}${rate(r.id)?` · <span style="color:#ffae00">★ ${rate(r.id)}</span>`:""}${cooks().has(r.id)?` · <span style="color:#0b7a48">✓ ${cooks().get(r.id).n}×</span>`:""}</small></button>`;
+const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}${ccV(r)}</div><b>${esc(r.n)}</b><small><span>⏱ ${tm(r.t)}</span>${nuTag(r,"kc")}</small></button>`;
+// позначки на фото: варіанти, 18+, своя оцінка, скільки разів готували. Під фото лише назва, час і ккал
+const ccV=r=>{const x=(r.vg?`<span>${vgW(r.vg.length)}</span>`:"")+a18(r)+(rate(r.id)?`<span class="str">★ ${rate(r.id)}</span>`:"")+(cooks().has(r.id)?`<span class="dn">✓ ${cooks().get(r.id).n}×</span>`:"");return x&&`<div class="ccv">${x}</div>`};
 const pickPh=ids=>ids.find(id=>BY[id]&&hasPh(id));
 function blockCover(b){return pickPh(COVER[b]||[])||pickPh(R.filter(r=>r.b==b).map(r=>r.id))}
 function moodOn(k){return k=="have"?U.have:k=="left"?U.left:k=="quick"?U.t=="15":U.tags.includes(k)}
@@ -7429,4 +7440,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=62"></script></body></html>
+<script type="module" src="cloud.js?v=63"></script></body></html>
