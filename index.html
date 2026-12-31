@@ -152,13 +152,13 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 #tdFilt .tdt,#tdFilt .tdh{text-align:center}#tdFilt .tdt{margin-top:8px}#tdFilt h3{margin:14px 0 8px}
 /* кінець today.css */
 /* рулетка */
-.wlw{position:relative;width:min(100%,400px,calc(52*var(--vh)));aspect-ratio:1;margin:26px auto 0}
+.wlw{position:relative;width:min(100%,400px,calc(52*var(--vh)));aspect-ratio:1;margin:32px auto 0}
 .wld{position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 36px -14px rgba(120,30,0,.55);will-change:transform;cursor:pointer}
 .wld svg{position:absolute;inset:0;width:100%;height:100%}
 .wlp{position:absolute;display:grid;place-items:center;container-type:size}
 .wlp img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;box-shadow:0 3px 8px rgba(60,20,0,.35)}
 .wlp i{font-style:normal;font-size:64cqw;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-.wlt{position:absolute;left:50%;top:-15px;width:34px;transform:translateX(-50%);transform-origin:50% 27%;filter:drop-shadow(0 4px 5px rgba(60,20,0,.4));pointer-events:none}
+.wlt{position:absolute;left:50%;top:-23px;width:34px;transform:translateX(-50%);transform-origin:50% 33%;filter:drop-shadow(0 4px 5px rgba(60,20,0,.4));pointer-events:none}
 .wlh0{position:absolute;left:37%;top:37%;width:26%;height:26%;border-radius:50%;background:var(--card);color:var(--acc-d);font:900 17px/1 var(--fd);box-shadow:0 0 0 5px rgba(255,255,255,.45),0 8px 18px -4px rgba(60,20,0,.5),0 -4px 0 rgba(0,0,0,.06) inset}
 .wlgo .wlh0{color:var(--mut)}.wlgo .wla,.wlgo .list,.wlgo .lhead{opacity:.45;pointer-events:none}
 .wln{min-height:52px;margin:14px 0 8px;display:flex;align-items:center;justify-content:center;font:900 20px/1.2 var(--fd);letter-spacing:-.015em;text-align:center}
@@ -7170,15 +7170,31 @@ function wlWheel(){const demo=!WL.length,items=demo?["🍕","🍣","🍔","🥗"
  const s=.92*Math.sin(Math.PI/n),r=n==1?13.5:Math.min(13.5,42*s/(1+s)),c=43-r;
  const pl8=items.map((k,i)=>{const a=P2*(i+.5)/n,[x,y]=n==1?[50,50-c]:xy(a,c);return `<span class="wlp" style="left:${x-r}%;top:${y-r}%;width:${2*r}%;height:${2*r}%;transform:rotate(${n==1?0:360*(i+.5)/n}deg)">${demo?`<i class="e">${k}</i>`:wlImg(k)}</span>`}).join("");
  const lamps=Array.from({length:24},(_,i)=>{const[x,y]=xy(P2*i/24,47.4);return `<circle cx="${x}" cy="${y}" r=".85" fill="${i%2?"#fff":"#ffe08a"}"/>`}).join("");
- return `<div class="wlw${demo?" demo":""}"><div class="wld" id="wlD" style="transform:rotate(${WA}deg)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#e2401f"/>${sec}${n>1?items.map((k,i)=>`<path d="M50 50L${xy(P2*i/n,45)}" stroke="#fff" stroke-width=".7"/>`).join(""):""}<circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width=".9"/>${lamps}</svg>${pl8}</div><svg class="wlt" id="wlT" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46 5 18a17 17 0 1 1 30 0z" fill="#fff"/><path d="M20 40 8.500 17a13 13 0 1 1 23 0z" fill="#221a14"/><circle cx="20" cy="13" r="5" fill="#ffb800"/></svg><button class="wlh0" ${n>1&&!demo?"data-wlspin":"data-wladd"}>${n>1&&!demo?"Крути":"Додай"}</button></div>`}
+ return `<div class="wlw${demo?" demo":""}"><div class="wld" id="wlD" style="transform:rotate(${WA}deg)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#e2401f"/>${sec}${n>1?items.map((k,i)=>`<path d="M50 50L${xy(P2*i/n,45)}" stroke="#fff" stroke-width=".7"/>`).join(""):""}<circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width=".9"/>${lamps}</svg>${pl8}</div><svg class="wlt" id="wlT" viewBox="0 -9 40 57" aria-hidden="true"><path d="M20 46 5 18a17 17 0 1 1 30 0z" fill="#fff"/><path d="M20 40 8.500 17a13 13 0 1 1 23 0z" fill="#221a14"/><circle cx="20" cy="13" r="5" fill="#ffb800"/></svg><button class="wlh0" ${n>1&&!demo?"data-wlspin":"data-wladd"}>${n>1&&!demo?"Крути":"Додай"}</button></div>`}
 function wlTick(){return !WL.length?"Рулетка чекає на страви":WL.length<2?"Додай ще хоча б одну страву":WLAST?`Випало: ${WLAST}`:"Що ж сьогодні буде?"}
 function renderWheel(){if(WSPIN)return;const V=$("v-wheel"),n=WL.length;
- V.innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>Рулетка страв</h2><span class="sp"></span></div>
+ V.innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>Рулетка страв</h2>${wlSndBtn()}</div>
  <div class="wrap" style="padding-top:4px">${wlWheel()}<p class="wln" id="wlN">${esc(wlTick())}</p>
  <button class="btn${n<2?" p":""} wla" data-wladd><span class="e">➕</span>Додати страви</button>
  ${n?`<div class="lhead"><span class="sub">На рулетці ${n} ${pl(n)}</span><button class="link" data-wlclr>Очистити</button></div><div class="list">${WL.map((k,i)=>{const r=wlR(k),g=wlG(k);return `<div class="mrow wlr"><span class="wlc" style="background:${wlCol(i,n)}"></span><${r?`button class="mr" data-wlo="${esc(k)}"`:'div class="mr"'}>${r?thumb(r):'<span class="th th0 e">🍽️</span>'}<span class="mb"><b>${esc(wlN(k))}</b><span class="mm">${r?g?`<span class="vgc">${vgW(g.m.length)}</span>`:`<span>⏱ ${tm(r.t)}</span>${a18(r)}`:"<span>Власний варіант</span>"}</span></span></${r?"button":"div"}><button class="wlx" data-wlx="${esc(k)}" aria-label="Прибрати: ${esc(wlN(k))}">×</button></div>`}).join("")}</div>`
  :`<p class="sub wls">Подобається кілька страв одразу або в компанії кожен хоче своє? Додай усі варіанти, крути, і рулетка вибере один. Шанси в усіх однакові.</p>`}</div>`}
+const wlSndBtn=()=>`<button class="ib" data-wlsnd aria-pressed="${WLSND}" aria-label="Звук рулетки"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="${WLSND?"M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11":"M16 9.500l5 5M21 9.500l-5 5"}"/></svg></button>`;
 function openWheel(){closeFilter();push();show("wheel");$("v-wheel").scrollTop=0}
+
+// ── звук: клацання на кожній лампочці обода і фанфари, коли страва випала. Увесь звук розписано наперед за годинником аудіо
+const WLEASE=3.6,WLPEG=15;let WLSND=1,wlAC=null,wlOut=null,wlST;try{if(localStorage.getItem(WLK+".snd")=="0")WLSND=0}catch(e){}
+// Секунди від старту, коли під стрілкою проходить чергова лампочка. На великій швидкості частину пропускаємо
+function wlTicks(from,turn,dur){const o=[];let last=-1;for(let a=(Math.floor(from/WLPEG)+1)*WLPEG;a<from+turn;a+=WLPEG){const t=dur*(1-Math.pow(1-(a-from)/turn,1/WLEASE));if(t-last>=.045){o.push(t);last=t}}return o}
+function wlScore(ac,out,at,ticks,win,skip=0){const n=Math.ceil(ac.sampleRate*.035),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++){const t=i/ac.sampleRate;d[i]=(Math.sin(2*Math.PI*1900*t)*.6+Math.sin(2*Math.PI*3100*t)*.25+(Math.random()*2-1)*.25)*Math.exp(-t*170)}
+ for(const t of ticks)if(t>=skip){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=.5;s.connect(g).connect(out);s.start(at+t)}
+ [[0,523.25,.16],[.12,659.25,.16],[.24,783.99,.16],[.36,1046.5,.9],[.36,783.99,.9],[.36,659.25,.9]].forEach(([t,f,l])=>{for(const [w,k,v] of [["triangle",1,.2],["sine",2,.05]]){const o=ac.createOscillator(),g=ac.createGain(),x=at+win+t;o.type=w;o.frequency.value=f*k;g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(v,x+.012);g.gain.exponentialRampToValueAtTime(.001,x+l+.15);o.connect(g).connect(out);o.start(x);o.stop(x+l+.2)}})}
+// playback: інакше iPhone у беззвучному режимі мовчить. Після звуку повертаємо як було, якщо не грає таймер
+const wlSess=t=>{try{if(navigator.audioSession&&!(tA&&!tA.paused))navigator.audioSession.type=t}catch(e){}};
+function wlHush(){clearTimeout(wlST);if(wlOut){wlOut.disconnect();wlOut=null}if(wlAC&&wlAC.state=="running")wlAC.suspend().catch(()=>{});wlSess("auto")}
+async function wlPlay(t0,ticks,win){if(!WLSND)return;wlHush();try{wlSess("playback");wlAC=wlAC||new (window.AudioContext||window.webkitAudioContext)();
+ const out=wlOut=wlAC.createGain();out.connect(wlAC.destination);await wlAC.resume();if(wlOut!=out)return;
+ const gone=(performance.now()-t0)/1000;wlScore(wlAC,out,wlAC.currentTime-gone,ticks,win,gone);wlST=setTimeout(wlHush,(win-gone+2)*1000)}catch(e){wlHush()}}
 
 // ── обертання: спершу чесно обираємо переможця, потім докручуємо колесо до його сектора
 const wlRnd=n=>{const m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
@@ -7186,11 +7202,12 @@ const wlAt=(A,n)=>Math.floor((((-A)%360+360)%360)/(360/n))%n;
 function wlSpin(){const n=WL.length;if(WSPIN||n<2)return;const D=$("wlD"),T=$("wlT"),N=$("wlN"),V=$("v-wheel");
  const w=wlRnd(n),a=360/n,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,from=((WA%360)+360)%360,end=360-(w+.18+Math.random()*.64)*a;
  const turn=((end-from)%360+360)%360+360*(calm?1:6+wlRnd(2)),dur=calm?1600:5200,id=WSPIN=Math.random()+1,t0=performance.now();
- let last=-1,kick=0;V.scrollTo({top:0,behavior:"smooth"});V.classList.add("wlgo");$("toast").classList.remove("on");
+ let last=-1,peg=-1,kick=0;wlPlay(t0,wlTicks(from,turn,dur/1000),dur/1000+.6);V.scrollTo({top:0,behavior:"smooth"});V.classList.add("wlgo");$("toast").classList.remove("on");
  const stop=()=>{WSPIN=0;V.classList.remove("wlgo")};
- const step=t=>{if(WSPIN!=id)return;if(U.v!="wheel"||!D.isConnected){stop();return}
-  const p=Math.min(1,Math.max(0,(t-t0)/dur));WA=from+turn*(1-Math.pow(1-p,3.6));D.style.transform=`rotate(${WA}deg)`;
-  const i=wlAt(WA,n);if(i!=last){if(last>=0){kick=1;if(p>.35)navigator.vibrate?.(6)}last=i;N.textContent=wlN(WL[i])}
+ const step=t=>{if(WSPIN!=id)return;if(U.v!="wheel"||!D.isConnected){stop();wlHush();return}
+  const p=Math.min(1,Math.max(0,(t-t0)/dur));WA=from+turn*(1-Math.pow(1-p,WLEASE));D.style.transform=`rotate(${WA}deg)`;
+  const i=wlAt(WA,n);if(i!=last){if(last>=0&&p>.35)navigator.vibrate?.(6);last=i;N.textContent=wlN(WL[i])}
+  const j=Math.floor(WA/WLPEG);if(j!=peg){if(peg>=0)kick=1;peg=j}
   kick*=.86;T.style.transform=`translateX(-50%) rotate(${-24*kick}deg)`;
   if(p<1)return requestAnimationFrame(step);
   T.style.transform="";WA%=360;WLAST=wlN(WL[w]);N.classList.add("win");navigator.vibrate?.(60);
@@ -7204,14 +7221,15 @@ function wlWin(k){const r=wlR(k),m=r&&!wlG(k)&&P.size?miss(r):null,more=WL.lengt
  wlS.innerHTML=`<div class="wlf" aria-hidden="true">${conf}</div><div class="sheet" role="dialog" aria-label="Випало: ${esc(wlN(k))}"><div class="grab"></div><h2 class="t2 wlwt"><span class="e">🎉</span> Рулетка вибрала!</h2>
  <div class="hero">${r?hasPh(r.id)?`<img src="${esc(photo(r.id))}" alt="">`:`<span class="noph e">${BIC[r.b]||"🍽"}</span>`:'<span class="noph e">🍽️</span>'}<span class="hc"><b>${esc(wlN(k))}</b>${r?`<small>${wlG(k)?`<span>${vgW(wlG(k).m.length)}, обереш у рецепті</span>`:`<span>⏱ ${tm(r.t)}</span>${a18(r)}<span>${ctTag(r.c)}</span><span>🍽 ${r.sv} порц.</span>`}</small>`:""}${!m?"":!m.length?'<span class="tdm ok">✓ Є всі продукти</span>':m.length<3?`<span class="tdm">Бракує: ${esc(m.map(tdIng).join(", "))}</span>`:""}</span></div>
  <div class="foot wlft"><button class="btn p" ${r?`data-wlgo="${esc(k)}"`:"data-wlok"}>${r?kindOf(r)=="f"?"Готуємо цю страву":"Готуємо це":"Так і зробимо"}</button><div><button class="btn w" data-wlre>↻ Ще раз</button>${more?`<button class="btn w" data-wlno="${esc(k)}">Прибрати і ще раз</button>`:""}</div></div></div>`;wlS.hidden=false}
-const wlClose=()=>{wlS.hidden=true;wlS.innerHTML=""};
+const wlClose=()=>{if(!wlS.hidden)wlHush();wlS.hidden=true;wlS.innerHTML=""};
 wlS.addEventListener("click",e=>{const t=e.target,go=t.closest("[data-wlgo]"),no=t.closest("[data-wlno]");
  if(go){const id=wlR(go.dataset.wlgo).id;wlClose();return openReader([id],id,"wheel")}
  if(no){wlDel(no.dataset.wlno);wlClose();renderWheel();return wlSpin()}
  if(t.closest("[data-wlre]")){wlClose();return wlSpin()}
  if(t==wlS||t.closest("[data-wlok]"))wlClose()});
 addEventListener("popstate",wlClose);addEventListener("keydown",e=>{if(e.key=="Escape"&&!wlS.hidden)wlClose()});
-$("v-wheel").addEventListener("click",e=>{const t=e.target;if(t.closest("[data-back]"))return back();if(WSPIN)return;
+$("v-wheel").addEventListener("click",e=>{const t=e.target;if(t.closest("[data-back]"))return back();const sn=t.closest("[data-wlsnd]");if(sn){WLSND=WLSND?0:1;try{localStorage.setItem(WLK+".snd",WLSND)}catch(e){}if(!WLSND)wlHush();sn.outerHTML=wlSndBtn();return}
+ if(WSPIN)return;
  if(t.closest("[data-wlspin]"))return wlSpin();if(t.closest("[data-wladd]"))return openWadd();
  const x=t.closest("[data-wlx]"),o=t.closest("[data-wlo]");
  if(x||t.closest("[data-wlclr]")){const was=[...WL];x?wlDel(x.dataset.wlx):wlSave([]);renderWheel();return toast(x?"Прибрано з рулетки":"Рулетку очищено",()=>{wlSave(was);if(U.v=="wheel")renderWheel()})}
@@ -7597,4 +7615,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=65"></script></body></html>
+<script type="module" src="cloud.js?v=66"></script></body></html>
