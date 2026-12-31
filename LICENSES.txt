@@ -23,3 +23,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Смайлики: emoji/LICENSE.txt. Розпізнавання за фото: ai/LICENSES.txt.
+
+Шрифт напису на своїх продуктах: Oswald, © The Oswald Project Authors (https://github.com/googlefonts/OswaldFont), SIL Open Font License 1.1 (https://openfontlicense.org).
