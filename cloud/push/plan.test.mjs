@@ -9,3 +9,4 @@ test("свій продукт, нуль, чужі ключі й сміття",()
 test("порожньо = мовчимо",()=>a.equal(message(B,H({eggs:{a:T}}),{},T).msg,null));
 test("лише справжні служби сповіщень",()=>{const s=e=>goodSub({e,p:"a",a:"b"});a.ok(s("https://web.push.apple.com/x"));a.ok(s("https://fcm.googleapis.com/fcm/send/x"));a.ok(!s("https://evil.com/push.apple.com"));a.ok(!s("https://evilpush.apple.com.ru/x"));a.ok(!s("http://web.push.apple.com/x"));a.ok(!s("https://169.254.169.254/"))});
 test("день у Варшаві",()=>a.equal(todayIn("Europe/Warsaw",new Date("2026-12-24T23:30:00Z")),"2026-12-25"));
+test("термін свого продукту рахує й робот",()=>{const d=s=>dueIn(B,{stock:{my_7:{a:"2026-12-20"}},custom:{my_7:{n:"Кокосове",g:"b",w:"r",...s}}},"h",T).map(x=>x.left);a.deepEqual(d({s:5}),[1]);a.deepEqual(d({s:60}),[]);a.deepEqual(d({}),[])});

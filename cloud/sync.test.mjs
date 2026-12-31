@@ -23,3 +23,5 @@ test("терміни: туди й назад, окремі зміни, сміт�
 const y=homeOf({...s,qty:{milk:{n:300,u:"мл"}},exp:{milk:{a:"2026-12-20",o:"2026-12-24"},eggs:{}}},P);a.deepEqual(diffHome(h,y),[[["stock","eggs","a"],undefined],[["stock","milk","n"],{inc:-200}],[["stock","milk","d"],undefined],[["stock","milk","o"],"2026-12-24"]]);
 a.deepEqual(readHome({stock:{eggs:{a:"<b>",d:"2026-99-01",w:"q",o:5}},dl:{x:{id:"x_1",nm:{a:1},n:1,ts:1}}}).stock,{eggs:{}})});
 test("стара версія бачить лише кількість",()=>{const x={...E(),stock:{a:{n:2,u:"г",d:"2026-12-28"}}},y={...E(),stock:{a:{}}};a.deepEqual(diffHome(x,y),[[["stock","a"],{}]])});
+test("свій продукт із картинкою: поля доходять, сміття ні",()=>{const c={k:"my_1",n:"Кокосове",g:"b",i:"tall",c:"green",s:150,w:"r",u:"шт",t:"Кокос",e:"milk"};const h=readHome(homeOf(S({custom:[c]}),new Set(["my_1"])),{ing:{milk:[]},groups:{b:1}});a.deepEqual(h.custom.my_1,c);a.deepEqual(diffHome(h,homeOf(S({custom:[{...c}]}),new Set(["my_1"]))),[]);
+ a.deepEqual(readHome({custom:{my_1:{n:"x",g:"b",i:'"><img',c:5,s:1e9,w:"q",u:"<b>",t:"",e:"my_2",z:1}}}).custom.my_1,{g:"b",k:"my_1",n:"x"})});
