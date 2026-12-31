@@ -6975,7 +6975,7 @@ function renderHome(){
  feed:()=>slot("feed"),
  fav:()=>sec("Твої улюблені",fav,"","❤️","c-pk"),
  trend:()=>sec("Тренди TikTok",trend,`<button class="link" data-trend>Усі</button>`,"🔥","c-or"),
- tool:()=>{const l=lkShow("tool",Object.keys(LKT));return l.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🧑‍🍳</span>Помічники</h2></div><div class="tools">${l.map((k,i)=>{const[e,c,n,d]=LKT[k];return `<button class="tool" data-tool="${k}"${l.length%2&&i==l.length-1?' style="grid-column:1/-1"':""}><span class="ico ${c} e">${e}</span><span><b>${n}</b><small>${d}</small></span></button>`}).join("")}</div></div>`:""},
+ tool:()=>{const l=lkShow("tool",Object.keys(LKT));return l.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🧑‍🍳</span>Помічники</h2></div><div class="tools">${l.map((k,i)=>{const[e,c,n,d]=LKT[k];return `<button class="tool" data-tool="${k}"${l.length%2&&i==l.length-1?' style="grid-column:1/-1;justify-content:center"':""}><span class="ico ${c} e">${e}</span><span><b>${n}</b><small>${d}</small></span></button>`}).join("")}</div></div>`:""},
  quick:()=>sec("Швидко, до 15 хвилин",quick,`<button class="link" data-mood="quick">Усі</button>`,"⚡","c-ye")};
  $("v-home").innerHTML=`<div class="wrap">
  <div class="top"><h1 class="t1"><span class="e">🍜</span>Чушаньє</h1><p>Що сьогодні смачненького? Обирай і готуй!</p>
