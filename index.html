@@ -151,6 +151,35 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 #tdSheet .tdt{margin:8px 0 14px;text-align:center}#tdSheet .foot{margin-top:16px}#tdSheet .hero img{aspect-ratio:16/10}
 #tdFilt .tdt,#tdFilt .tdh{text-align:center}#tdFilt .tdt{margin-top:8px}#tdFilt h3{margin:14px 0 8px}
 /* кінець today.css */
+/* рулетка */
+.wlw{position:relative;width:min(100%,400px,calc(52*var(--vh)));aspect-ratio:1;margin:26px auto 0}
+.wld{position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 36px -14px rgba(120,30,0,.55);will-change:transform;cursor:pointer}
+.wld svg{position:absolute;inset:0;width:100%;height:100%}
+.wlp{position:absolute;display:grid;place-items:center;container-type:size}
+.wlp img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;box-shadow:0 3px 8px rgba(60,20,0,.35)}
+.wlp i{font-style:normal;font-size:64cqw;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.wlt{position:absolute;left:50%;top:-15px;width:34px;transform:translateX(-50%);transform-origin:50% 27%;filter:drop-shadow(0 4px 5px rgba(60,20,0,.4));pointer-events:none}
+.wlh0{position:absolute;left:37%;top:37%;width:26%;height:26%;border-radius:50%;background:var(--card);color:var(--acc-d);font:900 17px/1 var(--fd);box-shadow:0 0 0 5px rgba(255,255,255,.45),0 8px 18px -4px rgba(60,20,0,.5),0 -4px 0 rgba(0,0,0,.06) inset}
+.wlgo .wlh0{color:var(--mut)}.wlgo .wla,.wlgo .list,.wlgo .lhead{opacity:.45;pointer-events:none}
+.wln{min-height:52px;margin:14px 0 8px;display:flex;align-items:center;justify-content:center;font:900 20px/1.2 var(--fd);letter-spacing:-.015em;text-align:center}
+.wln.win{color:var(--acc-d)}
+.wla{display:flex;width:100%;margin:0 0 16px}.wla:not(.p){background:var(--card);box-shadow:var(--sh)}
+.wls{margin:0 6px;text-align:center}
+.wlr .mr{padding:8px 4px 8px 10px}.wlr .th{width:56px;height:56px}.wlr div.mr:active{background:none}
+.wlc{flex:none;align-self:stretch;width:7px}
+.wlx{flex:none;width:44px;height:44px;font-size:24px;color:var(--mut)}
+.wlft{flex-direction:column}.wlft>div{display:flex;gap:8px}.wlwt{margin:8px 0 14px;text-align:center}#wlSheet .hero img{aspect-ratio:16/10}
+.wlf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.wlf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:wlf 2.4s ease-in both}
+@keyframes wlf{to{transform:translate(var(--x),calc(105*var(--vh))) rotate(640deg);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.wlf{display:none}}
+#v-wadd{z-index:20}.wlq{margin:2px 4px 12px}#v-wadd .mr{cursor:pointer}
+.plus.wlk.on{background:var(--ok);box-shadow:none}
+.wlown{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:var(--r2);background:var(--card);box-shadow:var(--sh);text-align:left}.wlown>span:last-child{min-width:0;overflow-wrap:anywhere}.wlown b{display:block;font-weight:800}.wlown small{color:var(--mut);font-size:13px}
+.summary.wlhm{background:linear-gradient(135deg,#8a5cff,#5b6cff 60%,#3d7bff);box-shadow:0 14px 26px -14px rgba(90,80,255,.85)}
+.wlm{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,#fff 0 22%,transparent 23%),conic-gradient(#ff5a36 0 60deg,#ffb800 0 120deg,#0db3a6 0 180deg,#ff8a3d 0 240deg,#16a865 0 300deg,#ff4f8b 0);box-shadow:0 5px 10px rgba(30,10,90,.35)}
+.wlb{display:flex;width:100%;margin-top:10px;background:var(--card);box-shadow:var(--sh)}
+/* кінець wheel.css */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cat{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:1/1.08;background:#3a322b;color:#fff;text-align:left;box-shadow:0 10px 22px -12px rgba(80,30,0,.6)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -570,7 +599,7 @@ button.pill.kp{appearance:none;border:0;cursor:pointer}
 .kit .kph{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:26px}
 .kit .kph .kpic{width:46px;height:46px}
 .kpic{object-fit:contain;display:block}
-.pill .kpic{width:22px;height:22px}
+.pill .kpic{width:26px;height:23px;flex:none}
 .kbase{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:10px;border-top:1px dashed var(--line)}
 .kbase small{flex-basis:100%;font-size:12px;color:var(--mut)}
 .kbase span{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 6px;border-radius:12px;background:#fff;color:#2b211c;box-shadow:inset 0 0 0 1px var(--line);font:700 13px var(--f)}
@@ -683,6 +712,24 @@ html.rot.rr{--rot:90deg;--st:env(safe-area-inset-right,0px)}
 /* hidden по одній осі Chromium рахує в осях екрана, а не книги, і прокрутка глохне */
 .rot .view,.rot .pg,.rot .book{overflow:auto}
 .rot .pg{overscroll-behavior:auto}
+/*cards*/
+.cc{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:164px}.cc .im{flex:none;width:100%;height:116px}
+.cc b{flex:none;-webkit-line-clamp:3;margin:9px 9px 0}
+.cc small{flex:none;align-items:baseline;justify-content:space-between;gap:0 4px;flex-wrap:wrap;white-space:nowrap;line-height:17px;margin:auto 9px 0;padding-top:4px}.cc small .kc{color:var(--mut);font-size:11.5px}
+.ccv{position:absolute;left:7px;right:7px;bottom:7px;display:flex;flex-wrap:wrap;gap:4px}
+.ccv span{height:21px;padding:0 7px;border-radius:7px;background:rgba(255,255,255,.94);color:var(--vio);font:700 11.5px/21px var(--f);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.ccv .str{color:#8a5a00}.ccv .dn{color:#0b7a48}.ccv .a18{background:#ffe1e6;color:#b3123a}
+@media (min-width:760px) and (min-height:500px){.cc{width:190px}.cc .im{height:136px}}
+/*/cards*/
+/*pills*/
+.pills{--c:3;--g:6px;display:flex;flex-wrap:wrap;gap:var(--g);margin:12px 0}.pills:empty{display:none}
+.pill{flex:1 0 calc((100% - (var(--c) - 1)*var(--g))/var(--c) - .1px);min-width:0;height:auto;min-height:58px;flex-direction:column;justify-content:flex-start;gap:3px;padding:8px 3px;border-radius:14px;font:700 11.5px/1.2 var(--f);text-align:center}
+.pill .e{font-size:19px;line-height:23px}.pill .pt{max-width:100%}
+.pills.n1{--c:1}.pills.n2{--c:2}.pills.n4,.pills.n7,.pills.n8{--c:4}.pills.n5{--c:5;--g:5px}
+.n5 .pill{font-size:10.5px}
+.n1 .pill,.n2 .pill{flex-direction:row;justify-content:center;gap:7px;min-height:40px;padding:6px 8px;font-size:13px}
+@media (max-width:359px){.pills.n5{--c:3}.n5 .pill{font-size:11.5px}.n4 .pill,.n7 .pill,.n8 .pill{font-size:10.5px}}
+/*/pills*/
 </style>
 <script>
 // Android тримає встановлену книгу вертикальною за маніфестом (orientation), iPhone його не слухає, тож там повертаємо її назад самі.
@@ -713,6 +760,8 @@ const scY=e=>ROT==90?e.clientX:ROT?innerWidth-e.clientX:e.clientY,scTop=r=>ROT==
  <section class="view" id="v-look" hidden></section>
  <section class="view" id="v-cal" hidden></section>
  <section class="view" id="v-ration" hidden></section>
+ <section class="view" id="v-wheel" hidden></section>
+ <section class="view" id="v-wadd" hidden></section>
  <section class="view" id="v-search" hidden>
   <div class="stop"><label class="sfield"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Страва або продукт" aria-label="Пошук страв" autocomplete="off" enterkeyhint="search"></label><button class="link" id="sCancel">Скасувати</button></div>
   <div class="wrap" style="padding-top:0" id="sres"></div>
@@ -4397,7 +4446,7 @@ Object.assign(IE,{sprite:"🥤",fanta:"🍊",energy:"⚡",icedtea:"🧋",kvass:"
 const ie=k=>PIC(k)||IE[k]||"🛒";
 const GE={m:["🥩","c-pk"],f:["🐟","c-bl"],d:["🧀","c-ye"],v:["🥦","c-gr"],g:["🍞","c-or"],b:["🥫","c-vi"],s:["🧂","c-te"],n:["🍫","c-pk"],w:["🥤","c-bl"],a:["🍸","c-vi"],z:["🧊","c-bl"]};
 const MOODE={lazy:["😴","c-vi"],have:["🧊","c-te"],left:["♻️","c-gr"],healthy:["🥗","c-gr"],slim:["🏃","c-bl"],protein:["💪","c-or"],fest:["🎉","c-pk"],prep:["📦","c-ye"],quick:["⚡","c-ye"],trend:["🔥","c-or"]};
-const TAGE={lazy:"😴",healthy:"🥗",slim:"🏃",protein:"💪",fest:"🎉",prep:"📦",cheap:"💸",kids:"🧒"};
+const TAGE={lazy:"😴",veg:"🥦",healthy:"🥗",slim:"🏃",protein:"💪",fest:"🎉",prep:"📦",cheap:"💸",kids:"🧒"};
 
 // поради шефа. Третій елемент: якщо таке вже написано в кроках, порада не показується вдруге.
 function chefTips(r){if(isDrink(r))return [];const k=new Set(r.i.map(x=>x.k));const s=(r.s.join(" ")+" "+(r.nb||"")).toLowerCase();const T=[];
@@ -5212,7 +5261,13 @@ function fridgeHTML(){normStock();
  LASTADD=null;return html}
 const POT=`<svg class="pic" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="15" ry="2.6" fill="#3a2010" opacity=".14"/><rect x="8" y="18" width="32" height="22" rx="5" fill="#e9eef2" stroke="#b9c3cb"/><rect x="8" y="24" width="32" height="8" fill="#ff8a3d" opacity=".85"/><rect x="6" y="13" width="36" height="7" rx="3" fill="#ff5a36"/><rect x="20" y="9" width="8" height="5" rx="2" fill="#e2401f"/></svg>`;
 // openQty і openDish: у exp.js
-function addShopAsk(k){if(!S.shop.some(s=>s.k==k&&!s.done)){addShop([k]);toast("Закінчилось, додано в покупки")}}
+// продукт закінчився: у покупки додаємо лише після «Так»
+function addShopAsk(k){if(S.shop.some(s=>s.k==k&&!s.done))return toast("Закінчилось. Уже є в списку покупок");
+ const d=$("leftDlg"),n=ING_N(k);$("leftBody").onclick=$("leftBody").onchange=null;
+ $("leftBody").innerHTML=`<div class="qhead">${PIC(k)||`<span class="e" style="font-size:40px">${IE[k]||"🛒"}</span>`}<div><h2 class="t2">Додати до списку покупок?</h2><p class="sub">Закінчилось: ${esc(n)}</p></div></div>
+ <div class="acts"><button class="btn p" style="flex:1" id="gYes">Так, додати</button><button class="btn" style="flex:1" id="gNo">Ні</button></div>`;
+ $("gNo").onclick=()=>d.close();$("gYes").onclick=()=>{d.close();addShop([k]);toast("Додано в покупки")};
+ if(!d.open)d.showModal();d.scrollTop=0}
 // діалог страви із залишків
 const LEFTUSE=[[/rice|srice/,["fried-rice","rice-patties","a-fried-rice-ham","onigiri"],"Вчорашній рис ідеально підходить для смаженого рису чи котлеток."],
  [/potato/,["mash-cutlets","a-deruny-mince","potato-hash","a-croquettes"],"Картоплю можна підсмажити або зробити з неї котлетки."],
@@ -5351,7 +5406,7 @@ function expForm(k,x){const g=ING[k][1],s=shOf(k,g),w=x.w||s.m,e=expOf(k,g,x,day
  <div class="xp">${["r","f","z"].map(p=>`<button type="button" class="${p==w?"on":""}" data-xw="${p}" aria-pressed="${p==w}"${s[p]||p==w?"":" disabled"}><span class="e">${PLN[p][0]}</span><b>${PLN[p][1]}</b><small>${s[p]?dLen(s[p]):p==w?"до дати":no(p)}</small></button>`).join("")}</div>
  ${s.o&&s.f?`<p class="sub xt">Після відкриття: ${dLen(s.o)}.</p>`:""}${SHTIP[k]?`<p class="sub xt">💡 ${SHTIP[k]}</p>`:""}
  <div class="xr xw"><span>Куплено</span><div>${ago.map(([n,l])=>`<button type="button" class="chip${x.a==dayAdd(t,-n)?" on":""}" data-xa="${n}">${l}</button>`).join("")}</div></div>
- <label class="xr"><span>Дата з упаковки</span><input type="date" id="xD" value="${x.d||""}" min="2020-01-01" max="2099-12-31"></label>
+ <label class="xr"><span>Дата з упаковки</span><span class="xdw${x.d?"":" no"}"><input type="date" id="xD" value="${x.d||""}" min="2020-01-01" max="2099-12-31">${x.d?"":"<i>Вибрати</i>"}</span></label>
  ${s.o&&w!="z"?`<label class="xr"><span>Уже відкрито${x.o?`, ${dNice(x.o)}`:""}</span><input type="checkbox" role="switch" id="xO"${x.o?" checked":""}></label>`:""}`}
 function expBind(k,x,box){const draw=()=>{box.innerHTML=expForm(k,x)};draw();
  box.onclick=e=>{const w=e.target.closest("[data-xw]"),a=e.target.closest("[data-xa]"),m=shOf(k,ING[k][1]).m;
@@ -5367,13 +5422,13 @@ function openQty(k){const u=UNITS(k)||"шт",q=qOf(k);let v=q?q.n:(SMALLQ[k]?SMA
  <div class="qpre">${pre.map(n=>`<button class="chip" data-qp="${n}">${fmtN(n,u)}</button>`).join("")}<button class="chip" id="qAny">Без кількості</button></div>
  <div id="xB" class="xb"></div>
  <div class="acts xacts"><button class="btn p w" id="qOk">Зберегти</button></div>
- <div class="acts"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qX">Закрити</button></div>${k.startsWith("my_")?'<div class="acts"><button class="btn" id="qEd">✏️ Змінити назву й вигляд</button><button class="btn" id="qDel">🗑️ Видалити свій продукт</button>'+(askOn()&&!askList().some(([,x])=>askKey(x.n)==askKey(ING[k][0]))?'<button class="btn" id="qAsk">🙋 Попросити фото і страви</button>':"")+'</div>':""}`;
+ <div class="acts qeq"><button class="btn" id="qNone">🫙 Закінчилось</button><button class="btn" id="qX">Закрити</button></div>${k.startsWith("my_")?'<div class="acts qeq a"><button class="btn" id="qEd">✏️ Змінити назву й вигляд</button><button class="btn" id="qDel">🗑️ Видалити свій продукт</button>'+(askOn()&&!askList().some(([,x])=>askKey(x.n)==askKey(ING[k][0]))?'<button class="btn" id="qAsk">🙋 Попросити фото і страви</button>':"")+'</div>':""}`;
  const out=$("qV"),set=n=>{v=Math.max(0,Math.round(n*10)/10);touched=true;out.textContent=fmtN(v,u)};
  $("leftBody").onclick=e=>{const s=e.target.closest("[data-qs]");if(s)set(!touched?v:v+ +s.dataset.qs*(u=="шт"?1:v>=1000?250:step));const p=e.target.closest("[data-qp]");if(p)set(+p.dataset.qp)};
  expBind(k,x,$("xB"));
  const close=()=>{$("leftBody").onclick=null;$("leftDlg").close()},done=()=>{close();dirty=true;saveState();refresh()};
- $("qOk").onclick=()=>{setStock(k,touched?v:null,u);if(P.has(k))S.exp[k]=x;done()};
- $("qNone").onclick=()=>{setStock(k,0);addShopAsk(k);done()};
+ $("qOk").onclick=()=>{setStock(k,touched?v:null,u);if(P.has(k))S.exp[k]=x;done();if(!P.has(k))addShopAsk(k)};
+ $("qNone").onclick=()=>{setStock(k,0);done();addShopAsk(k)};
  $("qAny").onclick=()=>{touched=false;out.textContent="є"};
  $("qX").onclick=close;
  if($("qAsk"))$("qAsk").onclick=()=>{const n=ING[k][0];close();openAsk(n)};
@@ -5444,6 +5499,7 @@ let XDAY=dayStr();document.addEventListener("visibilitychange",()=>{if(document.
 .xb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.xh{font:800 16px/1.2 var(--f)}.xs{margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}.xs.s{color:#b84a00}.xs.x{color:#b3141b}.xt{margin-top:8px;font-size:13px}
 .xp{display:flex;gap:8px}.xp button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:14px;background:var(--fill);color:var(--ink2)}.xp .e{font-size:20px}.xp b{font:700 12.5px/1.2 var(--f)}.xp small{font:600 12.5px/1.2 var(--f)}.xp button:disabled{opacity:1;background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.xp button:disabled .e{filter:grayscale(1);opacity:.45}.xr.xw{flex-direction:column;align-items:flex-start}.xr.xw>div{justify-content:flex-start}.xp button.on{background:#fff;box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink)}
 .xr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin-top:8px;font-size:14px;font-weight:700}.xr>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.xr .chip,.xq .chip{height:34px;padding:0 10px;font-size:13px}.xr input[type=date]{height:42px;min-width:150px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f)}
+.qeq .btn{flex:1 1 40%;min-width:0}.qeq.a .btn{flex-basis:auto}.xr.xw>div{width:100%}.xr.xw .chip{flex:1 0 auto;justify-content:center;text-align:center}@media (max-width:392px){.xr.xw>div{gap:4px}.xr.xw .chip{padding:0 6px;font-size:12.5px}}.xdw{position:relative;display:inline-flex}.xdw input::-webkit-date-and-time-value{text-align:center}.xdw i{position:absolute;inset:0;display:grid;place-items:center;font:600 15px/1 var(--f);color:var(--ink2);pointer-events:none}.xdw.no:not(:focus-within) input::-webkit-datetime-edit{opacity:0}.xdw:focus-within i{display:none}
 .xacts{position:sticky;bottom:0;z-index:2;padding:8px 0;background:var(--bg)}.xq{list-style:none;margin:10px 0 0;padding:0}.xq li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.xq .nm{flex:1;min-width:90px;font:700 14px/1.2 var(--f)}.xq small{display:block;font-weight:500;color:var(--ink2)}.xqa{display:flex;gap:5px}
 .xsug button{display:flex;align-items:center;gap:10px;width:100%;padding:6px 2px;text-align:left;font:700 14px/1.25 var(--f);border-bottom:1px solid var(--line)}.xsug .th{width:44px;height:44px;border-radius:10px;object-fit:cover}.radd{display:block;margin:10px auto 2px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.75);font:700 13px/1.2 var(--f);color:#2c4b5e}`;document.head.appendChild(s)}
 // Дотик до сповіщення, коли книга вже відкрита
@@ -5554,6 +5610,7 @@ const LKB=[
 ["moods","😋","c-or","Швидкий вибір","Тренди, ліньки, корисне та інше"],
 ["exp","⏳","c-or","Треба зʼїсти","Видно, коли щось у холодильнику псується"],
 ["hero","✨","c-ye","Що поїсти сьогодні","Випадкова страва дня"],
+["wheel","🎡","c-vi","Рулетка страв","Вибирає одну страву з тих, що додано"],
 ["cal","🔥","c-or","Калорії на сьогодні","Видно, коли в «Моє» ввімкнено підрахунок"],
 ["ration","🥗","c-gr","Мій раціон","Меню на сьогодні під твою ціль"],
 ["oc","🍿","c-pk","Під настрій"],
@@ -6581,7 +6638,7 @@ function kitBase(r){const s=r.s.join(" ").replace(/<[^>]+>/g,"").toLowerCase(),o
 const KBP={"сковорода":"pan","каструля":"pot","кришка":"lid","терка":"grater","друшляк":"colander","вінчик":"whisk"};
 const kPic=(p,e)=>typeof ICON_SET!="undefined"&&ICON_SET.has("kt-"+p)?`<img class="kpic" src="icons/kt-${p}.webp" alt="" decoding="async">`:`<span class="e">${e}</span>`;
 const KNAME={oven:"духовки",blender:"блендера",mixer:"міксера",af:"аерогриля",micro:"мікрохвильовки",waffle:"вафельниці",grill:"гриля",steam:"пароварки",grinder:"мʼясорубки"};
-function kitPills(r){return kitOf(r).filter(x=>x.big).map(x=>`<button class="pill kp${x.no?" kno":""}" data-kitgo>${kPic(x.p,x.e)} ${x.no?`без ${KNAME[x.k]} не вийде`:`потрібно: ${esc(x.n.toLowerCase())}`}</button>`).join("")}
+function kitPills(r){return kitOf(r).filter(x=>x.big).map(x=>`<button class="pill kp${x.no?" kno":""}" data-kitgo>${kPic(x.p,x.e)}<span class="pt">${(x.no?`Без ${KNAME[x.k]} не вийде`:`Потрібно: ${esc(x.n.toLowerCase())}`).replace("мікрох","мікро&shy;х").replace("вафел","вафе&shy;л").replace("рубк","&shy;рубк")}</span></button>`)}
 const kitLi=x=>`<li class="${x.no?"kno":""}"><span class="kph">${kPic(x.p,x.e)}</span><span><b>${esc(x.n)}</b><small>${x.no?"":"<i>Немає?</i> "}${kLnk(esc(x.t))}</small></span></li>`;
 function kitHTML(r){const l=kitOf(r),b=kitBase(r),A=l.filter(x=>!KMINOR.has(x.k)),B=l.filter(x=>KMINOR.has(x.k));if(!l.length&&!b.length)return "";
  return `<div class="card tint-bl tips kit"><div class="ch"><span class="ico c-bl e">🍳</span><h3>Приладдя</h3></div>${A.length?`<ul>${A.map(kitLi).join("")}</ul>`:""}
@@ -6971,7 +7028,7 @@ const RPSW={"b":"🍳",l:"🍲",x:"🥗",d:"🍽️",s:"🍎"};
 function rpHome(){const m=rpCur(),v=m&&rpOf(m.id);
  if(!m||!v?.g||!rpLive(v.p))return `<button class="tool lkgo rph" data-rp><span class="ico c-gr e">🥗</span><span><b>Мій раціон</b><small>${v?.p?"Скласти меню на новий тиждень":"Меню на день і тиждень під твою вагу й ціль"}</small></span><span class="go">›</span></button>`;
  const i=rpIdx(v.p),d=v.p.days[i];
- return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🥗</span>Раціон на сьогодні${rpAll().length>1?" · "+esc(m.n):""}</h2><button class="link" data-rp>${rpK(rpSum(d,id=>NUT[id])[0])} ккал ›</button></div><div class="car">${d.map(x=>{const r=BY[x.id];return `<button class="cc" data-rpo="${i}:${x.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>${RPS[x.s]} · ${rpKc(x)} ккал</small></button>`}).join("")}</div></div>`}
+ return `<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-gr e">🥗</span>Раціон на сьогодні${rpAll().length>1?" · "+esc(m.n):""}</h2><button class="link" data-rp>${rpK(rpSum(d,id=>NUT[id])[0])} ккал ›</button></div><div class="car">${d.map(x=>{const r=BY[x.id];return `<button class="cc" data-rpo="${i}:${x.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small><span>${RPS[x.s]}</span><span class="kc">${rpKc(x)} ккал</span></small></button>`}).join("")}</div></div>`}
 const rpMine=()=>`<button class="tool lkgo" data-rp><span class="ico c-gr e">🥗</span><span><b>Мій раціон</b><small>Меню на день і тиждень під твою вагу й ціль</small></span><span class="go">›</span></button>`;
 
 // ── екран
@@ -7090,6 +7147,110 @@ function rpGoal(){const m=rpCur();if(!m||!rpReady(m))return rpProf(m);const v=rp
    rpPut(m.id,{o:{m:D.m,t:D.tm,v:D.v?1:0,two:D.two?1:0},g:D.t=="k"||nog?{t:"k",x:D.x?1:0}:{t:D.t,x:D.x?1:0,...(D.x?(g.w?{w:g.w,s:g.s,s0:g.s,a:g.a,d:g.d}:{t:"k"}):{w:g.w,s:g.s,s0:same||g.s,a:g.a,d:g.d})}});
    rpClose();if(!rpMake(m))toast("Замало страв для таких налаштувань");U.rd=0;U.rw="d";if(U.v=="ration"){renderRation();$("v-ration").scrollTop=0}else openRation()}}}
 
+// ════════ рулетка страв: додай кілька страв і крути, випаде одна ════════
+// Список живе на цьому пристрої. Елемент: "id" страва, "*id" група варіантів, "~текст" власний варіант.
+const WLK="chushanie.wheel",WLMAX=16,WLC=["#ff5a36","#ffb800","#0db3a6","#3d7bff","#ff8a3d","#8a5cff","#16a865","#ff4f8b"];
+const wlR=k=>k[0]=="~"?null:BY[k.replace("*","")],wlG=k=>k[0]=="*"?VGB[k.slice(1)]:null;
+const wlN=k=>k[0]=="~"?k.slice(1):wlG(k)?.n||wlR(k).n;
+const wlId=k=>wlG(k)?"*"+wlG(k).n:k[0]=="~"?"~"+norm(k.slice(1)):k.replace("*",""); // одна група з різними представниками це той самий елемент
+const wlKey=r=>r.vg?"*"+r.id:r.id;
+let WL=[],WA=0,WSPIN=0,WLAST="",WQ="",WSRC="",WIDEA=null,wqT;
+try{const v=JSON.parse(localStorage.getItem(WLK)||"[]");if(Array.isArray(v))WL=v.filter(k=>typeof k=="string"&&(k[0]=="~"?k.length>1&&k.length<60:wlR(k))).slice(0,WLMAX)}catch(e){}
+const wlHas=k=>WL.some(x=>wlId(x)==wlId(k));
+function wlSave(l){WL=l;WLAST="";dirty=true;try{localStorage.setItem(WLK,JSON.stringify(WL))}catch(e){}}
+function wlAdd(k){if(wlHas(k))return true;if(WL.length>=WLMAX){toast(`На рулетці вже ${WLMAX} ${pl(WLMAX)}, більше не влізе`);return false}wlSave([...WL,k]);return true}
+const wlDel=k=>wlSave(WL.filter(x=>wlId(x)!=wlId(k)));
+const wlCol=(i,n)=>WLC[i==n-1&&n>1&&n%WLC.length==1?3:i%WLC.length];
+const wlImg=k=>{const r=wlR(k);return r&&hasPh(r.id)?`<img src="${esc(photo(r.id))}" alt="">`:`<i class="e">${r?BIC[r.b]||"🍽":"🍽️"}</i>`};
+
+// ── колесо: сектори малює SVG, тарілки це круглі фото, усе крутиться разом
+function wlWheel(){const demo=!WL.length,items=demo?["🍕","🍣","🍔","🥗","🍜","🥞","🍗","🍰"]:WL,n=items.length,P2=Math.PI*2;
+ const xy=(a,r)=>[(50+r*Math.sin(a)).toFixed(3),(50-r*Math.cos(a)).toFixed(3)];
+ const sec=n==1?`<circle cx="50" cy="50" r="45" fill="${WLC[0]}"/>`:items.map((k,i)=>{const a=P2*i/n,b=P2*(i+1)/n;return `<path d="M50 50L${xy(a,45)}A45 45 0 ${b-a>Math.PI+1e-6?1:0} 1 ${xy(b,45)}Z" fill="${wlCol(i,n)}"/>`}).join("");
+ const s=.92*Math.sin(Math.PI/n),r=n==1?13.5:Math.min(13.5,42*s/(1+s)),c=43-r;
+ const pl8=items.map((k,i)=>{const a=P2*(i+.5)/n,[x,y]=n==1?[50,50-c]:xy(a,c);return `<span class="wlp" style="left:${x-r}%;top:${y-r}%;width:${2*r}%;height:${2*r}%;transform:rotate(${n==1?0:360*(i+.5)/n}deg)">${demo?`<i class="e">${k}</i>`:wlImg(k)}</span>`}).join("");
+ const lamps=Array.from({length:24},(_,i)=>{const[x,y]=xy(P2*i/24,47.4);return `<circle cx="${x}" cy="${y}" r=".85" fill="${i%2?"#fff":"#ffe08a"}"/>`}).join("");
+ return `<div class="wlw${demo?" demo":""}"><div class="wld" id="wlD" style="transform:rotate(${WA}deg)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#e2401f"/>${sec}${n>1?items.map((k,i)=>`<path d="M50 50L${xy(P2*i/n,45)}" stroke="#fff" stroke-width=".7"/>`).join(""):""}<circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width=".9"/>${lamps}</svg>${pl8}</div><svg class="wlt" id="wlT" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46 5 18a17 17 0 1 1 30 0z" fill="#fff"/><path d="M20 40 8.500 17a13 13 0 1 1 23 0z" fill="#221a14"/><circle cx="20" cy="13" r="5" fill="#ffb800"/></svg><button class="wlh0" ${n>1&&!demo?"data-wlspin":"data-wladd"}>${n>1&&!demo?"Крути":"Додай"}</button></div>`}
+function wlTick(){return !WL.length?"Рулетка чекає на страви":WL.length<2?"Додай ще хоча б одну страву":WLAST?`Випало: ${WLAST}`:"Що ж сьогодні буде?"}
+function renderWheel(){if(WSPIN)return;const V=$("v-wheel"),n=WL.length;
+ V.innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>Рулетка страв</h2><span class="sp"></span></div>
+ <div class="wrap" style="padding-top:4px">${wlWheel()}<p class="wln" id="wlN">${esc(wlTick())}</p>
+ <button class="btn${n<2?" p":""} wla" data-wladd><span class="e">➕</span>Додати страви</button>
+ ${n?`<div class="lhead"><span class="sub">На рулетці ${n} ${pl(n)}</span><button class="link" data-wlclr>Очистити</button></div><div class="list">${WL.map((k,i)=>{const r=wlR(k),g=wlG(k);return `<div class="mrow wlr"><span class="wlc" style="background:${wlCol(i,n)}"></span><${r?`button class="mr" data-wlo="${esc(k)}"`:'div class="mr"'}>${r?thumb(r):'<span class="th th0 e">🍽️</span>'}<span class="mb"><b>${esc(wlN(k))}</b><span class="mm">${r?g?`<span class="vgc">${vgW(g.m.length)}</span>`:`<span>⏱ ${tm(r.t)}</span>${a18(r)}`:"<span>Власний варіант</span>"}</span></span></${r?"button":"div"}><button class="wlx" data-wlx="${esc(k)}" aria-label="Прибрати: ${esc(wlN(k))}">×</button></div>`}).join("")}</div>`
+ :`<p class="sub wls">Подобається кілька страв одразу або в компанії кожен хоче своє? Додай усі варіанти, крути, і рулетка вибере один. Шанси в усіх однакові.</p>`}</div>`}
+function openWheel(){closeFilter();push();show("wheel");$("v-wheel").scrollTop=0}
+
+// ── обертання: спершу чесно обираємо переможця, потім докручуємо колесо до його сектора
+const wlRnd=n=>{const m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const wlAt=(A,n)=>Math.floor((((-A)%360+360)%360)/(360/n))%n;
+function wlSpin(){const n=WL.length;if(WSPIN||n<2)return;const D=$("wlD"),T=$("wlT"),N=$("wlN"),V=$("v-wheel");
+ const w=wlRnd(n),a=360/n,calm=matchMedia("(prefers-reduced-motion:reduce)").matches,from=((WA%360)+360)%360,end=360-(w+.18+Math.random()*.64)*a;
+ const turn=((end-from)%360+360)%360+360*(calm?1:6+wlRnd(2)),dur=calm?1600:5200,id=WSPIN=Math.random()+1,t0=performance.now();
+ let last=-1,kick=0;V.scrollTo({top:0,behavior:"smooth"});V.classList.add("wlgo");$("toast").classList.remove("on");
+ const stop=()=>{WSPIN=0;V.classList.remove("wlgo")};
+ const step=t=>{if(WSPIN!=id)return;if(U.v!="wheel"||!D.isConnected){stop();return}
+  const p=Math.min(1,Math.max(0,(t-t0)/dur));WA=from+turn*(1-Math.pow(1-p,3.6));D.style.transform=`rotate(${WA}deg)`;
+  const i=wlAt(WA,n);if(i!=last){if(last>=0){kick=1;if(p>.35)navigator.vibrate?.(6)}last=i;N.textContent=wlN(WL[i])}
+  kick*=.86;T.style.transform=`translateX(-50%) rotate(${-24*kick}deg)`;
+  if(p<1)return requestAnimationFrame(step);
+  T.style.transform="";WA%=360;WLAST=wlN(WL[w]);N.classList.add("win");navigator.vibrate?.(60);
+  setTimeout(()=>{if(WSPIN!=id)return;stop();if(U.v=="wheel"){renderWheel();wlWin(WL[w])}},650)};
+ requestAnimationFrame(step)}
+
+// ── переможець
+const wlS=document.createElement("div");wlS.id="wlSheet";wlS.className="sheet-bg";wlS.hidden=true;$("fSheet").after(wlS);
+function wlWin(k){const r=wlR(k),m=r&&!wlG(k)&&P.size?miss(r):null,more=WL.length>2;
+ const conf=Array.from({length:36},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${WLC[i%WLC.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;--x:${(Math.random()*120-60).toFixed(0)}px"></i>`).join("");
+ wlS.innerHTML=`<div class="wlf" aria-hidden="true">${conf}</div><div class="sheet" role="dialog" aria-label="Випало: ${esc(wlN(k))}"><div class="grab"></div><h2 class="t2 wlwt"><span class="e">🎉</span> Рулетка вибрала!</h2>
+ <div class="hero">${r?hasPh(r.id)?`<img src="${esc(photo(r.id))}" alt="">`:`<span class="noph e">${BIC[r.b]||"🍽"}</span>`:'<span class="noph e">🍽️</span>'}<span class="hc"><b>${esc(wlN(k))}</b>${r?`<small>${wlG(k)?`<span>${vgW(wlG(k).m.length)}, обереш у рецепті</span>`:`<span>⏱ ${tm(r.t)}</span>${a18(r)}<span>${ctTag(r.c)}</span><span>🍽 ${r.sv} порц.</span>`}</small>`:""}${!m?"":!m.length?'<span class="tdm ok">✓ Є всі продукти</span>':m.length<3?`<span class="tdm">Бракує: ${esc(m.map(tdIng).join(", "))}</span>`:""}</span></div>
+ <div class="foot wlft"><button class="btn p" ${r?`data-wlgo="${esc(k)}"`:"data-wlok"}>${r?kindOf(r)=="f"?"Готуємо цю страву":"Готуємо це":"Так і зробимо"}</button><div><button class="btn w" data-wlre>↻ Ще раз</button>${more?`<button class="btn w" data-wlno="${esc(k)}">Прибрати і ще раз</button>`:""}</div></div></div>`;wlS.hidden=false}
+const wlClose=()=>{wlS.hidden=true;wlS.innerHTML=""};
+wlS.addEventListener("click",e=>{const t=e.target,go=t.closest("[data-wlgo]"),no=t.closest("[data-wlno]");
+ if(go){const id=wlR(go.dataset.wlgo).id;wlClose();return openReader([id],id,"wheel")}
+ if(no){wlDel(no.dataset.wlno);wlClose();renderWheel();return wlSpin()}
+ if(t.closest("[data-wlre]")){wlClose();return wlSpin()}
+ if(t==wlS||t.closest("[data-wlok]"))wlClose()});
+addEventListener("popstate",wlClose);addEventListener("keydown",e=>{if(e.key=="Escape"&&!wlS.hidden)wlClose()});
+$("v-wheel").addEventListener("click",e=>{const t=e.target;if(t.closest("[data-back]"))return back();if(WSPIN)return;
+ if(t.closest("[data-wlspin]"))return wlSpin();if(t.closest("[data-wladd]"))return openWadd();
+ const x=t.closest("[data-wlx]"),o=t.closest("[data-wlo]");
+ if(x||t.closest("[data-wlclr]")){const was=[...WL];x?wlDel(x.dataset.wlx):wlSave([]);renderWheel();return toast(x?"Прибрано з рулетки":"Рулетку очищено",()=>{wlSave(was);if(U.v=="wheel")renderWheel()})}
+ if(o){const id=wlR(o.dataset.wlo).id;return openReader([id],id,"wheel")}
+ if(t.closest(".wld")&&WL.length>1)wlSpin()});
+
+// ── вибір страв для рулетки
+const WSR=[["f",...MKL.f,()=>myList("f")],["w",...MKL.w,()=>myList("w")],["t",...MKL.t,()=>myList("t")],["now","🧊","Можна зараз","","",()=>P.size?vgUp(R.filter(r=>visD(r)&&!miss(r).length).sort((a,b)=>rate(b.id)-rate(a.id)||a.t-b.t),1).slice(0,60):[]],["c",...MKL.c,()=>myList("c")],["idea","💡","Ідеї","","",()=>WIDEA=WIDEA||wlIdeas()]];
+function wlIdeas(){const l=vgUp(R.filter(r=>visD(r)&&hasPh(r.id)));for(let i=l.length-1;i>0;i--){const j=wlRnd(i+1);[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,12)}
+const wlBtn=k=>{const on=wlHas(k);return `<button class="plus wlk${on?" on":""}" data-wk="${esc(k)}" aria-pressed="${on}" aria-label="${on?"Прибрати з рулетки":"Додати на рулетку"}: ${esc(wlN(k))}">${on?"✓":"+"}</button>`};
+const wlRows=l=>`<div class="list">${l.map(r=>mrow(r,{nomk:1,extra:wlBtn(wlKey(r))})).join("")}</div>`;
+const wlOwn=q=>`<button class="wlown" data-wk="${esc("~"+q)}"><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(q)}»</b><small>Власний варіант, якого немає в книзі</small></span></button>`;
+const wlCnt=()=>WL.length?`На рулетці ${WL.length} ${pl(WL.length)}`:"Торкнись страви, щоб додати її на рулетку";
+function renderWadd(){const V=$("v-wadd");
+ if(!$("waQ")){V.innerHTML=`<div class="stop"><label class="sfield">${IC.search}<input id="waQ" type="search" placeholder="Страва або продукт" aria-label="Знайти страву для рулетки" autocomplete="off" enterkeyhint="search"></label><button class="link" data-wdone>Готово</button></div><div class="wrap" style="padding-top:0"><p class="sub wlq" id="waN" role="status"></p><div id="waL"></div></div>`;
+  $("waQ").addEventListener("input",()=>{clearTimeout(wqT);wqT=setTimeout(()=>{WQ=$("waQ").value.trim().slice(0,50);wlList()},160)});$("waQ").addEventListener("keydown",e=>{if(e.key=="Enter")e.target.blur()})}
+ $("waQ").value=WQ;wlList()}
+function wlList(){const el=$("waL");$("waN").textContent=wlCnt();
+ if(WQ){const o=vgFind(searchAll(WQ),WQ),l=[...flatK(o.main),...flatK(o.also)],alt=l.length?[]:[...new Map((o.part.length?o.part:o.alt).flatMap(x=>flatK(x[1])).map(r=>[wlKey(r),r])).values()].slice(0,20);
+  el.innerHTML=l.length?wlRows(l.slice(0,80))+wlOwn(WQ):`<p class="sub wlq">У книзі такого немає, але варіант можна додати своїми словами.</p>${wlOwn(WQ)}${alt.length?`<h4 class="sgh"><span class="ico s c-ye e">💡</span><span>Можливо, підійде</span></h4>${wlRows(alt)}`:""}`;return}
+ const src=WSR.map(x=>[x,x[5]()]).filter(x=>x[1].length),cur=src.find(x=>x[0][0]==WSRC)||src[0];if(!cur){el.innerHTML="";return}
+ const l=cur[1],nw=l.filter(r=>!wlHas(wlKey(r))).length;
+ el.innerHTML=`<div class="chips row">${src.map(([x])=>`<button class="chip${x==cur[0]?" on":""}" aria-pressed="${x==cur[0]}" data-ws="${x[0]}"><span class="e">${x[1]}</span>${x[2]}</button>`).join("")}</div>
+ <div class="lhead"><span class="sub">${l.length} ${plL(l)}</span>${cur[0][0]=="idea"?'<button class="link" data-wsh>↻ Інші ідеї</button>':nw>1&&WL.length+nw<=WLMAX?'<button class="link" data-wall>Додати всі</button>':""}</div>${wlRows(l)}`}
+function openWadd(){WQ="";WSRC="";push();show("wadd");$("v-wadd").scrollTop=0}
+$("v-wadd").addEventListener("click",e=>{const t=e.target;if(t.closest("[data-wdone]")){$("waQ").blur();$("toast").classList.remove("on");return back()}
+ const s=t.closest("[data-ws]");if(s){const x=s.parentNode.scrollLeft;WSRC=s.dataset.ws;wlList();$("waL").querySelector(".chips").scrollLeft=x;return}
+ if(t.closest("[data-wsh]")){WIDEA=null;return wlList()}
+ if(t.closest("[data-wall]")){for(const r of WSR.find(x=>x[0]==(WSRC||$("waL").querySelector(".chip.on").dataset.ws))[5]())wlAdd(wlKey(r));return wlList()}
+ const b=t.closest("[data-wk]")||t.closest(".mrow")?.querySelector("[data-wk]");if(!b)return;const k=b.dataset.wk;
+ if(b.classList.contains("wlown")){if(wlAdd(k)){WQ="";$("waQ").value="";wlList();toast(`Додано «${k.slice(1)}»`)}return}
+ if(wlHas(k))wlDel(k);else if(!wlAdd(k))return;
+ b.outerHTML=wlBtn(k);$("waN").textContent=wlCnt()});
+
+// ── вхід: блок на головній і кнопка на сторінці страви
+function wlHome(){const n=WL.length;return `<button class="summary wlhm" data-wlopen><span class="wlm" aria-hidden="true"></span><span><b>Рулетка страв</b><small>${n>1?`${n} ${pl(n)} чекають. Крути!`:"Не можеш вибрати одну з кількох? Хай вирішить рулетка"}</small></span><span class="go">›</span></button>`}
+const wlPg=r=>{const on=wlHas(r.id);return `<button class="btn wlb${on?" on":""}" data-wlt="${r.id}">${on?"✓ На рулетці. Відкрити рулетку":'<span class="e">🎡</span>Додати на рулетку'}</button>`};
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;if(t.closest("[data-wlopen]")){e.stopPropagation();return openWheel()}
+ const b=t.closest("[data-wlt]");if(b){e.stopPropagation();const id=b.dataset.wlt;if(wlHas(id))return openWheel();if(wlAdd(id)){b.outerHTML=wlPg(BY[id]);toast(WL.length>1?`Додано. На рулетці ${WL.length} ${pl(WL.length)}`:"Додано. Додай ще хоча б одну страву й крути")}}},true);
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 const MOODS=[["lazy","Ліньки готувати"],["have","З того, що є"],["left","Із залишків"],["healthy","Корисне"],["slim","Для схуднення"],["protein","Багато білка"],["fest","Святкове"],["prep","Заготовка наперед"],["quick","До 15 хвилин"]];
@@ -7097,7 +7258,9 @@ const COVER={"Сніданок":["syrnyky","avo-toast","a-eggs-benedict"],"Ос�
 const SHORT={"Стріт-фуд і перекус":"Стріт-фуд","Основна страва":"Основні страви","Піца й випічка":"Піца й випічка","Суші й поке":"Суші й поке","Сніданок":"Сніданки","Суп":"Супи","Салат":"Салати","Десерт":"Десерти","Соус":"Соуси","Компоти, морси, узвар":"Компоти й морси","Безалкогольні коктейлі":"Безалкогольні"};
 let LIST=[],TITLE="Усі страви",RL=[],RI=0,NAV=[],dirty=false,HID="";
 const imgOf=(id,cls)=>hasPh(id)?`<img src="${esc(photo(id))}" alt="" loading="lazy" decoding="async"${cls?` class="${cls}"`:""}>`:`<div class="noph">${BIC[BY[id]?.b]||"🍽"}</div>`;
-const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}</div><b>${esc(r.n)}</b><small>${r.vg?vgW(r.vg.length)+" · ":""}⏱ ${tm(r.t)}${nuOf(r)?` · ${nuTag(r)}`:""}${a18(r)?" · "+a18(r):""}${rate(r.id)?` · <span style="color:#ffae00">★ ${rate(r.id)}</span>`:""}${cooks().has(r.id)?` · <span style="color:#0b7a48">✓ ${cooks().get(r.id).n}×</span>`:""}</small></button>`;
+const card=r=>`<button class="cc" data-r="${r.id}"><div class="im">${imgOf(r.id)}${ccV(r)}</div><b>${esc(r.n)}</b><small><span>⏱ ${tm(r.t)}</span>${nuTag(r,"kc")}</small></button>`;
+// позначки на фото: варіанти, 18+, своя оцінка, скільки разів готували. Під фото лише назва, час і ккал
+const ccV=r=>{const x=(r.vg?`<span>${vgW(r.vg.length)}</span>`:"")+a18(r)+(rate(r.id)?`<span class="str">★ ${rate(r.id)}</span>`:"")+(cooks().has(r.id)?`<span class="dn">✓ ${cooks().get(r.id).n}×</span>`:"");return x&&`<div class="ccv">${x}</div>`};
 const pickPh=ids=>ids.find(id=>BY[id]&&hasPh(id));
 function blockCover(b){return pickPh(COVER[b]||[])||pickPh(R.filter(r=>r.b==b).map(r=>r.id))}
 function moodOn(k){return k=="have"?U.have:k=="left"?U.left:k=="quick"?U.t=="15":U.tags.includes(k)}
@@ -7117,6 +7280,7 @@ function renderHome(){
  const H={
  moods:()=>{const l=lkPick("moods",[["trend","Тренди TikTok"],...moods],x=>x[0]);return l.length?`<div class="moods">${l.map(([k,t])=>`<button class="mood ${MOODE[k]?.[1]||"c-or"}" ${k=="trend"?"data-trend":`data-mood="${k}"`}><span class="e">${MOODE[k]?.[0]||"🍽"}</span>${t}</button>`).join("")}</div>`:""},
  hero:()=>`${todayHTML()}`,
+ wheel:wlHome,
  exp:expHome,
  cal:calHome,
  ration:rpHome,
@@ -7219,6 +7383,12 @@ function fill(){const keep=new Set([RI-1,RI,RI+1].filter(i=>i>=0&&i<RL.length));
 book.addEventListener("scroll",e=>{if(e.target.classList?.contains("pg"))document.querySelector(".rtop").classList.toggle("solid",e.target.scrollTop>200)},{capture:true,passive:true});
 let bT=0;book.addEventListener("scroll",()=>{if(bT)return;bT=requestAnimationFrame(()=>{bT=0;const i=Math.round(book.scrollLeft/(book.clientWidth||1));if(i!=RI&&i>=0&&i<RL.length){RI=i;fill()}})},{passive:true});
 function flipTo(i){if(i<0||i>=RL.length)return;RI=i;fill();book.scrollTo({left:i*book.clientWidth,behavior:"smooth"})}
+// Позначки рецепта: рівні плитки, до 5 в одному рядку, 6 і більше діляться на два повні рядки
+function pillsHTML(r,m,lh){const p=(c,e,t)=>`<span class="pill${c}"><span class="e">${e}</span><span class="pt">${t}</span></span>`,o=[];
+ if(lh)o.push(p(" left","♻️","Із залишків"));
+ if(m&&!m.length)o.push(p(" ok","✅",missO(r).length?"Основне є вдома":"Усе є вдома"));else if(m&&m.length<=2)o.push(p(" near","🛒",`Бракує ${m.length}`));
+ o.push(...kitPills(r),...r.tg.map(t=>p("",TAGE[t]||"🏷️",TAGS[t])));
+ return o.length?`<div class="pills n${Math.min(o.length,8)}">${o.join("")}</div>`:""}
 function pageHTML(r,i){
  const n=S.notes[r.id]||{r:0,n:""};const m=P.size?miss(r):null;const lh=leftHits(r);const sv=SV[r.id]||r.sv;
  const prev=RL[i-1]?BY[RL[i-1]]:null,next=RL[i+1]?BY[RL[i+1]]:null;
@@ -7231,9 +7401,10 @@ function pageHTML(r,i){
  ${mkBar(r.id)}
  <div class="facts"><div class="fact c-or"><span class="e">⏱️</span><b>${tm(r.t)}</b><small>час</small></div><div class="fact c-bl"><span class="e">👥</span><b>${r.sv}</b><small>${r.sv==1?"порція":r.sv<5?"порції":"порцій"}</small></div><div class="fact c-te"><span class="e">${r.f>30?"❄️":"🧊"}</span><b>${r.f>30?Math.round(r.f/30)+" міс":r.f==0?"одразу":r.f+" "+dd(r.f)}</b><small>${r.f>30?"у морозилці":r.f==0?isDrink(r)?"пити":"їсти":"зберігається"}</small></div></div>
  ${nuHTML(r)}${calPg(r)}
- <div class="pills">${lh?'<span class="pill left">♻️ із залишків</span>':""}${m&&!m.length?(missO(r).length?'<span class="pill ok">✓ основне є вдома</span>':'<span class="pill ok">✓ усе є вдома</span>'):m&&m.length<=2?`<span class="pill near">🛒 бракує ${m.length}</span>`:""}${kitPills(r)}${r.tg.map(t=>`<span class="pill">${TAGE[t]||"🏷️"} ${TAGS[t]}</span>`).join("")}</div>
+ ${pillsHTML(r,m,lh)}
  <p class="desc"><span class="e">💬</span><span>${esc(r.d)}</span></p>
  <button class="startc" data-cookm="${r.id}"><span class="e">👨‍🍳</span>Почати готувати</button>
+ ${wlPg(r)}
  ${histRow(r.id)}
  ${vidHTML(r)}
  ${kitHTML(r)}
@@ -7301,8 +7472,8 @@ $("sres").addEventListener("click",e=>{const t=e.target;
  const r=t.closest("[data-r]");if(r){$("q").blur();openReader(SRES.map(r=>r.id),r.dataset.r,"search")}});
 
 // ── навігація
-const VIEWS=["home","list","read","pantry","shop","mine","search","look","cal","ration"];
-const TABOF={home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine",cal:"mine",ration:"home"};
+const VIEWS=["home","list","read","pantry","shop","mine","search","look","cal","ration","wheel","wadd"];
+const TABOF={wheel:"home",wadd:"home",home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine",cal:"mine",ration:"home"};
 function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],kc:U.kc,nf:[...U.nf||[]],have:U.have,left:U.left,lk:U.lk},rl:RL,ri:RI,sq:$("q").value}}
 let HP=0;
 function push(){NAV.push(snap());if(NAV.length>30)NAV.shift();try{history.pushState({ch:1},"");HP++}catch(e){}}
@@ -7316,12 +7487,12 @@ function goHome(){NAV=[];clearF();show("home");renderHome();$("v-home").scrollTo
 function go(v){if(v=="home")return goHome();NAV=[];show(v)}
 function show(v){U.v=v;for(const x of VIEWS)$("v-"+x).hidden=x!=v;
  document.querySelectorAll("#tabbar [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==TABOF[v]));
- $("tabbar").hidden=v=="search";
+ $("tabbar").hidden=v=="search"||v=="wadd";
  if(v!="read"){book.innerHTML="";RENDERED=new Set();const h={pantry:"#pantry",shop:"#shop",mine:"#mine"}[v]||"";if(location.hash!=h)history.replaceState(null,"",h||location.pathname+location.search)}
  if(v=="home"&&dirty){dirty=false;renderHome()}
- if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook();if(v=="cal")renderCal();if(v=="ration")renderRation()}
+ if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook();if(v=="cal")renderCal();if(v=="ration")renderRation();if(v=="wheel")renderWheel();if(v=="wadd")renderWadd()}
 $("tabbar").onclick=e=>{const b=e.target.closest("[data-v]");if(b){$("toast").classList.remove("on");closeFilter();go(b.dataset.v)}};
-function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();else if(U.v=="cal")renderCal();else if(U.v=="ration")renderRation();renderShop();dirty=true}
+function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();else if(U.v=="cal")renderCal();else if(U.v=="ration")renderRation();else if(U.v=="wheel")renderWheel();else if(U.v=="wadd")renderWadd();renderShop();dirty=true}
 
 // ── залишки
 
@@ -7426,4 +7597,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=62"></script></body></html>
+<script type="module" src="cloud.js?v=65"></script></body></html>
