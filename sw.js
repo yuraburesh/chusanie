@@ -1,6 +1,6 @@
 // Чушаньє: офлайн-кеш. Змінюй PH, коли змінюються фото з тими самими назвами.
 // IC: картинки продуктів і холодильника. Окремо від APP, щоб оновлення книги їх не стирало. Змінені картинки підтягуються самі, IC міняти не треба.
-const APP="app-v61",PH="ph-v4",IC="ic-v1",AI="ai-v1"; // AI: файли розпізнавання за фото, зʼявляються в кеші після першого використання
+const APP="app-v62",PH="ph-v4",IC="ic-v1",AI="ai-v1"; // AI: файли розпізнавання за фото, зʼявляються в кеші після першого використання
 const CORE=["./","index.html","cloud.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","photos/credits.json"];
 // Докачує все, чого бракує для роботи без інтернету: спершу картинки продуктів (~5 МБ), потім фото страв.
 // Працює під час оновлення і після кожного відкриття книги з мережею, тож обірване завантаження продовжиться.
@@ -12,7 +12,11 @@ const fill=()=>filling||(filling=(async()=>{const app=await caches.open(APP);
  try{const h=await (await app.match("./")).text(),m=h.match(/ICON_SET=new Set\((\[[^\]]*\])\)/);
   await addMissing(IC,[...(h.match(/fridge\/[a-z0-9-]+\.webp/g)||[]),...(m?JSON.parse(m[1]):[]).map(k=>"icons/"+k+".webp")])}catch(e){}
  try{const cr=await (await fetch("photos/credits.json",{cache:"no-store"})).json();
-  await addMissing(PH,Object.entries(cr).map(([id,v])=>v&&typeof v.src=="string"&&/^photos\/[a-z0-9\/-]+\.webp$/.test(v.src)?v.src:"photos/"+id+".webp"))}catch(e){}
+  const ph=Object.entries(cr).map(([id,v])=>v&&typeof v.src=="string"&&/^photos\/[a-z0-9\/-]+\.webp$/.test(v.src)?v.src:"photos/"+id+".webp");
+  await addMissing(PH,ph);
+  // Старі кадри страв прибираємо, лише коли всі нові вже докачались
+  const pc=await caches.open(PH),ks=(await pc.keys()).map(k=>k.url),want=new Set(ph.map(u=>new URL(u,self.registration.scope).href));
+  if(want.size>100&&[...want].every(u=>ks.includes(u)))for(const u of ks)if(/\/photos\/[cdg]\/[^/]+\.webp$/.test(u)&&!want.has(u))await pc.delete(u)}catch(e){}
 })().finally(()=>{filling=null}));
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil((async()=>{
  const c=await caches.open(APP);await c.addAll(CORE);

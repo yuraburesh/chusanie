@@ -5,7 +5,7 @@ export function loadBook(html) {
   const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => x.includes("const SHELF="));
   if (!code) throw new Error("у книзі немає таблиці термінів");
   const c = vm.createContext({});
-  vm.runInContext(code + "\n;this.B={R,ING,GROUPS:typeof GROUPS=='undefined'?{}:GROUPS,expOf,dishExp,useUp,isDay,dayStr}", c);
+  vm.runInContext(code + "\n;this.B={R,ING,OWNS:typeof OWNS=='undefined'?null:OWNS,ownShelf:typeof ownShelf=='undefined'?null:ownShelf,GROUPS:typeof GROUPS=='undefined'?{}:GROUPS,expOf,dishExp,useUp,isDay,dayStr}", c);
   return { ...c.B, BY: Object.fromEntries(c.B.R.map(r => [r.id, r])) };
 }
 export const todayIn = (tz, now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
@@ -16,6 +16,7 @@ export function dueIn(B, home, hid, today) {
   for (const [k, v] of Object.entries(home.stock || {})) {
     if (!v || (typeof v.n == "number" && v.n <= 0)) continue;
     const cu = own(home.custom || {}, k) ? home.custom[k] : null, ing = own(B.ING, k) ? B.ING[k] : cu ? [String(cu.n).slice(0, 60), cu.g] : null;
+    if (cu && B.OWNS) B.OWNS[k] = B.ownShelf(cu);
     const e = ing && B.expOf(k, ing[1], v, today);
     if (e && e.st != "ok") out.push({ k, key: hid + "|" + k, n: short(ing[0]), ...e });
   }

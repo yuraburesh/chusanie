@@ -6,10 +6,13 @@ const byKey = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b
 // Терміни продукту: a куплено, d придатний до, o відкрито (дні РРРР-ММ-ДД), w місце.
 const DAY = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, EXF = ["a", "d", "o", "w"];
 const dates = v => { const o = {}; for (const f of EXF) if (typeof v?.[f] == "string" && (f == "w" ? /^[rfz]$/ : DAY).test(v[f])) o[f] = v[f]; return o };
+// Свій продукт: форма картинки, колір, напис, термін, місце, одиниця, заміна в рецептах. Чуже й зіпсоване відкидаємо.
+const OWNX = { i: /^[a-z0-9]{1,20}$/, c: /^[a-z]{1,10}$/, t: /^[^]{1,40}$/, w: /^[rfz]$/, u: /^(г|мл|шт)$/, e: /^(?!my_)[a-z0-9]{1,30}$/ };
+const ownX = c => { const o = {}; for (const f in OWNX) if (typeof c?.[f] == "string" && OWNX[f].test(c[f])) o[f] = c[f]; if (Number.isInteger(c?.s) && c.s > 0 && c.s <= 3650) o.s = c.s; return o };
 // Стан книги → вигляд у базі. {} у stock означає «є, без кількості».
 export function homeOf(S, P) {
   const stock = {}, shop = {}, dl = {}, custom = {};
-  for (const c of S.custom || []) custom[c.k] = norm({ k: c.k, n: c.n, g: c.g });
+  for (const c of S.custom || []) custom[c.k] = norm({ ...ownX(c), k: c.k, n: c.n, g: c.g });
   for (const k of P) { const q = S.qty?.[k]; stock[k] = { ...(q && q.n > 0 ? { n: r2(q.n), u: q.u } : {}), ...dates(S.exp?.[k]) } }
   let o = 0;
   for (const s of S.shop || []) { if (!s.o || s.o <= o) s.o = Math.max(o + 1, s.o || Date.now()); o = s.o; shop[s.id] = norm(s) }
@@ -30,7 +33,7 @@ export const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 export function readHome(d, { ing = null, groups = null } = {}) {
   const stock = {}, custom = {}, shop = {}, dl = {};
   for (const [k, c] of Object.entries(d.custom || {}))
-    if (/^my_[a-z0-9]{1,20}$/.test(k) && typeof c?.n == "string" && (!groups || own(groups, c.g))) custom[k] = { g: c.g, k, n: c.n.slice(0, 60) };
+    if (/^my_[a-z0-9]{1,20}$/.test(k) && typeof c?.n == "string" && (!groups || own(groups, c.g))) custom[k] = norm({ ...ownX(c), g: c.g, k, n: c.n.slice(0, 60) });
   const known = k => own(custom, k) || !ing || (own(ing, k) && !k.startsWith("my_"));
   for (const [id, s] of Object.entries(d.shop || {})) if (s && typeof s.name == "string") shop[id] = norm({ ...s, id, k: s.k && known(s.k) ? s.k : "" });
   for (const [id, x] of Object.entries(d.dl || {})) if (x && +x.n > 0) dl[id] = norm({ ...x, n: +x.n, ts: +x.ts || 0, nm: typeof x.nm == "string" ? x.nm.slice(0, 60) : undefined });
