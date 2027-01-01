@@ -200,7 +200,7 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .stn{position:absolute;left:0;right:0;border-top:2px dashed var(--ink2);opacity:.55;pointer-events:none}.stnk{display:inline-block;width:18px;margin-right:6px;border-top:2px dashed var(--ink2);vertical-align:middle;opacity:.7}
 .stl{display:flex;margin-top:5px}.stl span{flex:1;min-width:0;text-align:center;font:600 11px/1.2 var(--f);color:var(--ink2);white-space:nowrap}.stv{margin-top:8px;min-height:20px}.stsw{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .stt{padding:6px 14px}.str{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;text-align:left}.str+.str{border-top:1px solid var(--line)}.str em{flex:none;width:18px;text-align:center;font:800 13px/1 var(--f);color:var(--ink2)}.str .th,.stp{flex:none;width:44px;height:44px;border-radius:12px;object-fit:cover}.stp{display:grid;place-items:center;background:var(--fill);font-size:24px;overflow:hidden}.stp img{max-width:36px;max-height:36px}
-.stbg{background:none}.stbg svg{display:block;width:44px;height:44px}
+.stbg{background:none}.stbg .wlbd{display:block;width:44px;height:44px;border-radius:50%}
 .stm{flex:1;min-width:0}.stm b{display:block;font:700 14px/1.25 var(--f);overflow-wrap:anywhere}.stm i{display:block;height:6px;margin-top:6px;border-radius:3px;background:var(--acc)}.stq{flex:none;font:800 13px/1.2 var(--f);color:var(--ink2);white-space:nowrap}
 .stmo{display:block;margin:0 auto;padding:12px}.stt .call{margin:0}.stt .call li:first-child{border-top:0}
 .stw{font-size:15px;line-height:1.45}.stw+.sub{margin-top:6px}.stf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.stf div{padding:10px 8px;border-radius:14px;background:var(--fill);text-align:center}.stf b{display:block;margin:3px 0;font:900 18px/1.2 var(--fd)}.stf small{font-size:12.5px;font-weight:600;color:var(--ink2)}.stwarn{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--warn-l);font-size:14px;line-height:1.4}
@@ -208,8 +208,8 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 #v-stat .stt .acts{flex-wrap:wrap;margin-bottom:8px}#v-stat .stt .acts .btn{flex:1 1 auto}.dlg h2[autofocus]{outline:0}.dvs{flex-wrap:wrap;margin-top:12px}
 .stm small{display:block;margin-top:1px;font:600 12px/1.3 var(--f);color:var(--ink2)}.stsh{background:var(--card);box-shadow:var(--sh3)}
 .pll{margin-top:12px}.shco{margin-bottom:12px}.pll .dvs{max-height:38vh;max-height:calc(38*var(--vh,1vh));overflow-y:auto;margin:0;padding:2px}.pll .wlown{margin-bottom:12px}.plh{margin-top:10px;font-size:13px}.plo{display:inline-flex;align-items:center}.plo .chip{padding-right:34px}.plx{width:34px;height:36px;margin-left:-34px;font-size:18px;color:var(--ink2)}.chip.on+.plx{color:#fff}
-ul.shopl .shm{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-right:-6px;border-radius:50%;font-size:17px;opacity:.55}ul.shopl .shm.on{opacity:1}.shm svg,.shb svg{display:block;width:30px;height:30px;border-radius:50%}
-.shg{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font:800 15px/1.2 var(--fd)}.shg:first-child{margin-top:0}.shg i{margin-left:auto;font:700 13px/1 var(--f);color:var(--ink2)}.shb{flex:none;display:grid;place-items:center;font-size:20px}.shb.b svg{width:40px;height:40px}.shb.b .e{font-size:28px}.shc{margin:0 0 12px}
+ul.shopl .shm{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-right:-6px;border-radius:50%;font-size:17px;opacity:.55}ul.shopl .shm.on{opacity:1}.chip .wlbd{display:inline-block;width:26px;height:26px;margin:-4px 0 -4px -5px;border-radius:50%;vertical-align:middle}.shm .wlbd,.shb .wlbd{display:block;width:30px;height:30px;border-radius:50%}
+.shg{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font:800 15px/1.2 var(--fd)}.shg:first-child{margin-top:0}.shg i{margin-left:auto;font:700 13px/1 var(--f);color:var(--ink2)}.shb{flex:none;display:grid;place-items:center;font-size:20px}.shb.b .wlbd{width:40px;height:40px}.shb.b .e{font-size:28px}.shc{margin:0 0 12px}
 .shs{margin:12px 0 4px}.shs label{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 14px/1.25 var(--f)}.shs select{max-width:62%;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f)}.shs .cin2{margin-top:8px}
 /* кінець stat.css */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -7642,7 +7642,7 @@ function wlCats(){if(wlCM)return wlCM;const m=new Map(),all=R.filter(r=>visK(r)&
 const visK=r=>kindOf(r)=="f";
 const wlX=k=>k[0]=="@"?WRB.get(k):k[0]=="#"?wlCats().get(k)||WLOLD[k]:null,WLOLD={};
 // Напис на кружечку закладу: розмір літер за найдовшим рядком
-function wlBadge(x){const n=Math.max(...x.b.map(s=>s.length)),s=Math.min(34,128/n),h=s*1.02,y=58-(x.b.length-1)*h/2;
+function wlBadge(x){if(x.lg)return `<img class="wlbd" src="${esc(x.lg)}" alt="" draggable="false">`;const n=Math.max(...x.b.map(s=>s.length)),s=Math.min(34,128/n),h=s*1.02,y=58-(x.b.length-1)*h/2;
  return `<svg class="wlbd" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${x.bg}"/><text x="50" y="27" font-size="19" text-anchor="middle" class="e">${x.e}</text>${x.b.map((t,i)=>`<text x="50" y="${(y+s*.3+i*h).toFixed(1)}" font-size="${s.toFixed(1)}" text-anchor="middle" fill="${x.fg}" class="wlbt">${esc(t)}</text>`).join("")}</svg>`}
 const wlSearch=q=>`https://www.google.com/search?q=${encodeURIComponent(q+" dostawa")}`;
 const wlMatch=(x,T)=>{const w=norm(x.n+" "+x.w).split(/[^a-zа-яіїєґ0-9łńóśżźćęąöèè]+/);return T.length>0&&T.every(t=>w.some(y=>y.startsWith(t)||t.length>4&&y.length>4&&y.startsWith(t.slice(0,-1))))};
@@ -7810,6 +7810,10 @@ eko|ЕКО маркет|ЕКО/маркет|#4a9b2f|#fff|еко eko
 rukavychka|Рукавичка|Рукавичка|#c62828|#fff|rukavychka|🧤
 blyzenko|Близенько|Близенько|#e53935|#fff|blyzenko
 avrora|Аврора|Аврора|#6a2c91|#fff|avrora`],["Інше",`market|Ринок|Ринок|#8a5a2b|#fff|базар ринок targ rynek|🧺`]].flatMap(([t,l])=>l.split("\n").map(x=>{const[id,n,b,bg,fg,w,e]=x.split("|");return{id,n,e:e||"🛒",t,b:b.split("/"),bg,fg,w}}));
+// Оригінальні логотипи: logos/s-<id>.webp (192×192). Повні назви файлів потрібні sw.js, щоб докачати їх для роботи без інтернету
+for(const lg of "logos/s-action.webp logos/s-aldi.webp logos/s-atb.webp logos/s-auchan.webp logos/s-avrora.webp logos/s-biedronka.webp logos/s-blyzenko.webp logos/s-carrefour.webp logos/s-delikatesy.webp logos/s-dino.webp logos/s-eko.webp logos/s-fora.webp logos/s-inter.webp logos/s-kaufland.webp logos/s-leclerc.webp logos/s-lewiatan.webp logos/s-lidl.webp logos/s-makro.webp logos/s-metro.webp logos/s-netto.webp logos/s-novus.webp logos/s-polo.webp logos/s-rossmann.webp logos/s-rukavychka.webp logos/s-selgros.webp logos/s-silpo.webp logos/s-spar.webp logos/s-stokrotka.webp logos/s-varus.webp logos/s-velmart.webp logos/s-zabka.webp".split(" ")){const p=STORES.find(p=>lg=="logos/s-"+p.id+".webp");if(p)p.lg=lg}
+// Картинка не завантажилась: знову кольоровий значок з назвою
+document.addEventListener("error",e=>{const i=e.target;if(!i.matches?.("img.wlbd"))return;const g=i.getAttribute("src"),p=[...plAll("m"),...plAll("r")].find(p=>p.lg==g);if(p)i.outerHTML=wlBadge({...p,lg:""})},true);
 // Країна: за часовим поясом телефона (без запиту геолокації) або вибрана вручну, S.cc={c,z}. Вибір діє, поки пояс той самий: у поїздці країна зміниться сама
 const SHUA=/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye|Simferopol)$/,SHBOTH=new Set(["auchan","spar","market"]);
 const shTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}};
@@ -7834,7 +7838,7 @@ const plBdg=(p,e)=>p&&typeof wlBadge=="function"?wlBadge(p):`<span class="e">${e
 const shIc=m=>plBdg(plBy("m",m),"🏪");
 // Вибір: пошук, свої, ті, де буваєш, і список. Повертає html кнопок
 function plChips(k,q,sel,top=[]){const t=q.trim(),n=plNorm(t),own=plOwn(k),e=k=="m"?"🏪":"🛵",exact=plFind(k,t)||own.some(x=>plNorm(x)==n);
- const c=(ref,p,x)=>{const own=!p,b=`<button type="button" class="chip${ref==sel?" on":""}" data-pl="${esc(ref)}" aria-pressed="${ref==sel}"><span class="e">${esc(p?.e||e)}</span>${esc(x)}</button>`;return own?`<span class="plo">${b}<button type="button" class="plx" data-plx="${esc(x)}" aria-label="Прибрати зі списку: ${esc(x)}">×</button></span>`:b};
+ const c=(ref,p,x)=>{const own=!p,b=`<button type="button" class="chip${ref==sel?" on":""}" data-pl="${esc(ref)}" aria-pressed="${ref==sel}">${p?.lg?plBdg(p):`<span class="e">${esc(p?.e||e)}</span>`}${esc(x)}</button>`;return own?`<span class="plo">${b}<button type="button" class="plx" data-plx="${esc(x)}" aria-label="Прибрати зі списку: ${esc(x)}">×</button></span>`:b};
  const seen=new Set(),out=[];let any=k!="m";const add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||p&&!any&&!shIn(p)||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);out.push(c(ref,p,x))};
  top.forEach(add);own.forEach(x=>add("~"+x));plAll(k).forEach(p=>add(p.id));
  if(n&&!out.length&&!any){any=true;plAll(k).forEach(p=>add(p.id))} // шукають магазин іншої країни за назвою
@@ -8398,4 +8402,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=74"></script></body></html>
+<script type="module" src="cloud.js?v=75"></script></body></html>

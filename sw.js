@@ -1,6 +1,6 @@
 // Чушаньє: офлайн-кеш. Змінюй PH, коли змінюються фото з тими самими назвами.
 // IC: картинки продуктів і холодильника. Окремо від APP, щоб оновлення книги їх не стирало. Змінені картинки підтягуються самі, IC міняти не треба.
-const APP="app-v74",PH="ph-v4",IC="ic-v1",AI="ai-v1"; // AI: файли розпізнавання за фото, зʼявляються в кеші після першого використання
+const APP="app-v75",PH="ph-v4",IC="ic-v1",AI="ai-v1"; // AI: файли розпізнавання за фото, зʼявляються в кеші після першого використання
 const CORE=["./","index.html","cloud.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","photos/credits.json"];
 // Докачує все, чого бракує для роботи без інтернету: спершу картинки продуктів (~5 МБ), потім фото страв.
 // Працює під час оновлення і після кожного відкриття книги з мережею, тож обірване завантаження продовжиться.
@@ -10,7 +10,7 @@ async function addMissing(name,urls){const c=await caches.open(name),have=new Se
 let filling=null;
 const fill=()=>filling||(filling=(async()=>{const app=await caches.open(APP);
  try{const h=await (await app.match("./")).text(),m=h.match(/ICON_SET=new Set\((\[[^\]]*\])\)/);
-  await addMissing(IC,[...(h.match(/fridge\/[a-z0-9-]+\.webp/g)||[]),...(m?JSON.parse(m[1]):[]).map(k=>"icons/"+k+".webp")])}catch(e){}
+  await addMissing(IC,[...(h.match(/fridge\/[a-z0-9-]+\.webp/g)||[]),...(h.match(/logos\/[sp]-[a-z0-9-]+\.webp/g)||[]),...(m?JSON.parse(m[1]):[]).map(k=>"icons/"+k+".webp")])}catch(e){}
  try{const cr=await (await fetch("photos/credits.json",{cache:"no-store"})).json();
   const ph=Object.entries(cr).map(([id,v])=>v&&typeof v.src=="string"&&/^photos\/[a-z0-9\/-]+\.webp$/.test(v.src)?v.src:"photos/"+id+".webp");
   await addMissing(PH,ph);
@@ -43,5 +43,5 @@ async function cacheThenUpdate(e){const req=e.request,c=await caches.open(IC),hi
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!="GET")return;const u=new URL(r.url);if(u.origin!=location.origin)return;
  if(/\/photos\/.+\.webp$|\/emoji\/.+\.woff2$/.test(u.pathname))e.respondWith(cacheFirst(r));
  else if(/\/ai\/[^/]+$/.test(u.pathname))e.respondWith(cacheFirst(r,AI));
- else if(/\/(icons|fridge)\/[^/]+\.webp$/.test(u.pathname))e.respondWith(cacheThenUpdate(e));
+ else if(/\/(icons|fridge|logos)\/[^/]+\.webp$/.test(u.pathname))e.respondWith(cacheThenUpdate(e));
  else{const p=netFirst(r);e.respondWith(p);if(r.mode=="navigate")e.waitUntil(p.then(fill))}});
