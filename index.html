@@ -207,7 +207,7 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .sta{display:flex;align-items:center;gap:10px;padding:10px 0}.sta+.sta{border-top:1px solid var(--line)}.sta>.e{flex:none;font-size:24px}.sta>span:nth-child(2){flex:1;min-width:0}.sta b{display:block;font:800 15px/1.25 var(--f)}.sta small{display:block;margin-top:2px;font:600 12.5px/1.35 var(--f);color:var(--ink2)}.sta strong{flex:none;text-align:right;font:900 19px/1.1 var(--fd)}
 #v-stat .stt .acts{flex-wrap:wrap;margin-bottom:8px}#v-stat .stt .acts .btn{flex:1 1 auto}.dlg h2[autofocus]{outline:0}.dvs{flex-wrap:wrap;margin-top:12px}
 .stm small{display:block;margin-top:1px;font:600 12px/1.3 var(--f);color:var(--ink2)}.stsh{background:var(--card);box-shadow:var(--sh3)}
-.pll{margin-top:12px}.pll .dvs{max-height:38vh;max-height:calc(38*var(--vh,1vh));overflow-y:auto;margin:0;padding:2px}.pll .wlown{margin-bottom:12px}.plh{margin-top:10px;font-size:13px}.plo{display:inline-flex;align-items:center}.plo .chip{padding-right:34px}.plx{width:34px;height:36px;margin-left:-34px;font-size:18px;color:var(--ink2)}.chip.on+.plx{color:#fff}
+.pll{margin-top:12px}.shco{margin-bottom:12px}.pll .dvs{max-height:38vh;max-height:calc(38*var(--vh,1vh));overflow-y:auto;margin:0;padding:2px}.pll .wlown{margin-bottom:12px}.plh{margin-top:10px;font-size:13px}.plo{display:inline-flex;align-items:center}.plo .chip{padding-right:34px}.plx{width:34px;height:36px;margin-left:-34px;font-size:18px;color:var(--ink2)}.chip.on+.plx{color:#fff}
 ul.shopl .shm{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-right:-6px;border-radius:50%;font-size:17px;opacity:.55}ul.shopl .shm.on{opacity:1}.shm svg,.shb svg{display:block;width:30px;height:30px;border-radius:50%}
 .shg{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font:800 15px/1.2 var(--fd)}.shg:first-child{margin-top:0}.shg i{margin-left:auto;font:700 13px/1 var(--f);color:var(--ink2)}.shb{flex:none;display:grid;place-items:center;font-size:20px}.shb.b svg{width:40px;height:40px}.shb.b .e{font-size:28px}.shc{margin:0 0 12px}
 .shs{margin:12px 0 4px}.shs label{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 14px/1.25 var(--f)}.shs select{max-width:62%;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f)}.shs .cin2{margin-top:8px}
@@ -7810,6 +7810,12 @@ eko|ЕКО маркет|ЕКО/маркет|#4a9b2f|#fff|еко eko
 rukavychka|Рукавичка|Рукавичка|#c62828|#fff|rukavychka|🧤
 blyzenko|Близенько|Близенько|#e53935|#fff|blyzenko
 avrora|Аврора|Аврора|#6a2c91|#fff|avrora`],["Інше",`market|Ринок|Ринок|#8a5a2b|#fff|базар ринок targ rynek|🧺`]].flatMap(([t,l])=>l.split("\n").map(x=>{const[id,n,b,bg,fg,w,e]=x.split("|");return{id,n,e:e||"🛒",t,b:b.split("/"),bg,fg,w}}));
+// Країна: за часовим поясом телефона (без запиту геолокації) або вибрана вручну, S.cc={c,z}. Вибір діє, поки пояс той самий: у поїздці країна зміниться сама
+const SHUA=/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye|Simferopol)$/,SHBOTH=new Set(["auchan","spar","market"]);
+const shTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}};
+const shCo=()=>{const z=shTz();return S.cc?.z===z?S.cc.c:SHUA.test(z)?"ua":z=="Europe/Warsaw"?"pl":""};
+const shIn=p=>!shCo()||SHBOTH.has(p.id)||(p.t=="Україна"?"ua":"pl")==shCo();
+const shCoHTML=()=>`<div class="cseg shco" role="group" aria-label="Країна">${[["pl","🇵🇱","Польща"],["ua","🇺🇦","Україна"]].map(([k,e,l])=>`<button type="button" data-shco="${k}" class="${k==shCo()?"on":""}" aria-pressed="${k==shCo()}"><span class="e">${e}</span> ${l}</button>`).join("")}</div>`;
 const STG=["b","o","m","r","p","v"];
 const stS=()=>{const s=S.st||={};for(const g of STG)s[g]||={};return s};
 // kind: "m" магазини, "r" заклади з доставкою
@@ -7829,14 +7835,16 @@ const shIc=m=>plBdg(plBy("m",m),"🏪");
 // Вибір: пошук, свої, ті, де буваєш, і список. Повертає html кнопок
 function plChips(k,q,sel,top=[]){const t=q.trim(),n=plNorm(t),own=plOwn(k),e=k=="m"?"🏪":"🛵",exact=plFind(k,t)||own.some(x=>plNorm(x)==n);
  const c=(ref,p,x)=>{const own=!p,b=`<button type="button" class="chip${ref==sel?" on":""}" data-pl="${esc(ref)}" aria-pressed="${ref==sel}"><span class="e">${esc(p?.e||e)}</span>${esc(x)}</button>`;return own?`<span class="plo">${b}<button type="button" class="plx" data-plx="${esc(x)}" aria-label="Прибрати зі списку: ${esc(x)}">×</button></span>`:b};
- const seen=new Set(),out=[],add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);out.push(c(ref,p,x))};
+ const seen=new Set(),out=[];let any=k!="m";const add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||p&&!any&&!shIn(p)||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);out.push(c(ref,p,x))};
  top.forEach(add);own.forEach(x=>add("~"+x));plAll(k).forEach(p=>add(p.id));
- return `${n&&!exact?`<button type="button" class="wlown" data-pladd><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(t)}»</b><small>${k=="m"?"Свій магазин":"Свій заклад"}</small></span></button>`:""}<div class="chips dvs">${out.join("")}</div>${n?"":`<p class="sub plh">Немає потрібного? Напиши назву, і він додасться у твій список.</p>`}`}
+ if(n&&!out.length&&!any){any=true;plAll(k).forEach(p=>add(p.id))} // шукають магазин іншої країни за назвою
+ return `${k=="m"&&!n?shCoHTML():""}${n&&!exact?`<button type="button" class="wlown" data-pladd><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(t)}»</b><small>${k=="m"?"Свій магазин":"Свій заклад"}</small></span></button>`:""}<div class="chips dvs">${out.join("")}</div>${n?"":`<p class="sub plh">Немає потрібного? Напиши назву, і він додасться у твій список.</p>`}`}
 // Спільна поведінка поля й кнопок у вікні. → {ref()} вибране або введене
 function plBind(k,inp,box,sel,top,onPick){const draw=()=>{box.innerHTML=plChips(k,cur?"":inp.value,cur,top)};let cur=sel||"";draw();
  inp.oninput=()=>{cur="";draw()};
  const pick=ref=>{cur=ref;inp.value=ref[0]=="~"?ref.slice(1):plBy(k,ref)?.n||"";inp.blur();if(onPick)return onPick(ref);draw()};
- box.onclick=e=>{const x=e.target.closest("[data-plx]");if(x){plDrop(k,x.dataset.plx);if(cur=="~"+x.dataset.plx){cur="";inp.value=""}stSave();return draw()}
+ box.onclick=e=>{const o=e.target.closest("[data-shco]");if(o){S.cc={c:o.dataset.shco,z:shTz()};saveState();return draw()}
+  const x=e.target.closest("[data-plx]");if(x){plDrop(k,x.dataset.plx);if(cur=="~"+x.dataset.plx){cur="";inp.value=""}stSave();return draw()}
   if(e.target.closest("[data-pladd]")){const n=stCl(inp.value);if(!n)return;plSave(k,n);stSave();return pick("~"+n)}
   const b=e.target.closest("[data-pl]");if(b)pick(b.dataset.pl)};
  return{ref(){if(cur)return cur;const t=stCl(inp.value);if(!t)return "";const r=plRef(k,t);if(r[0]=="~")plSave(k,t);return r}}}
@@ -7859,7 +7867,7 @@ let SHSEEN="";
 function shSee(t){const w=plNorm(t).split(/[^a-zа-яіїєґ0-9]+/);for(const p of STORES)if(p.id!="market"&&p.id!="action"&&p.n.length>3&&w.includes(plNorm(p.n).replace(/^e\./,""))){SHSEEN=p.id;break}return t}
 // Поле «Де куплено» у вікні «Додати в холодильник?»
 function shSel(rows){const rc=rows.some(r=>r.rc);if(rows.some(r=>r.sc)&&!rc)return "";
- const own=plOwn("m"),ms=rc?[]:[...new Set(rows.map(r=>S.st?.b?.[r.id]?.split("|")[3]||""))],mix=ms.length>1,v=mix?"*":rc?SHSEEN||shCur():ms[0]||shCur(),o=(k,n)=>`<option value="${esc(k)}"${k==v?" selected":""}>${esc(n)}</option>`,top=shTop().filter(m=>shN(m)),rest=STORES.filter(p=>!top.includes(p.id));
+ const own=plOwn("m"),ms=rc?[]:[...new Set(rows.map(r=>S.st?.b?.[r.id]?.split("|")[3]||""))],mix=ms.length>1,v=mix?"*":rc?SHSEEN||shCur():ms[0]||shCur(),o=(k,n)=>`<option value="${esc(k)}"${k==v?" selected":""}>${esc(n)}</option>`,here=m=>m[0]=="~"||shIn(plBy("m",m)),top=shTop().filter(m=>shN(m)&&(here(m)||m==v)),rest=STORES.filter(p=>!top.includes(p.id)&&(shIn(p)||p.id==v));
  if(v&&v!="*"&&v[0]=="~"&&!own.includes(v.slice(1))&&!top.includes(v))top.push(v);
  return `<div class="shs"><label><span>Де куплено</span><select id="bSt">${mix?o("*","Як у списку"):""}${o("","Не вказувати")}${top.map(m=>o(m,shN(m))).join("")}${own.filter(n=>!top.includes("~"+n)).map(n=>o("~"+n,n)).join("")}${rest.map(p=>o(p.id,p.n)).join("")}<option value="+">Свій магазин…</option></select></label><input id="bSo" class="cin2" type="text" maxlength="40" autocomplete="off" placeholder="Назва магазину" aria-label="Назва магазину" hidden></div>`}
 // → магазин; undefined = лишити, як записано
@@ -8390,4 +8398,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=73"></script></body></html>
+<script type="module" src="cloud.js?v=74"></script></body></html>
