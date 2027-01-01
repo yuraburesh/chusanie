@@ -40,7 +40,7 @@ function init() {
   let user = null, authKnown = false, prof = null, priv = null, sync = null;
   const homes = new Map(), codes = new Set();
   let applying = false, unsubs = [], unFriends = null;
-  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, fm: { on: 0, m: {}, e: {} }, rp: {}, feed: null }, privT = 0;
+  let friends = [], friendsAt = 0, sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, fm: { on: 0, m: {}, e: {}, t: {} }, st: { b: {}, o: {} }, rp: {}, feed: null }, privT = 0;
   const hidden = new Set(load(HK, []));
   // Запити на продукти: askS = що вже в акаунті, askD = список, який бачить щотижневе завдання.
   const ASK = "ask-product";
@@ -62,7 +62,7 @@ function init() {
   function stopAll() {
     unsubs.forEach(f => f()); unsubs = []; homes.forEach(H => H.un?.()); homes.clear(); created.clear(); codes.clear(); unFriends?.(); unFriends = null; clearTimeout(privT);
     askS = {}; askD = "";
-    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, fm: { on: 0, m: {}, e: {} }, rp: {}, feed: null };
+    prof = priv = sync = null; friends = []; friendsAt = 0; sent = { notes: {}, h: {}, mk: {}, hc: 0, nu: 0, hl: {}, fm: { on: 0, m: {}, e: {}, t: {} }, st: { b: {}, o: {} }, rp: {}, feed: null };
   }
   function wipeLocal() {
     applying = true;
@@ -112,12 +112,13 @@ function init() {
     const S = CH.S;
     const m = mergeNotes(S.notes, priv.notes || {}, id => CH.BY[id]);
     const h = Object.entries(priv.h || {}), keys = v => h.filter(x => x[1] === v).map(x => x[0]);
-    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, nu: priv.nu, fm: priv.fm, rp: priv.rp, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
+    const mine = CH.mergeMine({ mk: priv.mk, hc: priv.hc, hl: priv.hl, nu: priv.nu, fm: priv.fm, rp: priv.rp, st: priv.st, logx: keys(0), log: [...(priv.log || []), ...keys(1).map(k => { const i = k.lastIndexOf("_"); return { id: k.slice(0, i), ts: +k.slice(i + 1) } })] }), asks = CH.mergeAsk(priv.ask), changed = m.changed || mine || asks;
     askS = Object.fromEntries(Object.entries(priv.ask || {}).map(([k, v]) => [k, v.ts])); askD = priv.askD || "";
     sent.notes = Object.fromEntries(Object.entries(priv.notes || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0; sent.nu = priv.nu?.ts || 0;
     sent.rp = Object.fromEntries(Object.entries(priv.rp || {}).map(([k, v]) => [k, v.ts || 0]));
-    sent.fm = { on: priv.fm?.on?.ts || 0, m: Object.fromEntries(Object.entries(priv.fm?.m || {}).map(([k, v]) => [k, v.ts || 0])), e: Object.fromEntries(Object.entries(priv.fm?.e || {}).map(([k, v]) => [k, { ts: v.ts || 0, d: v.d, m: v.m }])) };
+    sent.fm = { on: priv.fm?.on?.ts || 0, m: Object.fromEntries(Object.entries(priv.fm?.m || {}).map(([k, v]) => [k, v.ts || 0])), e: Object.fromEntries(Object.entries(priv.fm?.e || {}).map(([k, v]) => [k, { ts: v.ts || 0, d: v.d, m: v.m }])), t: JSON.parse(JSON.stringify(priv.fm?.t || {})) };
+    sent.st = { b: { ...priv.st?.b }, o: { ...priv.st?.o } };
     sent.hl = Object.fromEntries(Object.entries(priv.hl || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
     if (changed) { applying = true; S.notes = m.notes; CH.local(); applying = false; CH.soft() }
@@ -149,9 +150,14 @@ function init() {
       if ((F.on?.ts || 0) > o.on) { up.push(new FieldPath("fm", "on"), { ...F.on }); o.on = F.on.ts }
       for (const [k, v] of Object.entries(F.m)) if (v.ts > (o.m[k] || 0)) { up.push(new FieldPath("fm", "m", k), { ...v }); o.m[k] = v.ts }
       for (const [k, v] of Object.entries(F.e)) if (v.ts > (o.e[k]?.ts || 0)) { up.push(new FieldPath("fm", "e", k), { ...v }); o.e[k] = { ts: v.ts, d: v.d, m: v.m } }
+      // Підсумки старих днів: ідуть разом із видаленням самих записів
+      for (const [m, l] of Object.entries(F.t || {})) for (const [d, v] of Object.entries(l)) if (o.t[m]?.[d] !== v) { up.push(new FieldPath("fm", "t", m, d), v); (o.t[m] ??= {})[d] = v }
+      for (const m of Object.keys(o.t)) if (F.m[m]?.x) { up.push(new FieldPath("fm", "t", m), deleteField()); delete o.t[m] }
       const min = CH.calMin();
       for (const [k, v] of Object.entries(o.e)) if (!F.e[k] && (!(v.d >= min) || F.m[v.m]?.x)) { up.push(new FieldPath("fm", "e", k), deleteField()); delete o.e[k] }
     }
+    // Статистика: кожна покупка й доставка окремо
+    for (const g of ["b", "o"]) for (const [k, v] of Object.entries(S.st?.[g] || {})) if (sent.st[g][k] !== v) { up.push(new FieldPath("st", g, k), v); sent.st[g][k] = v }
     // Раціон: ціль і меню кожної людини окремо
     for (const [k, v] of Object.entries(S.rp || {})) if (v.ts > (sent.rp[k] || 0)) { up.push(new FieldPath("rp", k), CH.rpOut()[k]); sent.rp[k] = v.ts }
     // Вигляд головного екрана: кожен список окремо.
