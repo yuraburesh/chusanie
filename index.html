@@ -207,8 +207,8 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .sta{display:flex;align-items:center;gap:10px;padding:10px 0}.sta+.sta{border-top:1px solid var(--line)}.sta>.e{flex:none;font-size:24px}.sta>span:nth-child(2){flex:1;min-width:0}.sta b{display:block;font:800 15px/1.25 var(--f)}.sta small{display:block;margin-top:2px;font:600 12.5px/1.35 var(--f);color:var(--ink2)}.sta strong{flex:none;text-align:right;font:900 19px/1.1 var(--fd)}
 #v-stat .stt .acts{flex-wrap:wrap;margin-bottom:8px}#v-stat .stt .acts .btn{flex:1 1 auto}.dlg h2[autofocus]{outline:0}.dvs{flex-wrap:wrap;margin-top:12px}
 .stm small{display:block;margin-top:1px;font:600 12px/1.3 var(--f);color:var(--ink2)}.stsh{background:var(--card);box-shadow:var(--sh3)}
-.pll{margin-top:12px}.shco{margin-bottom:12px}.pll .dvs{max-height:38vh;max-height:calc(38*var(--vh,1vh));overflow-y:auto;margin:0;padding:2px}.pll .wlown{margin-bottom:12px}.plh{margin-top:10px;font-size:13px}.plo{display:inline-flex;align-items:center}.plo .chip{padding-right:34px}.plx{width:34px;height:36px;margin-left:-34px;font-size:18px;color:var(--ink2)}.chip.on+.plx{color:#fff}
-ul.shopl .shm{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-right:-6px;border-radius:50%;font-size:17px;opacity:.55}ul.shopl .shm.on{opacity:1}.chip .wlbd{display:inline-block;width:26px;height:26px;margin:-4px 0 -4px -5px;border-radius:50%;vertical-align:middle}.shm .wlbd,.shb .wlbd{display:block;width:30px;height:30px;border-radius:50%}
+.pll{margin-top:12px}.shco{margin-bottom:12px}.pll .dvs{max-height:46vh;max-height:calc(46*var(--vh,1vh));overflow-y:auto;margin:0;padding:2px}.pll .wlown{margin-bottom:12px}.plh{margin-top:10px;font-size:13px}.plo{display:inline-flex;align-items:center}.plo .chip{padding-right:34px}.plx{width:34px;height:36px;margin-left:-34px;font-size:18px;color:var(--ink2)}.chip.on+.plx{color:#fff}
+ul.shopl .shm{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-right:-6px;border-radius:50%;font-size:17px;opacity:.55}ul.shopl .shm.on{opacity:1}.plg{flex:0 0 100%;margin:8px 0 0;font:800 14px/1.2 var(--fd)}.plg:first-child{margin-top:0}.shm .wlbd,.shb .wlbd,.stbg .wlbd,.chip .wlbd{box-shadow:0 0 0 1px rgba(40,20,10,.12)}.chip .wlbd{display:inline-block;width:26px;height:26px;margin:-4px 0 -4px -5px;border-radius:50%;vertical-align:middle}.shm .wlbd,.shb .wlbd{display:block;width:30px;height:30px;border-radius:50%}
 .shg{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font:800 15px/1.2 var(--fd)}.shg:first-child{margin-top:0}.shg i{margin-left:auto;font:700 13px/1 var(--f);color:var(--ink2)}.shb{flex:none;display:grid;place-items:center;font-size:20px}.shb.b .wlbd{width:40px;height:40px}.shb.b .e{font-size:28px}.shc{margin:0 0 12px}
 .shs{margin:12px 0 4px}.shs label{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 14px/1.25 var(--f)}.shs select{max-width:62%;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 16px/1.2 var(--f)}.shs .cin2{margin-top:8px}
 /* кінець stat.css */
@@ -7782,7 +7782,8 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;if(t
 // Магазин = id зі STORES або "~назва" (свій). У списку покупок s.m = де купити (бачить уся сімʼя).
 // S.st: m свої магазини, r свої заклади {id:"час|назва"}; p {продукт:"час|магазин"} де купую завжди; v походи, записані вручну {id:"час||назва|магазин"}; у b магазин це четверте поле.
 // S.cst={m,d} магазин, у якому людина сьогодні; лише на цьому пристрої.
-const STORES=[["Польща",`biedronka|Biedronka|Biedronka|#e30613|#fff|бедронка бєдронка бедрьонка бєдрьонка|🐞
+const STORES=[["Польща",`#🛒|Продукти
+biedronka|Biedronka|Biedronka|#e30613|#fff|бедронка бєдронка бедрьонка бєдрьонка|🐞
 lidl|Lidl|Lidl|#0050aa|#fff200|лідл лидл
 zabka|Żabka|Żabka|#006420|#fff|жабка zabka|🐸
 kaufland|Kaufland|Kaufland|#e10915|#fff|кауфланд
@@ -7798,30 +7799,152 @@ inter|Intermarché|Inter/marché|#1c1c1c|#fff|інтермарше intermarche
 leclerc|E.Leclerc|E.Leclerc|#0066b3|#fff|леклерк
 spar|SPAR|SPAR|#00843d|#fff|спар
 delikatesy|Delikatesy Centrum|Delikatesy/Centrum|#c4161c|#fff|делікатеси центрум
+topaz|Topaz|Topaz|#ec1b24|#fff|топаз
+arhelan|Arhelan|Arhelan|#e3020f|#fff|архелан
+odido|Odido|Odido|#3d4451|#fff|одідо
+spolem|Społem|Społem|#3d4451|#fff|сполем spolem pss
+polski|Sklep Polski|Sklep/Polski|#3d4451|#fff|склеп польскі
+twojmarket|Twój Market|Twój/Market|#dd1217|#fff|твуй маркет
+gama|Gama|Gama|#fe6900|#fff|гама
+frisco|Frisco|Frisco|#9a004f|#fff|фріско
+lisek|Lisek|Lisek|#8036b8|#fff|лісек
+kuchnie|Kuchnie Świata|Kuchnie/Świata|#3d4451|#fff|кухнє швята
 makro|Makro|Makro|#003d7c|#ffe600|макро
 selgros|Selgros|Selgros|#00539b|#fff|селгрос
+duzyben|Duży Ben|Duży/Ben|#d20b11|#fff|дужи бен алкоголь
+tchibo|Tchibo|Tchibo|#3d4451|#fff|чібо кава
+#🧴|Косметика й побут
 rossmann|Rossmann|Rossmann|#c3002d|#fff|росман россманн|🧴
-action|Action|Action|#004b93|#fff|екшн акшн`],["Україна",`atb|АТБ|АТБ|#0057a8|#fff|atb атб маркет
+hebe|Hebe|Hebe|#eb008d|#fff|хебе|🧴
+superpharm|Super-Pharm|Super-Pharm|#3d4451|#fff|супер фарм superpharm|🧴
+dm|dm|dm|#3d4451|#fff|дм drogerie|🧴
+natura|Natura|Natura|#3d4451|#fff|натура drogerie|🧴
+sephora|Sephora|Sephora|#000000|#fff|сефора|🧴
+douglas|Douglas|Douglas|#3d4451|#fff|дуглас|🧴
+action|Action|Action|#004b93|#fff|екшн акшн
+pepco|Pepco|Pepco|#008ae4|#fff|пепко|🧴
+kik|KiK|KiK|#dc0a0f|#fff|кік|🧴
+sinsay|Sinsay|Sinsay|#17181c|#fff|сінсей|🧴
+ccc|CCC|CCC|#000000|#fff|ссс взуття|🧴
+#🔨|Дім, ремонт, спорт
+ikea|IKEA|IKEA|#fed800|#1c1c1c|ікеа|🔨
+jysk|JYSK|JYSK|#023f96|#fff|юск йиск|🔨
+homla|Homla|Homla|#3d4451|#fff|хомла|🔨
+leroy|Leroy Merlin|Leroy/Merlin|#3d4451|#fff|леруа мерлен|🔨
+castorama|Castorama|Castorama|#3d4451|#fff|касторама|🔨
+obi|OBI|OBI|#f46600|#fff|обі|🔨
+brico|Bricomarché|Bricomarché|#3d4451|#fff|брікомарше bricomarche|🔨
+mrowka|PSB Mrówka|PSB/Mrówka|#144f99|#fff|мрувка|🔨
+decathlon|Decathlon|Decathlon|#3743ba|#fff|декатлон|🔨
+#🔌|Техніка, книги, дітям
+mediaexpert|Media Expert|Media/Expert|#3d4451|#fff|медіа експерт|🔌
+euroagd|RTV Euro AGD|RTV/Euro/AGD|#ffed02|#1c1c1c|євро агд|🔌
+mediamarkt|MediaMarkt|MediaMarkt|#df0000|#fff|медіа маркт|🔌
+empik|Empik|Empik|#3d4451|#fff|емпік|🔌
+smyk|Smyk|Smyk|#3d4451|#fff|смик|🔌
+#🐾|Для тварин
+maxizoo|Maxi Zoo|Maxi/Zoo|#196429|#fff|максі зоо|🐾
+zooplus|zooplus|zooplus|#3d4451|#fff|зооплюс|🐾
+#💊|Аптеки
+gemini|Gemini|Gemini|#3d4451|#fff|геміні apteka аптека|💊
+doz|DOZ|DOZ|#1b3e84|#fff|доз apteka аптека|💊
+ziko|Ziko|Ziko|#3d4451|#fff|зіко apteka аптека|💊
+#⛽|Заправки
+orlen|Orlen|Orlen|#e6001e|#fff|орлен заправка|⛽
+bp|BP|BP|#3d4451|#fff|біпі заправка|⛽
+shell|Shell|Shell|#3d4451|#fff|шелл заправка|⛽
+circlek|Circle K|Circle/K|#da281b|#fff|сіркл кей заправка|⛽
+moya|Moya|Moya|#012168|#fff|моя заправка|⛽
+avia|Avia|Avia|#3d4451|#fff|авіа заправка|⛽
+amic|AMIC|AMIC|#3d4451|#fff|амік заправка|⛽
+#📦|Онлайн
+allegro|Allegro|Allegro|#ff5a00|#fff|алегро|📦
+amazon|Amazon|Amazon|#d8b374|#1c1c1c|амазон|📦
+temu|Temu|Temu|#ff6e00|#fff|тему|📦`],["Україна",`#🛒|Продукти
+atb|АТБ|АТБ|#0057a8|#fff|atb атб маркет
 silpo|Сільпо|Сільпо|#ff8522|#fff|silpo сильпо
 novus|NOVUS|NOVUS|#3f9c35|#fff|новус
 fora|Фора|Фора|#007a3d|#fff|fora
 varus|VARUS|VARUS|#e4002b|#fff|варус
 metro|METRO|METRO|#003d7c|#ffed00|метро
 velmart|Велмарт|Велмарт|#d71920|#fff|velmart
+kyshenya|Велика Кишеня|Велика/Кишеня|#3d4451|#fff|velyka kyshenia
 eko|ЕКО маркет|ЕКО/маркет|#4a9b2f|#fff|еко eko
+fozzy|Fozzy|Fozzy|#3d4451|#fff|фоззі
+tavria|Таврія В|Таврія/В|#d32d21|#fff|tavria
+fayno|Файно маркет|Файно/маркет|#3d4451|#fff|fayno
 rukavychka|Рукавичка|Рукавичка|#c62828|#fff|rukavychka|🧤
 blyzenko|Близенько|Близенько|#e53935|#fff|blyzenko
-avrora|Аврора|Аврора|#6a2c91|#fff|avrora`],["Інше",`market|Ринок|Ринок|#8a5a2b|#fff|базар ринок targ rynek|🧺`]].flatMap(([t,l])=>l.split("\n").map(x=>{const[id,n,b,bg,fg,w,e]=x.split("|");return{id,n,e:e||"🛒",t,b:b.split("/"),bg,fg,w}}));
+kopiyka|Копійка|Копійка|#3d4451|#fff|kopiyka
+kolo|КОЛО|КОЛО|#4cb141|#fff|kolo
+simplus|Сім23|Сім23|#763cbd|#fff|sim23 tosim
+lotok|ЛотОК|ЛотОК|#f5ca4b|#1c1c1c|lotok
+posad|Посад|Посад|#142a77|#fff|posad
+rost|РОСТ|РОСТ|#3d4451|#fff|rost
+torba|Повна Торба|Повна/Торба|#af272e|#fff|torba
+simeyna|Сімейна Лавка|Сімейна/Лавка|#e46613|#fff|simeyna
+pchilka|Пчілка|Пчілка|#3d4451|#fff|pchilka
+bilka|Білка Маркет|Білка/Маркет|#2a2e31|#fff|bilka
+bulka|Bulka|Bulka|#bcd800|#1c1c1c|булка
+ultra|Ultramarket|Ultramarket|#3d4451|#fff|ультрамаркет
+zakaz|Zakaz.ua|Zakaz.ua|#1fb764|#fff|заказ
+#🥩|Мʼясо, вино, делікатеси
+galya|Галя Балувана|Галя/Балувана|#4f2a03|#fff|galya|🥩
+myastoriya|Мʼясторія|Мʼясторія|#444444|#fff|мясторія myastoriya|🥩
+mmarket|Мʼясний маркет|Мʼясний/маркет|#3977ff|#fff|мясний|🥩
+barkom|Родинна ковбаска|Родинна/ковбаска|#3d4451|#fff|barkom|🥩
+goodwine|Goodwine|Goodwine|#0e090a|#fff|гудвайн|🥩
+alcomag|Alcomag|Alcomag|#3d4451|#fff|алкомаг|🥩
+#🧴|Косметика й побут
+avrora|Аврора|Аврора|#6a2c91|#fff|avrora
+eva|EVA|EVA|#3d4451|#fff|єва|🧴
+prostor|Prostor|Prostor|#eb00aa|#fff|простор|🧴
+watsons|Watsons|Watsons|#049c9d|#fff|ватсонс|🧴
+kopiyochka|Копійочка|Копійочка|#ec3c18|#fff|kopiyochka|🧴
+makeup|Makeup|Makeup|#3d4451|#fff|мейкап|🧴
+maudau|MAUDAU|MAUDAU|#371f5e|#fff|маудау|🧴
+#🔨|Дім, ремонт, спорт
+epicentr|Епіцентр|Епіцентр|#1161c1|#fff|epicentr|🔨
+#🔌|Техніка, книги, дітям
+comfy|Comfy|Comfy|#42b129|#fff|комфі|🔌
+foxtrot|Фокстрот|Фокстрот|#e95d2a|#fff|foxtrot|🔌
+allo|Алло|Алло|#f7002f|#fff|allo|🔌
+moyo|MOYO|MOYO|#01bef3|#fff|мойо|🔌
+citrus|Цитрус|Цитрус|#465464|#fff|citrus|🔌
+antoshka|Антошка|Антошка|#3d4451|#fff|antoshka|🔌
+budynok|Будинок іграшок|Будинок/іграшок|#ec008d|#fff|budynok|🔌
+yakaboo|Yakaboo|Yakaboo|#ff00c6|#fff|якабу книги|🔌
+#🐾|Для тварин
+masterzoo|MasterZoo|MasterZoo|#3d4451|#fff|майстерзоо|🐾
+#💊|Аптеки
+anc|АНЦ|АНЦ|#fee000|#1c1c1c|anc аптека|💊
+podorozhnyk|Подорожник|Подорожник|#3d4451|#fff|podorozhnyk аптека|💊
+aptekaplus|Аптека 9-1-1|Аптека/9-1-1|#a9231e|#fff|911|💊
+add|Доброго Дня|Доброго/Дня|#00a950|#fff|аптека доброго дня|💊
+bazhaemo|Бажаємо здоровʼя|Бажаємо/здоровʼя|#3d4451|#fff|аптека бажаємо|💊
+#⛽|Заправки
+okko|ОККО|ОККО|#000000|#fff|okko окко заправка|⛽
+wog|WOG|WOG|#009344|#fff|вог заправка|⛽
+socar|SOCAR|SOCAR|#3d4451|#fff|сокар заправка|⛽
+ukrnafta|Укрнафта|Укрнафта|#002647|#fff|ukrnafta заправка|⛽
+brsm|БРСМ|БРСМ|#ffb01d|#1c1c1c|brsm заправка|⛽
+#📦|Онлайн
+rozetka|Rozetka|Rozetka|#3d4451|#fff|розетка|📦
+prom|Prom.ua|Prom.ua|#8d08fd|#fff|пром|📦`],["Інше",`#🛒|Продукти
+market|Ринок|Ринок|#8a5a2b|#fff|базар ринок targ rynek|🧺`]].flatMap(([t,l])=>{let g,ge;return l.split("\n").flatMap(x=>{if(x[0]=="#"){[ge,g]=x.slice(1).split("|");return[]}const[id,n,b,bg,fg,w,e]=x.split("|");return[{id,n,e:e||"🛒",t,g,ge,b:b.split("/"),bg,fg,w}]})});
 // Оригінальні логотипи: logos/s-<id>.webp (192×192). Повні назви файлів потрібні sw.js, щоб докачати їх для роботи без інтернету
-for(const lg of "logos/s-action.webp logos/s-aldi.webp logos/s-atb.webp logos/s-auchan.webp logos/s-avrora.webp logos/s-biedronka.webp logos/s-blyzenko.webp logos/s-carrefour.webp logos/s-delikatesy.webp logos/s-dino.webp logos/s-eko.webp logos/s-fora.webp logos/s-inter.webp logos/s-kaufland.webp logos/s-leclerc.webp logos/s-lewiatan.webp logos/s-lidl.webp logos/s-makro.webp logos/s-metro.webp logos/s-netto.webp logos/s-novus.webp logos/s-polo.webp logos/s-rossmann.webp logos/s-rukavychka.webp logos/s-selgros.webp logos/s-silpo.webp logos/s-spar.webp logos/s-stokrotka.webp logos/s-varus.webp logos/s-velmart.webp logos/s-zabka.webp".split(" ")){const p=STORES.find(p=>lg=="logos/s-"+p.id+".webp");if(p)p.lg=lg}
+for(const lg of "logos/s-action.webp logos/s-add.webp logos/s-alcomag.webp logos/s-aldi.webp logos/s-allegro.webp logos/s-allo.webp logos/s-amazon.webp logos/s-amic.webp logos/s-anc.webp logos/s-antoshka.webp logos/s-aptekaplus.webp logos/s-arhelan.webp logos/s-atb.webp logos/s-auchan.webp logos/s-avia.webp logos/s-avrora.webp logos/s-barkom.webp logos/s-bazhaemo.webp logos/s-biedronka.webp logos/s-bilka.webp logos/s-blyzenko.webp logos/s-bp.webp logos/s-brico.webp logos/s-brsm.webp logos/s-budynok.webp logos/s-bulka.webp logos/s-carrefour.webp logos/s-castorama.webp logos/s-ccc.webp logos/s-circlek.webp logos/s-citrus.webp logos/s-comfy.webp logos/s-decathlon.webp logos/s-delikatesy.webp logos/s-dino.webp logos/s-dm.webp logos/s-douglas.webp logos/s-doz.webp logos/s-duzyben.webp logos/s-eko.webp logos/s-empik.webp logos/s-epicentr.webp logos/s-euroagd.webp logos/s-eva.webp logos/s-fayno.webp logos/s-fora.webp logos/s-foxtrot.webp logos/s-fozzy.webp logos/s-frisco.webp logos/s-galya.webp logos/s-gama.webp logos/s-gemini.webp logos/s-goodwine.webp logos/s-hebe.webp logos/s-homla.webp logos/s-ikea.webp logos/s-inter.webp logos/s-jysk.webp logos/s-kaufland.webp logos/s-kik.webp logos/s-kolo.webp logos/s-kopiyka.webp logos/s-kopiyochka.webp logos/s-kuchnie.webp logos/s-kyshenya.webp logos/s-leclerc.webp logos/s-leroy.webp logos/s-lewiatan.webp logos/s-lidl.webp logos/s-lisek.webp logos/s-lotok.webp logos/s-makeup.webp logos/s-makro.webp logos/s-masterzoo.webp logos/s-maudau.webp logos/s-maxizoo.webp logos/s-mediaexpert.webp logos/s-mediamarkt.webp logos/s-metro.webp logos/s-mmarket.webp logos/s-moya.webp logos/s-moyo.webp logos/s-mrowka.webp logos/s-myastoriya.webp logos/s-natura.webp logos/s-netto.webp logos/s-novus.webp logos/s-obi.webp logos/s-odido.webp logos/s-okko.webp logos/s-orlen.webp logos/s-pchilka.webp logos/s-pepco.webp logos/s-podorozhnyk.webp logos/s-polo.webp logos/s-polski.webp logos/s-posad.webp logos/s-prom.webp logos/s-prostor.webp logos/s-rossmann.webp logos/s-rost.webp logos/s-rozetka.webp logos/s-rukavychka.webp logos/s-selgros.webp logos/s-sephora.webp logos/s-shell.webp logos/s-silpo.webp logos/s-simeyna.webp logos/s-simplus.webp logos/s-sinsay.webp logos/s-smyk.webp logos/s-socar.webp logos/s-spar.webp logos/s-spolem.webp logos/s-stokrotka.webp logos/s-superpharm.webp logos/s-tavria.webp logos/s-tchibo.webp logos/s-temu.webp logos/s-topaz.webp logos/s-torba.webp logos/s-twojmarket.webp logos/s-ukrnafta.webp logos/s-ultra.webp logos/s-varus.webp logos/s-velmart.webp logos/s-watsons.webp logos/s-wog.webp logos/s-yakaboo.webp logos/s-zabka.webp logos/s-zakaz.webp logos/s-ziko.webp logos/s-zooplus.webp".split(" ")){const p=STORES.find(p=>lg=="logos/s-"+p.id+".webp");if(p)p.lg=lg}
 // Картинка не завантажилась: знову кольоровий значок з назвою
 document.addEventListener("error",e=>{const i=e.target;if(!i.matches?.("img.wlbd"))return;const g=i.getAttribute("src"),p=[...plAll("m"),...plAll("r")].find(p=>p.lg==g);if(p)i.outerHTML=wlBadge({...p,lg:""})},true);
 // Країна: за часовим поясом телефона (без запиту геолокації) або вибрана вручну, S.cc={c,z}. Вибір діє, поки пояс той самий: у поїздці країна зміниться сама
-const SHUA=/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye|Simferopol)$/,SHBOTH=new Set(["auchan","spar","market"]);
+const SHUA=/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye|Simferopol)$/,SHBOTH=new Set("auchan spar market shell leroy jysk sinsay temu amic".split(" "));
 const shTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}};
 const shCo=()=>{const z=shTz();return S.cc?.z===z?S.cc.c:SHUA.test(z)?"ua":z=="Europe/Warsaw"?"pl":""};
 const shIn=p=>!shCo()||SHBOTH.has(p.id)||(p.t=="Україна"?"ua":"pl")==shCo();
 const shCoHTML=()=>`<div class="cseg shco" role="group" aria-label="Країна">${[["pl","🇵🇱","Польща"],["ua","🇺🇦","Україна"]].map(([k,e,l])=>`<button type="button" data-shco="${k}" class="${k==shCo()?"on":""}" aria-pressed="${k==shCo()}"><span class="e">${e}</span> ${l}</button>`).join("")}</div>`;
+// За видами: спершу магазини вибраної країни, спільні для двох країн стають у той самий розділ
+const SHG=["Продукти","Мʼясо, вино, делікатеси","Косметика й побут","Дім, ремонт, спорт","Техніка, книги, дітям","Для тварин","Аптеки","Заправки","Онлайн"];
+const shSort=()=>{const far=p=>p.t!=(shCo()=="ua"?"Україна":"Польща");return STORES.filter(shIn).sort((a,b)=>SHG.indexOf(a.g)-SHG.indexOf(b.g)||far(a)-far(b))};
 const STG=["b","o","m","r","p","v"];
 const stS=()=>{const s=S.st||={};for(const g of STG)s[g]||={};return s};
 // kind: "m" магазини, "r" заклади з доставкою
@@ -7841,8 +7964,8 @@ const shIc=m=>plBdg(plBy("m",m),"🏪");
 // Вибір: пошук, свої, ті, де буваєш, і список. Повертає html кнопок
 function plChips(k,q,sel,top=[]){const t=q.trim(),n=plNorm(t),own=plOwn(k),e=k=="m"?"🏪":"🛵",exact=plFind(k,t)||own.some(x=>plNorm(x)==n);
  const c=(ref,p,x)=>{const own=!p,b=`<button type="button" class="chip${ref==sel?" on":""}" data-pl="${esc(ref)}" aria-pressed="${ref==sel}">${p?.lg?plBdg(p):`<span class="e">${esc(p?.e||e)}</span>`}${esc(x)}</button>`;return own?`<span class="plo">${b}<button type="button" class="plx" data-plx="${esc(x)}" aria-label="Прибрати зі списку: ${esc(x)}">×</button></span>`:b};
- const seen=new Set(),out=[];let any=k!="m";const add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||p&&!any&&!shIn(p)||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);out.push(c(ref,p,x))};
- top.forEach(add);own.forEach(x=>add("~"+x));plAll(k).forEach(p=>add(p.id));
+ const seen=new Set(),out=[];let any=k!="m",hd=0,g="";const add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||p&&!any&&!shIn(p)||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);if(hd&&p&&p.g!=g){g=p.g;out.push(`<h3 class="plg"><span class="e">${p.ge}</span> ${g}</h3>`)}out.push(c(ref,p,x))};
+ top.forEach(add);own.forEach(x=>add("~"+x));hd=k=="m"&&!n;(hd?shSort():plAll(k)).forEach(p=>add(p.id));
  if(n&&!out.length&&!any){any=true;plAll(k).forEach(p=>add(p.id))} // шукають магазин іншої країни за назвою
  return `${k=="m"&&!n?shCoHTML():""}${n&&!exact?`<button type="button" class="wlown" data-pladd><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(t)}»</b><small>${k=="m"?"Свій магазин":"Свій заклад"}</small></span></button>`:""}<div class="chips dvs">${out.join("")}</div>${n?"":`<p class="sub plh">Немає потрібного? Напиши назву, і він додасться у твій список.</p>`}`}
 // Спільна поведінка поля й кнопок у вікні. → {ref()} вибране або введене
@@ -7869,13 +7992,14 @@ function shBar(){const m=shCur();return `<button class="tool lkgo shc" data-shcu
 function shPick(t,sub,sel,none,cb){$("leftBody").innerHTML=`<h2 class="t2" tabindex="-1" autofocus>🏪 ${t}</h2>${sub?`<p class="sub" style="margin-top:4px">${sub}</p>`:""}<input id="shI" class="cin2" type="text" maxlength="40" autocomplete="off" placeholder="Знайти або додати свій" aria-label="Магазин"><div id="shL" class="pll"></div><div class="acts">${sel?`<button class="btn w" id="shNo">${none}</button>`:""}<button class="btn w" id="shX">Закрити</button></div>`;
  const dlg=$("leftDlg"),done=m=>{dlg.close();cb(m)};$("leftBody").onclick=$("leftBody").onchange=$("leftBody").oninput=null;plBind("m",$("shI"),$("shL"),sel,shTop(),done);$("shX").onclick=()=>dlg.close();if(sel)$("shNo").onclick=()=>done("");dlg.showModal();dlg.scrollTop=0}
 // Магазин із тексту чека
-let SHSEEN="";
-function shSee(t){const w=plNorm(t).split(/[^a-zа-яіїєґ0-9]+/);for(const p of STORES)if(p.id!="market"&&p.id!="action"&&p.n.length>3&&w.includes(plNorm(p.n).replace(/^e\./,""))){SHSEEN=p.id;break}return t}
+let SHSEEN="";const SHWORD=new Set("market action natura gama topaz posad rost kolo bulka kopiyka kopiyochka pchilka".split(" ")); // звичайні слова: у тексті чека це може бути не магазин
+
+function shSee(t){const w=plNorm(t).split(/[^a-zа-яіїєґ0-9]+/);for(const p of STORES)if((p.g=="Продукти"||p.g=="Косметика й побут")&&!SHWORD.has(p.id)&&p.n.length>3&&w.includes(plNorm(p.n).replace(/^e\./,""))){SHSEEN=p.id;break}return t}
 // Поле «Де куплено» у вікні «Додати в холодильник?»
 function shSel(rows){const rc=rows.some(r=>r.rc);if(rows.some(r=>r.sc)&&!rc)return "";
  const own=plOwn("m"),ms=rc?[]:[...new Set(rows.map(r=>S.st?.b?.[r.id]?.split("|")[3]||""))],mix=ms.length>1,v=mix?"*":rc?SHSEEN||shCur():ms[0]||shCur(),o=(k,n)=>`<option value="${esc(k)}"${k==v?" selected":""}>${esc(n)}</option>`,here=m=>m[0]=="~"||shIn(plBy("m",m)),top=shTop().filter(m=>shN(m)&&(here(m)||m==v)),rest=STORES.filter(p=>!top.includes(p.id)&&(shIn(p)||p.id==v));
  if(v&&v!="*"&&v[0]=="~"&&!own.includes(v.slice(1))&&!top.includes(v))top.push(v);
- return `<div class="shs"><label><span>Де куплено</span><select id="bSt">${mix?o("*","Як у списку"):""}${o("","Не вказувати")}${top.map(m=>o(m,shN(m))).join("")}${own.filter(n=>!top.includes("~"+n)).map(n=>o("~"+n,n)).join("")}${rest.map(p=>o(p.id,p.n)).join("")}<option value="+">Свій магазин…</option></select></label><input id="bSo" class="cin2" type="text" maxlength="40" autocomplete="off" placeholder="Назва магазину" aria-label="Назва магазину" hidden></div>`}
+ return `<div class="shs"><label><span>Де куплено</span><select id="bSt">${mix?o("*","Як у списку"):""}${o("","Не вказувати")}${top.map(m=>o(m,shN(m))).join("")}${own.filter(n=>!top.includes("~"+n)).map(n=>o("~"+n,n)).join("")}${SHG.filter(g=>rest.some(p=>p.g==g)).map(g=>`<optgroup label="${g}">${rest.filter(p=>p.g==g).map(p=>o(p.id,p.n)).join("")}</optgroup>`).join("")}<option value="+">Свій магазин…</option></select></label><input id="bSo" class="cin2" type="text" maxlength="40" autocomplete="off" placeholder="Назва магазину" aria-label="Назва магазину" hidden></div>`}
 // → магазин; undefined = лишити, як записано
 function shGot(){const s=$("bSt");if(!s||s.value=="*")return undefined;if(s.value!="+")return s.value;const n=stCl($("bSo").value);if(!n)return "";const r=plRef("m",n);if(r[0]=="~")plSave("m",n);return r}
 document.addEventListener("change",e=>{if(e.target.id=="bSt"){const i=$("bSo");i.hidden=e.target.value!="+";if(!i.hidden)i.focus()}});
@@ -8404,4 +8528,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=76"></script></body></html>
+<script type="module" src="cloud.js?v=77"></script></body></html>
