@@ -25,3 +25,5 @@ SOFTWARE.
 Смайлики: emoji/LICENSE.txt. Розпізнавання за фото: ai/LICENSES.txt.
 
 Шрифт напису на своїх продуктах: Oswald, © The Oswald Project Authors (https://github.com/googlefonts/OswaldFont), SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Логотипи магазинів і закладів (logos/) належать їхнім власникам і показані лише для того, щоб упізнати магазин чи заклад.
