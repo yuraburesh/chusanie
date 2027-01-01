@@ -193,6 +193,20 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .wltl.on{box-shadow:inset 0 0 0 2.5px var(--ok),var(--sh)}.wltl.on:after{content:"✓";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:800 13px/22px var(--f);text-align:center}
 @media (max-width:350px){.wlsg button{font-size:13px}.wlsg .e{display:none}}
 /* кінець wheel.css */
+/* статистика */
+.cseg.sts{margin-top:4px;gap:2px}.cseg.sts button{flex:1 1 auto;padding:4px 2px;font-size:13px;white-space:nowrap}@media (max-width:350px){.cseg.sts button{font-size:12px;padding:4px 0}}.stnav{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:10px 0 -6px}.stnav b{flex:0 1 190px;text-align:center;font:800 16px/1.2 var(--fd)}.stnav .ib{font-size:24px;font-weight:700;line-height:1}.stnav .ib:disabled{opacity:.3}
+#v-stat .card{margin-top:0}#v-stat .card+.card{margin-top:10px}.stch{margin-bottom:10px}#v-stat .acts+.card{margin-top:14px}#v-stat .cbig+.sub{margin-top:4px}
+.stc{position:relative;display:flex;align-items:flex-end;height:130px;margin-top:16px;border-bottom:1.5px solid var(--line)}.stc button{flex:1;min-width:0;height:100%;padding:0 1px;display:flex;align-items:flex-end;justify-content:center}.stc button i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:var(--acc)}.stc:has(.on) button:not(.on) i{opacity:.4}
+.stn{position:absolute;left:0;right:0;border-top:2px dashed var(--ink2);opacity:.55;pointer-events:none}.stnk{display:inline-block;width:18px;margin-right:6px;border-top:2px dashed var(--ink2);vertical-align:middle;opacity:.7}
+.stl{display:flex;margin-top:5px}.stl span{flex:1;min-width:0;text-align:center;font:600 11px/1.2 var(--f);color:var(--ink2);white-space:nowrap}.stv{margin-top:8px;min-height:20px}.stsw{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.stt{padding:6px 14px}.str{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;text-align:left}.str+.str{border-top:1px solid var(--line)}.str em{flex:none;width:18px;text-align:center;font:800 13px/1 var(--f);color:var(--ink2)}.str .th,.stp{flex:none;width:44px;height:44px;border-radius:12px;object-fit:cover}.stp{display:grid;place-items:center;background:var(--fill);font-size:24px;overflow:hidden}.stp img{max-width:36px;max-height:36px}
+.stbg{background:none}.stbg svg{display:block;width:44px;height:44px}
+.stm{flex:1;min-width:0}.stm b{display:block;font:700 14px/1.25 var(--f);overflow-wrap:anywhere}.stm i{display:block;height:6px;margin-top:6px;border-radius:3px;background:var(--acc)}.stq{flex:none;font:800 13px/1.2 var(--f);color:var(--ink2);white-space:nowrap}
+.stmo{display:block;margin:0 auto;padding:12px}.stt .call{margin:0}.stt .call li:first-child{border-top:0}
+.stw{font-size:15px;line-height:1.45}.stw+.sub{margin-top:6px}.stf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.stf div{padding:10px 8px;border-radius:14px;background:var(--fill);text-align:center}.stf b{display:block;margin:3px 0;font:900 18px/1.2 var(--fd)}.stf small{font-size:12.5px;font-weight:600;color:var(--ink2)}.stwarn{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--warn-l);font-size:14px;line-height:1.4}
+.sta{display:flex;align-items:center;gap:10px;padding:10px 0}.sta+.sta{border-top:1px solid var(--line)}.sta>.e{flex:none;font-size:24px}.sta>span:nth-child(2){flex:1;min-width:0}.sta b{display:block;font:800 15px/1.25 var(--f)}.sta small{display:block;margin-top:2px;font:600 12.5px/1.35 var(--f);color:var(--ink2)}.sta strong{flex:none;text-align:right;font:900 19px/1.1 var(--fd)}
+#v-stat .stt .acts{flex-wrap:wrap;margin-bottom:8px}#v-stat .stt .acts .btn{flex:1 1 auto}.dlg h2[autofocus]{outline:0}.dvs{flex-wrap:wrap;margin-top:12px}
+/* кінець stat.css */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cat{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:1/1.08;background:#3a322b;color:#fff;text-align:left;box-shadow:0 10px 22px -12px rgba(80,30,0,.6)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -774,6 +788,7 @@ const scY=e=>ROT==90?e.clientX:ROT?innerWidth-e.clientX:e.clientY,scTop=r=>ROT==
  <section class="view" id="v-look" hidden></section>
  <section class="view" id="v-cal" hidden></section>
  <section class="view" id="v-ration" hidden></section>
+ <section class="view" id="v-stat" hidden></section>
  <section class="view" id="v-wheel" hidden></section>
  <section class="view" id="v-wadd" hidden></section>
  <section class="view" id="v-search" hidden>
@@ -4225,7 +4240,7 @@ async function pump(p){if(busy.has(p)||!qd.has(p))return;const d=qd.get(p);qd.de
 const local=()=>{syncExp();expBadge();try{localStorage.setItem(LK,JSON.stringify({...S,pantry:[...P]}))}catch(e){}self.CHC?.changed()};
 // Місце на сторінці, яке заповнює cloud.js (вхід, друзі, відгуки)
 const slot=(k,id="")=>{queueMicrotask(()=>self.CHC?.paint());return `<div data-cs="${k}"${id?` data-id="${id}"`:""}></div>`};
-const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],exp:S.exp||{},fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null,nu:S.nu||null,fm:S.fm||null,rp:rpOut()});
+const stateDoc=()=>({kind:"state",pantry:[...P],shop:S.shop,left:S.left,log:S.log,qty:S.qty||{},dl:S.dl||[],custom:S.custom||[],exp:S.exp||{},fr:S.fr||null,mk:S.mk||{},logx:S.logx||[],hc:S.hc||null,hl:S.hl||null,nu:S.nu||null,fm:S.fm||null,rp:rpOut(),st:S.st||null});
 let stT;
 function saveState(){S.pantry=[...P];local();clearTimeout(stT);stT=setTimeout(()=>put(col+"/state",stateDoc()),500)}
 const ntT={};
@@ -4242,7 +4257,7 @@ function saveNote(id){local();clearTimeout(ntT[id]);ntT[id]=setTimeout(()=>{cons
   return}
  const notes={};let st=null;
  for(const x of docs){const v=x.data();if(v.kind=="state")st=v;else if(v.kind=="note"&&BY[v.id])notes[v.id]={r:v.r||0,n:v.n||"",ts:v.ts}}
- if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl,nu:st.nu,fm:st.fm,rp:st.rp});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};S.exp=null;if(st.exp&&typeof st.exp=="object")S.exp=JSON.parse(JSON.stringify(st.exp));if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
+ if(st){if(st.fr)S.fr=JSON.parse(JSON.stringify(st.fr));S.shop=Array.isArray(st.shop)?st.shop.map(o=>({...o})):[];S.left=st.left?{...st.left,keys:fixKeys(st.left.keys)}:null;S.log=Array.isArray(st.log)?st.log.map(o=>({...o})):[];mergeMine({mk:st.mk,logx:st.logx,hc:st.hc,hl:st.hl,nu:st.nu,fm:st.fm,rp:st.rp,st:st.st});P=new Set(fixKeys(st.pantry));if(st.qty&&typeof st.qty=="object")S.qty={...st.qty};S.exp=null;if(st.exp&&typeof st.exp=="object")S.exp=JSON.parse(JSON.stringify(st.exp));if(Array.isArray(st.dl))S.dl=st.dl.map(o=>({...o}));if(Array.isArray(st.custom)){S.custom=st.custom.map(o=>({...o}));if(typeof loadCustom=="function"){loadCustom();P=new Set([...P,...(st.pantry||[]).filter(k=>ING[k])])}}}
  S.notes=Object.assign({},S.notes,notes);ready=true;local();
  refresh();
 }catch(e){}})();
@@ -5903,13 +5918,13 @@ dragRows($("v-list"),topSave);
 
 // Обʼєднати з іншим пристроєм або кодом даних. Для кожної позначки перемагає новіша, історія додається.
 function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof x=="number"&&isFinite(x)?x:0,okId=x=>typeof x=="string"&&/^[a-z0-9-]{1,60}$/.test(x);
- const was=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm,S.rp]);calMerge(d.fm);rpMerge(d.rp);if(d.nu&&num(d.nu.ts)>(S.nu?.ts||0))S.nu={v:d.nu.v?1:0,ts:d.nu.ts};lkMerge(d.hl);const mk={...(S.mk||{})};
+ const was=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm,S.rp,S.st]);calMerge(d.fm);rpMerge(d.rp);stMerge(d.st);if(d.nu&&num(d.nu.ts)>(S.nu?.ts||0))S.nu={v:d.nu.v?1:0,ts:d.nu.ts};lkMerge(d.hl);const mk={...(S.mk||{})};
  for(const[id,v]of Object.entries(d.mk||{})){if(!okId(id)||!v)continue;const o=mk[id]={...mk[id]};
   for(const f of ["f","w","t"])if(Math.abs(num(v[f]))>Math.abs(o[f]||0)){o[f]=num(v[f]);if(f=="t")o.p=num(v.p)}}
  const lx=[...new Set([...(S.logx||[]),...(Array.isArray(d.logx)?d.logx.filter(x=>typeof x=="string"&&x.length<90):[])])].sort(),X=new Set(lx),seen=new Set();
  const log=[...S.log,...(Array.isArray(d.log)?d.log.filter(l=>l&&okId(l.id)&&num(l.ts)>0).map(l=>({id:l.id,ts:l.ts})):[])].filter(l=>{const k=l.id+"_"+l.ts;if(X.has(k)||seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.ts-a.ts).slice(0,LOGMAX);
  S.mk=mk;S.logx=lx;S.log=log;if(d.hc&&num(d.hc.ts)>(S.hc?.ts||0))S.hc={v:d.hc.v?1:0,ts:d.hc.ts};
- return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm,S.rp])}
+ return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm,S.rp,S.st])}
 // ════════ заклади з доставкою: спільний список для рулетки й статистики ════════
 // PLACES: id (не змінювати й не використовувати вдруге), n назва, e значок, t група, b рядки напису, bg/fg кольори, w слова для пошуку
 // Заклади: мережі, що працюють у Польщі (перевірено 2027-01-01, menumiasta.pl/sieci і новини). Логотипів немає навмисно, лише назва своїми літерами.
@@ -5978,6 +5993,7 @@ const LKB=[
 ["wheel","🎡","c-vi","Рулетка","Вибирає одне з доданого: страву, кухню чи заклад"],
 ["cal","🔥","c-or","Калорії на сьогодні","Видно, коли в «Моє» ввімкнено підрахунок"],
 ["ration","🥗","c-gr","Мій раціон","Меню на сьогодні під твою ціль"],
+["stat","📊","c-bl","Статистика","Калорії, улюблені страви, покупки, доставка"],
 ["oc","🍿","c-pk","Під настрій"],
 ["my","❤️","c-pk","Мої списки"],
 ["later","🕒","c-bl","Приготувати пізніше","Видно, коли в списку є страви"],
@@ -6065,7 +6081,7 @@ function calNorm(m,today){const a=calAge(m,today);if(!a||!KIDN[m.sx])return null
 // ════════ калорії за день і сімʼя ════════
 // S.fm={on:{v,ts}, m:{id:людина}, e:{id:запис}}; людина={n імʼя,sx,y,yd,h,w,a,p,k,ts} або {x:1,ts}; запис={m чий,d день,id страва,n назва,k ккал,p,f,c,q порцій,ts} або {x:1,m,d,ts}.
 // S.fcur = для кого рахує цей пристрій. Зріст, вага й вік лежать лише в особистому документі private/{uid}.fm: у спільний холодильник і друзям не потрапляють.
-const CALD=35; // стільки днів зберігаються записи
+const CALD=35; // стільки днів зберігаються окремі записи, далі лише підсумок дня в S.fm.t (stat.js)
 let CALV=0,CALC={},CALALL="",CALX=false,EAT=null;
 const calF=()=>S.fm||(S.fm={on:null,m:{},e:{}});
 const calMs=()=>Object.entries(S.fm?.m||{}).filter(([,m])=>!m.x).sort(([a,x],[b,y])=>(b=="me")-(a=="me")||(x.o||0)-(y.o||0));
@@ -6119,7 +6135,7 @@ function calRe(){dirty=true;if(U.v=="read"){document.querySelectorAll("[data-cal
  const el=$("v-"+U.v),y=el.scrollTop,x=el.querySelector(".calc")?.scrollLeft||0;refresh();el.scrollTop=y;const c=el.querySelector(".calc");if(c)c.scrollLeft=x}
 
 // ── записати порції: у вікні «Смачного!» і окремо
-function calPrune(){const f=S.fm;if(!f)return;const min=dayAdd(dayStr(),-CALD);for(const[k,e]of Object.entries(f.e))if(e.d<min||f.m[e.m]?.x)delete f.e[k]}
+function calPrune(){const f=S.fm;if(!f)return;const min=dayAdd(dayStr(),-CALD);const old=[];for(const[k,e]of Object.entries(f.e))if(e.d<min||f.m[e.m]?.x){if(!e.x&&calM(e.m))old.push(e);delete f.e[k]}stRoll(old);for(const m in f.t||{})if(f.m[m]?.x)delete f.t[m]}
 function calRows(){return `<div class="calr">${calMs().map(([id,m])=>`<div class="dlrow"><span>${calAva(m)}${esc(m.n)}<small data-eqk="${id}"></small></span><span class="qstep s"><button type="button" class="qb" data-eq="${id}:-0.5" aria-label="${esc(m.n)}: менше">−</button><output data-eqv="${id}"></output><button type="button" class="qb" data-eq="${id}:0.5" aria-label="${esc(m.n)}: більше">+</button></span></div>`).join("")}</div>`}
 const calQ=q=>q%1?(q>1?Math.floor(q):"")+"½":String(q);
 function calPaint(){if(!EAT)return;const b=$("leftBody");for(const[id]of calMs()){const q=EAT.m[id]||0,v=b.querySelector(`[data-eqv="${id}"]`),k=b.querySelector(`[data-eqk="${id}"]`);if(v)v.textContent=calQ(q);if(k)k.textContent=EAT.k&&q?nf0(EAT.k*q)+" ккал":""}const ok=b.querySelector("#eOk");if(ok)ok.disabled=!Object.values(EAT.m).some(q=>q>0)}
@@ -6188,7 +6204,7 @@ function calForm(id,then){const T=dayStr(),old=id?calM(id):null,first=!calMs().l
   const o={n,sx:d.sx,y:d.y,yd:T,a:k?Math.min(2,d.a):d.a,o:old?.o||Date.now(),ts:calTs(S.fm?.m?.[id])};if(old&&d.y==calAge(old,T)){o.y=old.y;o.yd=old.yd}
   if(!k){if(d.h)o.h=d.h;if(d.w)o.w=d.w;if(d.sx=="f"&&d.p)o.p=d.p}if(d.k)o.k=d.k;
   calF().m[id]=o;close();calSave();if(then)then();calRe();toast(`${n}: ${nf0(calN(o))} ккал на день`)};
- if(old)$("cDel").onclick=()=>{const f=S.fm,was=JSON.stringify(f.e);close();f.m[id]={x:1,ts:calTs(old)};calPrune();calSave();calRe();toast("Видалено",()=>{f.m[id]={...old,ts:calTs(f.m[id])};for(const[k,e]of Object.entries(JSON.parse(was)))if(e.m==id)f.e[k]={...e,ts:calTs(e)};calSave();calRe()})};
+ if(old)$("cDel").onclick=()=>{const f=S.fm,was=JSON.stringify(f.e),wasT=JSON.stringify(f.t?.[id]||{});close();f.m[id]={x:1,ts:calTs(old)};calPrune();calSave();calRe();toast("Видалено",()=>{f.m[id]={...old,ts:calTs(f.m[id])};(f.t||={})[id]=JSON.parse(wasT);for(const[k,e]of Object.entries(JSON.parse(was)))if(e.m==id)f.e[k]={...e,ts:calTs(e)};calSave();calRe()})};
  $("leftDlg").showModal();$("leftDlg").scrollTop=0}
 function setCal(on){const put=()=>{calF().on={v:on?1:0,ts:calTs(S.fm.on)};if(on&&!nuOn())setNu(true);calSave()};
  if(on&&!calMs().length){calRe();return calForm("",put)}put();calRe();document.querySelector(".view:not([hidden]) [data-calon]")?.focus({preventScroll:true})}
@@ -6214,7 +6230,7 @@ function calMerge(d){if(!d||typeof d!="object")return;const f=calF(),num=(x,a,b)
   for(const[p,a,b]of[["h",120,230],["w",30,250],["k",700,6000]])if(num(v[p],a,b))o[p]=v[p];if(CPREG[v.p])o.p=v.p;f.m[k]=o}
  for(const[k,v]of Object.entries(d.e||{})){if(!ok(k)||ts(v)<=(f.e[k]?.ts||0)||!isDay(v.d)||!ok(v.m))continue;
   f.e[k]=v.x?{x:1,m:v.m,d:v.d,ts:v.ts}:{m:v.m,d:v.d,id:BY[v.id]?v.id:"",n:str(v.n,60),k:num(v.k,0,1e5),p:num(v.p,0,1e4),f:num(v.f,0,1e4),c:num(v.c,0,1e4),q:num(v.q,0,10),ts:v.ts}}
- calPrune();CALV++}
+ stDayMerge(d.t);calPrune();CALV++}
 // ── куплене: запит «Додати в холодильник?»
 // Позначка «куплено» ставить s.b=1 (ще не розкладено). Коли відмічено все, вікно відкривається саме.
 const toBuyIn=()=>S.shop.filter(s=>s.done&&s.b);
@@ -6248,12 +6264,13 @@ function askBought(rs,note){const dlg=$("leftDlg");if(dlg.open)return;
   const n=$("leftBody").querySelectorAll("[data-bi] input:checked").length;$("bOk").textContent=n?"Додати":"Не додавати"};
  $("bLater").onclick=close;$("bOk").onclick=()=>{const li=[...$("leftBody").querySelectorAll("[data-bi]")];close();putBought(rows,li)};
  dlg.showModal();$("bOk").focus()}
-function putBought(rows,li){const was={shop:S.shop.map(s=>({...s})),st:[],cu:[],ex:{...S.exp}};let n=0;
+function putBought(rows,li){const was={by:[],shop:S.shop.map(s=>({...s})),st:[],cu:[],ex:{...S.exp}};let n=0;
  rows.forEach((o,i)=>{let s=S.shop.find(x=>x.id==o.id);if(!o.sc&&(!s||!s.done||!s.b))return; // хтось із родини вже розклав
   if(!li[i].querySelector("input[type=checkbox]").checked){if(s)delete s.b;return}
   const v=parseFloat(li[i].querySelector("input[type=number]").value.replace(",","."));let k=o.k;const sv=li[i].querySelector("select")?.value||"";if(sv.startsWith("k:"))k=sv.slice(2);
   if(!k){k=Object.keys(ING).find(x=>norm(ING[x][0])==norm(o.t));if(!k){k="my_"+Date.now().toString(36)+i.toString(36);S.custom.push({k,n:o.t.slice(0,40),g:sv.slice(2)});loadCustom();was.cu.push(k)}}
   if(o.sc)s=S.shop.find(x=>x.k==k); // куплене за чеком зникає і зі списку покупок
+  if(!o.sc||o.rc){const b=o.sc?uid():s.id;was.by.push([b,S.st?.b[b]]);stBuy({id:b,k,name:o.t||ING_N(k)},true,k)}
   const q=qOf(k);was.st.push([k,P.has(k),q&&{...q}]);
   if(v>0)q&&q.u==o.u?addStock(k,v):setStock(k,v,o.u);else if(!(o.sc&&P.has(k)))setStock(k,null);
   const dt=li[i].querySelector("input[type=date]").value;if(isDay(dt)||!was.ex[k]||expK(k)?.st=="x")S.exp[k]={a:dayStr(),...(isDay(dt)?{d:dt}:{})};
@@ -6261,6 +6278,7 @@ function putBought(rows,li){const was={shop:S.shop.map(s=>({...s})),st:[],cu:[],
  dirty=true;saveState();refresh();
  if(n)toast(n>1?"Додано в холодильник: "+n:"Додано в холодильник",()=>{
   for(const [k,had,q] of was.st.reverse()){setStock(k,had?(q?q.n:null):0,q?.u);if(had&&was.ex[k])S.exp[k]=was.ex[k]}
+  for(const[b,v]of was.by)stTs(v)>0?stBuy(was.shop.find(x=>x.id==b)||{id:b,name:v.split("|")[2]},true,v.split("|")[1]):stBuy({id:b},false);
   S.custom=S.custom.filter(c=>!was.cu.includes(c.k));for(const k of was.cu)delete ING[k];
   for(const s of was.shop){const x=S.shop.find(y=>y.id==s.id);x?Object.assign(x,s):S.shop.push(s)}
   const ix=new Map(was.shop.map((s,i)=>[s.id,i]));S.shop.sort((a,b)=>(ix.get(a.id)??1e6)-(ix.get(b.id)??1e6));
@@ -6269,7 +6287,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  if(t.closest("[data-buyin]"))return askBought();
  if(t.closest("[data-buyno]")){const l=toBuyIn().map(s=>s.id);for(const s of S.shop)if(l.includes(s.id))delete s.b;saveState();refresh();
   toast("Не додаю в холодильник",()=>{for(const s of S.shop)if(l.includes(s.id)&&s.done)s.b=1;saveState();refresh()})}});
-function shopTick(s,on){s.done=on;if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
+function shopTick(s,on){s.done=on;stBuy(s,on);if(on&&buyFood(s))s.b=1;else delete s.b;saveState();renderShop();
  if(on&&!S.shop.some(x=>!x.done))setTimeout(()=>{if(U.v=="shop"&&!S.shop.some(x=>!x.done))askBought()},450)}
 // ── чек: текст із камери → продукти книги
 // Правило = ключ продукту: варіанти через кому; у варіанті слова через + мають бути всі.
@@ -6822,7 +6840,7 @@ async function scGo(kind,fs){const run=SCN=++SCR,alive=()=>$("leftDlg").open&&SC
  try{
   if(kind=="r"){const L=await scReceipt(fs,on);if(!alive())return;const{rows,no}=scRowsR(L);
    if(!rows.some(r=>r.k))return scFail("Не бачу на фото продуктів із чека. Розправ чек, сфотографуй його рівно зверху, щоб він займав майже весь кадр і не було тіні.");
-   return scShow(rows,"Перевір, чи все правильно. Якщо щось не те, торкнись назви й обери інше."+(no?` Не їжу пропущено: ${no}.`:""))}
+   rows.forEach(r=>r.rc=1);return scShow(rows,"Перевір, чи все правильно. Якщо щось не те, торкнись назви й обери інше."+(no?` Не їжу пропущено: ${no}.`:""))}
   const px=[];for(const f of kind=="d"?fs.slice(0,1):fs.slice(0,6)){const b=await scBmp(f);if(kind=="d"){const s=Math.min(b.width,b.height);px.push(scPx(b,(b.width-s)/2,(b.height-s)/2,s))}else px.push(...scCrops(b,1,1),...scCrops(b,2,.9));b.close?.()}
   if(!alive())return;const[E,es]=await Promise.all([scEmb(),scRun(px,on)]);if(!alive())return;
   if(kind=="d"){const l=scDishes(es[0],E);return l.length?scDish(l):scFail("Не бачу на цьому фото страви. Сфотографуй її ближче, щоб тарілка була посередині кадру.")}
@@ -7269,7 +7287,7 @@ self.CH={mergeMine,rpOut:()=>rpOut(),calMin:()=>dayAdd(dayStr(),-CALD),expPick,e
  frData(id){if(id==FR().cur)return[S,P];const d={...frEmpty(),...S.fr.list.find(x=>x.id==id)?.d};return[d,new Set(d.pantry)]},
  frRename(a,b){const f=FR();const x=f.list.find(y=>y.id==a);if(!x)return;x.id=b;if(f.cur==a)f.cur=b;local()},
  frPut(x,d){FR().list.push({...x,d:JSON.parse(JSON.stringify({...frEmpty(),...d}))});local();CH.soft()},
- reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,nu:null,fm:null,fcur:"",rp:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
+ reset(){P=new Set();for(const c of S.custom||[])delete ING[c.k];Object.assign(S,{ask:{},mk:{},logx:[],hc:null,hl:null,nu:null,fm:null,fcur:"",rp:null,st:null,custom:[],shop:[],left:null,log:[],notes:{},qty:{},dl:[],exp:{},fr:null});local()},
  // Оновити екран, не перебиваючи набір тексту й не скидаючи позначені кроки рецепта.
  soft(){dirty=true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!="checkbox"&&a.closest(".view")){a.addEventListener("blur",()=>setTimeout(CH.soft,50),{once:true});return}
   if(U.v=="read")return renderShop();const el=$("v-"+U.v),y=el.scrollTop;refresh();el.scrollTop=y}};
@@ -7753,6 +7771,171 @@ function wlHome(){const n=WL.length;return `<button class="summary wlhm" data-wl
 const wlPg=r=>{const on=wlHas(r.id);return `<button class="btn wlb${on?" on":""}" data-wlt="${r.id}">${on?"✓ На рулетці. Відкрити рулетку":'<span class="e">🎡</span>Додати на рулетку'}</button>`};
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;if(t.closest("[data-wlopen]")){e.stopPropagation();return openWheel()}
  const b=t.closest("[data-wlt]");if(b){e.stopPropagation();const id=b.dataset.wlt;if(wlHas(id))return openWheel();if(wlAdd(id)){b.outerHTML=wlPg(BY[id]);toast(WL.length>1?`Додано. На рулетці ${vgW(WL.length)}`:"Додано. Додай ще хоча б один варіант і крути")}}},true);
+// ════════ статистика: чисті формули (перевіряє calc.test.mjs) ════════
+// Формули норми ті самі, що в calnorm.js, але без округлення й для будь-якої ваги w. Дорослі без вагітності.
+const STW={kg:7700,win:28,min:5,loss:550,gain:300,low:.5,lo:18.5,hi:25,floor:{f:1200,m:1500}};
+const stNorm=(p,w)=>(10*w+6.25*p.h-5*p.a+(p.s=="m"?5:-161))*p.act;
+// Межі здорової ваги за ІМТ
+const stLim=p=>{const q=(p.h/100)**2;return[Math.ceil(STW.lo*q*10)/10,Math.floor(STW.hi*q*10)/10]};
+// Вага через n днів, якщо щодня їсти k. З вагою змінюється й норма, тому рахуємо день за днем
+function stSim(p,k,n){let w=p.w;for(let i=0;i<n;i++)w+=(k-stNorm(p,w))/STW.kg;return w}
+// days=[ккал за день]. Дні, де записано менше за половину норми, вважаємо записаними не повністю
+function stCast(p,days){const N=stNorm(p,p.w),full=days.filter(k=>k>=N*STW.low),part=days.length-full.length;
+ if(full.length<STW.min)return{ok:false,n:full.length,part,N};
+ const avg=full.reduce((a,b)=>a+b,0)/full.length;
+ return{ok:true,N,n:full.length,part,avg,was:full.reduce((a,k)=>a+(k-N)/STW.kg,0),m1:stSim(p,avg,30)-p.w,m3:stSim(p,avg,91)-p.w}}
+// Скільки їсти: схуднути, тримати, набрати. no = чому не варто
+function stAdv(p){const N=stNorm(p,p.w),[lo,hi]=stLim(p),r10=x=>Math.round(x/10)*10,fl=STW.floor[p.s],l=Math.max(fl,r10(N-STW.loss));
+ return{k:r10(N),lose:p.w-1<lo?{no:"low",w:lo}:N-l<100?{no:"floor"}:{k:l,r:(N-l)*7/STW.kg},gain:p.w+1>hi?{no:"high",w:hi}:{k:r10(N+STW.gain),r:STW.gain*7/STW.kg}}}
+// ════════ статистика: калорії, страви, покупки, доставка, прогноз ваги ════════
+// S.fm.t={id людини:{день:"ккал|страва|страва"}}: підсумки днів, старших за CALD; страва = id або "~назва". Свіжі дні рахуються із записів S.fm.e.
+// S.st={b:{id:"час|ключ|назва"} куплене, o:{id:"час|ключ закладу|назва"} доставки}. Число = час, відʼємне = видалено, більше за модулем перемагає.
+const stCl=s=>String(s||"").replace(/[|\s]+/g," ").trim().slice(0,60),stTs=v=>parseInt(v)||0;
+const stS=()=>S.st||(S.st={b:{},o:{}});
+const stSave=()=>{dirty=true;saveState()};
+
+// ── підсумки днів. Більші калорії перемагають: менше буває, лише коли пристрій знав не всі записи
+const stBet=(a,b)=>!b||stTs(a)>stTs(b)||stTs(a)==stTs(b)&&(a.length>b.length||a.length==b.length&&a>b);
+function stDayPut(m,d,v){const t=(S.fm.t||={});t[m]||={};if(stBet(v,t[m][d]))t[m][d]=v}
+const stPack=l=>[Math.round(l.reduce((n,e)=>n+(e.k||0),0)),...l.map(e=>e.id||"~"+stCl(e.n))].join("|").slice(0,900);
+function stRoll(l){const g={};for(const e of l)((g[e.m]||={})[e.d]||=[]).push(e);for(const m in g)for(const d in g[m])stDayPut(m,d,stPack(g[m][d]))}
+function stDayMerge(t){for(const[m,l]of Object.entries(t||{}))if(/^[a-z0-9]{1,24}$/.test(m)&&calM(m)&&l&&typeof l=="object")for(const[d,v]of Object.entries(l))if(isDay(d)&&typeof v=="string"&&v.length<=900&&stTs(v)>=0)stDayPut(m,d,v)}
+let STC={};
+// → Map день → {k, l:[страви]}
+function stDays(id){const key=CALV+"|"+id+"|"+dayStr();if(STC.key==key&&STC.fm==S.fm)return STC.v;const v=new Map(),g={};
+ for(const[d,x]of Object.entries(S.fm?.t?.[id]||{})){const[k,...l]=x.split("|");v.set(d,{k:+k||0,l})}
+ for(const e of Object.values(S.fm?.e||{}))if(!e.x&&e.m==id)(g[e.d]||=[]).push(e);
+ for(const d in g){const[k,...l]=stPack(g[d]).split("|");if(!v.has(d)||+k>=v.get(d).k)v.set(d,{k:+k,l})}
+ STC={key,fm:S.fm,v};return v}
+
+// ── куплене й доставки
+const stMrgOne=(o,d)=>{let c=0;for(const[k,v]of Object.entries(d||{})){if(!/^[\w-]{1,40}$/.test(k)||typeof v!="string"||v.length>140||!stTs(v))continue;const a=Math.abs(stTs(v)),b=Math.abs(stTs(o[k]));if(a>b||a==b&&stTs(v)<stTs(o[k])){o[k]=v;c=1}}return c};
+function stMerge(d){if(!d||typeof d!="object")return;const s=stS();stMrgOne(s.b,d.b);stMrgOne(s.o,d.o)}
+const stNext=old=>Math.max(Date.now(),Math.abs(stTs(old))+1);
+// Позначка «куплено» в списку. Набрана від руки назва шукається серед продуктів: «Молоко 2 л» це молоко
+function stBuy(s,on,k0){const b=stS().b,id=String(s.id);if(!/^[\w-]{1,40}$/.test(id))return;if(!on){if(stTs(b[id])>0)b[id]="-"+stNext(b[id]);return}
+ const t=buyParse(s.name||"").t,k=k0||(s.k&&ING[s.k]?s.k:buyMatch(t));b[id]=stNext(b[id])+"|"+k+"|"+stCl(k&&ING[k]?ING_N(k):t)}
+const stRows=(o,a,b)=>Object.entries(o||{}).filter(([,v])=>stTs(v)>0).map(([id,v])=>{const[t,k,n]=v.split("|");return{id,ts:+t,d:dayStr(new Date(+t)),k:k||"",n:n||""}}).filter(x=>x.d>=a&&x.d<=b);
+
+// ── рейтинги: один день рахується один раз (для страв більше, якщо їли кілька разів за день)
+function stTop(m){return[...m.values()].sort((a,b)=>b.n-a.n||b.d.localeCompare(a.d)||a.t.localeCompare(b.t,"uk"))}
+function stDishes(id,a,b){const m=new Map(),c=new Map(),first=!id||calMs()[0]?.[0]==id,add=(d,k,n)=>{if(d<a||d>b)return;const key=d+"|"+k;const x=c.get(key)||{d,k,e:0,c:0};x[n]++;c.set(key,x)};
+ if(id)for(const[d,x]of stDays(id))for(const k of x.l)add(d,k[0]=="~"?k:BY[k]?k:"","e");
+ if(first)for(const l of S.log)add(dayStr(new Date(l.ts)),l.id,"c"); // готування записуємо першій людині акаунта
+ for(const{d,k,e,c:ck}of c.values()){const r=BY[k];if(!k||r&&kindOf(r)!="f"||!r&&k[0]!="~")continue;const key=r?k:"~"+norm(k.slice(1)),o=m.get(key)||{r,t:r?r.n:k.slice(1),n:0,d:""};o.n+=Math.max(e,ck);if(d>o.d)o.d=d;m.set(key,o)}
+ return stTop(m)}
+function stBuys(a,b){const m=new Map();for(const x of stRows(S.st?.b,a,b)){const k=ING_MERGE[x.k]||x.k,own=!ING[k],key=own?"~"+norm(x.n):k,o=m.get(key)||{k:own?"":k,t:own?x.n:ING_N(k),s:new Set(),d:""};o.s.add(x.d);if(x.d>o.d)o.d=x.d;m.set(key,o)}
+ for(const o of m.values())o.n=o.s.size;return stTop(m)}
+const stPl=()=>typeof PLACES!="undefined"&&Array.isArray(PLACES)?PLACES:[],stPlBy=k=>stPl().find(p=>p.id==k);
+function stFrom(l){const m=new Map();for(const x of l){const p=stPlBy(x.k),key=p?p.id:"~"+norm(x.n),o=m.get(key)||{p,k:p?p.id:"",t:p?p.n:x.n,n:0,d:""};o.n++;if(x.d>o.d)o.d=x.d;m.set(key,o)}return stTop(m)}
+
+// ── періоди
+const STP=[["d","День"],["w","Тиждень"],["m","Місяць"],["y","Рік"],["a","Весь час"]];
+const stFmt=(d,o)=>new Date(d+"T12:00").toLocaleDateString("uk-UA",o),stUp=s=>s[0].toUpperCase()+s.slice(1);
+// Перший день, за який є хоч якісь дані
+function stMin(id){let a=dayStr();const t=d=>{if(d&&d<a)a=d};if(id)for(const d of stDays(id).keys())t(d);for(const l of S.log)t(dayStr(new Date(l.ts)));for(const o of[S.st?.b,S.st?.o])for(const x of stRows(o,"","9"))t(x.d);return a}
+function stRng(p,off,min){const T=dayStr(),[y,m]=T.split("-").map(Number),yy=d=>d.slice(0,4)!=T.slice(0,4)?{year:"numeric"}:{};
+ if(p=="d"){const a=dayAdd(T,-off);return{a,b:a,t:off==0?"Сьогодні":off==1?"Вчора":stFmt(a,{day:"numeric",month:"long",...yy(a)})}}
+ if(p=="w"){const wd=(new Date(T+"T12:00").getDay()+6)%7,a=dayAdd(T,-wd-7*off),b=dayAdd(a,6);return{a,b,t:off?stFmt(a,{day:"numeric",month:"short"})+" – "+stFmt(b,{day:"numeric",month:"short"}):"Цей тиждень"}}
+ if(p=="m"){const a=dayStr(new Date(y,m-1-off,1,12)),b=dayStr(new Date(y,m-off,0,12));return{a,b,t:stUp(new Date(a+"T12:00").toLocaleDateString("uk-UA",{month:"long"}))+" "+a.slice(0,4)}}
+ if(p=="y")return{a:y-off+"-01-01",b:y-off+"-12-31",t:y-off+" рік"};
+ return{a:min,b:T,t:"Весь час"}}
+// Стовпчики: {l підпис, t повний підпис, k ккал на день або 0}
+function stBars(p,r,D){const av=(a,b)=>{let s=0,n=0;for(const[d,x]of D)if(d>=a&&d<=b&&x.k){s+=x.k;n++}return n?s/n:0},o=[];
+ if(p=="w"||p=="m"){for(let d=r.a,i=1;d<=r.b;d=dayAdd(d,1),i++)o.push({l:p=="w"?["пн","вт","ср","чт","пт","сб","нд"][i-1]:i%7==1?String(i):"",t:stFmt(d,{weekday:"short",day:"numeric",month:"long"}),k:D.get(d)?.k||0});return o}
+ const mon=(y,m)=>{const a=dayStr(new Date(y,m,1,12)),b=dayStr(new Date(y,m+1,0,12));return{l:new Date(y,m,1).toLocaleDateString("uk-UA",{month:"narrow"}),t:new Date(y,m,1).toLocaleDateString("uk-UA",{month:"long",year:"numeric"}),k:av(a,b)}};
+ if(p=="y"){for(let m=0;m<12;m++)o.push(mon(+r.a.slice(0,4),m));return o}
+ const y0=+r.a.slice(0,4),m0=+r.a.slice(5,7)-1,y1=+r.b.slice(0,4),m1=+r.b.slice(5,7)-1,n=(y1-y0)*12+m1-m0+1;
+ if(n<=12){for(let i=0;i<n;i++)o.push(mon(y0,m0+i));return o}
+ for(let y=y0;y<=y1;y++)o.push({l:String(y),t:y+" рік",k:av(y+"-01-01",y+"-12-31")});return o}
+
+// ── екран
+const stDn=n=>n+" "+dd(n),stZm=n=>n+" "+(n%10==1&&n%100!=11||n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"замовлення":"замовлень");
+const stHd=(e,c,t,x="")=>`<div class="sech"><h2 class="t2"><span class="ico ${c} e">${e}</span>${t}</h2>${x}</div>`;
+function openStat(){closeFilter();self.CHC?.leave();push();U.so=0;U.sp||="w";U.sx={};show("stat");$("v-stat").scrollTop=0}
+function stCalHTML(id,r,D){const p=U.sp,n=calN(calM(id)),l=[...D].filter(([d,x])=>d>=r.a&&d<=r.b&&x.k),sum=l.reduce((a,[,x])=>a+x.k,0);
+ if(!calOn()&&!sum)return `<div class="card">${calSw()}</div>`;
+ const B=p=="d"?[]:stBars(p,r,D),mx=Math.max(n,...B.map(x=>x.k),1)*1.05,pct=v=>(v/mx*100).toFixed(1);
+ return `<div class="card"><p class="cbig"><b>${nf0(sum)}</b> ккал</p><p class="sub">${!l.length?"За цей час нічого не записано.":p=="d"?(n?`Норма ${nf0(n)} ккал`:""):`У середньому ${nf0(sum/l.length)} ккал на день. Записано ${stDn(l.length)}.`}</p>
+ ${B.length&&l.length?`<div class="stc" role="group" aria-label="Калорії${p=="w"||p=="m"?"":" на день у середньому"}">${n?`<i class="stn" style="bottom:${pct(n)}%"></i>`:""}${B.map((x,i)=>`<button data-stb="${i}" aria-label="${esc(x.t)}: ${x.k?nf0(x.k)+" ккал":"немає записів"}"><i style="height:${pct(x.k)}%"></i></button>`).join("")}</div><div class="stl" aria-hidden="true">${B.map(x=>`<span>${x.l}</span>`).join("")}</div>
+ <p class="stv sub" aria-live="polite">${n?`<i class="stnk"></i>Норма ${nf0(n)} ккал. `:""}${p=="w"||p=="m"?"Торкнись стовпчика, щоб побачити день.":"Стовпчик: скільки ккал на день у середньому."}</p>`:""}
+ ${!calOn()?`<div class="stsw">${calSw()}</div>`:`<div class="acts"><button class="btn w" data-caladd><span class="e">➕</span>Записати, що зʼїли</button></div>`}</div>`}
+// Рейтинг: рядок = картинка, назва, смужка, скільки разів
+function stList(key,l,row,unit=rz){const all=U.sx?.[key],mx=l[0]?.n||1;return `<div class="card stt">${l.slice(0,all?100:5).map((x,i)=>{const[im,at]=row(x);return `<${at?"button":"div"} class="str"${at?" "+at:""}><em>${i+1}</em>${im}<span class="stm"><b>${esc(x.t)}</b><i style="width:${Math.max(4,x.n/mx*100)}%"></i></span><span class="stq">${unit(x.n)}</span></${at?"button":"div"}>`}).join("")}${l.length>5?`<button class="link stmo" data-stx="${key}">${all?"Згорнути":`Показати всі ${l.length>100?100:l.length}`}</button>`:""}</div>`}
+const stPI=o=>{const p=o.p;return p&&typeof wlBadge=="function"?`<span class="stp stbg">${wlBadge(p)}</span>`:`<span class="stp e">${esc(p?.e||"🛵")}</span>`};
+function stDvHTML(r,T){const l=stRows(S.st?.o,r.a,r.b).sort((a,b)=>b.ts-a.ts),all=stRows(S.st?.o,"","9"),b=r.b<T?r.b:T;let f="";
+ if(l.length>1){const first=all.reduce((m,x)=>x.d<m?x.d:m,T),a=first>r.a?first:r.a,span=rpGap(a,b)+1,w=l.length/span*7;if(span>=7)f=w>=1?` Приблизно ${rpNum(w,w<10?1:0)} на тиждень.`:` Приблизно раз на ${stDn(Math.round(span/l.length))}.`}
+ const more=U.sx?.h;
+ return `${l.length?`<div class="card"><p class="cbig"><b>${l.length}</b> ${stZm(l.length).split(" ")[1]}</p>${f?`<p class="sub">${f.trim()}</p>`:""}</div>${stList("o",stFrom(l),x=>[stPI(x)])}`:`<div class="card"><p class="sub">${all.length?"За цей час доставок не записано.":"Записуй кожне замовлення, і тут буде видно, як часто й звідки ти замовляєш."}</p></div>`}
+ <div class="acts"><button class="btn p w" data-dvadd><span class="e">🛵</span>Записати доставку</button></div>
+ ${l.length?`<div class="card stt"><ul class="call">${l.slice(0,more?200:3).map(x=>`<li><span>${esc(stPlBy(x.k)?.n||x.n)}</span><b>${stFmt(x.d,{day:"numeric",month:"short",...(x.d.slice(0,4)!=T.slice(0,4)?{year:"numeric"}:{})})}</b><button data-dvx="${esc(x.id)}" aria-label="Видалити: ${esc(x.n)}, ${x.d}">×</button></li>`).join("")}</ul>${l.length>3?`<button class="link stmo" data-stx="h">${more?"Згорнути":`Ще ${l.length-3}`}</button>`:""}</div>`:""}`}
+
+// ── прогноз ваги й скільки їсти
+const stKg=x=>rpNum(Math.abs(x)<10?Math.round(Math.abs(x)*10)/10:Math.round(Math.abs(x)),1)+" кг";
+function stWHTML(id){const m=calM(id);if(!m)return calOn()?"":`<div class="card"><p class="sub">Вкажи вік, зріст і вагу, і я підкажу, скільки їсти, щоб схуднути, тримати вагу чи набрати.</p><div class="acts"><button class="btn w" data-caled="">Розрахувати мою норму</button></div></div>`;
+ const T=dayStr(),kid=calKid(m,T),x=!!S.rp?.[id]?.g?.x,pr=m.sx=="f"&&!!m.p;
+ if(kid||x||pr)return `<div class="card"><p class="cbig"><b>${nf0(calNorm(m,T)?.k||calN(m))}</b> ккал на день</p><p class="sub">${kid?"Це норма для цього віку. Дітям і підліткам вагу прогнозує й змінює лише лікар.":"Це звичайна норма. Зміну ваги узгодь із лікарем."}</p></div>`;
+ if(!(m.h>0&&m.w>0))return `<div class="card"><p class="sub">Для прогнозу потрібні зріст і вага.</p><div class="acts"><button class="btn w" data-caled="${id}">Вказати</button></div></div>`;
+ const p={s:m.sx,a:calAge(m,T),h:m.h,w:m.w,act:CACT[m.a]||CACT[1]},from=dayAdd(T,-STW.win),ds=[...stDays(id)].filter(([d,v])=>d>=from&&d<T&&v.k).map(([,v])=>v.k),c=stCast(p,ds),A=stAdv(p),[lo]=stLim(p);
+ const dir=v=>v<0?"−":"+",wd=v=>Math.abs(v)<.15?"майже без змін":`${dir(v)}${stKg(v)}`;let h="";
+ if(!c.ok)h=c.part>=STW.min?`<p class="sub">За більшість днів записано дуже мало їжі, тому прогноз був би неправильний. Записуй усе, що їси. Якщо ти справді їси так мало, порадься з лікарем.</p>`:`<p class="sub">Щоб побачити прогноз, потрібно ${STW.min} днів із повними записами, не рахуючи сьогодні. Уже є: ${c.n}.</p>`;
+ else{const df=c.avg-c.N,cell=(t,v)=>`<div><small>${t}</small><b>${wd(v)}</b><small>≈ ${rpNum(m.w+v)} кг</small></div>`;
+  h=`<p class="stw">Ти їси в середньому <b>${nf0(c.avg)} ккал</b> на день. ${Math.abs(df)<75?"Це приблизно стільки, скільки треба, щоб тримати вагу.":`Це приблизно на ${nf0(Math.round(Math.abs(df)/10)*10)} ${df<0?"менше":"більше"}, ніж треба, щоб тримати вагу.`}</p>
+  <p class="sub">За ${stDn(c.n)} із записами ${Math.abs(c.was)<.1?"вага мала майже не змінитися":`вага мала ${c.was<0?"зменшитися":"збільшитися"} приблизно на ${stKg(c.was)}`}.</p>
+  <p class="cah">Якщо їсти так і далі</p><div class="stf">${cell("Через місяць",c.m1)}${cell("Через 3 місяці",c.m3)}</div>
+  ${c.avg<STW.floor[p.s]?`<p class="stwarn">Це дуже мало. Менше ніж ${nf0(STW.floor[p.s])} ккал на день варто їсти лише під наглядом лікаря.</p>`:c.m3<0&&m.w+c.m3<lo?`<p class="stwarn">Так вага стане нижчою за здорову: для твого зросту це від ${rpNum(lo)} кг. Краще їсти більше.</p>`:""}
+  ${c.part?`<p class="sub">Не враховано ${stDn(c.part)}, де записано менше за половину норми: схоже, там записано не все.</p>`:""}`}
+ const no={low:`Не варто: здорова вага для твого зросту від ${rpNum(A.lose.w||0)} кг`,floor:"Краще більше рухатись: їсти ще менше вже шкідливо",high:`Не варто: здорова вага для твого зросту до ${rpNum(A.gain.w||0)} кг`};
+ const row=(e,t,o,s)=>`<div class="sta"><span class="e">${e}</span><span><b>${t}</b><small>${o.no?no[o.no]:s}</small></span>${o.no?"":`<strong>${nf0(o.k)}<small>ккал на день</small></strong>`}</div>`;
+ return `<div class="card">${h}</div><div class="card stt"><p class="cah">Скільки їсти при вазі ${rpNum(m.w)} кг</p>
+ ${row("🏃","Схуднути",A.lose,`приблизно ${rpNum(A.lose.r||0)} кг на тиждень`)}${row("⚖️","Тримати вагу",{k:cal50(A.k)},"вага не змінюється")}${row("💪","Набрати масу",A.gain,`приблизно ${rpNum(A.gain.r||0)} кг на тиждень, разом із силовими тренуваннями`)}
+ <div class="acts"><button class="btn w" data-rp><span class="e">🎯</span>Скласти меню під ціль</button><button class="btn w" data-caled="${id}"><span class="e">⚖️</span>Оновити вагу</button></div></div>
+ <p class="sub cnt2">Розрахунок приблизний і не замінює лікаря. Він точніший, коли записано всю їжу, а вага в профілі свіжа. У перші тижні вага може стрибати через воду.</p>`}
+
+function renderStat(){const V=$("v-stat"),id=calCur(),T=dayStr(),min=stMin(id);U.sp||="w";U.so||=0;const p=U.sp,r=stRng(p,U.so,min),ms=calMs(),D=id?stDays(id):new Map(),ds=stDishes(id,r.a,r.b),bs=stBuys(r.a,r.b);
+ V.innerHTML=`<div class="tbar"><button class="ib" data-back aria-label="Назад">${IC.back}</button><h2>Статистика</h2><span class="sp"></span></div>
+ <div class="wrap" style="padding-top:4px">${ms.length>1?`<div class="chips row calc stch">${ms.map(([i,x])=>`<button class="chip${i==id?" on":""}" aria-pressed="${i==id}" data-calcur="${i}">${esc(x.n)}</button>`).join("")}</div>`:""}
+ <div class="cseg sts" role="group" aria-label="Період">${STP.map(([k,l])=>`<button data-sp="${k}" class="${k==p?"on":""}" aria-pressed="${k==p}">${l}</button>`).join("")}</div>
+ <div class="stnav">${p=="a"?"":`<button class="ib" data-so="1" aria-label="Раніше"${r.a<=min?" disabled":""}>‹</button>`}<b>${r.t}</b>${p=="a"?"":`<button class="ib" data-so="-1" aria-label="Пізніше"${U.so?"":" disabled"}>›</button>`}</div>
+ <div class="sec">${stHd("🔥","c-or","Зʼїдено калорій")}${stCalHTML(id,r,D)}</div>
+ <div class="sec">${stHd("🍽️","c-ye","Найчастіше їси")}${ds.length?stList("f",ds,x=>x.r?[thumb(x.r),`data-str="${x.r.id}"`]:['<span class="stp e">🍽️</span>']):`<div class="card"><p class="sub">Тут будуть страви, які ти готуєш кнопкою «Страва готова» або записуєш у калорії.</p></div>`}</div>
+ <div class="sec">${stHd("🛒","c-te","Найчастіше купуєш")}${bs.length?stList("b",bs,x=>[`<span class="stp e">${x.k?ie(x.k):"🛒"}</span>`]):`<div class="card"><p class="sub">Познач куплене в списку покупок або додай чек, і тут буде видно, що купуєш найчастіше.</p></div>`}</div>
+ <div class="sec">${stHd("🛵","c-vi","Доставка їжі")}${stDvHTML(r,T)}</div>
+ <div class="sec">${stHd("⚖️","c-gr","Вага й калорії")}${stWHTML(id)}</div>
+ <p class="sub cnt2">🔒 Статистику бачиш лише ти.</p></div>`}
+function stRe(top){const V=$("v-stat"),y=V.scrollTop;renderStat();V.scrollTop=top?0:y}
+
+// ── вхід: рядок на головній і в «Моє»
+function stHome(){const id=calCur(),k=id&&calOn()?stDays(id).get(dayStr())?.k||0:0,r=stRng("m",0),n=stRows(S.st?.o,r.a,r.b).length,t=[k?`сьогодні ${nf0(k)} ккал`:"",n?`доставок цього місяця: ${n}`:""].filter(Boolean).join(", ");
+ return `<button class="tool lkgo" data-stat><span class="ico c-bl e">📊</span><span><b>Статистика</b><small>${t?stUp(t):"Калорії, улюблені страви, покупки, доставка"}</small></span><span class="go">›</span></button>`}
+
+// ── записати доставку. dvAdd(id закладу) кличе й рулетка
+function dvAdd(pid){pid=typeof pid=="string"?pid:"";const T=dayStr(),dlg=$("leftDlg");if(dlg.open)dlg.close();let sel=stPlBy(pid)||null;
+ const rec=stFrom(stRows(S.st?.o,"","9")).slice(0,6),hay=p=>norm([p.n,...[].concat(p.w||[])].join(" "));
+ $("leftBody").innerHTML=`<h2 class="t2" tabindex="-1" autofocus>🛵 Записати доставку</h2><input id="dN" class="cin2" type="text" maxlength="50" autocomplete="off" placeholder="Звідки: заклад або служба" aria-label="Звідки" value="${esc(sel?.n||pid||"")}"><div id="dS" class="chips dvs"></div>
+ <label class="hadd"><span>Коли</span><input type="date" id="dD" max="${T}" value="${T}"></label><div class="acts"><button class="btn p w" id="dOk">Записати</button><button class="btn" id="dNo">Скасувати</button></div>`;
+ const N=$("dN"),sug=()=>{const q=norm(N.value.trim()),l=q?stPl().filter(p=>hay(p).includes(q)).slice(0,8).map(p=>({p,t:p.n})):[...rec,...stPl().filter(p=>!rec.some(x=>x.k==p.id)).map(p=>({p,t:p.n}))].slice(0,10);
+  $("dS").innerHTML=l.map(x=>`<button type="button" class="chip${sel&&x.p==sel?" on":""}" data-dp="${esc(x.p?.id||"")}" data-dn="${esc(x.t)}">${x.p?.e?`<span class="e">${esc(x.p.e)}</span>`:""}${esc(x.t)}</button>`).join("")};sug();
+ N.oninput=()=>{sel=null;sug()};
+ $("leftBody").onclick=e=>{const b=e.target.closest("[data-dn]");if(!b)return;sel=stPlBy(b.dataset.dp)||null;N.value=b.dataset.dn;N.blur();$("dS").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x==b))};
+ const close=()=>{$("leftBody").onclick=null;dlg.close()};$("dNo").onclick=close;
+ $("dOk").onclick=()=>{const n=stCl(N.value),d=$("dD").value;if(!n){toast("Напиши, звідки замовлення");return N.focus()}if(!isDay(d)||d>T||d<"2000")return toast("Вибери дату не пізніше за сьогодні");
+  const p=sel||stPl().find(x=>norm(x.n)==norm(n)),id=uid();stS().o[id]=(d==T?Date.now():new Date(d+"T12:00").getTime())+"|"+(p?.id||"")+"|"+(p?stCl(p.n):n);close();stSave();if(U.v=="stat")stRe();else if(U.v=="home")refresh();toast("Доставку записано",()=>dvDel(id))};
+ dlg.showModal();dlg.scrollTop=0}
+function dvDel(id){const o=stS().o;o[id]="-"+Math.abs(stTs(o[id]));stSave();if(U.v=="stat")stRe();else if(U.v=="home")refresh()}
+
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("[data-stat]"))return openStat();
+ if(t.closest("[data-dvadd]"))return dvAdd();
+ if(!t.closest("#v-stat"))return;
+ if(t.closest("[data-back]"))return back();
+ const s=t.closest("[data-sp]");if(s){U.sp=s.dataset.sp;U.so=0;U.sx={};return stRe()}
+ const o=t.closest("[data-so]");if(o){U.so=Math.max(0,U.so+ +o.dataset.so);U.sx={};return stRe()}
+ const x=t.closest("[data-stx]");if(x){const k=x.dataset.stx;U.sx={...U.sx,[k]:!U.sx?.[k]};return stRe()}
+ const b=t.closest("[data-stb]");if(b){const c=b.closest(".card");c.querySelectorAll("[data-stb]").forEach(y=>y.classList.toggle("on",y==b));c.querySelector(".stv").textContent=b.getAttribute("aria-label");return}
+ const r=t.closest("[data-str]");if(r){const ids=[...r.parentNode.querySelectorAll("[data-str]")].map(y=>y.dataset.str);return openReader(ids,r.dataset.str,"stat")}
+ const d=t.closest("[data-dvx]");if(d){const id=d.dataset.dvx,v=stS().o[id];dvDel(id);toast("Видалено",()=>{stS().o[uid()]=v;stSave();stRe()})}});
+// кінець stat.js
 // ════════ інтерфейс v2 ════════
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 const MOODS=[["lazy","Ліньки готувати"],["have","З того, що є"],["left","Із залишків"],["healthy","Корисне"],["slim","Для схуднення"],["protein","Багато білка"],["fest","Святкове"],["prep","Заготовка наперед"],["quick","До 15 хвилин"]];
@@ -7786,6 +7969,7 @@ function renderHome(){
  exp:expHome,
  cal:calHome,
  ration:rpHome,
+ stat:stHome,
  oc:ocTiles,
  my:()=>{const l=lkShow("my",["f","w","t"]);return l.length?mkTiles(l):""},
  later:()=>later.length?`<div class="sec"><div class="sech"><h2 class="t2"><span class="ico c-bl e">🕒</span>Приготувати пізніше</h2><button class="link" data-my="w">Усі ${later.length}</button></div><div class="car">${later.slice(0,14).map(card).join("")}</div></div>`:"",
@@ -7974,8 +8158,8 @@ $("sres").addEventListener("click",e=>{const t=e.target;
  const r=t.closest("[data-r]");if(r){$("q").blur();openReader(SRES.map(r=>r.id),r.dataset.r,"search")}});
 
 // ── навігація
-const VIEWS=["home","list","read","pantry","shop","mine","search","look","cal","ration","wheel","wadd"];
-const TABOF={wheel:"home",wadd:"home",home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine",cal:"mine",ration:"home"};
+const VIEWS=["home","list","read","pantry","shop","mine","search","look","cal","ration","wheel","wadd","stat"];
+const TABOF={stat:"home",wheel:"home",wadd:"home",home:"home",list:"home",read:"home",search:"home",pantry:"pantry",shop:"shop",mine:"mine",look:"mine",cal:"mine",ration:"home"};
 function snap(){return{v:U.v,top:$("v-"+U.v)?.scrollTop||0,title:TITLE,fixed:FIXED,f:{kd:U.kd,q:U.q,b:U.b,c:U.c,o:U.o,t:U.t,s:U.s,tags:[...U.tags],kc:U.kc,nf:[...U.nf||[]],have:U.have,left:U.left,lk:U.lk},rl:RL,ri:RI,sq:$("q").value}}
 let HP=0;
 function push(){NAV.push(snap());if(NAV.length>30)NAV.shift();try{history.pushState({ch:1},"");HP++}catch(e){}}
@@ -7992,9 +8176,9 @@ function show(v){U.v=v;for(const x of VIEWS)$("v-"+x).hidden=x!=v;
  $("tabbar").hidden=v=="search"||v=="wadd";
  if(v!="read"){book.innerHTML="";RENDERED=new Set();const h={pantry:"#pantry",shop:"#shop",mine:"#mine"}[v]||"";if(location.hash!=h)history.replaceState(null,"",h||location.pathname+location.search)}
  if(v=="home"&&dirty){dirty=false;renderHome()}
- if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook();if(v=="cal")renderCal();if(v=="ration")renderRation();if(v=="wheel")renderWheel();if(v=="wadd")renderWadd()}
+ if(v=="pantry")renderPantry();if(v=="shop")renderShop();if(v=="mine")renderMine();if(v=="look")renderLook();if(v=="cal")renderCal();if(v=="ration")renderRation();if(v=="stat")renderStat();if(v=="wheel")renderWheel();if(v=="wadd")renderWadd()}
 $("tabbar").onclick=e=>{const b=e.target.closest("[data-v]");if(b){$("toast").classList.remove("on");closeFilter();go(b.dataset.v)}};
-function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();else if(U.v=="cal")renderCal();else if(U.v=="ration")renderRation();else if(U.v=="wheel")renderWheel();else if(U.v=="wadd")renderWadd();renderShop();dirty=true}
+function refresh(){if(U.v=="home")renderHome();else if(U.v=="list")renderList();else if(U.v=="read"){RENDERED.forEach(i=>{book.children[i].innerHTML=pageHTML(BY[RL[i]],i)})}else if(U.v=="pantry")renderPantry();else if(U.v=="mine")renderMine();else if(U.v=="look")renderLook();else if(U.v=="cal")renderCal();else if(U.v=="ration")renderRation();else if(U.v=="stat")renderStat();else if(U.v=="wheel")renderWheel();else if(U.v=="wadd")renderWadd();renderShop();dirty=true}
 
 // ── залишки
 
@@ -8075,6 +8259,7 @@ function renderMine(){
  <div class="card"><label class="swr"><span><b>Калорії, білки, жири й вуглеводи</b><small>Скільки їх в одній порції. Видно в меню й на сторінці страви.</small></span><input type="checkbox" role="switch" data-nuv${nuOn()?" checked":""}></label></div>
  ${calMine()}
  ${rpMine()}
+ ${stHome()}
  ${tCard()}
  <button class="tool lkgo" data-look><span class="ico c-or e">🍜</span><span><b>Вигляд головного екрана</b><small>Що показувати й у якому порядку</small></span><span class="go">›</span></button>
  <label class="tool lkgo fnrow"><span class="ico c-bl e">🧊</span><span><b>Назви продуктів на полицях</b><small>Напис під кожним продуктом у холодильнику й шафці</small></span><span class="swr"><input type="checkbox" role="switch" data-fnames ${FNAMES.on()?"checked":""}></span></label>
@@ -8099,4 +8284,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=70"></script></body></html>
+<script type="module" src="cloud.js?v=71"></script></body></html>
