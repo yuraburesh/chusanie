@@ -5932,7 +5932,7 @@ function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof
  return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm,S.rp,S.st])}
 // ════════ заклади з доставкою: спільний список для рулетки й статистики ════════
 // PLACES: id (не змінювати й не використовувати вдруге), n назва, e значок, t група, b рядки напису, bg/fg кольори, w слова для пошуку
-// Заклади: мережі, що працюють у Польщі (перевірено 2027-01-01, menumiasta.pl/sieci і новини). Логотипів немає навмисно, лише назва своїми літерами.
+// Заклади: мережі, що працюють у Польщі (перевірено 2027-01-01, menumiasta.pl/sieci і новини). Оригінальні логотипи: logos/p-<id>.webp (поле lg); без файлу малюється назва на кольоровому тлі (zapiecek, phoviet).
 // id|назва|напис на кружечку (/ новий рядок)|тло|колір|як ще шукають|свій значок, якщо треба
 const PLACES=[["🍔","Бургери й курка",`mcd|McDonald's|Mc/Donald's|#c8102e|#ffd23f|макдональдс макдональдз макдак мак mcdonalds
 kfc|KFC|KFC|#d5152b|#fff|кфс кефсі|🍗
@@ -5979,7 +5979,7 @@ holytaco|Holy Taco|Holy/Taco|#e6482e|#fff3c4|холі тако мексикан�
 wrapme|WrapMe!|WrapMe!|#1e9e6a|#fff|врап мі рол
 salad|Salad Story|Salad/Story|#5d9e1c|#fff|салад сторі салат
 northfish|North Fish|North/Fish|#005b96|#fff|норт фіш риба
-pastapoint|Pasta Point Spaghetteria|Pasta/Point|#b5281e|#fff|паста поінт макарони спагеті`],
+pastapoint|Pasta Point|Pasta/Point|#b5281e|#fff|паста поінт макарони спагеті`],
 ["🧋","Кава й солодке",`starbucks|Starbucks|Star-/bucks|#006241|#fff|старбакс кава
 costa|Costa Coffee|Costa/Coffee|#6d1f37|#fff|коста кава
 nero|Green Caffè Nero|Caffè/Nero|#12365b|#fff|неро кава green caffe nero
@@ -5987,6 +5987,8 @@ grycan|Grycan|Grycan|#e85d8a|#fff|грицан морозиво
 sowa|Cukiernia Sowa|Sowa|#6a4023|#fff|сова тістечка торт
 bubble|Crazy Bubble|Crazy/Bubble|#ff6fb1|#fff|крейзі бабл бабл ті чай
 lviv|Lviv Croissants|Lviv/Croissants|#c98a3c|#fff|львівські круасани croissant`]].flatMap(([e,t,l])=>l.split("\n").map(x=>{const[id,n,b,bg,fg,w,em]=x.split("|");return{id,n,e:em||e,t,b:b.split("/"),bg,fg,w}}));
+// Повні назви файлів потрібні sw.js, щоб докачати їх для роботи без інтернету
+for(const lg of "logos/p-amam.webp logos/p-bafra.webp logos/p-benek.webp logos/p-berlin.webp logos/p-biesiadowo.webp logos/p-bk.webp logos/p-bobby.webp logos/p-bubble.webp logos/p-burgers.webp logos/p-chinkalnia.webp logos/p-chlopskie.webp logos/p-costa.webp logos/p-dagrasso.webp logos/p-dominos.webp logos/p-grycan.webp logos/p-hanoi.webp logos/p-holytaco.webp logos/p-kfc.webp logos/p-kking.webp logos/p-koku.webp logos/p-kurcze.webp logos/p-kushi.webp logos/p-lviv.webp logos/p-max.webp logos/p-mcd.webp logos/p-mlyn.webp logos/p-nero.webp logos/p-northfish.webp logos/p-nova.webp logos/p-osama.webp logos/p-p105.webp logos/p-pajda.webp logos/p-papajohns.webp logos/p-pasibus.webp logos/p-pastapoint.webp logos/p-pierogi.webp logos/p-pizzahut.webp logos/p-pizzatopia.webp logos/p-popeyes.webp logos/p-salad.webp logos/p-sdragon.webp logos/p-sowa.webp logos/p-sphinx.webp logos/p-starbucks.webp logos/p-subway.webp logos/p-sworld.webp logos/p-taco.webp logos/p-thaiwok.webp logos/p-tpizza.webp logos/p-wrapme.webp logos/p-zahir.webp".split(" ")){const x=PLACES.find(p=>p.id==lg.slice(8,-5));if(x)x.lg=lg}
 // ════════ кінець places.js ════════
 // ── вигляд головного екрана: порядок блоків і плиток, що показувати
 // S.hl={список:{o:[порядок],h:[приховане],ts}}. Список "root" це блоки, решта плитки всередині блоку.
@@ -8402,4 +8404,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=75"></script></body></html>
+<script type="module" src="cloud.js?v=76"></script></body></html>
