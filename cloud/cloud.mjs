@@ -118,7 +118,7 @@ function init() {
     sent.h = { ...priv.h }; sent.hc = priv.hc?.ts || 0; sent.nu = priv.nu?.ts || 0;
     sent.rp = Object.fromEntries(Object.entries(priv.rp || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.fm = { on: priv.fm?.on?.ts || 0, m: Object.fromEntries(Object.entries(priv.fm?.m || {}).map(([k, v]) => [k, v.ts || 0])), e: Object.fromEntries(Object.entries(priv.fm?.e || {}).map(([k, v]) => [k, { ts: v.ts || 0, d: v.d, m: v.m }])), t: JSON.parse(JSON.stringify(priv.fm?.t || {})) };
-    sent.st = { b: { ...priv.st?.b }, o: { ...priv.st?.o } };
+    sent.st = JSON.parse(JSON.stringify(priv.st || {}));
     sent.hl = Object.fromEntries(Object.entries(priv.hl || {}).map(([k, v]) => [k, v.ts || 0]));
     sent.mk = JSON.parse(JSON.stringify(priv.mk || {}));
     if (changed) { applying = true; S.notes = m.notes; CH.local(); applying = false; CH.soft() }
@@ -157,7 +157,7 @@ function init() {
       for (const [k, v] of Object.entries(o.e)) if (!F.e[k] && (!(v.d >= min) || F.m[v.m]?.x)) { up.push(new FieldPath("fm", "e", k), deleteField()); delete o.e[k] }
     }
     // Статистика: кожна покупка й доставка окремо
-    for (const g of ["b", "o"]) for (const [k, v] of Object.entries(S.st?.[g] || {})) if (sent.st[g][k] !== v) { up.push(new FieldPath("st", g, k), v); sent.st[g][k] = v }
+    for (const g of Object.keys(S.st || {})) for (const [k, v] of Object.entries(S.st[g])) if (sent.st[g]?.[k] !== v) { up.push(new FieldPath("st", g, k), v); (sent.st[g] ??= {})[k] = v }
     // Раціон: ціль і меню кожної людини окремо
     for (const [k, v] of Object.entries(S.rp || {})) if (v.ts > (sent.rp[k] || 0)) { up.push(new FieldPath("rp", k), CH.rpOut()[k]); sent.rp[k] = v.ts }
     // Вигляд головного екрана: кожен список окремо.

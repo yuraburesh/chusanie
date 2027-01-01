@@ -20,6 +20,7 @@ await A.waitForTimeout(1500);let d=await doc("private");assert.match(d,/"1040\|~
 await Promise.all([ev(A,()=>{stBuy({id:"b2",k:"eggs",name:"Яйця"},true);stSave()}),ev(B,()=>{dvDel("o1");stS().o.o2=Date.now()+"||Піца Марі";stSave()})]);
 for(const p of[A,B])await wait(p,()=>stBuys("2000","9").length==2&&stFrom(stRows(S.st.o,"","9")).map(x=>x.t).join()=="Піца Марі");ok("одночасні зміни складаються, видалене не повертається");
 await ev(A,()=>{stBuy({id:"b2"},false);stSave()});await wait(B,()=>stBuys("2000","9").length==1);ok("зняту позначку видно на обох");
+await ev(A,()=>{plSave("m","Крамниця");addShop(["butter"]);shMark(S.shop.find(s=>s.k=="butter"),"~Крамниця");S.cst={m:"lidl",d:dayStr()};stBuy({id:"b3",k:"ham",name:"Шинка"},true);stSave()});await wait(B,()=>S.shop.some(s=>s.k=="butter"&&s.m=="~Крамниця")&&plOwn("m")[0]=="Крамниця"&&shTrips("","9")[0]?.m=="lidl"&&shDef("butter").m=="~Крамниця");ok("магазин товару, свій магазин і похід на другому телефоні");
 d=await doc("homes");assert.ok(!/Піца Марі|Каша/.test(d));assert.ok(!/Піца Марі|Каша/.test(await doc("feed")));ok("спільний холодильник і друзі цього не бачать");
 await ev(A,()=>openCal());await A.click('[data-caled="me"]');await A.click("#cDel");await wait(B,()=>!calM("me")&&!S.fm.t?.me);await A.waitForTimeout(1500);assert.ok(!/Каша/.test(await doc("private")));ok("після видалення людини підсумків у базі немає");
 }catch(e){console.log("✗",e.stack.slice(0,900));process.exitCode=1}
