@@ -189,7 +189,7 @@ span.flc.fl3{display:flex}span.flc.e{display:grid;place-items:center;font-size:2
 .wlsg{margin:0 0 12px}.wlgh{display:flex;align-items:center;gap:8px;margin:20px 2px 10px;font:800 16px/1.2 var(--fd)}
 .wlgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px 8px;margin-bottom:12px}
 .wltl{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:10px 4px 9px;border-radius:18px;background:var(--card);box-shadow:var(--sh)}
-.wltl .wldc{flex:none;width:62px;height:62px}.wltl b{display:block;width:100%;font:800 12px/1.15 var(--fd);text-align:center;overflow-wrap:break-word}
+.wltl .wldc{flex:none;width:62px;height:62px}.wltl b{display:block;width:100%;font:800 12px/1.15 var(--fd);text-align:center;overflow-wrap:break-word}.wltl b.lo{font-size:10.5px;letter-spacing:-.02em}
 .wltl.on{box-shadow:inset 0 0 0 2.5px var(--ok),var(--sh)}.wltl.on:after{content:"✓";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:800 13px/22px var(--f);text-align:center}
 @media (max-width:350px){.wlsg button{font-size:13px}.wlsg .e{display:none}}
 /* кінець wheel.css */
@@ -5935,17 +5935,19 @@ function mergeMine(d){if(!d||typeof d!="object")return false;const num=x=>typeof
  return was!=JSON.stringify([S.mk,S.log,S.logx,S.hc,S.hl,S.nu,S.fm,S.rp,S.st])}
 // ════════ заклади з доставкою: спільний список для рулетки й статистики ════════
 // PLACES: id (не змінювати й не використовувати вдруге), n назва, e значок, t група, b рядки напису, bg/fg кольори, w слова для пошуку
-// Заклади: мережі, що працюють у Польщі (перевірено 2027-01-01, menumiasta.pl/sieci і новини). Оригінальні логотипи: logos/p-<id>.webp (поле lg); без файлу малюється назва на кольоровому тлі (zapiecek, phoviet).
-// id|назва|напис на кружечку (/ новий рядок)|тло|колір|як ще шукають|свій значок, якщо треба
-const PLACES=[["🍔","Бургери й курка",`mcd|McDonald's|Mc/Donald's|#c8102e|#ffd23f|макдональдс макдональдз макдак мак mcdonalds
-kfc|KFC|KFC|#d5152b|#fff|кфс кефсі|🍗
+// Заклади: мережі Польщі (перевірено 2027-01-01, menumiasta.pl/sieci і новини) й України (2027-01-02: Glovo, застосунки мереж, новини). Оригінальні логотипи: logos/p-<id>.webp (поле lg); без файлу малюється назва на кольоровому тлі (zapiecek, phoviet).
+// id|назва|напис на кружечку (/ новий рядок)|тло|колір|як ще шукають|свій значок, якщо треба|країна: ua Україна, * обидві, порожньо Польща
+const PLACES=[["🍔","Бургери й курка",`mcd|McDonald's|Mc/Donald's|#c8102e|#ffd23f|макдональдс макдональдз макдак мак mcdonalds||*
+kfc|KFC|KFC|#d5152b|#fff|кфс кефсі|🍗|*
 bk|Burger King|Burger/King|#f5ebdc|#c8321e|бургер кінг бургеркінг
 popeyes|Popeyes|Popeyes|#ff7d00|#fff|попайс попайз попаєс|🍗
 max|MAX Premium Burgers|MAX|#1c1c1c|#fff|макс бургерс
 pasibus|Pasibus|Pasibus|#1f1f1f|#ffd400|пасібус пасибус
 bobby|Bobby Burger|Bobby/Burger|#e0322b|#fff|боббі бургер бобі
-burgers|The Burgers|The/Burgers|#3a2a1f|#ffcf6b|бургерс`],
-["🍕","Піца",`dominos|Domino's Pizza|Domino's|#0b6fae|#fff|домінос доміно dominos піца
+burgers|The Burgers|The/Burgers|#3a2a1f|#ffcf6b|бургерс
+hesburger|Hesburger|Hes-/burger|#00529b|#ffd400|хесбургер гесбургер бургер||ua
+meatbar|Мʼясторія Meat Bar|Мʼяс-/торія|#111|#e3122b|мясторія myastoria мітбар бургер стейк|🥩|ua`],
+["🍕","Піца",`dominos|Domino's Pizza|Domino's|#0b6fae|#fff|домінос доміно dominos піца||*
 pizzahut|Pizza Hut|Pizza/Hut|#c8102e|#fff|піца хат піцца хат
 dagrasso|Da Grasso|Da/Grasso|#0f7a3d|#fff|да грассо грасо піца
 tpizza|T-Pizza|T-Pizza|#e2001a|#fff|телепіца телепіцца telepizza піца
@@ -5953,22 +5955,48 @@ p105|Pizzeria 105|105|#1d1d1b|#ffb800|піцерія 105 піца
 papajohns|Papa Johns|Papa/Johns|#00693c|#fff|папа джонс піца
 benek|Gruby Benek|Gruby/Benek|#f08a00|#fff|грубий бенек піца
 biesiadowo|Biesiadowo|Biesia-/dowo|#7a1f2b|#ffe3b0|бєсядово бесядово піца
-pizzatopia|Pizzatopia|Pizza-/topia|#111|#ff6a3d|піцатопія піца`],
+pizzatopia|Pizzatopia|Pizza-/topia|#111|#ff6a3d|піцатопія піца
+pizzaday|Pizza Day|Pizza/Day|#fff|#1c1c1c|піца дей||ua
+iqpizza|IQ Pizza|IQ/Pizza|#f6b03d|#1c1c1c|айкю піца||ua
+celentano|Піца Челентано|Челен-/тано|#122447|#fff|celentano||ua
+pizzahot|Pizza Hot|Pizza/Hot|#fff|#cf3a1c|піца хот||ua
+ilmolino|il Molino|il/Molino|#fff|#e0b400|іль моліно піца||ua
+monopizza|Mono Піца|Mono/піца|#f05323|#fff|моно monopizza||ua
+pronto|Pronto|Pronto|#fff|#1c1c1c|пронто піца суші||ua
+lapiec|La Пʼєц|La/Пʼєц|#ffd900|#1c1c1c|ля пєц lapiec піца||ua
+nysp|New York Street Pizza|New York/Pizza|#fff|#c8102e|нью йорк стріт піца||ua
+veterano|Veterano Pizza|Veterano/Pizza|#000|#fff|ветерано піца||ua`],
 ["🥙","Кебаб і шаурма",`bafra|Bafra Kebab|Bafra/Kebab|#a3151c|#fff|бафра кебаб шаурма
 zahir|Zahir Kebab|Zahir/Kebab|#0c6b3a|#ffd76a|захір загір кебаб шаурма
 berlin|Berlin Döner Kebap|Berlin/Döner|#151515|#ffce00|берлін донер кебап кебаб шаурма doner
 amam|Am Am Kebab|Am Am/Kebab|#f2a900|#3b1d00|ам ам кебаб шаурма
 kking|Kebab King|Kebab/King|#5b1e8c|#ffd23f|кебаб кінг шаурма
-pajda|Kebab u Pajdy|u Pajdy|#d2452a|#fff|пайда пайди кебаб шаурма`],
+pajda|Kebab u Pajdy|u Pajdy|#d2452a|#fff|пайда пайди кебаб шаурма
+donermarket|Döner Маркет|Döner/Маркет|#f9b010|#fff|донер маркет doner market шаурма кебаб||ua
+ilovekebab|I love kebab|I love/kebab|#fff|#c8102e|я люблю кебаб шаурма||ua
+namangal|На Мангал Kebab House|На/Мангал|#ee2410|#fff|na mangal кебаб хаус шаурма||ua
+kebabtsia|Кебабця|Кебабця|#22dcd8|#111|kebabtsia кебаб шаурма||ua`],
 ["🍣","Суші",`koku|Koku Sushi|Koku/Sushi|#17181c|#ff5a4d|коку суші
 nova|Nova Sushi|Nova/Sushi|#223a5e|#fff|нова суші
 kushi|Sushi Kushi|Sushi/Kushi|#c9252d|#fff|суші куші
-osama|Osama Sushi|Osama/Sushi|#2b2b2b|#ffc9a3|осама суші
-sworld|Sushi World|Sushi/World|#0f4c5c|#fff|суші ворлд`],
+osama|Osama Sushi|Osama/Sushi|#2b2b2b|#ffc9a3|осама суші||*
+sworld|Sushi World|Sushi/World|#0f4c5c|#fff|суші ворлд
+sushiya|Сушия|Сушия|#fff|#6cc024|sushiya суші||ua
+evrasia|Євразія|Євразія|#fff|#f5a300|evrasia суші||ua
+sushimaster|Sushi Master|Sushi/Master|#1b2f8f|#ece010|суші майстер мастер||ua
+rollclub|Roll Club|Roll/Club|#fff|#111|рол клаб суші роли||ua
+sushistory|Sushi Story|Sushi/Story|#f0b20e|#04332f|суші сторі||ua
+sushiboss|Сушібос|Суші/бос|#fff|#111|sushiboss sushi boss||ua
+sushiicons|Sushi Icons|Sushi/Icons|#a8d3f8|#22577f|суші айконс||ua
+budusushi|BUDUSUSHI|BUDU/SUSHI|#000|#fff|буду суші||ua
+yapiko|Япіко|Япіко|#fff|#d62e8a|yapiko суші||ua
+sushizoom|Sushi Zoom|Sushi/Zoom|#fff|#d9232e|суші зум||ua
+ikura|IKURA|IKURA|#e87178|#fff|ікура суші||ua`],
 ["🥡","Азійська їжа",`thaiwok|Thai Wok|Thai/Wok|#7b1e5a|#ffd76a|тай вок тайська азія
 sdragon|Silver Dragon|Silver/Dragon|#4a5560|#fff|сілвер дракон азія китайська
 hanoi|Ha Noi|Ha Noi|#c8102e|#ffe14d|ханой вʼєтнамська азія
-phoviet|Pho Viet|Pho/Viet|#2f6b3c|#fff|фо вʼєт вʼєтнамська азія`],
+phoviet|Pho Viet|Pho/Viet|#2f6b3c|#fff|фо вʼєт вʼєтнамська азія
+chinchin|Chin Chin|Chin/Chin|#e3000f|#fff|чін чін китайська азія локшина||ua`],
 ["🍲","Домашнє й польське",`sphinx|Sphinx|Sphinx|#b8860b|#fff|сфінкс
 chlopskie|Chłopskie Jadło|Chłopskie/Jadło|#6b3e1e|#ffe7bf|хлопське ядло chlopskie jadlo польська
 zapiecek|Zapiecek|Zapiecek|#b3282d|#fff|запєцек пероги вареники польська
@@ -5976,22 +6004,34 @@ mlyn|Pierogarnia Stary Młyn|Stary/Młyn|#3f5d2a|#fff|старий млин пе
 pierogi|Świat Pierogów|Świat/Pierogów|#d98a1f|#fff|світ перогів вареники swiat pierogow
 chinkalnia|Chinkalnia|Chin-/kalnia|#8c1d2f|#fff|хінкальня хінкалі хачапурі грузинська
 kurcze|Kurcze Pieczone|Kurcze/Pieczone|#e9a100|#4a1e00|курча печене курка гриль`],
+["🥟","Українське й домашнє",`puzata|Пузата Хата|Пузата/Хата|#ee1c0e|#ffe0ae|puzata hata українська вареники||ua
+varenychna|Варенична Балувана Галя|Балувана/Галя|#fff|#7a1f2b|varenychna baluvana halia вареники українська||ua
+mafia|Mafia|Mafia|#ee4029|#1c1c1c|мафія піца суші італійська||ua
+chornomorka|Чорноморка|Чорно-/морка|#fff|#1f3f8f|chornomorka риба морепродукти|🐟|ua`],
+["🫓","Грузинська кухня",`khinkalnya|Хінкальня|Хін-/кальня|#fff|#b3182a|khinkalnya хінкалі хачапурі||ua
+mamamanana|Мама Манана|Мама/Манана|#fff|#1c1c1c|mama manana хінкалі хачапурі||ua
+chachapuri|Чачапурі|Чача-/пурі|#fff|#6b2f12|chachapuri хінкалі хачапурі||ua`],
 ["🌯","Сендвічі, тако, легке",`subway|Subway|Subway|#00803c|#ffd100|сабвей сабвэй сендвіч
 taco|Taco Bell|Taco/Bell|#5f259f|#fff|тако белл бел мексиканська
 holytaco|Holy Taco|Holy/Taco|#e6482e|#fff3c4|холі тако мексиканська
 wrapme|WrapMe!|WrapMe!|#1e9e6a|#fff|врап мі рол
 salad|Salad Story|Salad/Story|#5d9e1c|#fff|салад сторі салат
 northfish|North Fish|North/Fish|#005b96|#fff|норт фіш риба
-pastapoint|Pasta Point|Pasta/Point|#b5281e|#fff|паста поінт макарони спагеті`],
+pastapoint|Pasta Point|Pasta/Point|#b5281e|#fff|паста поінт макарони спагеті
+salateira|Salateira|Salateira|#4f834b|#fff|салатейра салат||ua`],
 ["🧋","Кава й солодке",`starbucks|Starbucks|Star-/bucks|#006241|#fff|старбакс кава
 costa|Costa Coffee|Costa/Coffee|#6d1f37|#fff|коста кава
 nero|Green Caffè Nero|Caffè/Nero|#12365b|#fff|неро кава green caffe nero
 grycan|Grycan|Grycan|#e85d8a|#fff|грицан морозиво
 sowa|Cukiernia Sowa|Sowa|#6a4023|#fff|сова тістечка торт
 bubble|Crazy Bubble|Crazy/Bubble|#ff6fb1|#fff|крейзі бабл бабл ті чай
-lviv|Lviv Croissants|Lviv/Croissants|#c98a3c|#fff|львівські круасани croissant`]].flatMap(([e,t,l])=>l.split("\n").map(x=>{const[id,n,b,bg,fg,w,em]=x.split("|");return{id,n,e:em||e,t,b:b.split("/"),bg,fg,w}}));
+lviv|Lviv Croissants|Lviv/Croissants|#c98a3c|#fff|львівські круасани croissant||*
+aromakava|Aroma Kava|Aroma/Kava|#4f7cc0|#fff|арома кава||ua
+lvivchoco|Львівська майстерня шоколаду|Майстерня/шоколаду|#fff|#5a1a08|lviv handmade chocolate шоколад|🍫|ua
+simeyna|Сімейна пекарня|Сімейна/пекарня|#fff|#1c1c1c|simeyna pekarnya випічка|🥐|ua
+kulynychi|Кулиничі|Кулиничі|#26245f|#e9b872|kulynychi kulinichi хліб випічка|🥐|ua`]].flatMap(([e,t,l])=>l.split("\n").map(x=>{const[id,n,b,bg,fg,w,em,c]=x.split("|");return{id,n,e:em||e,t,g:t,ge:e,c:c=="*"?"":c||"pl",b:b.split("/"),bg,fg,w}}));
 // Повні назви файлів потрібні sw.js, щоб докачати їх для роботи без інтернету
-for(const lg of "logos/p-amam.webp logos/p-bafra.webp logos/p-benek.webp logos/p-berlin.webp logos/p-biesiadowo.webp logos/p-bk.webp logos/p-bobby.webp logos/p-bubble.webp logos/p-burgers.webp logos/p-chinkalnia.webp logos/p-chlopskie.webp logos/p-costa.webp logos/p-dagrasso.webp logos/p-dominos.webp logos/p-grycan.webp logos/p-hanoi.webp logos/p-holytaco.webp logos/p-kfc.webp logos/p-kking.webp logos/p-koku.webp logos/p-kurcze.webp logos/p-kushi.webp logos/p-lviv.webp logos/p-max.webp logos/p-mcd.webp logos/p-mlyn.webp logos/p-nero.webp logos/p-northfish.webp logos/p-nova.webp logos/p-osama.webp logos/p-p105.webp logos/p-pajda.webp logos/p-papajohns.webp logos/p-pasibus.webp logos/p-pastapoint.webp logos/p-pierogi.webp logos/p-pizzahut.webp logos/p-pizzatopia.webp logos/p-popeyes.webp logos/p-salad.webp logos/p-sdragon.webp logos/p-sowa.webp logos/p-sphinx.webp logos/p-starbucks.webp logos/p-subway.webp logos/p-sworld.webp logos/p-taco.webp logos/p-thaiwok.webp logos/p-tpizza.webp logos/p-wrapme.webp logos/p-zahir.webp".split(" ")){const x=PLACES.find(p=>p.id==lg.slice(8,-5));if(x)x.lg=lg}
+for(const lg of "logos/p-amam.webp logos/p-aromakava.webp logos/p-bafra.webp logos/p-benek.webp logos/p-berlin.webp logos/p-biesiadowo.webp logos/p-bk.webp logos/p-bobby.webp logos/p-bubble.webp logos/p-budusushi.webp logos/p-burgers.webp logos/p-celentano.webp logos/p-chachapuri.webp logos/p-chinchin.webp logos/p-chinkalnia.webp logos/p-chlopskie.webp logos/p-chornomorka.webp logos/p-costa.webp logos/p-dagrasso.webp logos/p-dominos.webp logos/p-donermarket.webp logos/p-evrasia.webp logos/p-grycan.webp logos/p-hanoi.webp logos/p-hesburger.webp logos/p-holytaco.webp logos/p-ikura.webp logos/p-ilmolino.webp logos/p-ilovekebab.webp logos/p-iqpizza.webp logos/p-kebabtsia.webp logos/p-kfc.webp logos/p-khinkalnya.webp logos/p-kking.webp logos/p-koku.webp logos/p-kulynychi.webp logos/p-kurcze.webp logos/p-kushi.webp logos/p-lapiec.webp logos/p-lviv.webp logos/p-lvivchoco.webp logos/p-mafia.webp logos/p-mamamanana.webp logos/p-max.webp logos/p-mcd.webp logos/p-meatbar.webp logos/p-mlyn.webp logos/p-monopizza.webp logos/p-namangal.webp logos/p-nero.webp logos/p-northfish.webp logos/p-nova.webp logos/p-nysp.webp logos/p-osama.webp logos/p-p105.webp logos/p-pajda.webp logos/p-papajohns.webp logos/p-pasibus.webp logos/p-pastapoint.webp logos/p-pierogi.webp logos/p-pizzaday.webp logos/p-pizzahot.webp logos/p-pizzahut.webp logos/p-pizzatopia.webp logos/p-popeyes.webp logos/p-pronto.webp logos/p-puzata.webp logos/p-rollclub.webp logos/p-salad.webp logos/p-salateira.webp logos/p-sdragon.webp logos/p-simeyna.webp logos/p-sowa.webp logos/p-sphinx.webp logos/p-starbucks.webp logos/p-subway.webp logos/p-sushiboss.webp logos/p-sushiicons.webp logos/p-sushimaster.webp logos/p-sushistory.webp logos/p-sushiya.webp logos/p-sushizoom.webp logos/p-sworld.webp logos/p-taco.webp logos/p-thaiwok.webp logos/p-tpizza.webp logos/p-varenychna.webp logos/p-veterano.webp logos/p-wrapme.webp logos/p-yapiko.webp logos/p-zahir.webp".split(" ")){const x=PLACES.find(p=>p.id==lg.slice(8,-5));if(x)x.lg=lg}
 // ════════ кінець places.js ════════
 // ── вигляд головного екрана: порядок блоків і плиток, що показувати
 // S.hl={список:{o:[порядок],h:[приховане],ts}}. Список "root" це блоки, решта плитки всередині блоку.
@@ -7631,7 +7671,8 @@ function rpGoal(){const m=rpCur();if(!m||!rpReady(m))return rpProf(m);const v=rp
 const WLK="chushanie.wheel",WLMAX=16,WLC=["#ff5a36","#ffb800","#0db3a6","#3d7bff","#ff8a3d","#8a5cff","#16a865","#ff4f8b"];
 // ── заклади й категорії для рулетки
 const WRB=new Map(PLACES.map(x=>["@"+x.id,{...x,k:"@"+x.id}]));
-const WRG=[...new Set(PLACES.map(x=>x.t))].map(t=>{const l=[...WRB.values()].filter(x=>x.t==t);return{t,e:l[0].e,l}});
+// Розділи закладів вибраної країни (shCo, shIn зі shops.js), спільні для двох країн є в обох
+const wlPG=()=>{const a=[...WRB.values()].filter(shIn);return[...new Set(a.map(x=>x.t))].map(t=>{const l=a.filter(x=>x.t==t);return{t,e:l[0].ge,l}})};
 // Види їжі: [ключ, значок, назва, польською для пошуку доставки, які страви книги, слова для пошуку]
 // x: початки слів у назві страви, no: слова, з якими страва не підходить
 const wlNm=(x,no)=>{const B="(^|[^а-яіїєґʼ])",a=new RegExp(B+"("+x.source+")"),z=no&&new RegExp(B+"("+no.source+")");return r=>{const n=r.n.toLowerCase();return a.test(n)&&!(z&&z.test(n))}},wlBl=b=>r=>r.b==b;
@@ -7649,7 +7690,7 @@ const wlX=k=>k[0]=="@"?WRB.get(k):k[0]=="#"?wlCats().get(k)||WLOLD[k]:null,WLOLD
 // Напис на кружечку закладу: розмір літер за найдовшим рядком
 function wlBadge(x){if(x.lg)return `<img class="wlbd" src="${esc(x.lg)}" alt="" draggable="false">`;const n=Math.max(...x.b.map(s=>s.length)),s=Math.min(34,128/n),h=s*1.02,y=58-(x.b.length-1)*h/2;
  return `<svg class="wlbd" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${x.bg}"/><text x="50" y="27" font-size="19" text-anchor="middle" class="e">${x.e}</text>${x.b.map((t,i)=>`<text x="50" y="${(y+s*.3+i*h).toFixed(1)}" font-size="${s.toFixed(1)}" text-anchor="middle" fill="${x.fg}" class="wlbt">${esc(t)}</text>`).join("")}</svg>`}
-const wlSearch=q=>`https://www.google.com/search?q=${encodeURIComponent(q+" dostawa")}`;
+const wlSearch=(q,x)=>`https://www.google.com/search?q=${encodeURIComponent(q+((x?.c||shCo())=="ua"?" доставка":" dostawa"))}`;
 const wlMatch=(x,T)=>{const w=norm(x.n+" "+x.w).split(/[^a-zа-яіїєґ0-9łńóśżźćęąöèè]+/);return T.length>0&&T.every(t=>w.some(y=>y.startsWith(t)||t.length>4&&y.length>4&&y.startsWith(t.slice(0,-1))))};
 const wlR=k=>"~@#".includes(k[0])?null:BY[k.replace("*","")],wlG=k=>k[0]=="*"?VGB[k.slice(1)]:null;
 const wlN=k=>k[0]=="~"?k.slice(1):wlX(k)?.n||wlG(k)?.n||(wlR(k)?.n||"?");
@@ -7723,7 +7764,7 @@ function wlWin(k){const r=wlR(k),x=wlX(k),dq=r?"":x?x.b?x.n:x.pl:k.slice(1),m=r&
  const conf=Array.from({length:36},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${WLC[i%WLC.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;--x:${(Math.random()*120-60).toFixed(0)}px"></i>`).join("");
  wlS.innerHTML=`<div class="wlf" aria-hidden="true">${conf}</div><div class="sheet" role="dialog" aria-label="Випало: ${esc(wlN(k))}"><div class="grab"></div><h2 class="t2 wlwt"><span class="e">🎉</span> Рулетка вибрала!</h2>
  <div class="hero">${r?hasPh(r.id)?`<img src="${esc(photo(r.id))}" alt="">`:`<span class="noph e">${BIC[r.b]||"🍽"}</span>`:x?`<span class="wlbig">${wlDisc(k)}</span>`:'<span class="noph e">🍽️</span>'}<span class="hc"><b>${esc(wlN(k))}</b>${r?`<small>${wlG(k)?`<span>${vgW(wlG(k).m.length)}, обереш у рецепті</span>`:`<span>⏱ ${tm(r.t)}</span>${a18(r)}<span>${ctTag(r.c)}</span><span>🍽 ${r.sv} порц.</span>`}</small>`:x?`<small><span>${wlSub(k)}</span></small>`:""}${!m?"":!m.length?'<span class="tdm ok">✓ Є всі продукти</span>':m.length<3?`<span class="tdm">Бракує: ${esc(m.map(tdIng).join(", "))}</span>`:""}</span></div>
- <div class="foot wlft">${r?`<button class="btn p" data-wlgo="${esc(k)}">${kindOf(r)=="f"?"Готуємо цю страву":"Готуємо це"}</button>`:x?.l?.length?`<button class="btn p" data-wlcat="${esc(k)}"><span class="e">👨‍🍳</span>Обрати, що готувати</button>`:""}${dq?`<a class="btn${x?.l?.length?"":" p"}" href="${esc(wlSearch(dq))}" target="_blank" rel="noopener"><span class="e">🛵</span>Знайти доставку</a>`:""}${x?.b&&typeof dvAdd=="function"?`<button class="btn" data-wldv="${x.id}"><span class="e">🧾</span>Замовили тут</button>`:""}<div><button class="btn w" data-wlre>↻ Ще раз</button>${more?`<button class="btn w" data-wlno="${esc(k)}">Прибрати і ще раз</button>`:""}</div></div></div>`;wlS.hidden=false}
+ <div class="foot wlft">${r?`<button class="btn p" data-wlgo="${esc(k)}">${kindOf(r)=="f"?"Готуємо цю страву":"Готуємо це"}</button>`:x?.l?.length?`<button class="btn p" data-wlcat="${esc(k)}"><span class="e">👨‍🍳</span>Обрати, що готувати</button>`:""}${dq?`<a class="btn${x?.l?.length?"":" p"}" href="${esc(wlSearch(dq,x))}" target="_blank" rel="noopener"><span class="e">🛵</span>Знайти доставку</a>`:""}${x?.b&&typeof dvAdd=="function"?`<button class="btn" data-wldv="${x.id}"><span class="e">🧾</span>Замовили тут</button>`:""}<div><button class="btn w" data-wlre>↻ Ще раз</button>${more?`<button class="btn w" data-wlno="${esc(k)}">Прибрати і ще раз</button>`:""}</div></div></div>`;wlS.hidden=false}
 const wlClose=()=>{if(!wlS.hidden)wlHush();wlS.hidden=true;wlS.innerHTML=""};
 wlS.addEventListener("click",e=>{const t=e.target,go=t.closest("[data-wlgo]"),no=t.closest("[data-wlno]");
  if(go){const id=wlR(go.dataset.wlgo).id;wlClose();return openReader([id],id,"wheel")}
@@ -7748,7 +7789,7 @@ const wlBtn=k=>{const on=wlHas(k);return `<button class="plus wlk${on?" on":""}"
 const wlRows=l=>`<div class="list">${l.map(r=>mrow(r,{nomk:1,extra:wlBtn(wlKey(r))})).join("")}</div>`;
 const wlOwn=q=>`<button class="wlown" data-wk="${esc("~"+q)}"><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(q)}»</b><small>Власний варіант: страва, заклад, будь-що</small></span></button>`;
 const wlCnt=()=>WL.length?`На рулетці ${vgW(WL.length)}`:"Торкнись, щоб додати на рулетку";
-const wlTile=x=>{const on=wlHas(x.k);return `<button class="wltl${on?" on":""}" data-wk="${esc(x.k)}" aria-pressed="${on}">${wlDisc(x.k)}<b>${esc(x.n)}</b></button>`};
+const wlTile=x=>{const on=wlHas(x.k);return `<button class="wltl${on?" on":""}" data-wk="${esc(x.k)}" aria-pressed="${on}">${wlDisc(x.k)}<b${/[^ -]{10}/.test(x.n)?' class="lo"':""}>${esc(x.n)}</b></button>`};
 const wlGrid=l=>`<div class="wlgr">${l.map(wlTile).join("")}</div>`,wlH=(e,t)=>`<h3 class="wlgh"><span class="e">${e}</span>${t}</h3>`;
 const WTB=[["d","🍲","Страви"],["p","🛵","Доставка"],["c","🌍","Категорії"]];let WTAB="d";
 function renderWadd(){const V=$("v-wadd");
@@ -7756,10 +7797,10 @@ function renderWadd(){const V=$("v-wadd");
   $("waQ").addEventListener("input",()=>{clearTimeout(wqT);wqT=setTimeout(()=>{WQ=$("waQ").value.trim().slice(0,50);wlList()},160)});$("waQ").addEventListener("keydown",e=>{if(e.key=="Enter")e.target.blur()})}
  $("waQ").value=WQ;wlList()}
 function wlList(){const el=$("waL");$("waN").textContent=wlCnt();
- if(WQ){const T=norm(WQ).split(/\s+/).filter(t=>t&&!/^(страв[аи]|кухн[яі]|їж[аі]|доставка|замовити|щось|ресторан|з|із)$/.test(t)),pc=[...WRB.values(),...wlCats().values()].filter(x=>wlMatch(x,T)).slice(0,12),top=pc.length?wlGrid(pc):"";const o=vgFind(searchAll(WQ),WQ),l=[...flatK(o.main),...flatK(o.also)],alt=l.length?[]:[...new Map((o.part.length?o.part:o.alt).flatMap(x=>flatK(x[1])).map(r=>[wlKey(r),r])).values()].slice(0,20);
+ if(WQ){const T=norm(WQ).split(/\s+/).filter(t=>t&&!/^(страв[аи]|кухн[яі]|їж[аі]|доставка|замовити|щось|ресторан|з|із)$/.test(t)),pa=[...wlCats().values(),...WRB.values()].filter(x=>wlMatch(x,T)),pn=pa.filter(x=>x.c==null||shIn(x)),pc=(pn.length?pn:pa).slice(0,20),top=pc.length?wlGrid(pc):"";const o=vgFind(searchAll(WQ),WQ),l=[...flatK(o.main),...flatK(o.also)],alt=l.length?[]:[...new Map((o.part.length?o.part:o.alt).flatMap(x=>flatK(x[1])).map(r=>[wlKey(r),r])).values()].slice(0,20);
   el.innerHTML=l.length?top+wlRows(l.slice(0,80))+wlOwn(WQ):`${top||'<p class="sub wlq">У книзі такого немає, але варіант можна додати своїми словами.</p>'}${wlOwn(WQ)}${alt.length&&!top?`<h4 class="sgh"><span class="ico s c-ye e">💡</span><span>Можливо, підійде</span></h4>${wlRows(alt)}`:""}`;return}
  const seg=`<div class="seg wlsg">${WTB.map(([k,e,n])=>`<button class="${k==WTAB?"on":""}" aria-pressed="${k==WTAB}" data-wtab="${k}"><span class="e">${e}</span> ${n}</button>`).join("")}</div>`;
- if(WTAB=="p"){el.innerHTML=seg+WRG.map(g=>wlH(g.e,g.t)+wlGrid(g.l)).join("")+'<p class="sub wls" style="margin-top:16px">Немає твого улюбленого закладу? Напиши назву в пошуку вгорі й додай.</p>';return}
+ if(WTAB=="p"){el.innerHTML=seg+shCoHTML()+wlPG().map(g=>wlH(g.e,g.t)+wlGrid(g.l)).join("")+'<p class="sub wls" style="margin-top:16px">Немає твого улюбленого закладу? Напиши назву в пошуку вгорі й додай.</p>';return}
  if(WTAB=="c"){const a=[...wlCats().values()];el.innerHTML=seg+[["t","😋","Що саме"],["c","🌍","Кухні світу"],["o","🍿","Під настрій"]].map(([g,e,t])=>wlH(e,t)+wlGrid(a.filter(x=>x.g==g))).join("");return}
  const src=WSR.map(x=>[x,x[5]()]).filter(x=>x[1].length),cur=src.find(x=>x[0][0]==WSRC)||src[0];if(!cur){el.innerHTML=seg;return}
  const l=cur[1],nw=l.filter(r=>!wlHas(wlKey(r))).length;
@@ -7768,6 +7809,7 @@ function wlList(){const el=$("waL");$("waN").textContent=wlCnt();
 function openWadd(){WQ="";WSRC="";push();show("wadd");$("v-wadd").scrollTop=0}
 $("v-wadd").addEventListener("click",e=>{const t=e.target;if(t.closest("[data-wdone]")){$("waQ").blur();$("toast").classList.remove("on");return back()}
  const tb=t.closest("[data-wtab]");if(tb){WTAB=tb.dataset.wtab;wlList();$("v-wadd").scrollTop=0;return}
+ const co=t.closest("[data-shco]");if(co){S.cc={c:co.dataset.shco,z:shTz()};saveState();return wlList()}
  const s=t.closest("[data-ws]");if(s){const x=s.parentNode.scrollLeft;WSRC=s.dataset.ws;wlList();$("waL").querySelector(".chips").scrollLeft=x;return}
  if(t.closest("[data-wsh]")){WIDEA=null;return wlList()}
  if(t.closest("[data-wall]")){for(const r of WSR.find(x=>x[0]==(WSRC||$("waL").querySelector(".chip.on").dataset.ws))[5]())wlAdd(wlKey(r));return wlList()}
@@ -7943,7 +7985,7 @@ document.addEventListener("error",e=>{const i=e.target;if(!i.matches?.("img.wlbd
 const SHUA=/^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye|Simferopol)$/,SHBOTH=new Set("auchan spar market shell leroy jysk sinsay temu amic".split(" "));
 const shTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}};
 const shCo=()=>{const z=shTz();return S.cc?.z===z?S.cc.c:SHUA.test(z)?"ua":z=="Europe/Warsaw"?"pl":""};
-const shIn=p=>!shCo()||SHBOTH.has(p.id)||(p.t=="Україна"?"ua":"pl")==shCo();
+const shIn=p=>!shCo()||(p.c!=null?!p.c||p.c==shCo():SHBOTH.has(p.id)||(p.t=="Україна"?"ua":"pl")==shCo()); // у закладів країна в полі c
 const shCoHTML=()=>`<div class="cseg shco" role="group" aria-label="Країна">${[["pl","🇵🇱","Польща"],["ua","🇺🇦","Україна"]].map(([k,e,l])=>`<button type="button" data-shco="${k}" class="${k==shCo()?"on":""}" aria-pressed="${k==shCo()}"><span class="e">${e}</span> ${l}</button>`).join("")}</div>`;
 // За видами: спершу магазини вибраної країни, спільні для двох країн стають у той самий розділ
 const SHG=["Продукти","Мʼясо, вино, делікатеси","Косметика й побут","Дім, ремонт, спорт","Техніка, книги, дітям","Для тварин","Аптеки","Заправки","Онлайн"];
@@ -7967,10 +8009,10 @@ const shIc=m=>plBdg(plBy("m",m),"🏪");
 // Вибір: пошук, свої, ті, де буваєш, і список. Повертає html кнопок
 function plChips(k,q,sel,top=[]){const t=q.trim(),n=plNorm(t),own=plOwn(k),e=k=="m"?"🏪":"🛵",exact=plFind(k,t)||own.some(x=>plNorm(x)==n);
  const c=(ref,p,x)=>{const own=!p,b=`<button type="button" class="chip${ref==sel?" on":""}" data-pl="${esc(ref)}" aria-pressed="${ref==sel}">${p?.lg?plBdg(p):`<span class="e">${esc(p?.e||e)}</span>`}${esc(x)}</button>`;return own?`<span class="plo">${b}<button type="button" class="plx" data-plx="${esc(x)}" aria-label="Прибрати зі списку: ${esc(x)}">×</button></span>`:b};
- const seen=new Set(),out=[];let any=k!="m",hd=0,g="";const add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||p&&!any&&!shIn(p)||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);if(hd&&p&&p.g!=g){g=p.g;out.push(`<h3 class="plg"><span class="e">${p.ge}</span> ${g}</h3>`)}out.push(c(ref,p,x))};
- top.forEach(add);own.forEach(x=>add("~"+x));hd=k=="m"&&!n;(hd?shSort():plAll(k)).forEach(p=>add(p.id));
- if(n&&!out.length&&!any){any=true;plAll(k).forEach(p=>add(p.id))} // шукають магазин іншої країни за назвою
- return `${k=="m"&&!n?shCoHTML():""}${n&&!exact?`<button type="button" class="wlown" data-pladd><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(t)}»</b><small>${k=="m"?"Свій магазин":"Свій заклад"}</small></span></button>`:""}<div class="chips dvs">${out.join("")}</div>${n?"":`<p class="sub plh">Немає потрібного? Напиши назву, і він додасться у твій список.</p>`}`}
+ const seen=new Set(),out=[];let any=false,hd=0,g="";const add=ref=>{if(!ref||seen.has(ref))return;const p=ref[0]=="~"?null:plBy(k,ref),x=p?p.n:ref.slice(1);if(!x||p&&!any&&!shIn(p)||ref[0]!="~"&&!p||!p&&!own.includes(x)||n&&!(p?plHit(p,n):plNorm(x).includes(n)))return;seen.add(ref);if(hd&&p&&p.g!=g){g=p.g;out.push(`<h3 class="plg"><span class="e">${p.ge}</span> ${g}</h3>`)}out.push(c(ref,p,x))};
+ top.forEach(add);own.forEach(x=>add("~"+x));hd=!n;(hd&&k=="m"?shSort():plAll(k)).forEach(p=>add(p.id));
+ if(n&&!out.length&&!any){any=true;plAll(k).forEach(p=>add(p.id))} // шукають магазин чи заклад іншої країни за назвою
+ return `${n?"":shCoHTML()}${n&&!exact?`<button type="button" class="wlown" data-pladd><span class="ico c-vi e">✏️</span><span><b>Додати «${esc(t)}»</b><small>${k=="m"?"Свій магазин":"Свій заклад"}</small></span></button>`:""}<div class="chips dvs">${out.join("")}</div>${n?"":`<p class="sub plh">Немає потрібного? Напиши назву, і він додасться у твій список.</p>`}`}
 // Спільна поведінка поля й кнопок у вікні. → {ref()} вибране або введене
 function plBind(k,inp,box,sel,top,onPick){const draw=()=>{box.innerHTML=plChips(k,cur?"":inp.value,cur,top)};let cur=sel||"";draw();
  inp.oninput=()=>{cur="";draw()};
@@ -8531,4 +8573,4 @@ const start=()=>{expBadge();clearF();renderHome();renderShop();if(!route())show(
 start();
 }
 </script>
-<script type="module" src="cloud.js?v=79"></script></body></html>
+<script type="module" src="cloud.js?v=81"></script></body></html>
